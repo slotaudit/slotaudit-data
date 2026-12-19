@@ -25,7 +25,10 @@ for (const mirror of ['kaggle', 'huggingface', 'dataverse', 'osf']) {
   // Kaggle takes a dataset folder and a notebook folder, each with its own metadata file.
   const dir = path.join(dist, mirror, mirror === 'kaggle' ? 'dataset' : '');
   fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, 'rounds.csv'), flat);
+  // On Kaggle the rounds sit in the folder rounds/ (uploaded zipped, unpacked by Kaggle); everywhere else at the top.
+  const roundsAt = mirror === 'kaggle' ? path.join(dir, 'rounds', 'rounds.csv') : path.join(dir, 'rounds.csv');
+  fs.mkdirSync(path.dirname(roundsAt), { recursive: true });
+  fs.writeFileSync(roundsAt, flat);
   for (const file of common) fs.copyFileSync(path.join(root, file), path.join(dir, file));
   copyDir(path.join(root, 'mirrors', mirror, mirror === 'kaggle' ? 'dataset' : ''), dir);
   // Kaggle and Hugging Face get the flat tables only (their viewers read one table per file);
@@ -34,6 +37,7 @@ for (const mirror of ['kaggle', 'huggingface', 'dataverse', 'osf']) {
   // The casino table (stated by the casino, not measured; source https://slotaudit.com/casinos) goes to Dataverse and OSF.
   if ((mirror === 'dataverse' || mirror === 'osf') && fs.existsSync(path.join(root, 'casinos'))) copyDir(path.join(root, 'casinos'), path.join(dir, 'casinos'));
   if (mirror === 'osf') fs.copyFileSync(path.join(root, 'notebooks', 'median-session-vs-stated-rtp.ipynb'), path.join(dir, 'median-session-vs-stated-rtp.ipynb'));
-  if (mirror === 'kaggle') copyDir(path.join(root, 'mirrors', 'kaggle', 'notebook'), path.join(dist, 'kaggle', 'notebook')), fs.copyFileSync(path.join(root, 'notebooks', 'median-session-vs-stated-rtp.ipynb'), path.join(dist, 'kaggle', 'notebook', 'median-session-vs-stated-rtp.ipynb'));
+  // The Kaggle notebook is the copy as published there (it also finds rounds/rounds.csv and names the source in its first cell).
+  if (mirror === 'kaggle') copyDir(path.join(root, 'mirrors', 'kaggle', 'notebook'), path.join(dist, 'kaggle', 'notebook'));
 }
 console.log(`dist/: ${lines.length - 1} rounds from ${slugs.length} studies in kaggle, huggingface, dataverse, osf`);

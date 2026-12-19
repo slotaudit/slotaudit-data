@@ -1,5 +1,5 @@
 {
-  "id": "slotaudit/the-usual-100-spins-against-the-stated-rtp",
+  "id": "matzekarajanov/the-usual-100-spins-against-the-stated-rtp",
   "title": "The usual 100 spins against the stated RTP",
   "code_file": "median-session-vs-stated-rtp.ipynb",
   "language": "python",
@@ -9,7 +9,7 @@
   "enable_tpu": false,
   "enable_internet": false,
   "dataset_sources": [
-    "slotaudit/slotaudit-counted-slot-rounds"
+    "matzekarajanov/slotaudit-counted-slot-rounds"
   ],
   "competition_sources": [],
   "kernel_sources": [],

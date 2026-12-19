@@ -31,7 +31,7 @@ Every paid round of eight counts of online slots, played in the studios' officia
 | Config | File | Rows | What a row is |
 |---|---|---|---|
 | `rounds` (default) | `rounds.csv` | 660,000 | one paid round |
-| `summary` | `summary.csv` | 24 | one study and mode: stated RTP, what the sample paid back, its 95% range, the middle 100-spin stretch |
+| `summary` | `summary.csv` | 23 | one study and mode: stated RTP, what the sample paid back, its 95% range, the middle 100-spin stretch |
 
 `rounds.csv` columns:
 

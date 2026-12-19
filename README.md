@@ -2,7 +2,7 @@
 
 Round-by-round results of online slots, counted by [SlotAudit](https://slotaudit.com) in the studios' official demos: **8 studies, 660,000 paid rounds**. Each study states the game's RTP as the studio gives it and what the count returned, for standard spins, the ante bet and the bonus buy where the game has them.
 
-The source is **https://slotaudit.com**. Every study there has the charts, the answers in plain words and the limits of the sample. This repository holds the raw rounds so anyone can check the arithmetic.
+The source is **https://slotaudit.com**. Every study there has the charts, the answers in plain words and the limits of the sample. This repository holds the raw rounds so anyone can check the arithmetic, and the RTP that licensed online casinos state on their own public game pages (stated by the casino, not measured; https://slotaudit.com/casinos).
 
 ## The studies
 
@@ -99,16 +99,6 @@ All studies and what is being counted now: https://slotaudit.com/studies
 
 RTP (return to player) is the share of all stakes a game pays back over a very long run; the studio states it. A count of 50,000 spins lands near it or far from it depending on volatility: in a volatile slot a handful of rounds carry a large part of the return, so each study gives the result with and without its largest rounds and a 95% range. Demo play uses the same game client as real play, but a casino may run a lower RTP version than the demo.
 
-## Use and cite
-
-Data files are under **CC BY 4.0**, scripts under **MIT** (see `LICENSE-DATA.md` and `LICENSE-CODE.md`). You may copy, publish and build on them, also commercially, when you credit SlotAudit and link to the study you used. Example:
-
-> Matze Karajanov, "Big Bass Bonanza: what 50,000 standard spins paid back", SlotAudit, 2026-12-17. https://slotaudit.com/studies/big-bass-bonanza-50000-standard-spins
-
-Citing the whole collection:
-
-> Matze Karajanov, "SlotAudit data: 8 studies, 660,000 slot rounds", SlotAudit. https://slotaudit.com/studies
-
 ## Files for citing, mirrors and code
 
 - `CITATION.cff` and `.zenodo.json`: how to cite this data (GitHub's "Cite this repository" reads the first).
@@ -117,9 +107,29 @@ Citing the whole collection:
 - `summary.csv`: one row per study and mode: the RTP the game states, what the sample paid back, its 95% range and the middle 100-spin stretch, with the study page.
 - `casinos/stated-rtp.csv`: the RTP licensed online casinos state on their own public game pages, beside the studio's top figure, one row per figure with the date and the casino page. Stated by the casino, not measured; source https://slotaudit.com/casinos. How to read it: `casinos/README.md`.
 - `notebooks/median-session-vs-stated-rtp.ipynb`: the usual 100 spins against the stated RTP; it runs as is on this folder.
+- `notebooks/why-10000-spins-are-still-noisy.ipynb`: why an average over 10,000 heavy-tailed rounds is still unstable; opens in Colab (https://colab.research.google.com/github/slotaudit/slotaudit-data/blob/main/notebooks/why-10000-spins-are-still-noisy.ipynb).
 - `python/`: a small Python loader, `pip install ./python`, then `slotaudit.load_rounds(...)`.
 - `tools/`: the scripts that write the files above (`node tools/build-metadata.mjs`) and the mirror folders (`node tools/build-mirrors.mjs`).
+
+## Related
+
+- [rtp-changelog](https://github.com/slotaudit/rtp-changelog): the dated record of what casinos state, one file per casino
+- [slotaudit-mcp](https://github.com/slotaudit/slotaudit-mcp): a read-only MCP server over the same data
+- [slotauditr](https://github.com/slotaudit/slotauditr): an R package to load the rounds and replay them as sessions
+- [open-rtp-spec](https://github.com/slotaudit/open-rtp-spec): a draft format in which a casino could publish the RTP version it runs
+
+All of them come from https://slotaudit.com, organisation https://github.com/slotaudit. The counted rounds and summary.csv are also on Kaggle: https://www.kaggle.com/datasets/matzekarajanov/slotaudit-counted-slot-rounds.
 
 ## Who counts
 
 SlotAudit is run by Matze Karajanov. Casinos and studios do not pay for a number, a verdict or a place on the site. The counts are self-published and not peer-reviewed; texts are written with AI assistance and checked against the round files. Wrong somewhere: https://slotaudit.com/corrections tells you how to say so.
+
+## How to cite
+
+Data files are under **CC BY 4.0**, scripts under **MIT** (see `LICENSE-DATA.md` and `LICENSE-CODE.md`). You may copy, publish and build on them, also commercially, when you credit SlotAudit and link to the study you used. Example:
+
+> Matze Karajanov, "Big Bass Bonanza: what 50,000 standard spins paid back", SlotAudit, 2026-12-17. https://slotaudit.com/studies/big-bass-bonanza-50000-standard-spins
+
+Citing the whole collection:
+
+> Matze Karajanov, "SlotAudit data: 8 studies, 660,000 slot rounds", SlotAudit. https://slotaudit.com/studies
