@@ -105,7 +105,7 @@ RTP (return to player) is the share of all stakes a game pays back over a very l
 - `DATA-DICTIONARY.md`: every file and column, with units and meanings.
 - `datapackage.json`: a Frictionless Data Package that describes every table, with its columns, size and SHA-256 digest.
 - `summary.csv`: one row per study and mode: the RTP the game states, what the sample paid back, its 95% range and the middle 100-spin stretch, with the study page.
-- `casinos/stated-rtp.csv`: the RTP licensed online casinos state on their own public game pages, beside the studio's top figure, one row per figure with the date and the casino page. Stated by the casino, not measured; source https://slotaudit.com/casinos. How to read it: `casinos/README.md`.
+- `casinos/stated-rtp.csv`: the RTP licensed online casinos state on their own public game pages, beside the studio's top figure, one row per figure with the date and the casino page. Stated by the casino, not measured; source https://slotaudit.com/casinos. How to read it: `casinos/README.md`. Data brief 1 on these figures: https://doi.org/10.5281/zenodo.25420936.
 - `notebooks/median-session-vs-stated-rtp.ipynb`: the usual 100 spins against the stated RTP; it runs as is on this folder.
 - `notebooks/why-10000-spins-are-still-noisy.ipynb`: why an average over 10,000 heavy-tailed rounds is still unstable; opens in Colab (https://colab.research.google.com/github/slotaudit/slotaudit-data/blob/main/notebooks/why-10000-spins-are-still-noisy.ipynb).
 - `python/`: a small Python loader, `pip install ./python`, then `slotaudit.load_rounds(...)`.

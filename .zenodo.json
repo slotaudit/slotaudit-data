@@ -26,7 +26,10 @@
     "Pragmatic Play",
     "open data",
     "online casinos",
-    "consumer information"
+    "consumer information",
+    "online gambling",
+    "probability",
+    "heavy-tailed distribution"
   ],
   "related_identifiers": [
     {
@@ -100,6 +103,18 @@
       "relation": "isSupplementTo",
       "scheme": "url",
       "resource_type": "dataset"
+    },
+    {
+      "identifier": "https://slotaudit.com/data",
+      "relation": "isSupplementTo",
+      "scheme": "url",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "10.5281/zenodo.25420936",
+      "relation": "isSupplementedBy",
+      "scheme": "doi",
+      "resource_type": "publication-report"
     }
   ]
 }

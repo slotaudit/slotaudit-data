@@ -70,3 +70,5 @@ The public game page is opened as a visitor without an account, at least twice, 
 ## Licence and credit
 
 CC BY 4.0. Credit "SlotAudit, https://slotaudit.com/casinos" and say the figures are stated by the casinos, not measured. Corrections: https://slotaudit.com/corrections
+
+Data brief 1 on these figures, with a summary in Dutch: Matze Karajanov, "The RTP casinos state for the same slot: 267 figures in 14 markets", SlotAudit data brief 1, 19 December 2026. https://doi.org/10.5281/zenodo.25420936
