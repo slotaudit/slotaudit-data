@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 3,
+  "state": "VERIFIED_LOCAL_PUBLICATION_STAGE",
+  "study": "gates1000-20261118-v2",
+  "gameSlug": "gates-of-olympus-1000",
+  "source": "official_provider_demo",
+  "currency": "USD",
+  "protocolSha256": "541d70455f511352d7f3f71ab3929edc918bf5270ab11fcd3f7e8c17f653409c",
+  "sourceEvidenceSha256": "1df5e4b93172d0b1a3631164f11ec55bf0113c01f81234e98871ce59ae6e5d9f",
+  "measurement": {
+    "providerGameId": "vs20olympx",
+    "nativeVersion": "2",
+    "rtp": {
+      "basis": "native_by_mode",
+      "percentByMode": {
+        "standard": "96.50",
+        "ante": "96.50",
+        "bonus_buy": "96.49"
+      },
+      "evidence": {
+        "kind": "native_configuration_lock",
+        "sha256": "0d7fe9ef597f080e4c30f51d269ffe1f388b83c3b002412fb43fe3642ca187d5"
+      }
+    }
+  },
+  "cohorts": {
+    "baseStake": "0.200000",
+    "targets": {
+      "standard": 50000,
+      "ante": 50000,
+      "bonus_buy": 1000
+    },
+    "actualWagers": {
+      "standard": "0.20",
+      "ante": "0.25",
+      "bonus_buy": "20.00"
+    },
+    "sessionsPerMode": {
+      "standard": 55,
+      "ante": 52,
+      "bonus_buy": 55
+    },
+    "fixedOutlayCredits": "20.00"
+  },
+  "fields": [
+    "mode",
+    "session",
+    "round",
+    "debit_credits",
+    "return_credits",
+    "free_spin_steps"
+  ],
+  "files": {
+    "rounds.csv": {
+      "sha256": "016c2ded3e3fe5134afc1ea39c9be855e6b1905cdd1d40521d2b4a4757146452",
+      "bytes": 3409640
+    },
+    "analysis.json": {
+      "sha256": "72fe6ce8ef42f6fc9f79a537f18710fefe97516aec94737ead7df9c73bdbfd4f",
+      "bytes": 6014
+    },
+    "reproduce.cjs": {
+      "sha256": "954ed53a41c7ac10f1f9c80b98f511aa7c6362902d9f145665999b4c6d3b9a40",
+      "bytes": 19579
+    }
+  }
+}

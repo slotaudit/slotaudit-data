@@ -1,0 +1,114 @@
+# SlotAudit data: every counted slot round, open
+
+Round-by-round results of online slots, counted by [SlotAudit](https://slotaudit.com) in the studios' official demos: **8 studies, 660,000 paid rounds**. Each study states the game's RTP as the studio gives it and what the count returned, for standard spins, the ante bet and the bonus buy where the game has them.
+
+The source is **https://slotaudit.com**. Every study there has the charts, the answers in plain words and the limits of the sample. This repository holds the raw rounds so anyone can check the arithmetic.
+
+## The studies
+
+| Slot | Studio | Paid rounds | Short answer | Study on SlotAudit |
+|---|---|---|---|---|
+| Big Bass Bonanza | Pragmatic Play | 50,000 | Play 100 spins of Big Bass Bonanza and the usual result is that you get about 74% of your stake back; 35 sessions in 100 end ahead. | [study](https://slotaudit.com/studies/big-bass-bonanza-50000-standard-spins) · [data](studies/big-bass-bonanza-50000-standard-spins/) |
+| Gates of Olympus | Pragmatic Play | 101,000 | Play 100 spins of Gates of Olympus and the usual result is that you get about 62% of your stake back on the standard bet and 58% on the ante bet; about 1 session in 4 ends ahead on either. | [study](https://slotaudit.com/studies/gates-of-olympus-standard-v-ante-v-bonus-buy) · [data](studies/gates-of-olympus-standard-v-ante-v-bonus-buy/) |
+| Gates of Olympus 1000 | Pragmatic Play | 101,000 | Play 100 spins of Gates of Olympus 1000 and the usual result is that you get about 62% of your stake back on the standard bet and 61% on the ante bet. | [study](https://slotaudit.com/studies/gates-of-olympus-1000-standard-v-ante) · [data](studies/gates-of-olympus-1000-standard-v-ante/) |
+| Gates of Olympus Super Scatter | Pragmatic Play | 102,000 | Play 100 spins of Gates of Olympus Super Scatter and you usually get about 55% of your stake back on the standard bet and 51% on the ante bet, which costs half more. | [study](https://slotaudit.com/studies/gates-of-olympus-super-scatter-standard-v-ante-v-two-bonus-buys) · [data](studies/gates-of-olympus-super-scatter-standard-v-ante-v-two-bonus-buys/) |
+| Starlight Princess 1000 | Pragmatic Play | 101,000 | Play 100 spins of Starlight Princess 1000 and the usual result is that you get about 63% of your stake back on the standard bet and 58% on the ante bet. | [study](https://slotaudit.com/studies/starlight-princess-1000-standard-v-ante-v-bonus-buy) · [data](studies/starlight-princess-1000-standard-v-ante-v-bonus-buy/) |
+| Sugar Rush | Pragmatic Play | 51,000 | Play 100 spins of Sugar Rush and the usual result is that you get about 66% of your stake back; 27 sessions in 100 end ahead. | [study](https://slotaudit.com/studies/sugar-rush-50000-spins-1000-bonus-buys) · [data](studies/sugar-rush-50000-spins-1000-bonus-buys/) |
+| Sugar Rush 1000 | Pragmatic Play | 52,000 | Play 100 spins of Sugar Rush 1000 and you usually get about 65% of your stake back; 22 sessions in 100 end ahead, and free spins start once every 314 spins. | [study](https://slotaudit.com/studies/sugar-rush-1000-spins-v-two-bonus-buys) · [data](studies/sugar-rush-1000-spins-v-two-bonus-buys/) |
+| Sweet Bonanza 1000 | Pragmatic Play | 102,000 | Play 100 spins of Sweet Bonanza 1000 and you usually get about 79% of your stake back on the standard bet and 69% on the ante bet; 24 sessions in 100 end ahead on either. | [study](https://slotaudit.com/studies/sweet-bonanza-1000-standard-v-ante-v-two-bonus-buys) · [data](studies/sweet-bonanza-1000-standard-v-ante-v-two-bonus-buys/) |
+
+All studies and what is being counted now: https://slotaudit.com/studies
+
+## Questions answered, with the rounds to check them
+
+- [What do 100 spins on Big Bass Bonanza usually give back?](studies/big-bass-bonanza-50000-standard-spins/README.md) · [Big Bass Bonanza on SlotAudit](https://slotaudit.com/studies/big-bass-bonanza-50000-standard-spins)
+- [How many spins does it take to hit free spins on Big Bass Bonanza?](studies/big-bass-bonanza-50000-standard-spins/README.md) · [Big Bass Bonanza on SlotAudit](https://slotaudit.com/studies/big-bass-bonanza-50000-standard-spins)
+- [How often does Big Bass Bonanza pay a big win, and how much does it matter?](studies/big-bass-bonanza-50000-standard-spins/README.md) · [Big Bass Bonanza on SlotAudit](https://slotaudit.com/studies/big-bass-bonanza-50000-standard-spins)
+- [How long does a bankroll last on Big Bass Bonanza?](studies/big-bass-bonanza-50000-standard-spins/README.md) · [Big Bass Bonanza on SlotAudit](https://slotaudit.com/studies/big-bass-bonanza-50000-standard-spins)
+- [Is the Big Bass Bonanza RTP real, and how much of a session is luck?](studies/big-bass-bonanza-50000-standard-spins/README.md) · [Big Bass Bonanza on SlotAudit](https://slotaudit.com/studies/big-bass-bonanza-50000-standard-spins)
+- [Does the ante bet pay more on Gates of Olympus?](studies/gates-of-olympus-standard-v-ante-v-bonus-buy/README.md) · [Gates of Olympus on SlotAudit](https://slotaudit.com/studies/gates-of-olympus-standard-v-ante-v-bonus-buy)
+- [What do 100 spins on Gates of Olympus usually give back?](studies/gates-of-olympus-standard-v-ante-v-bonus-buy/README.md) · [Gates of Olympus on SlotAudit](https://slotaudit.com/studies/gates-of-olympus-standard-v-ante-v-bonus-buy)
+- [How many spins does it take to hit free spins on Gates of Olympus?](studies/gates-of-olympus-standard-v-ante-v-bonus-buy/README.md) · [Gates of Olympus on SlotAudit](https://slotaudit.com/studies/gates-of-olympus-standard-v-ante-v-bonus-buy)
+- [What does a Gates of Olympus bonus buy usually pay?](studies/gates-of-olympus-standard-v-ante-v-bonus-buy/README.md) · [Gates of Olympus on SlotAudit](https://slotaudit.com/studies/gates-of-olympus-standard-v-ante-v-bonus-buy)
+- [Is it better to buy the bonus or spin for it on Gates of Olympus?](studies/gates-of-olympus-standard-v-ante-v-bonus-buy/README.md) · [Gates of Olympus on SlotAudit](https://slotaudit.com/studies/gates-of-olympus-standard-v-ante-v-bonus-buy)
+- [How often does Gates of Olympus pay a big win, and how much does it matter?](studies/gates-of-olympus-standard-v-ante-v-bonus-buy/README.md) · [Gates of Olympus on SlotAudit](https://slotaudit.com/studies/gates-of-olympus-standard-v-ante-v-bonus-buy)
+- [How long does a bankroll last on Gates of Olympus?](studies/gates-of-olympus-standard-v-ante-v-bonus-buy/README.md) · [Gates of Olympus on SlotAudit](https://slotaudit.com/studies/gates-of-olympus-standard-v-ante-v-bonus-buy)
+- [Is the Gates of Olympus RTP real, and how much of a session is luck?](studies/gates-of-olympus-standard-v-ante-v-bonus-buy/README.md) · [Gates of Olympus on SlotAudit](https://slotaudit.com/studies/gates-of-olympus-standard-v-ante-v-bonus-buy)
+- [Does the ante bet pay more on Gates of Olympus 1000?](studies/gates-of-olympus-1000-standard-v-ante/README.md) · [Gates of Olympus 1000 on SlotAudit](https://slotaudit.com/studies/gates-of-olympus-1000-standard-v-ante)
+- [What do 100 spins on Gates of Olympus 1000 usually give back?](studies/gates-of-olympus-1000-standard-v-ante/README.md) · [Gates of Olympus 1000 on SlotAudit](https://slotaudit.com/studies/gates-of-olympus-1000-standard-v-ante)
+- [How many spins does it take to hit free spins on Gates of Olympus 1000?](studies/gates-of-olympus-1000-standard-v-ante/README.md) · [Gates of Olympus 1000 on SlotAudit](https://slotaudit.com/studies/gates-of-olympus-1000-standard-v-ante)
+- [What does a Gates of Olympus 1000 bonus buy usually pay?](studies/gates-of-olympus-1000-standard-v-ante/README.md) · [Gates of Olympus 1000 on SlotAudit](https://slotaudit.com/studies/gates-of-olympus-1000-standard-v-ante)
+- [Is it better to buy the bonus or spin for it on Gates of Olympus 1000?](studies/gates-of-olympus-1000-standard-v-ante/README.md) · [Gates of Olympus 1000 on SlotAudit](https://slotaudit.com/studies/gates-of-olympus-1000-standard-v-ante)
+- [How often does Gates of Olympus 1000 pay a big win, and how much does it matter?](studies/gates-of-olympus-1000-standard-v-ante/README.md) · [Gates of Olympus 1000 on SlotAudit](https://slotaudit.com/studies/gates-of-olympus-1000-standard-v-ante)
+- [How long does a bankroll last on Gates of Olympus 1000?](studies/gates-of-olympus-1000-standard-v-ante/README.md) · [Gates of Olympus 1000 on SlotAudit](https://slotaudit.com/studies/gates-of-olympus-1000-standard-v-ante)
+- [Is the Gates of Olympus 1000 RTP real, and how much of a session is luck?](studies/gates-of-olympus-1000-standard-v-ante/README.md) · [Gates of Olympus 1000 on SlotAudit](https://slotaudit.com/studies/gates-of-olympus-1000-standard-v-ante)
+- [Does the ante bet pay more on Gates of Olympus Super Scatter?](studies/gates-of-olympus-super-scatter-standard-v-ante-v-two-bonus-buys/README.md) · [Gates of Olympus Super Scatter on SlotAudit](https://slotaudit.com/studies/gates-of-olympus-super-scatter-standard-v-ante-v-two-bonus-buys)
+- [What do 100 spins on Gates of Olympus Super Scatter usually give back?](studies/gates-of-olympus-super-scatter-standard-v-ante-v-two-bonus-buys/README.md) · [Gates of Olympus Super Scatter on SlotAudit](https://slotaudit.com/studies/gates-of-olympus-super-scatter-standard-v-ante-v-two-bonus-buys)
+- [How many spins does it take to hit free spins on Gates of Olympus Super Scatter?](studies/gates-of-olympus-super-scatter-standard-v-ante-v-two-bonus-buys/README.md) · [Gates of Olympus Super Scatter on SlotAudit](https://slotaudit.com/studies/gates-of-olympus-super-scatter-standard-v-ante-v-two-bonus-buys)
+- [What does a Gates of Olympus Super Scatter bonus buy usually pay?](studies/gates-of-olympus-super-scatter-standard-v-ante-v-two-bonus-buys/README.md) · [Gates of Olympus Super Scatter on SlotAudit](https://slotaudit.com/studies/gates-of-olympus-super-scatter-standard-v-ante-v-two-bonus-buys)
+- [What does a Gates of Olympus Super Scatter super bonus buy usually pay?](studies/gates-of-olympus-super-scatter-standard-v-ante-v-two-bonus-buys/README.md) · [Gates of Olympus Super Scatter on SlotAudit](https://slotaudit.com/studies/gates-of-olympus-super-scatter-standard-v-ante-v-two-bonus-buys)
+- [Which Gates of Olympus Super Scatter bonus buy pays back more of its price, the 100× or the 500×?](studies/gates-of-olympus-super-scatter-standard-v-ante-v-two-bonus-buys/README.md) · [Gates of Olympus Super Scatter on SlotAudit](https://slotaudit.com/studies/gates-of-olympus-super-scatter-standard-v-ante-v-two-bonus-buys)
+- [Is it better to buy the bonus or spin for it on Gates of Olympus Super Scatter?](studies/gates-of-olympus-super-scatter-standard-v-ante-v-two-bonus-buys/README.md) · [Gates of Olympus Super Scatter on SlotAudit](https://slotaudit.com/studies/gates-of-olympus-super-scatter-standard-v-ante-v-two-bonus-buys)
+- [How often does Gates of Olympus Super Scatter pay a big win, and how much does it matter?](studies/gates-of-olympus-super-scatter-standard-v-ante-v-two-bonus-buys/README.md) · [Gates of Olympus Super Scatter on SlotAudit](https://slotaudit.com/studies/gates-of-olympus-super-scatter-standard-v-ante-v-two-bonus-buys)
+- [How long does a bankroll last on Gates of Olympus Super Scatter?](studies/gates-of-olympus-super-scatter-standard-v-ante-v-two-bonus-buys/README.md) · [Gates of Olympus Super Scatter on SlotAudit](https://slotaudit.com/studies/gates-of-olympus-super-scatter-standard-v-ante-v-two-bonus-buys)
+- [Is the Gates of Olympus Super Scatter RTP real, and how much of a session is luck?](studies/gates-of-olympus-super-scatter-standard-v-ante-v-two-bonus-buys/README.md) · [Gates of Olympus Super Scatter on SlotAudit](https://slotaudit.com/studies/gates-of-olympus-super-scatter-standard-v-ante-v-two-bonus-buys)
+- [Does the ante bet pay more on Starlight Princess 1000?](studies/starlight-princess-1000-standard-v-ante-v-bonus-buy/README.md) · [Starlight Princess 1000 on SlotAudit](https://slotaudit.com/studies/starlight-princess-1000-standard-v-ante-v-bonus-buy)
+- [What do 100 spins on Starlight Princess 1000 usually give back?](studies/starlight-princess-1000-standard-v-ante-v-bonus-buy/README.md) · [Starlight Princess 1000 on SlotAudit](https://slotaudit.com/studies/starlight-princess-1000-standard-v-ante-v-bonus-buy)
+- [How many spins does it take to hit free spins on Starlight Princess 1000?](studies/starlight-princess-1000-standard-v-ante-v-bonus-buy/README.md) · [Starlight Princess 1000 on SlotAudit](https://slotaudit.com/studies/starlight-princess-1000-standard-v-ante-v-bonus-buy)
+- [What does a Starlight Princess 1000 bonus buy usually pay?](studies/starlight-princess-1000-standard-v-ante-v-bonus-buy/README.md) · [Starlight Princess 1000 on SlotAudit](https://slotaudit.com/studies/starlight-princess-1000-standard-v-ante-v-bonus-buy)
+- [Is it better to buy the bonus or spin for it on Starlight Princess 1000?](studies/starlight-princess-1000-standard-v-ante-v-bonus-buy/README.md) · [Starlight Princess 1000 on SlotAudit](https://slotaudit.com/studies/starlight-princess-1000-standard-v-ante-v-bonus-buy)
+- [How often does Starlight Princess 1000 pay a big win, and how much does it matter?](studies/starlight-princess-1000-standard-v-ante-v-bonus-buy/README.md) · [Starlight Princess 1000 on SlotAudit](https://slotaudit.com/studies/starlight-princess-1000-standard-v-ante-v-bonus-buy)
+- [How long does a bankroll last on Starlight Princess 1000?](studies/starlight-princess-1000-standard-v-ante-v-bonus-buy/README.md) · [Starlight Princess 1000 on SlotAudit](https://slotaudit.com/studies/starlight-princess-1000-standard-v-ante-v-bonus-buy)
+- [Is the Starlight Princess 1000 RTP real, and how much of a session is luck?](studies/starlight-princess-1000-standard-v-ante-v-bonus-buy/README.md) · [Starlight Princess 1000 on SlotAudit](https://slotaudit.com/studies/starlight-princess-1000-standard-v-ante-v-bonus-buy)
+- [What do 100 spins on Sugar Rush usually give back?](studies/sugar-rush-50000-spins-1000-bonus-buys/README.md) · [Sugar Rush on SlotAudit](https://slotaudit.com/studies/sugar-rush-50000-spins-1000-bonus-buys)
+- [How many spins does it take to hit free spins on Sugar Rush?](studies/sugar-rush-50000-spins-1000-bonus-buys/README.md) · [Sugar Rush on SlotAudit](https://slotaudit.com/studies/sugar-rush-50000-spins-1000-bonus-buys)
+- [What does a Sugar Rush bonus buy usually pay?](studies/sugar-rush-50000-spins-1000-bonus-buys/README.md) · [Sugar Rush on SlotAudit](https://slotaudit.com/studies/sugar-rush-50000-spins-1000-bonus-buys)
+- [Is it better to buy the bonus or spin for it on Sugar Rush?](studies/sugar-rush-50000-spins-1000-bonus-buys/README.md) · [Sugar Rush on SlotAudit](https://slotaudit.com/studies/sugar-rush-50000-spins-1000-bonus-buys)
+- [How often does Sugar Rush pay a big win, and how much does it matter?](studies/sugar-rush-50000-spins-1000-bonus-buys/README.md) · [Sugar Rush on SlotAudit](https://slotaudit.com/studies/sugar-rush-50000-spins-1000-bonus-buys)
+- [How long does a bankroll last on Sugar Rush?](studies/sugar-rush-50000-spins-1000-bonus-buys/README.md) · [Sugar Rush on SlotAudit](https://slotaudit.com/studies/sugar-rush-50000-spins-1000-bonus-buys)
+- [Is the Sugar Rush RTP real, and how much of a session is luck?](studies/sugar-rush-50000-spins-1000-bonus-buys/README.md) · [Sugar Rush on SlotAudit](https://slotaudit.com/studies/sugar-rush-50000-spins-1000-bonus-buys)
+- [What do 100 spins on Sugar Rush 1000 usually give back?](studies/sugar-rush-1000-spins-v-two-bonus-buys/README.md) · [Sugar Rush 1000 on SlotAudit](https://slotaudit.com/studies/sugar-rush-1000-spins-v-two-bonus-buys)
+- [How many spins does it take to hit free spins on Sugar Rush 1000?](studies/sugar-rush-1000-spins-v-two-bonus-buys/README.md) · [Sugar Rush 1000 on SlotAudit](https://slotaudit.com/studies/sugar-rush-1000-spins-v-two-bonus-buys)
+- [What does a Sugar Rush 1000 bonus buy usually pay?](studies/sugar-rush-1000-spins-v-two-bonus-buys/README.md) · [Sugar Rush 1000 on SlotAudit](https://slotaudit.com/studies/sugar-rush-1000-spins-v-two-bonus-buys)
+- [What does a Sugar Rush 1000 super bonus buy usually pay?](studies/sugar-rush-1000-spins-v-two-bonus-buys/README.md) · [Sugar Rush 1000 on SlotAudit](https://slotaudit.com/studies/sugar-rush-1000-spins-v-two-bonus-buys)
+- [Which Sugar Rush 1000 bonus buy pays back more of its price, the 100× or the 500×?](studies/sugar-rush-1000-spins-v-two-bonus-buys/README.md) · [Sugar Rush 1000 on SlotAudit](https://slotaudit.com/studies/sugar-rush-1000-spins-v-two-bonus-buys)
+- [Is it better to buy the bonus or spin for it on Sugar Rush 1000?](studies/sugar-rush-1000-spins-v-two-bonus-buys/README.md) · [Sugar Rush 1000 on SlotAudit](https://slotaudit.com/studies/sugar-rush-1000-spins-v-two-bonus-buys)
+- [How often does Sugar Rush 1000 pay a big win, and how much does it matter?](studies/sugar-rush-1000-spins-v-two-bonus-buys/README.md) · [Sugar Rush 1000 on SlotAudit](https://slotaudit.com/studies/sugar-rush-1000-spins-v-two-bonus-buys)
+- [How long does a bankroll last on Sugar Rush 1000?](studies/sugar-rush-1000-spins-v-two-bonus-buys/README.md) · [Sugar Rush 1000 on SlotAudit](https://slotaudit.com/studies/sugar-rush-1000-spins-v-two-bonus-buys)
+- [Is the Sugar Rush 1000 RTP real, and how much of a session is luck?](studies/sugar-rush-1000-spins-v-two-bonus-buys/README.md) · [Sugar Rush 1000 on SlotAudit](https://slotaudit.com/studies/sugar-rush-1000-spins-v-two-bonus-buys)
+- [Does the ante bet pay more on Sweet Bonanza 1000?](studies/sweet-bonanza-1000-standard-v-ante-v-two-bonus-buys/README.md) · [Sweet Bonanza 1000 on SlotAudit](https://slotaudit.com/studies/sweet-bonanza-1000-standard-v-ante-v-two-bonus-buys)
+- [What do 100 spins on Sweet Bonanza 1000 usually give back?](studies/sweet-bonanza-1000-standard-v-ante-v-two-bonus-buys/README.md) · [Sweet Bonanza 1000 on SlotAudit](https://slotaudit.com/studies/sweet-bonanza-1000-standard-v-ante-v-two-bonus-buys)
+- [How many spins does it take to hit free spins on Sweet Bonanza 1000?](studies/sweet-bonanza-1000-standard-v-ante-v-two-bonus-buys/README.md) · [Sweet Bonanza 1000 on SlotAudit](https://slotaudit.com/studies/sweet-bonanza-1000-standard-v-ante-v-two-bonus-buys)
+- [What does a Sweet Bonanza 1000 bonus buy usually pay?](studies/sweet-bonanza-1000-standard-v-ante-v-two-bonus-buys/README.md) · [Sweet Bonanza 1000 on SlotAudit](https://slotaudit.com/studies/sweet-bonanza-1000-standard-v-ante-v-two-bonus-buys)
+- [What does a Sweet Bonanza 1000 super bonus buy usually pay?](studies/sweet-bonanza-1000-standard-v-ante-v-two-bonus-buys/README.md) · [Sweet Bonanza 1000 on SlotAudit](https://slotaudit.com/studies/sweet-bonanza-1000-standard-v-ante-v-two-bonus-buys)
+- [Which Sweet Bonanza 1000 bonus buy pays back more of its price, the 100× or the 500×?](studies/sweet-bonanza-1000-standard-v-ante-v-two-bonus-buys/README.md) · [Sweet Bonanza 1000 on SlotAudit](https://slotaudit.com/studies/sweet-bonanza-1000-standard-v-ante-v-two-bonus-buys)
+- [Is it better to buy the bonus or spin for it on Sweet Bonanza 1000?](studies/sweet-bonanza-1000-standard-v-ante-v-two-bonus-buys/README.md) · [Sweet Bonanza 1000 on SlotAudit](https://slotaudit.com/studies/sweet-bonanza-1000-standard-v-ante-v-two-bonus-buys)
+- [How often does Sweet Bonanza 1000 pay a big win, and how much does it matter?](studies/sweet-bonanza-1000-standard-v-ante-v-two-bonus-buys/README.md) · [Sweet Bonanza 1000 on SlotAudit](https://slotaudit.com/studies/sweet-bonanza-1000-standard-v-ante-v-two-bonus-buys)
+- [How long does a bankroll last on Sweet Bonanza 1000?](studies/sweet-bonanza-1000-standard-v-ante-v-two-bonus-buys/README.md) · [Sweet Bonanza 1000 on SlotAudit](https://slotaudit.com/studies/sweet-bonanza-1000-standard-v-ante-v-two-bonus-buys)
+- [Is the Sweet Bonanza 1000 RTP real, and how much of a session is luck?](studies/sweet-bonanza-1000-standard-v-ante-v-two-bonus-buys/README.md) · [Sweet Bonanza 1000 on SlotAudit](https://slotaudit.com/studies/sweet-bonanza-1000-standard-v-ante-v-two-bonus-buys)
+
+## More on slotaudit.com
+
+- **RTP, max win, volatility and bonus buy price of thousands of slots**, each figure with its source: https://slotaudit.com/games
+- **Rankings**: highest RTP slots, biggest max win, how often the bonus comes, bonus buy price: https://slotaudit.com/rankings
+- **The RTP casinos state for the same slot**, per country, read from their own public pages: https://slotaudit.com/casinos
+- **Guides**: what RTP means, whether a slot is ever due, what volatility does to a session: https://slotaudit.com/guides
+- **Method** and **corrections**: https://slotaudit.com/methodology · https://slotaudit.com/corrections
+
+## What RTP and volatility mean here
+
+RTP (return to player) is the share of all stakes a game pays back over a very long run; the studio states it. A count of 50,000 spins lands near it or far from it depending on volatility: in a volatile slot a handful of rounds carry a large part of the return, so each study gives the result with and without its largest rounds and a 95% range. Demo play uses the same game client as real play, but a casino may run a lower RTP version than the demo.
+
+## Use and cite
+
+Data files are under **CC BY 4.0**, scripts under **MIT** (see `LICENSE-DATA.md` and `LICENSE-CODE.md`). You may copy, publish and build on them, also commercially, when you credit SlotAudit and link to the study you used. Example:
+
+> Matze Karajanov, "Big Bass Bonanza: what 50,000 standard spins paid back", SlotAudit, 2026-12-17. https://slotaudit.com/studies/big-bass-bonanza-50000-standard-spins
+
+Citing the whole collection:
+
+> Matze Karajanov, "SlotAudit data: 8 studies, 660,000 slot rounds", SlotAudit. https://slotaudit.com/studies
+
+## Who counts
+
+SlotAudit is run by Matze Karajanov. Casinos and studios do not pay for a number, a verdict or a place on the site. The counts are self-published and not peer-reviewed; texts are written with AI assistance and checked against the round files. Wrong somewhere: https://slotaudit.com/corrections tells you how to say so.

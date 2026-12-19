@@ -1,0 +1,458 @@
+{
+  "schemaVersion": 4,
+  "state": "VERIFIED_LOCAL_PUBLICATION_STAGE",
+  "study": "sugar-rush-20261216-matze-v1",
+  "gameSlug": "sugar-rush",
+  "source": "official_provider_demo",
+  "currency": "USD",
+  "protocolSha256": "d8286347a2369001d88f58d468ba57fce06cbdd7bfe10745d80211306175db03",
+  "sourceEvidenceSha256": "48ea0be8526edae49149f79a212565eb385a29d5b1ed8bd1137838bee9daedd7",
+  "measurement": {
+    "providerGameId": "vs20sugarrush",
+    "rtp": {
+      "basis": "native_by_mode",
+      "percentByMode": {
+        "standard": "96.50",
+        "bonus_buy": "96.50"
+      },
+      "evidence": {
+        "kind": "native_rtp_disclosure",
+        "sha256": "051d9afabce48b3344ef434eed18af01733db580afc8f04d0162a423eeb52abf"
+      }
+    }
+  },
+  "cohorts": {
+    "baseStake": "0.200000",
+    "targets": {
+      "standard": 50000,
+      "bonus_buy": 1000
+    },
+    "actualWagers": {
+      "standard": "0.20",
+      "bonus_buy": "20.00"
+    },
+    "sessionsPerMode": {
+      "standard": 53,
+      "bonus_buy": 51
+    },
+    "fixedOutlayCredits": "20.000000",
+    "baseFixedOutlayCredits": "20.000000"
+  },
+  "fields": [
+    "mode",
+    "session",
+    "round",
+    "debit_credits",
+    "return_credits",
+    "free_spin_steps"
+  ],
+  "roundsOutsideTheCount": {
+    "maximumWinMultiplier": 5000,
+    "openRounds": [
+      {
+        "mode": "standard",
+        "session": 22,
+        "afterRound": 718,
+        "kind": "cut",
+        "debitCredits": "0.200000",
+        "lowReturnCredits": "0.290000",
+        "highReturnCredits": "1000.000000",
+        "freeSpinCounter": null,
+        "freeSpinsAwarded": null
+      }
+    ],
+    "settledNotAccepted": [
+      {
+        "mode": "standard",
+        "session": 10,
+        "afterRound": 1000,
+        "kind": "overrun",
+        "debitCredits": "0.200000",
+        "returnCredits": "0.460000"
+      },
+      {
+        "mode": "standard",
+        "session": 12,
+        "afterRound": 1000,
+        "kind": "overrun",
+        "debitCredits": "0.200000",
+        "returnCredits": "0.360000"
+      },
+      {
+        "mode": "standard",
+        "session": 12,
+        "afterRound": 1000,
+        "kind": "overrun",
+        "debitCredits": "0.200000",
+        "returnCredits": "0.000000"
+      },
+      {
+        "mode": "standard",
+        "session": 12,
+        "afterRound": 1000,
+        "kind": "overrun",
+        "debitCredits": "0.200000",
+        "returnCredits": "0.000000"
+      },
+      {
+        "mode": "standard",
+        "session": 12,
+        "afterRound": 1000,
+        "kind": "overrun",
+        "debitCredits": "0.200000",
+        "returnCredits": "0.150000"
+      },
+      {
+        "mode": "standard",
+        "session": 12,
+        "afterRound": 1000,
+        "kind": "overrun",
+        "debitCredits": "0.200000",
+        "returnCredits": "0.000000"
+      },
+      {
+        "mode": "standard",
+        "session": 12,
+        "afterRound": 1000,
+        "kind": "overrun",
+        "debitCredits": "0.200000",
+        "returnCredits": "0.000000"
+      },
+      {
+        "mode": "standard",
+        "session": 12,
+        "afterRound": 1000,
+        "kind": "overrun",
+        "debitCredits": "0.200000",
+        "returnCredits": "0.000000"
+      },
+      {
+        "mode": "standard",
+        "session": 12,
+        "afterRound": 1000,
+        "kind": "overrun",
+        "debitCredits": "0.200000",
+        "returnCredits": "0.040000"
+      },
+      {
+        "mode": "standard",
+        "session": 12,
+        "afterRound": 1000,
+        "kind": "overrun",
+        "debitCredits": "0.200000",
+        "returnCredits": "0.060000"
+      },
+      {
+        "mode": "standard",
+        "session": 12,
+        "afterRound": 1000,
+        "kind": "overrun",
+        "debitCredits": "0.200000",
+        "returnCredits": "0.060000"
+      },
+      {
+        "mode": "standard",
+        "session": 12,
+        "afterRound": 1000,
+        "kind": "overrun",
+        "debitCredits": "0.200000",
+        "returnCredits": "0.000000"
+      },
+      {
+        "mode": "standard",
+        "session": 12,
+        "afterRound": 1000,
+        "kind": "overrun",
+        "debitCredits": "0.200000",
+        "returnCredits": "0.000000"
+      },
+      {
+        "mode": "standard",
+        "session": 12,
+        "afterRound": 1000,
+        "kind": "overrun",
+        "debitCredits": "0.200000",
+        "returnCredits": "0.000000"
+      },
+      {
+        "mode": "standard",
+        "session": 12,
+        "afterRound": 1000,
+        "kind": "overrun",
+        "debitCredits": "0.200000",
+        "returnCredits": "0.350000"
+      },
+      {
+        "mode": "standard",
+        "session": 12,
+        "afterRound": 1000,
+        "kind": "overrun",
+        "debitCredits": "0.200000",
+        "returnCredits": "0.200000"
+      },
+      {
+        "mode": "standard",
+        "session": 12,
+        "afterRound": 1000,
+        "kind": "overrun",
+        "debitCredits": "0.200000",
+        "returnCredits": "0.100000"
+      },
+      {
+        "mode": "standard",
+        "session": 12,
+        "afterRound": 1000,
+        "kind": "overrun",
+        "debitCredits": "0.200000",
+        "returnCredits": "0.000000"
+      },
+      {
+        "mode": "standard",
+        "session": 12,
+        "afterRound": 1000,
+        "kind": "overrun",
+        "debitCredits": "0.200000",
+        "returnCredits": "0.240000"
+      },
+      {
+        "mode": "standard",
+        "session": 12,
+        "afterRound": 1000,
+        "kind": "overrun",
+        "debitCredits": "0.200000",
+        "returnCredits": "0.000000"
+      },
+      {
+        "mode": "standard",
+        "session": 12,
+        "afterRound": 1000,
+        "kind": "overrun",
+        "debitCredits": "0.200000",
+        "returnCredits": "0.000000"
+      },
+      {
+        "mode": "standard",
+        "session": 13,
+        "afterRound": 1000,
+        "kind": "overrun",
+        "debitCredits": "0.200000",
+        "returnCredits": "0.430000"
+      },
+      {
+        "mode": "standard",
+        "session": 13,
+        "afterRound": 1000,
+        "kind": "overrun",
+        "debitCredits": "0.200000",
+        "returnCredits": "0.000000"
+      },
+      {
+        "mode": "standard",
+        "session": 13,
+        "afterRound": 1000,
+        "kind": "overrun",
+        "debitCredits": "0.200000",
+        "returnCredits": "3.370000"
+      },
+      {
+        "mode": "standard",
+        "session": 13,
+        "afterRound": 1000,
+        "kind": "overrun",
+        "debitCredits": "0.200000",
+        "returnCredits": "0.080000"
+      },
+      {
+        "mode": "standard",
+        "session": 13,
+        "afterRound": 1000,
+        "kind": "overrun",
+        "debitCredits": "0.200000",
+        "returnCredits": "0.170000"
+      },
+      {
+        "mode": "standard",
+        "session": 13,
+        "afterRound": 1000,
+        "kind": "overrun",
+        "debitCredits": "0.200000",
+        "returnCredits": "1.880000"
+      },
+      {
+        "mode": "standard",
+        "session": 13,
+        "afterRound": 1000,
+        "kind": "overrun",
+        "debitCredits": "0.200000",
+        "returnCredits": "0.000000"
+      },
+      {
+        "mode": "standard",
+        "session": 13,
+        "afterRound": 1000,
+        "kind": "overrun",
+        "debitCredits": "0.200000",
+        "returnCredits": "0.000000"
+      },
+      {
+        "mode": "standard",
+        "session": 13,
+        "afterRound": 1000,
+        "kind": "overrun",
+        "debitCredits": "0.200000",
+        "returnCredits": "1.390000"
+      },
+      {
+        "mode": "standard",
+        "session": 13,
+        "afterRound": 1000,
+        "kind": "overrun",
+        "debitCredits": "0.200000",
+        "returnCredits": "0.000000"
+      },
+      {
+        "mode": "standard",
+        "session": 13,
+        "afterRound": 1000,
+        "kind": "overrun",
+        "debitCredits": "0.200000",
+        "returnCredits": "0.000000"
+      },
+      {
+        "mode": "standard",
+        "session": 13,
+        "afterRound": 1000,
+        "kind": "overrun",
+        "debitCredits": "0.200000",
+        "returnCredits": "3.670000"
+      },
+      {
+        "mode": "standard",
+        "session": 13,
+        "afterRound": 1000,
+        "kind": "overrun",
+        "debitCredits": "0.200000",
+        "returnCredits": "0.080000"
+      },
+      {
+        "mode": "standard",
+        "session": 13,
+        "afterRound": 1000,
+        "kind": "overrun",
+        "debitCredits": "0.200000",
+        "returnCredits": "0.000000"
+      },
+      {
+        "mode": "standard",
+        "session": 13,
+        "afterRound": 1000,
+        "kind": "overrun",
+        "debitCredits": "0.200000",
+        "returnCredits": "10.340000"
+      },
+      {
+        "mode": "standard",
+        "session": 13,
+        "afterRound": 1000,
+        "kind": "overrun",
+        "debitCredits": "0.200000",
+        "returnCredits": "0.000000"
+      },
+      {
+        "mode": "standard",
+        "session": 13,
+        "afterRound": 1000,
+        "kind": "overrun",
+        "debitCredits": "0.200000",
+        "returnCredits": "0.000000"
+      },
+      {
+        "mode": "standard",
+        "session": 13,
+        "afterRound": 1000,
+        "kind": "overrun",
+        "debitCredits": "0.200000",
+        "returnCredits": "0.430000"
+      },
+      {
+        "mode": "standard",
+        "session": 13,
+        "afterRound": 1000,
+        "kind": "overrun",
+        "debitCredits": "0.200000",
+        "returnCredits": "0.000000"
+      },
+      {
+        "mode": "standard",
+        "session": 13,
+        "afterRound": 1000,
+        "kind": "overrun",
+        "debitCredits": "0.200000",
+        "returnCredits": "0.000000"
+      },
+      {
+        "mode": "standard",
+        "session": 13,
+        "afterRound": 1000,
+        "kind": "overrun",
+        "debitCredits": "0.200000",
+        "returnCredits": "0.500000"
+      },
+      {
+        "mode": "standard",
+        "session": 13,
+        "afterRound": 1000,
+        "kind": "overrun",
+        "debitCredits": "0.200000",
+        "returnCredits": "0.000000"
+      },
+      {
+        "mode": "standard",
+        "session": 13,
+        "afterRound": 1000,
+        "kind": "overrun",
+        "debitCredits": "0.200000",
+        "returnCredits": "0.100000"
+      },
+      {
+        "mode": "standard",
+        "session": 13,
+        "afterRound": 1000,
+        "kind": "overrun",
+        "debitCredits": "0.200000",
+        "returnCredits": "0.000000"
+      },
+      {
+        "mode": "standard",
+        "session": 13,
+        "afterRound": 1000,
+        "kind": "overrun",
+        "debitCredits": "0.200000",
+        "returnCredits": "0.000000"
+      },
+      {
+        "mode": "standard",
+        "session": 13,
+        "afterRound": 1000,
+        "kind": "overrun",
+        "debitCredits": "0.200000",
+        "returnCredits": "0.100000"
+      }
+    ],
+    "sessionsExcludedInFull": []
+  },
+  "files": {
+    "rounds.csv": {
+      "sha256": "3c0f33fa15c25f85fa6d099e50d9f2d0a901e638495144c001e07f9ee3db4625",
+      "bytes": 1824487
+    },
+    "analysis.json": {
+      "sha256": "bf8906b05a726d601e64b4bbf9b00cfbc99db6e4a05313a302c63e5d5e403b57",
+      "bytes": 4970
+    },
+    "reproduce.cjs": {
+      "sha256": "3bdc6f5afa638deab7dc786c5f542962fd8aa597917982a6d4de97893d91e57b",
+      "bytes": 27843
+    }
+  }
+}

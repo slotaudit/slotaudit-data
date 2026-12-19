@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 4,
+  "state": "VERIFIED_LOCAL_PUBLICATION_STAGE",
+  "study": "sugar1000-20261118-v1",
+  "gameSlug": "sugar-rush-1000",
+  "source": "official_provider_demo",
+  "currency": "USD",
+  "protocolSha256": "833f1e8b095d7df848344445154e8424ed98e22c4ffdb0ebd7b8cf264a11b148",
+  "sourceEvidenceSha256": "b3765359493581341d0209e7e85be5202491ab3ed8796d80eae58d7542a29915",
+  "measurement": {
+    "providerGameId": "vs20sugarrushx",
+    "rtp": {
+      "basis": "native_by_mode",
+      "percentByMode": {
+        "standard": "96.53",
+        "bonus_buy": "96.52",
+        "super_bonus_buy": "96.44"
+      },
+      "evidence": {
+        "kind": "native_rtp_disclosure",
+        "sha256": "c5c7b6ceaa7c93261f011dce40294f9edf3f4967ebe8e55de4efa0209a97a472"
+      }
+    }
+  },
+  "cohorts": {
+    "baseStake": "0.200000",
+    "targets": {
+      "standard": 50000,
+      "bonus_buy": 1000,
+      "super_bonus_buy": 1000
+    },
+    "actualWagers": {
+      "standard": "0.20",
+      "bonus_buy": "20.00",
+      "super_bonus_buy": "100.00"
+    },
+    "sessionsPerMode": {
+      "standard": 60,
+      "bonus_buy": 51,
+      "super_bonus_buy": 50
+    },
+    "fixedOutlayCredits": "100.00",
+    "baseFixedOutlayCredits": "20.000000"
+  },
+  "fields": [
+    "mode",
+    "session",
+    "round",
+    "debit_credits",
+    "return_credits",
+    "free_spin_steps"
+  ],
+  "roundsOutsideTheCount": {
+    "maximumWinMultiplier": 25000,
+    "openRounds": [
+      {
+        "mode": "bonus_buy",
+        "session": null,
+        "afterRound": 0,
+        "kind": "excluded_purchase",
+        "debitCredits": "20.000000",
+        "lowReturnCredits": "0.000000",
+        "highReturnCredits": "5000.000000",
+        "freeSpinCounter": 1,
+        "freeSpinsAwarded": 10
+      }
+    ],
+    "settledNotAccepted": [],
+    "sessionsExcludedInFull": []
+  },
+  "files": {
+    "rounds.csv": {
+      "sha256": "e8af965f16c3981dba55c5b6c9f52e48645f07608b62355801e454f5aed8266e",
+      "bytes": 1871457
+    },
+    "analysis.json": {
+      "sha256": "43bd0dd270b722be34120fce5122120f4b998f36906859b20095ec89f4d4abaa",
+      "bytes": 6928
+    },
+    "reproduce.cjs": {
+      "sha256": "3bdc6f5afa638deab7dc786c5f542962fd8aa597917982a6d4de97893d91e57b",
+      "bytes": 27843
+    }
+  }
+}

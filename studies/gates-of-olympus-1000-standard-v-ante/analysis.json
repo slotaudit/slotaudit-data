@@ -1,0 +1,189 @@
+{
+  "methodology": {
+    "draws": 5000,
+    "seed": 20261118,
+    "uncertainty": "95% percentile interval from whole-session resampling within each mode",
+    "replay": "Nonoverlapping session windows at fixed outlay, with observed net balances and drawdowns",
+    "scope": "The verified official demo configuration and the collected sessions. Resampling cannot represent rare events absent from the data."
+  },
+  "modes": {
+    "standard": {
+      "acceptedRounds": 50000,
+      "sessions": 55,
+      "actualDebitCredits": "0.200000",
+      "totalWagerCredits": "10000.000000",
+      "totalReturnCredits": "9335.420000",
+      "observedReturnPercent": 93.3542,
+      "returnPercentInterval95": [
+        84.38639919688606,
+        103.62477571769317
+      ],
+      "organicOrPurchasedFeatureStarts": 113,
+      "featureStartsPer100Rounds": 0.226,
+      "featureStartsPer100Credits": 1.13,
+      "featureStartsPer100CreditsInterval95": [
+        0.9217017675339501,
+        1.3477885062200872
+      ],
+      "averageStakeCreditsPerFeature": 88.49557522123894,
+      "zeroReturnFraction": 0.7201,
+      "netLossFraction": 0.87324,
+      "costRecoveryFraction": 0.12676,
+      "payoutMultiplesOfDebit": {
+        "0.05": 0,
+        "0.5": 0,
+        "0.95": 2.65,
+        "0.99": 12.9
+      },
+      "payoutMultiplesOfBase": {
+        "0.05": 0,
+        "0.5": 0,
+        "0.95": 2.65,
+        "0.99": 12.9
+      },
+      "maxObservedBaseMultiplier": 1066,
+      "largestRoundShareOfReturn": 0.022837751274179415,
+      "topOnePercentShareOfReturn": 0.5794661622080206,
+      "returnPercentWithoutLargestRound": 91.2240244804896,
+      "fixedOutlayReplay": {
+        "windowOutlayCredits": "20.000000",
+        "windows": 496,
+        "roundsPerWindow": 100,
+        "netCreditsP05": -14.6425,
+        "netCreditsMedian": -7.609999999999999,
+        "netCreditsP95": 29.425,
+        "lossWindowFraction": 0.717741935483871,
+        "medianDrawdownCredits": 10.195
+      },
+      "fixedRoundReplay": {
+        "roundsPerWindow": 100,
+        "windows": 496,
+        "netCreditsP05": -14.6425,
+        "netCreditsMedian": -7.609999999999999,
+        "netCreditsP95": 29.425,
+        "lossWindowFraction": 0.717741935483871,
+        "medianDrawdownCredits": 10.195
+      }
+    },
+    "ante": {
+      "acceptedRounds": 50000,
+      "sessions": 52,
+      "actualDebitCredits": "0.250000",
+      "totalWagerCredits": "12500.000000",
+      "totalReturnCredits": "14578.230000",
+      "observedReturnPercent": 116.62584,
+      "returnPercentInterval95": [
+        97.90910026625045,
+        142.01606851752157
+      ],
+      "organicOrPurchasedFeatureStarts": 270,
+      "featureStartsPer100Rounds": 0.54,
+      "featureStartsPer100Credits": 2.16,
+      "featureStartsPer100CreditsInterval95": [
+        1.9200666301358074,
+        2.414768311483073
+      ],
+      "averageStakeCreditsPerFeature": 46.2962962962963,
+      "zeroReturnFraction": 0.71512,
+      "netLossFraction": 0.89442,
+      "costRecoveryFraction": 0.10558,
+      "payoutMultiplesOfDebit": {
+        "0.05": 0,
+        "0.5": 0,
+        "0.95": 2.28,
+        "0.99": 12
+      },
+      "payoutMultiplesOfBase": {
+        "0.05": 0,
+        "0.5": 0,
+        "0.95": 2.85,
+        "0.99": 15
+      },
+      "maxObservedBaseMultiplier": 6575,
+      "largestRoundShareOfReturn": 0.0902029944650345,
+      "topOnePercentShareOfReturn": 0.7078067776403583,
+      "returnPercentWithoutLargestRound": 106.10796215924319,
+      "fixedOutlayReplay": {
+        "windowOutlayCredits": "20.000000",
+        "windows": 599,
+        "roundsPerWindow": 80,
+        "netCreditsP05": -15.733,
+        "netCreditsMedian": -9.37,
+        "netCreditsP95": 52.194000000000074,
+        "lossWindowFraction": 0.7095158597662772,
+        "medianDrawdownCredits": 11.37
+      },
+      "fixedRoundReplay": {
+        "roundsPerWindow": 100,
+        "windows": 499,
+        "netCreditsP05": -19.285,
+        "netCreditsMedian": -9.67,
+        "netCreditsP95": 59.89599999999999,
+        "lossWindowFraction": 0.7034068136272545,
+        "medianDrawdownCredits": 13.88
+      }
+    },
+    "bonus_buy": {
+      "acceptedRounds": 1000,
+      "sessions": 55,
+      "actualDebitCredits": "20.000000",
+      "totalWagerCredits": "20000.000000",
+      "totalReturnCredits": "18052.440000",
+      "observedReturnPercent": 90.2622,
+      "returnPercentInterval95": [
+        83.9798567549571,
+        97.14752338054969
+      ],
+      "organicOrPurchasedFeatureStarts": 1000,
+      "featureStartsPer100Rounds": 100,
+      "featureStartsPer100Credits": 5,
+      "featureStartsPer100CreditsInterval95": [
+        5,
+        5
+      ],
+      "averageStakeCreditsPerFeature": 20,
+      "zeroReturnFraction": 0,
+      "netLossFraction": 0.702,
+      "costRecoveryFraction": 0.298,
+      "payoutMultiplesOfDebit": {
+        "0.05": 0.07895,
+        "0.5": 0.5365,
+        "0.95": 2.8406749999999974,
+        "0.99": 4.862054999999996
+      },
+      "payoutMultiplesOfBase": {
+        "0.05": 7.895,
+        "0.5": 53.65,
+        "0.95": 284.0674999999997,
+        "0.99": 486.20549999999963
+      },
+      "maxObservedBaseMultiplier": 1167.3,
+      "largestRoundShareOfReturn": 0.012932323829908866,
+      "topOnePercentShareOfReturn": 0.08430162349244756,
+      "returnPercentWithoutLargestRound": 89.18408408408409,
+      "fixedOutlayReplay": {
+        "windowOutlayCredits": "20.000000",
+        "windows": 1000,
+        "roundsPerWindow": 1,
+        "netCreditsP05": -18.421000000000003,
+        "netCreditsMedian": -9.27,
+        "netCreditsP95": 36.81349999999995,
+        "lossWindowFraction": 0.702,
+        "medianDrawdownCredits": 9.27
+      },
+      "fixedRoundReplay": null
+    }
+  },
+  "anteMinusStandard": {
+    "returnPercentagePoints": 23.27163999999999,
+    "returnInterval95": [
+      2.3175469950222447,
+      49.9570705007745
+    ],
+    "featureStartsPer100Credits": 1.0300000000000002,
+    "featureStartsInterval95": [
+      0.7023833431339658,
+      1.352997781182821
+    ]
+  }
+}

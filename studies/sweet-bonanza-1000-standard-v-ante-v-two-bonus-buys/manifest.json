@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 4,
+  "state": "VERIFIED_LOCAL_PUBLICATION_STAGE",
+  "study": "sweet1000-20261216-matze-v1",
+  "gameSlug": "sweet-bonanza-1000",
+  "source": "official_provider_demo",
+  "currency": "USD",
+  "protocolSha256": "bdc8379f01f5701ca213713ab6d6338a508e4720644da56b9f3fd39684b2fdba",
+  "sourceEvidenceSha256": "f4bdbe403bf817f389f72e4f7de1bfb2191b2ae3a41cc2c0decafcd80c9ebc05",
+  "measurement": {
+    "providerGameId": "vs20fruitswx",
+    "rtp": {
+      "basis": "native_by_mode",
+      "percentByMode": {
+        "standard": "96.53",
+        "ante": "96.50",
+        "bonus_buy": "96.52",
+        "super_bonus_buy": "96.55"
+      },
+      "evidence": {
+        "kind": "native_rtp_disclosure",
+        "sha256": "cfafae081c62a97e7660f9af439bda6f132849833ed2377215c443c01c699d78"
+      }
+    }
+  },
+  "cohorts": {
+    "baseStake": "0.200000",
+    "targets": {
+      "standard": 50000,
+      "ante": 50000,
+      "bonus_buy": 1000,
+      "super_bonus_buy": 1000
+    },
+    "actualWagers": {
+      "standard": "0.20",
+      "ante": "0.25",
+      "bonus_buy": "20.00",
+      "super_bonus_buy": "100.00"
+    },
+    "sessionsPerMode": {
+      "standard": 53,
+      "ante": 53,
+      "bonus_buy": 50,
+      "super_bonus_buy": 50
+    },
+    "fixedOutlayCredits": "100.000000",
+    "baseFixedOutlayCredits": "20.000000"
+  },
+  "fields": [
+    "mode",
+    "session",
+    "round",
+    "debit_credits",
+    "return_credits",
+    "free_spin_steps"
+  ],
+  "roundsOutsideTheCount": {
+    "maximumWinMultiplier": 25000,
+    "openRounds": [
+      {
+        "mode": "ante",
+        "session": 11,
+        "afterRound": 822,
+        "kind": "cut",
+        "debitCredits": "0.250000",
+        "lowReturnCredits": "0.100000",
+        "highReturnCredits": "5000.000000",
+        "freeSpinCounter": null,
+        "freeSpinsAwarded": null
+      }
+    ],
+    "settledNotAccepted": [],
+    "sessionsExcludedInFull": []
+  },
+  "files": {
+    "rounds.csv": {
+      "sha256": "1e3d0bab667a0e55552f524eb30ca4ae5b40edd1bbaa09151e5d2a90a5cf49ef",
+      "bytes": 3459633
+    },
+    "analysis.json": {
+      "sha256": "421d004ee0b03344d31d46d2bc4b2654d5900eb620bc735fbc66570f48c52f71",
+      "bytes": 9053
+    },
+    "reproduce.cjs": {
+      "sha256": "3bdc6f5afa638deab7dc786c5f542962fd8aa597917982a6d4de97893d91e57b",
+      "bytes": 27843
+    }
+  }
+}

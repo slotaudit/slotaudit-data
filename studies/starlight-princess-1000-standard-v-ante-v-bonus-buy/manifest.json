@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 4,
+  "state": "VERIFIED_LOCAL_PUBLICATION_STAGE",
+  "study": "starlight1000-20261217-matze-v1",
+  "gameSlug": "starlight-princess-1000",
+  "source": "official_provider_demo",
+  "currency": "USD",
+  "protocolSha256": "d126df9942b980713da8d46d74a700c0244c73b9db4b7ee5504080a459bd3086",
+  "sourceEvidenceSha256": "16b5a6fcb9fcb3a00ab7388b4e80ecf57f7bd996d642dbd30df579a94d6caf1a",
+  "measurement": {
+    "providerGameId": "vs20starlightx",
+    "rtp": {
+      "basis": "native_by_mode",
+      "percentByMode": {
+        "standard": "96.50",
+        "ante": "96.50",
+        "bonus_buy": "96.49"
+      },
+      "evidence": {
+        "kind": "native_rtp_disclosure",
+        "sha256": "da877ce168718833cb954193cc17e6e34cbb3c3b6727e9f6ad5a51ba7e77256e"
+      }
+    }
+  },
+  "cohorts": {
+    "baseStake": "0.200000",
+    "targets": {
+      "standard": 50000,
+      "ante": 50000,
+      "bonus_buy": 1000
+    },
+    "actualWagers": {
+      "standard": "0.20",
+      "ante": "0.25",
+      "bonus_buy": "20.00"
+    },
+    "sessionsPerMode": {
+      "standard": 50,
+      "ante": 50,
+      "bonus_buy": 51
+    },
+    "fixedOutlayCredits": "20.000000",
+    "baseFixedOutlayCredits": "20.000000"
+  },
+  "fields": [
+    "mode",
+    "session",
+    "round",
+    "debit_credits",
+    "return_credits",
+    "free_spin_steps"
+  ],
+  "roundsOutsideTheCount": {
+    "maximumWinMultiplier": 15000,
+    "openRounds": [],
+    "settledNotAccepted": [],
+    "sessionsExcludedInFull": []
+  },
+  "files": {
+    "rounds.csv": {
+      "sha256": "75b782ea4db307f798abc5cab349ce718c281dfd76525c871e8b4a7549da79fd",
+      "bytes": 3409971
+    },
+    "analysis.json": {
+      "sha256": "8fbb91bc05b78e30c1c513ae114851ece1090db2abf11868fcf843c094f8d0b9",
+      "bytes": 6519
+    },
+    "reproduce.cjs": {
+      "sha256": "3bdc6f5afa638deab7dc786c5f542962fd8aa597917982a6d4de97893d91e57b",
+      "bytes": 27843
+    }
+  }
+}

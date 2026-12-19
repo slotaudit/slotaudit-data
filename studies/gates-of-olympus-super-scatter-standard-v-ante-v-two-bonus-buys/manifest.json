@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 4,
+  "state": "VERIFIED_LOCAL_PUBLICATION_STAGE",
+  "study": "gates-of-olympus-super-scatter-20261217-matze-v1",
+  "gameSlug": "gates-of-olympus-super-scatter",
+  "source": "official_provider_demo",
+  "currency": "USD",
+  "protocolSha256": "e833f48a4a43a8f6f9377a46ba48df1380e67ef2e1ec417d0c8e7ab6edbb9aba",
+  "sourceEvidenceSha256": "1bbef41ca75a09fdbd050327c69a18bbab6fb1b5ad15b10de599dd93de440440",
+  "measurement": {
+    "providerGameId": "vs20olympgold",
+    "rtp": {
+      "basis": "native_by_mode",
+      "percentByMode": {
+        "standard": "96.50",
+        "ante": "96.55",
+        "bonus_buy": "96.50",
+        "super_bonus_buy": "96.49"
+      },
+      "evidence": {
+        "kind": "native_rtp_disclosure",
+        "sha256": "b880a71a90379de2b031da650069a711279a421dde5d02ea1816e8c5da14592e"
+      }
+    }
+  },
+  "cohorts": {
+    "baseStake": "0.200000",
+    "targets": {
+      "standard": 50000,
+      "ante": 50000,
+      "bonus_buy": 1000,
+      "super_bonus_buy": 1000
+    },
+    "actualWagers": {
+      "standard": "0.20",
+      "ante": "0.30",
+      "bonus_buy": "20.00",
+      "super_bonus_buy": "100.00"
+    },
+    "sessionsPerMode": {
+      "standard": 50,
+      "ante": 50,
+      "bonus_buy": 51,
+      "super_bonus_buy": 50
+    },
+    "fixedOutlayCredits": "100.000000",
+    "baseFixedOutlayCredits": "30.000000"
+  },
+  "fields": [
+    "mode",
+    "session",
+    "round",
+    "debit_credits",
+    "return_credits",
+    "free_spin_steps"
+  ],
+  "roundsOutsideTheCount": {
+    "maximumWinMultiplier": 50001,
+    "openRounds": [],
+    "settledNotAccepted": [],
+    "sessionsExcludedInFull": []
+  },
+  "files": {
+    "rounds.csv": {
+      "sha256": "1be9c43b94a1f19a455a60038460c42ccdf9301dd4eec0f5bd2a8fa3b507e8b5",
+      "bytes": 3455643
+    },
+    "analysis.json": {
+      "sha256": "f7f3445f7159a01f03765b2e460184305c7fc844d719afcd872251db2c621a80",
+      "bytes": 8622
+    },
+    "reproduce.cjs": {
+      "sha256": "3bdc6f5afa638deab7dc786c5f542962fd8aa597917982a6d4de97893d91e57b",
+      "bytes": 27843
+    }
+  }
+}
