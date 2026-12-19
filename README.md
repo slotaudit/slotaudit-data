@@ -101,7 +101,7 @@ RTP (return to player) is the share of all stakes a game pays back over a very l
 
 ## Files for citing, mirrors and code
 
-- `CITATION.cff` and `.zenodo.json`: how to cite this data (GitHub's "Cite this repository" reads the first).
+- `CITATION.cff` and `.zenodo.json`: how to cite this data (GitHub's "Cite this repository" reads the first; the DOI https://doi.org/10.5281/zenodo.25420147 covers every version).
 - `DATA-DICTIONARY.md`: every file and column, with units and meanings.
 - `datapackage.json`: a Frictionless Data Package that describes every table, with its columns, size and SHA-256 digest.
 - `summary.csv`: one row per study and mode: the RTP the game states, what the sample paid back, its 95% range and the middle 100-spin stretch, with the study page.
@@ -132,4 +132,4 @@ Data files are under **CC BY 4.0**, scripts under **MIT** (see `LICENSE-DATA.md`
 
 Citing the whole collection:
 
-> Matze Karajanov, "SlotAudit data: 8 studies, 660,000 slot rounds", SlotAudit. https://slotaudit.com/studies
+> Matze Karajanov, "SlotAudit data: 8 studies, 660,000 slot rounds", SlotAudit. https://slotaudit.com/studies. https://doi.org/10.5281/zenodo.25420147

@@ -4,6 +4,7 @@ type: dataset
 title: "SlotAudit data: 8 studies, 660,000 counted slot rounds from official studio demos"
 version: "1.0.0"
 date-released: 2026-12-19
+doi: 10.5281/zenodo.25420147
 authors:
   - family-names: Karajanov
     given-names: Matze
@@ -26,6 +27,13 @@ keywords:
   - "open data"
   - "online casinos"
   - "consumer information"
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25420147
+    description: "Concept DOI: all versions"
+  - type: doi
+    value: 10.5281/zenodo.25420148
+    description: "This version (1.0.0)"
 references:
   - type: report
     title: "Big Bass Bonanza: what 50,000 standard spins paid back"
