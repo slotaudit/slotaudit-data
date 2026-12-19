@@ -63,12 +63,19 @@ const studies = fs.readdirSync(path.join(root, 'studies')).sort().map(slug => {
 });
 
 const total = studies.reduce((sum, s) => sum + s.rounds, 0);
+const casinoPath = path.join(root, 'casinos', 'stated-rtp.csv');
+const hasCasinos = fs.existsSync(casinoPath);
+const casinoBytes = hasCasinos ? fs.readFileSync(casinoPath) : null;
+const casinoHeader = hasCasinos ? casinoBytes.toString('utf8').split('\n', 1)[0].trim().split(',') : [];
+const casinoRows = hasCasinos ? casinoBytes.toString('utf8').trim().split('\n').length - 1 : 0;
+const casinoTypes = { read_on: 'date', studio_top_rtp: 'number', stated_rtp: 'number', difference_points: 'number', cost_per_100_staked: 'number', compared: 'boolean', below_top: 'boolean', stated_is_a_listed_version: 'boolean' };
 const fmt = n => n.toLocaleString('en-US');
 const collectionTitle = `SlotAudit data: ${studies.length} studies, ${fmt(total)} counted slot rounds from official studio demos`;
 const abstract = `Round-by-round results of online slots, counted by SlotAudit (${site}) in the studios' official demo versions: ${studies.length} studies, ${fmt(total)} paid rounds. ` +
-  'Each study holds every paid round (mode, session, round, cost, return, free-spin steps), the figures the study page shows, a manifest of what was registered before counting with file digests, and a script that recomputes the figures. ' +
-  `Demo credits, not money; a count of one sample, not proof of a game's true return and not a statement about any casino. The study pages with charts and plain answers are at ${site}/studies; the method is at ${site}/methodology.`;
-const keywords = ['slot machines', 'online slots', 'return to player', 'RTP', 'volatility', 'gambling research', 'bonus buy', 'ante bet', 'Pragmatic Play', 'open data'];
+  'Each study holds every paid round (mode, session, round, cost, return, free-spin steps), its analysis.json (the returns with their 95% ranges and the other figures of that file), a manifest of what was registered before counting with file digests, and reproduce.cjs, which rebuilds analysis.json from the rounds. ' +
+  `Demo credits, not money; a count of one sample, not proof of a game's true return and not a statement about any casino. The study pages with charts and plain answers are at ${site}/studies; the method is at ${site}/methodology.` +
+  (hasCasinos ? ` A second table, casinos/stated-rtp.csv, lists the RTP that licensed online casinos state on their own public game pages beside the studio's top figure (${casinoRows.toLocaleString('en-US')} rows): stated by the casino, not measured; source ${site}/casinos.` : '');
+const keywords = ['slot machines', 'online slots', 'return to player', 'RTP', 'volatility', 'gambling research', 'bonus buy', 'ante bet', 'Pragmatic Play', 'open data', ...(hasCasinos ? ['online casinos', 'consumer information'] : [])];
 
 // summary.csv
 const q = v => /[",\n]/.test(String(v)) ? `"${String(v).replaceAll('"', '""')}"` : String(v);
@@ -93,6 +100,13 @@ const datapackage = {
   contributors: [{ title: 'Matze Karajanov', role: 'author', organization: 'SlotAudit', path: site }],
   resources: [
     { name: 'summary', path: 'summary.csv', profile: 'tabular-data-resource', format: 'csv', mediatype: 'text/csv', encoding: 'utf-8', title: 'One row per study and mode: stated RTP, observed return, its 95% range and the middle 100-spin stretch', schema: { fields: summary[0].map(name => ({ name, type: /percent|credits/.test(name) ? 'number' : /rounds|sessions/.test(name) ? 'integer' : name === 'published' ? 'date' : 'string' })) } },
+    ...(hasCasinos ? [{
+      name: 'casino-stated-rtp', path: 'casinos/stated-rtp.csv', profile: 'tabular-data-resource', format: 'csv', mediatype: 'text/csv', encoding: 'utf-8',
+      title: 'The RTP licensed casinos state on their own public game pages, beside the studio\'s top figure (stated by the casino, not measured)',
+      description: `One row per figure, read without an account, with the date and the casino page. Source: ${site}/casinos. Licence holders are counted per market; rows with counted_once_with are left out of totals.`,
+      bytes: casinoBytes.length, hash: `sha256:${crypto.createHash('sha256').update(casinoBytes).digest('hex')}`, sources: [{ title: 'SlotAudit: the RTP casinos state', path: `${site}/casinos` }],
+      schema: { fields: casinoHeader.map(name => ({ name, type: casinoTypes[name] ?? 'string' })) },
+    }] : []),
     ...studies.map(s => ({
       name: s.slug.replace(/[^a-z0-9._-]/g, '-'), path: `studies/${s.slug}/rounds.csv`, profile: 'tabular-data-resource', format: 'csv', mediatype: 'text/csv', encoding: 'utf-8',
       title: s.title, description: `${s.game} by ${s.studio}: ${fmt(s.rounds)} paid rounds in the official demo. Study page: ${s.url}`,
@@ -107,11 +121,12 @@ const studyList = studies.map(s => `<li><a href="${s.url}">${s.title}</a> (${fmt
 const zenodo = {
   upload_type: 'dataset', title: collectionTitle, version, language: 'eng', access_right: 'open', license: 'cc-by-4.0', imprint_publisher: 'SlotAudit',
   creators: [{ name: 'Karajanov, Matze', affiliation: 'SlotAudit' }],
-  description: `<p>${abstract}</p><p>Studies in this version:</p><ul>${studyList}</ul><p>Data files (rounds.csv, analysis.json, manifest.json, summary.csv) under CC BY 4.0; scripts under MIT. Credit SlotAudit and link the study page you used.</p>`,
+  description: `<p>${abstract}</p><p>Studies in this version:</p><ul>${studyList}</ul>${hasCasinos ? `<p>The casino table (casinos/stated-rtp.csv, ${casinoRows.toLocaleString('en-US')} rows) holds figures stated by the casinos on their own public game pages, not measured; source <a href="${site}/casinos">${site}/casinos</a>.</p>` : ''}<p>Data files (rounds.csv, analysis.json, manifest.json, summary.csv${hasCasinos ? ', casinos/stated-rtp.csv' : ''}) under CC BY 4.0; scripts under MIT. Credit SlotAudit and link the study page you used${hasCasinos ? ', or https://slotaudit.com/casinos for the casino table' : ''}.</p>`,
   keywords,
   related_identifiers: [
     { identifier: `${site}/studies`, relation: 'isSupplementTo', scheme: 'url', resource_type: 'publication-report' },
     { identifier: `${site}/methodology`, relation: 'isDocumentedBy', scheme: 'url', resource_type: 'publication-other' },
+    ...(hasCasinos ? [{ identifier: `${site}/casinos`, relation: 'isSupplementTo', scheme: 'url', resource_type: 'publication-report' }] : []),
     ...studies.map(s => ({ identifier: s.url, relation: 'isSupplementTo', scheme: 'url', resource_type: 'publication-report' })),
     { identifier: repository, relation: 'isSupplementTo', scheme: 'url', resource_type: 'dataset' },
   ],

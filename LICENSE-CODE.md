@@ -1,6 +1,6 @@
 # Code licence: MIT
 
-Applies to every `reproduce.cjs` in this repository.
+Applies to every `reproduce.cjs` in this repository, and to the scripts in `tools/`, `python/` and `notebooks/`.
 
 Copyright (c) 2026 Matze Karajanov, SlotAudit
 

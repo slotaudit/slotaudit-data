@@ -112,8 +112,10 @@ Citing the whole collection:
 ## Files for citing, mirrors and code
 
 - `CITATION.cff` and `.zenodo.json`: how to cite this data (GitHub's "Cite this repository" reads the first).
+- `DATA-DICTIONARY.md`: every file and column, with units and meanings.
 - `datapackage.json`: a Frictionless Data Package that describes every table, with its columns, size and SHA-256 digest.
 - `summary.csv`: one row per study and mode: the RTP the game states, what the sample paid back, its 95% range and the middle 100-spin stretch, with the study page.
+- `casinos/stated-rtp.csv`: the RTP licensed online casinos state on their own public game pages, beside the studio's top figure, one row per figure with the date and the casino page. Stated by the casino, not measured; source https://slotaudit.com/casinos. How to read it: `casinos/README.md`.
 - `notebooks/median-session-vs-stated-rtp.ipynb`: the usual 100 spins against the stated RTP; it runs as is on this folder.
 - `python/`: a small Python loader, `pip install ./python`, then `slotaudit.load_rounds(...)`.
 - `tools/`: the scripts that write the files above (`node tools/build-metadata.mjs`) and the mirror folders (`node tools/build-mirrors.mjs`).

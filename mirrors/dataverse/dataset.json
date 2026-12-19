@@ -12,7 +12,7 @@
             "typeName": "title",
             "multiple": false,
             "typeClass": "primitive",
-            "value": "SlotAudit data: 8 studies, 660,000 counted slot rounds from official studio demos"
+            "value": "SlotAudit data: 8 studies, 660,000 counted slot rounds from official studio demos, and the RTP licensed casinos state"
           },
           {
             "typeName": "author",
@@ -66,7 +66,7 @@
                   "typeName": "dsDescriptionValue",
                   "multiple": false,
                   "typeClass": "primitive",
-                  "value": "Round-by-round results of online slots, counted by SlotAudit (https://slotaudit.com) in the studios' official demo versions: 8 studies, 660,000 paid rounds of eight Pragmatic Play slots, for the standard spin, the ante bet and the bonus buys where a game has them. rounds.csv holds every paid round of every study in one table; summary.csv gives, per study and mode, the RTP the game states, what the sample paid back with its 95% range, and the middle 100-spin stretch. The folder studies/ holds each study as published, with a manifest of what was registered before counting, file digests, the figures of the study page and a script that recomputes them. The source is slotaudit.com: each study page has the charts, the plain answers and the limits of its sample; the method is at https://slotaudit.com/methodology. Demo credits, not money; one count per game is one sample, not proof of a game's true return and not a statement about any casino."
+                  "value": "Round-by-round results of online slots, counted by SlotAudit (https://slotaudit.com) in the studios' official demo versions: 8 studies, 660,000 paid rounds of eight Pragmatic Play slots, for the standard spin, the ante bet and the bonus buys where a game has them. rounds.csv holds every paid round of every study in one table; summary.csv gives, per study and mode, the RTP the game states, what the sample paid back with its 95% range, and the middle 100-spin stretch. The folder studies/ holds each study as published: a manifest of what was registered before counting with file digests, the study's analysis.json (the returns with their 95% ranges and the other figures of that file) and reproduce.cjs, which rebuilds analysis.json from the rounds. The folder casinos/ holds the RTP that licensed online casinos state on their own public game pages beside the studio's top figure, one row per figure with the date and the casino page: stated by the casino, not measured; source https://slotaudit.com/casinos. The source is slotaudit.com: each study page has the charts, the plain answers and the limits of its sample; the method is at https://slotaudit.com/methodology. Demo credits, not money; one count per game is one sample, not proof of a game's true return and not a statement about any casino."
                 }
               }
             ]
@@ -131,6 +131,14 @@
                   "multiple": false,
                   "typeClass": "primitive",
                   "value": "open data"
+                }
+              },
+              {
+                "keywordValue": {
+                  "typeName": "keywordValue",
+                  "multiple": false,
+                  "typeClass": "primitive",
+                  "value": "online casinos"
                 }
               }
             ]
@@ -250,6 +258,20 @@
                   "multiple": false,
                   "typeClass": "primitive",
                   "value": "https://slotaudit.com/studies/sweet-bonanza-1000-standard-v-ante-v-two-bonus-buys"
+                }
+              },
+              {
+                "publicationCitation": {
+                  "typeName": "publicationCitation",
+                  "multiple": false,
+                  "typeClass": "primitive",
+                  "value": "Karajanov, M. (2026). The RTP casinos state: casino by casino, country by country. SlotAudit."
+                },
+                "publicationURL": {
+                  "typeName": "publicationURL",
+                  "multiple": false,
+                  "typeClass": "primitive",
+                  "value": "https://slotaudit.com/casinos"
                 }
               }
             ]

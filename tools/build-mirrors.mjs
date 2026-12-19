@@ -31,6 +31,8 @@ for (const mirror of ['kaggle', 'huggingface', 'dataverse', 'osf']) {
   // Kaggle and Hugging Face get the flat tables only (their viewers read one table per file);
   // Dataverse and OSF also get the study folders as published, with manifests and the reproduce scripts.
   if (mirror === 'dataverse' || mirror === 'osf') copyDir(path.join(root, 'studies'), path.join(dir, 'studies'));
+  // The casino table (stated by the casino, not measured; source https://slotaudit.com/casinos) goes to Dataverse and OSF.
+  if ((mirror === 'dataverse' || mirror === 'osf') && fs.existsSync(path.join(root, 'casinos'))) copyDir(path.join(root, 'casinos'), path.join(dir, 'casinos'));
   if (mirror === 'osf') fs.copyFileSync(path.join(root, 'notebooks', 'median-session-vs-stated-rtp.ipynb'), path.join(dir, 'median-session-vs-stated-rtp.ipynb'));
   if (mirror === 'kaggle') copyDir(path.join(root, 'mirrors', 'kaggle', 'notebook'), path.join(dist, 'kaggle', 'notebook')), fs.copyFileSync(path.join(root, 'notebooks', 'median-session-vs-stated-rtp.ipynb'), path.join(dist, 'kaggle', 'notebook', 'median-session-vs-stated-rtp.ipynb'));
 }

@@ -1,0 +1,57 @@
+# Data dictionary
+
+Every file in this repository, what a row or field is, and its unit. Source of everything here: https://slotaudit.com (studies at /studies, casino figures at /casinos). Method: https://slotaudit.com/methodology
+
+## `studies/<study>/rounds.csv` (one row per paid round)
+
+| Column | Type | Unit | Meaning |
+|---|---|---|---|
+| `mode` | text | | the way of playing: `standard` (spin), `ante` (ante bet), `bonus_buy`, `super_bonus_buy` |
+| `session` | integer | | number of the playing session inside that mode |
+| `round` | integer | | number of the paid round inside that mode, in the order played |
+| `debit_credits` | decimal | demo credits | what the round cost |
+| `return_credits` | decimal | demo credits | what the round paid back, free spins included |
+| `free_spin_steps` | integer | spins | how many free spins the round contained; 0 means no feature |
+
+The return of a mode, in percent, is 100 × the sum of `return_credits` divided by the sum of `debit_credits` over its rows. Demo credits, not money.
+
+## `studies/<study>/analysis.json` (the figures `reproduce.cjs` rebuilds)
+
+`node reproduce.cjs` in a study folder checks the files against the digests in `manifest.json` and rebuilds this file from `rounds.csv`, byte for byte. Under `modes.<mode>`:
+
+| Field | Meaning |
+|---|---|
+| `acceptedRounds`, `sessions` | paid rounds and sessions counted in the mode |
+| `actualDebitCredits`, `totalWagerCredits`, `totalReturnCredits` | cost of one round; total staked; total paid back (demo credits) |
+| `observedReturnPercent` | total paid back ÷ total staked × 100 |
+| `returnPercentInterval95` | 95% range of that return, from resampling whole sessions (`methodology.draws` draws, seed in `methodology.seed`) |
+| `organicOrPurchasedFeatureStarts`, `featureStartsPer100Rounds`, `featureStartsPer100Credits` (+ `…Interval95`) | free-spin features started, and how often |
+| `zeroReturnFraction`, `netLossFraction`, `costRecoveryFraction` | share of rounds that paid nothing; that paid back less than their cost; that paid back their cost or more |
+| `payoutMultiplesOfDebit`, `payoutMultiplesOfBase` | quantiles (0.05, 0.5, 0.95, 0.99) of a round's return as a multiple of its cost, and of the base bet |
+| `maxObservedBaseMultiplier` | the largest round, as a multiple of the base bet |
+| `largestRoundShareOfReturn`, `topOnePercentShareOfReturn`, `returnPercentWithoutLargestRound` | how much of the return the largest round and the top 1% of rounds carried, and the return without the largest round |
+| `fixedRoundReplay`, `fixedOutlayReplay` | the rounds cut into non-overlapping windows (a fixed number of rounds, or a fixed outlay) inside sessions: net result percentiles, the share of windows that lost, the median drawdown |
+
+`roundsOutsideTheCount` (where present) lists paid rounds that are on file but not in the figures, such as rounds that never finished, with their bounds. The study pages also show figures cut from the same rounds when the site is built (waits for free spins, budgets, session paths, the middle 100-spin stretch); those are not in this file and `reproduce.cjs` does not rebuild them. `summary.csv` and the Python loader reproduce the middle 100-spin stretch with the pages' rule.
+
+## `studies/<study>/manifest.json`
+
+What was registered before counting and how to check the files: the game and its version (`measurement.providerGameId`, `nativeVersion`), the RTP the demo states per mode (`measurement.rtp.percentByMode`), stakes and targets per mode (`cohorts`), the column list (`fields`), rounds outside the count, and the SHA-256 digest and size of each file (`files`).
+
+## `summary.csv` (one row per study and mode)
+
+| Column | Type | Meaning |
+|---|---|---|
+| `study`, `game`, `studio`, `published`, `study_page` | text, date | the study and its page on slotaudit.com |
+| `mode`, `paid_rounds`, `sessions`, `cost_per_round_credits` | text, integer, decimal | the mode and its size |
+| `stated_rtp_percent` | decimal | the RTP the demo states for the mode |
+| `observed_return_percent`, `observed_return_ci95_low`, `observed_return_ci95_high` | decimal | what the sample paid back, with its 95% range (from `analysis.json`) |
+| `middle_100_spin_return_percent` | decimal | median return of consecutive runs of 100 paid rounds of the mode, in the order played, sessions end to end (the rule of the study pages, which print it rounded); empty for bonus buys |
+
+## `casinos/stated-rtp.csv` (one row per figure a casino states)
+
+The RTP that licensed online casinos print on their own public game pages, beside the studio's top figure. **Stated by the casino, not measured.** Source: https://slotaudit.com/casinos. Every column is described in `casinos/README.md`.
+
+## Licences
+
+Data (the files above): CC BY 4.0, see `LICENSE` and `LICENSE-DATA.md`. Scripts (`reproduce.cjs`, `tools/`, `python/`, `notebooks/`): MIT, see `LICENSE-CODE.md`.
