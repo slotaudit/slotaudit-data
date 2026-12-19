@@ -25,7 +25,7 @@ test = ["pytest>=7"]
 [project.urls]
 Homepage = "https://slotaudit.com/studies"
 Method = "https://slotaudit.com/methodology"
-Data = "https://github.com/Matzedoon/slotaudit-data"
+Data = "https://github.com/slotaudit/slotaudit-data"
 
 [tool.setuptools.packages.find]
 where = ["src"]

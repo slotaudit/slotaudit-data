@@ -12,7 +12,7 @@ const root = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace
 const version = process.argv[2] ?? '1.0.0';
 const released = process.argv[3] ?? new Date().toISOString().slice(0, 10);
 const site = 'https://slotaudit.com';
-const repository = 'https://github.com/Matzedoon/slotaudit-data';
+const repository = 'https://github.com/slotaudit/slotaudit-data';
 const doi = fs.existsSync(path.join(root, 'tools/doi.json')) ? JSON.parse(fs.readFileSync(path.join(root, 'tools/doi.json'), 'utf8')) : {};
 
 const quantile = (sorted, p) => { const at = (sorted.length - 1) * p, low = Math.floor(at); return sorted[low] + (sorted[Math.ceil(at)] - sorted[low]) * (at - low); };

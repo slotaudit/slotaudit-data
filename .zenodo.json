@@ -95,7 +95,7 @@
       "resource_type": "publication-report"
     },
     {
-      "identifier": "https://github.com/Matzedoon/slotaudit-data",
+      "identifier": "https://github.com/slotaudit/slotaudit-data",
       "relation": "isSupplementTo",
       "scheme": "url",
       "resource_type": "dataset"

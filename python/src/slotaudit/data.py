@@ -10,7 +10,7 @@ from pathlib import Path
 from typing import Dict, List, NamedTuple, Optional
 
 SITE = "https://slotaudit.com"
-REMOTE = "https://raw.githubusercontent.com/Matzedoon/slotaudit-data/main"
+REMOTE = "https://raw.githubusercontent.com/slotaudit/slotaudit-data/main"
 
 
 class Round(NamedTuple):

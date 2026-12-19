@@ -2,7 +2,7 @@
 
 Usage: python tools/make_notebook.py [data folder to run against]
 The notebook finds its data itself: a Kaggle input folder, a Hugging Face or Dataverse download
-(flat rounds.csv with a `study` column), or a checkout of github.com/Matzedoon/slotaudit-data.
+(flat rounds.csv with a `study` column), or a checkout of github.com/slotaudit/slotaudit-data.
 """
 import sys
 from pathlib import Path

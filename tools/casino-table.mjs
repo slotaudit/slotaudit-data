@@ -10,7 +10,7 @@ const root = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace
 const input = process.argv[2] ?? 'https://slotaudit.com/data/v1/casino-figures.json';
 const outDir = path.resolve(root, process.argv[3] ?? 'casinos');
 const raw = /^https?:\/\//.test(input)
-  ? await (async () => { const response = await fetch(input, { headers: { 'user-agent': 'slotaudit-data/1.0 (+https://github.com/Matzedoon/slotaudit-data)' } }); if (!response.ok) throw new Error(`${input}: HTTP ${response.status}`); return response.json(); })()
+  ? await (async () => { const response = await fetch(input, { headers: { 'user-agent': 'slotaudit-data/1.0 (+https://github.com/slotaudit/slotaudit-data)' } }); if (!response.ok) throw new Error(`${input}: HTTP ${response.status}`); return response.json(); })()
   : JSON.parse(fs.readFileSync(input, 'utf8'));
 // The site's feed calls the rows "figures"; the monitor prototype called them "observations".
 const feed = { observations: raw.figures ?? raw.observations, totals: raw.totals };
