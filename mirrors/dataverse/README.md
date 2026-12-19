@@ -1,0 +1,20 @@
+# SlotAudit data (Harvard Dataverse copy)
+
+**Cite the archive, not this copy.** SlotAudit data is archived at Zenodo, with a DOI that covers every version: https://doi.org/10.5281/zenodo.25420147. This Harvard Dataverse record is a mirror of that archive; its own DOI names this copy only.
+
+Round-by-round results of online slots, counted by SlotAudit (https://slotaudit.com) in the studios' official demo versions: 8 studies, 660,000 paid rounds of eight Pragmatic Play slots, for the standard spin, the ante bet and the bonus buys where a game has them. rounds.csv holds every paid round of every study in one table; summary.csv gives, per study and mode, the RTP the game states, what the sample paid back with its 95% range, and the middle 100-spin stretch. The folder studies/ holds each study as published: a manifest of what was registered before counting with file digests, the study's analysis.json (the returns with their 95% ranges and the other figures of that file) and reproduce.cjs, which rebuilds analysis.json from the rounds. The folder casinos/ holds the RTP that licensed online casinos state on their own public game pages beside the studio's top figure, one row per figure with the date and the casino page: stated by the casino, not measured; source https://slotaudit.com/casinos. The source is slotaudit.com: each study page has the charts, the plain answers and the limits of its sample; the method is at https://slotaudit.com/methodology. Demo credits, not money; one count per game is one sample, not proof of a game's true return and not a statement about any casino.
+
+Studies in this deposit:
+
+- Big Bass Bonanza: what 50,000 standard spins paid back (2026-12-17): https://slotaudit.com/studies/big-bass-bonanza-50000-standard-spins
+- Gates of Olympus 1000: 50,000 standard rounds v 50,000 ante rounds (2026-12-15): https://slotaudit.com/studies/gates-of-olympus-1000-standard-v-ante
+- Gates of Olympus: 50,000 standard spins v 50,000 ante spins v 1,000 bonus buys (2026-12-17): https://slotaudit.com/studies/gates-of-olympus-standard-v-ante-v-bonus-buy
+- Gates of Olympus Super Scatter: 50,000 standard spins v 50,000 ante spins v 1,000 of each bonus buy (2026-12-18): https://slotaudit.com/studies/gates-of-olympus-super-scatter-standard-v-ante-v-two-bonus-buys
+- Starlight Princess 1000: 50,000 standard spins v 50,000 ante spins v 1,000 bonus buys (2026-12-17): https://slotaudit.com/studies/starlight-princess-1000-standard-v-ante-v-bonus-buy
+- Sugar Rush 1000: 50,000 spins v 1,000 bonus buys v 1,000 super bonus buys (2026-12-17): https://slotaudit.com/studies/sugar-rush-1000-spins-v-two-bonus-buys
+- Sugar Rush: what 50,000 spins and 1,000 bonus buys paid back (2026-12-17): https://slotaudit.com/studies/sugar-rush-50000-spins-1000-bonus-buys
+- Sweet Bonanza 1000: 50,000 standard spins v 50,000 ante spins v 1,000 of each bonus buy (2026-12-17): https://slotaudit.com/studies/sweet-bonanza-1000-standard-v-ante-v-two-bonus-buys
+
+Files: casinos/stated-rtp.csv and casinos/README.md (the casino table, CC BY 4.0), rounds.csv (every study, with a `study` column), summary.csv, studies/<study>/ (rounds.csv, analysis.json, manifest.json, reproduce.cjs, README.md), CITATION.cff, LICENSE-DATA.md (CC BY 4.0), LICENSE-CODE.md (MIT).
+
+Cite as: Matze Karajanov, "SlotAudit data: 8 studies, 660,000 counted slot rounds from official studio demos", SlotAudit, 2026. https://doi.org/10.5281/zenodo.25420147. For one study, credit SlotAudit and link the study page you used. Contact: matze@slotaudit.com
