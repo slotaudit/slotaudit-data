@@ -79,7 +79,7 @@ In the words of each study: every paid round played in the provider's official U
 
 Data under CC BY 4.0. Credit SlotAudit and link the study page you used:
 
-> Matze Karajanov, "SlotAudit data: 8 studies, 660,000 counted slot rounds from official studio demos", SlotAudit, 2026. https://slotaudit.com/studies
+> Matze Karajanov, "SlotAudit data: 8 studies, 660,000 counted slot rounds from official studio demos", SlotAudit, 2026. https://slotaudit.com/studies. https://doi.org/10.5281/zenodo.25420147
 
 ```bibtex
 @misc{slotaudit_data_2026,
@@ -87,7 +87,8 @@ Data under CC BY 4.0. Credit SlotAudit and link the study page you used:
   title        = {SlotAudit data: 8 studies, 660,000 counted slot rounds from official studio demos},
   publisher    = {SlotAudit},
   year         = {2026},
-  howpublished = {\url{https://slotaudit.com/studies}}
+  howpublished = {\url{https://slotaudit.com/studies}},
+  doi          = {10.5281/zenodo.25420147}
 }
 ```
 
