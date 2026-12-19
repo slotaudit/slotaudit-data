@@ -68,7 +68,7 @@ const hasCasinos = fs.existsSync(casinoPath);
 const casinoBytes = hasCasinos ? fs.readFileSync(casinoPath) : null;
 const casinoHeader = hasCasinos ? casinoBytes.toString('utf8').split('\n', 1)[0].trim().split(',') : [];
 const casinoRows = hasCasinos ? casinoBytes.toString('utf8').trim().split('\n').length - 1 : 0;
-const casinoTypes = { read_on: 'date', studio_top_rtp: 'number', stated_rtp: 'number', difference_points: 'number', cost_per_100_staked: 'number', compared: 'boolean', below_top: 'boolean', stated_is_a_listed_version: 'boolean' };
+const casinoTypes = { read_on: 'date', studio_top_rtp: 'number', stated_rtp: 'number', difference_points: 'number', cost_per_100_credits: 'number', compared: 'boolean', below_top: 'boolean', stated_is_a_listed_version: 'boolean' };
 const fmt = n => n.toLocaleString('en-US');
 const collectionTitle = `SlotAudit data: ${studies.length} studies, ${fmt(total)} counted slot rounds from official studio demos`;
 const abstract = `Round-by-round results of online slots, counted by SlotAudit (${site}) in the studios' official demo versions: ${studies.length} studies, ${fmt(total)} paid rounds. ` +

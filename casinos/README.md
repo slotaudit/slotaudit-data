@@ -2,20 +2,24 @@
 
 **Source: https://slotaudit.com/casinos. Every figure here is stated by the casino, not measured.**
 
-One row per RTP figure that a licensed online casino printed on its own public game page, read by SlotAudit without an account, beside the highest version the slot's studio lists. 260 rows, read on 2026-12-16. Country by country, casino by casino, with the picture kept of each page: https://slotaudit.com/casinos
+One row per RTP figure that a licensed online casino printed on its own public game page, read by SlotAudit without an account, beside the highest version the slot's studio lists. 330 rows, read on 2026-12-16 to 2026-12-19. Country by country, casino by casino, with the picture kept of each page: https://slotaudit.com/casinos
 
 ## What the rows add up to
 
-The totals count a page once where brands on one platform show the same page (`counted_once_with`), and licence holders per market, exactly as https://slotaudit.com/casinos counts them: at 47 casinos run by 33 licence holders a figure could be read; at 42 of them, run by 32 licence holders, 190 figures could be compared with the studio's top figure, and 154 were below it.
+The totals count a page once where brands on one platform show the same page (`counted_once_with`), and licence holders per market, exactly as https://slotaudit.com/casinos counts them: at 64 casinos run by 47 licence holders a figure could be read; at 57 of them, run by 46 licence holders, 242 figures could be compared with the studio's top figure, and 182 were below it.
 
 | Market | Regulator | Licence holders in the register | With figures read | Figures read | Figures compared | Below the studio's top | Country page |
 |---|---|---|---|---|---|---|---|
-| Netherlands | Kansspelautoriteit | 30 | 8 | 41 | 41 | 35 | https://slotaudit.com/casinos |
+| Netherlands | Kansspelautoriteit | 30 | 8 | 39 | 39 | 34 | https://slotaudit.com/casinos |
 | Sweden | Spelinspektionen | 75 | 6 | 58 | 42 | 26 | https://slotaudit.com/casinos/sweden |
-| Denmark | Spillemyndigheden | 39 | 4 | 40 | 34 | 32 | https://slotaudit.com/casinos/denmark |
+| Denmark | Spillemyndigheden | 39 | 5 | 48 | 41 | 32 | https://slotaudit.com/casinos/denmark |
 | Ontario | iGaming Ontario | 47 | 2 | 12 | 10 | 4 | https://slotaudit.com/casinos/ontario |
-| United Kingdom | Gambling Commission | 137 | 7 | 39 | 35 | 29 | https://slotaudit.com/casinos/united-kingdom |
+| United Kingdom | Gambling Commission | 137 | 8 | 42 | 37 | 29 | https://slotaudit.com/casinos/united-kingdom |
 | Germany | GGL | 36 | 6 | 42 | 28 | 28 | https://slotaudit.com/casinos/germany |
+| Spain | DGOJ | 61 | 6 | 44 | 30 | 23 | https://slotaudit.com/casinos/spain |
+| Italy | ADM | 46 | 2 | 6 | 5 | 4 | https://slotaudit.com/casinos/italy |
+| Romania | ONJN | 27 | 3 | 9 | 8 | 1 | https://slotaudit.com/casinos/romania |
+| Czechia | Ministry of Finance | 29 | 1 | 2 | 2 | 1 | https://slotaudit.com/casinos/czechia |
 
 ## How the figures were read
 
@@ -47,11 +51,14 @@ The public game page is opened as a visitor without an account, at least twice, 
 - `compared`: true when the figure counts in the comparison (state low or top)
 - `below_top`: true when state is low
 - `difference_points`: stated_rtp minus studio_top_rtp, in percentage points
-- `cost_per_100_staked`: studio_top_rtp minus stated_rtp: the extra credits the game keeps, on average over a long run, per 100 staked
+- `cost_per_100_credits`: studio_top_rtp minus stated_rtp: the extra credits the game keeps, on average over a long run, per 100 staked
 - `stated_is_a_listed_version`: true when the stated figure is one of the versions on the studio's own list
 - `own_jackpot`: name of the casino's own jackpot shown on the game page; the page does not say whether it is inside the percentage
 - `counted_once_with`: filled when another brand on the same platform shows the same page; such rows are left out of totals
+- `read_times`: the times of the readings behind the figure (ISO 8601, separated by spaces), where recorded
 - `casino_page`: the public game page that was read
+- `archived_copy`: an archived copy of that page, where one was made
+- `page_sha256`: sha256 of the page's HTML at the last reading, where recorded
 - `country_page`: the country page on slotaudit.com with this figure
 - `source`: always https://slotaudit.com/casinos
 
