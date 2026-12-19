@@ -52,6 +52,18 @@
                   "multiple": false,
                   "typeClass": "primitive",
                   "value": "SlotAudit"
+                },
+                "authorIdentifierScheme": {
+                  "typeName": "authorIdentifierScheme",
+                  "multiple": false,
+                  "typeClass": "controlledVocabulary",
+                  "value": "ORCID"
+                },
+                "authorIdentifier": {
+                  "typeName": "authorIdentifier",
+                  "multiple": false,
+                  "typeClass": "primitive",
+                  "value": "0009-0004-4790-4717"
                 }
               }
             ]

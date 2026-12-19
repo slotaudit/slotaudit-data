@@ -8,6 +8,7 @@ doi: 10.5281/zenodo.25420147
 authors:
   - family-names: Karajanov
     given-names: Matze
+    orcid: "https://orcid.org/0009-0004-4790-4717"
     affiliation: SlotAudit
     website: https://slotaudit.com
 license: CC-BY-4.0
@@ -40,6 +41,7 @@ references:
     authors:
       - family-names: Karajanov
         given-names: Matze
+        orcid: "https://orcid.org/0009-0004-4790-4717"
     publisher:
       name: SlotAudit
     date-published: 2026-12-17
@@ -49,6 +51,7 @@ references:
     authors:
       - family-names: Karajanov
         given-names: Matze
+        orcid: "https://orcid.org/0009-0004-4790-4717"
     publisher:
       name: SlotAudit
     date-published: 2026-12-15
@@ -58,6 +61,7 @@ references:
     authors:
       - family-names: Karajanov
         given-names: Matze
+        orcid: "https://orcid.org/0009-0004-4790-4717"
     publisher:
       name: SlotAudit
     date-published: 2026-12-17
@@ -67,6 +71,7 @@ references:
     authors:
       - family-names: Karajanov
         given-names: Matze
+        orcid: "https://orcid.org/0009-0004-4790-4717"
     publisher:
       name: SlotAudit
     date-published: 2026-12-18
@@ -76,6 +81,7 @@ references:
     authors:
       - family-names: Karajanov
         given-names: Matze
+        orcid: "https://orcid.org/0009-0004-4790-4717"
     publisher:
       name: SlotAudit
     date-published: 2026-12-17
@@ -85,6 +91,7 @@ references:
     authors:
       - family-names: Karajanov
         given-names: Matze
+        orcid: "https://orcid.org/0009-0004-4790-4717"
     publisher:
       name: SlotAudit
     date-published: 2026-12-17
@@ -94,6 +101,7 @@ references:
     authors:
       - family-names: Karajanov
         given-names: Matze
+        orcid: "https://orcid.org/0009-0004-4790-4717"
     publisher:
       name: SlotAudit
     date-published: 2026-12-17
@@ -103,6 +111,7 @@ references:
     authors:
       - family-names: Karajanov
         given-names: Matze
+        orcid: "https://orcid.org/0009-0004-4790-4717"
     publisher:
       name: SlotAudit
     date-published: 2026-12-17

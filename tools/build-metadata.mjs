@@ -13,6 +13,8 @@ const version = process.argv[2] ?? '1.0.0';
 const released = process.argv[3] ?? new Date().toISOString().slice(0, 10);
 const site = 'https://slotaudit.com';
 const repository = 'https://github.com/slotaudit/slotaudit-data';
+// Matze Karajanov's ORCID iD (signed in by himself, 19 December 2026).
+const orcid = '0009-0004-4790-4717';
 const doi = fs.existsSync(path.join(root, 'tools/doi.json')) ? JSON.parse(fs.readFileSync(path.join(root, 'tools/doi.json'), 'utf8')) : {};
 
 const quantile = (sorted, p) => { const at = (sorted.length - 1) * p, low = Math.floor(at); return sorted[low] + (sorted[Math.ceil(at)] - sorted[low]) * (at - low); };
@@ -97,7 +99,7 @@ const datapackage = {
   homepage: `${site}/studies`, keywords,
   licenses: [{ name: 'CC-BY-4.0', title: 'Creative Commons Attribution 4.0 International', path: 'https://creativecommons.org/licenses/by/4.0/' }],
   sources: [{ title: 'SlotAudit', path: site }],
-  contributors: [{ title: 'Matze Karajanov', role: 'author', organization: 'SlotAudit', path: site }],
+  contributors: [{ title: 'Matze Karajanov', role: 'author', organization: 'SlotAudit', path: `https://orcid.org/${orcid}` }],
   resources: [
     { name: 'summary', path: 'summary.csv', profile: 'tabular-data-resource', format: 'csv', mediatype: 'text/csv', encoding: 'utf-8', title: 'One row per study and mode: stated RTP, observed return, its 95% range and the middle 100-spin stretch', schema: { fields: summary[0].map(name => ({ name, type: /percent|credits/.test(name) ? 'number' : /rounds|sessions/.test(name) ? 'integer' : name === 'published' ? 'date' : 'string' })) } },
     ...(hasCasinos ? [{
@@ -120,7 +122,7 @@ fs.writeFileSync(path.join(root, 'datapackage.json'), JSON.stringify(datapackage
 const studyList = studies.map(s => `<li><a href="${s.url}">${s.title}</a> (${fmt(s.rounds)} rounds)</li>`).join('');
 const zenodo = {
   upload_type: 'dataset', title: collectionTitle, version, language: 'eng', access_right: 'open', license: 'cc-by-4.0', imprint_publisher: 'SlotAudit',
-  creators: [{ name: 'Karajanov, Matze', affiliation: 'SlotAudit' }],
+  creators: [{ name: 'Karajanov, Matze', affiliation: 'SlotAudit', orcid }],
   description: `<p>${abstract}</p><p>Studies in this version:</p><ul>${studyList}</ul>${hasCasinos ? `<p>The casino table (casinos/stated-rtp.csv, ${casinoRows.toLocaleString('en-US')} rows) holds figures stated by the casinos on their own public game pages, not measured; source <a href="${site}/casinos">${site}/casinos</a>.</p>` : ''}<p>Data files (rounds.csv, analysis.json, manifest.json, summary.csv${hasCasinos ? ', casinos/stated-rtp.csv' : ''}) under CC BY 4.0; scripts under MIT. Credit SlotAudit and link the study page you used${hasCasinos ? ', or https://slotaudit.com/casinos for the casino table' : ''}.</p>`,
   keywords,
   related_identifiers: [
@@ -146,6 +148,7 @@ const cff = [
   'authors:',
   '  - family-names: Karajanov',
   '    given-names: Matze',
+  `    orcid: ${y(`https://orcid.org/${orcid}`)}`,
   '    affiliation: SlotAudit',
   `    website: ${site}`,
   'license: CC-BY-4.0',
@@ -162,6 +165,7 @@ const cff = [
     '    authors:',
     '      - family-names: Karajanov',
     '        given-names: Matze',
+    `        orcid: ${y(`https://orcid.org/${orcid}`)}`,
     '    publisher:',
     '      name: SlotAudit',
     `    date-published: ${s.published}`,
