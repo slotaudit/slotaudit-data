@@ -1,7 +1,7 @@
 """Writes notebooks/median-session-vs-stated-rtp.ipynb and runs it, so the committed copy shows real output.
 
 Usage: python tools/make_notebook.py [data folder to run against]
-The notebook finds its data itself: a Kaggle input folder, a Hugging Face or Dataverse download
+The notebook finds its data itself: a Kaggle input folder, a Hugging Face or OSF download
 (flat rounds.csv with a `study` column), or a checkout of github.com/slotaudit/slotaudit-data.
 """
 import sys
@@ -27,7 +27,7 @@ import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 
-# Find the data: a flat rounds.csv with a `study` column (Kaggle, Hugging Face, Dataverse, OSF),
+# Find the data: a flat rounds.csv with a `study` column (Kaggle, Hugging Face, OSF),
 # or the per-study folders of the GitHub repository.
 candidates = [Path('/kaggle/input'), Path('.'), Path('..'), Path('../..')]
 summary_path = next((p for base in candidates if base.exists() for p in base.glob('**/summary.csv')), None)
