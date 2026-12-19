@@ -1,0 +1,17 @@
+{
+  "id": "slotaudit/the-usual-100-spins-against-the-stated-rtp",
+  "title": "The usual 100 spins against the stated RTP",
+  "code_file": "median-session-vs-stated-rtp.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "slotaudit/slotaudit-counted-slot-rounds"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

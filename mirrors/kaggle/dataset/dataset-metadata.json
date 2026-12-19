@@ -1,0 +1,66 @@
+{
+  "title": "SlotAudit: 660,000 counted slot rounds",
+  "subtitle": "Every paid round of 8 slot counts in official studio demos, with stated RTP",
+  "description": "---\r\nlicense: cc-by-4.0\r\npretty_name: SlotAudit counted slot rounds\r\nlanguage:\r\n- en\r\ntags:\r\n- gambling\r\n- slot-machines\r\n- return-to-player\r\n- volatility\r\n- statistics\r\n- tabular\r\nsize_categories:\r\n- 100K<n<1M\r\nconfigs:\r\n- config_name: rounds\r\n  data_files: rounds.csv\r\n  default: true\r\n- config_name: summary\r\n  data_files: summary.csv\r\n---\r\n\r\n# SlotAudit counted slot rounds\r\n\r\nEvery paid round of eight counts of online slots, played in the studios' official demos by [SlotAudit](https://slotaudit.com/studies): **660,000 paid rounds** of eight Pragmatic Play slots, with the standard spin, the ante bet and the bonus buys where a game has them.\r\n\r\n**The source is slotaudit.com.** Each study page there has the charts, the plain answers and the limits of the sample. This copy holds the rounds so anyone can check the arithmetic. The method is at https://slotaudit.com/methodology; corrections are logged at https://slotaudit.com/corrections. The same files, with manifests and a script per study that recomputes its figures, are at https://github.com/Matzedoon/slotaudit-data.\r\n\r\n## What is in it\r\n\r\n| Config | File | Rows | What a row is |\r\n|---|---|---|---|\r\n| `rounds` (default) | `rounds.csv` | 660,000 | one paid round |\r\n| `summary` | `summary.csv` | 24 | one study and mode: stated RTP, what the sample paid back, its 95% range, the middle 100-spin stretch |\r\n\r\n`rounds.csv` columns:\r\n\r\n- `study`: the study, as in its address `https://slotaudit.com/studies/<study>`\r\n- `mode`: `standard`, `ante`, `bonus_buy` or `super_bonus_buy`\r\n- `session`: number of the playing session inside that mode\r\n- `round`: number of the paid round inside that mode, in the order played\r\n- `debit_credits`: what the round cost, in demo credits\r\n- `return_credits`: what the round paid back, in demo credits, free spins included\r\n- `free_spin_steps`: how many free spins the round contained; 0 means no feature\r\n\r\nThe return of a mode is the sum of `return_credits` divided by the sum of `debit_credits` over its rows.\r\n\r\n```python\r\nfrom datasets import load_dataset\r\nrounds = load_dataset(\"<this repository>\", \"rounds\", split=\"train\").to_pandas()\r\nby_mode = rounds.groupby([\"study\", \"mode\"])[[\"debit_credits\", \"return_credits\"]].sum()\r\nprint(100 * by_mode.return_credits / by_mode.debit_credits)\r\n```\r\n\r\n## The studies\r\n\r\n| Game | Paid rounds | Study page |\r\n|---|---|---|\r\n| Big Bass Bonanza | 50,000 | https://slotaudit.com/studies/big-bass-bonanza-50000-standard-spins |\r\n| Gates of Olympus | 101,000 | https://slotaudit.com/studies/gates-of-olympus-standard-v-ante-v-bonus-buy |\r\n| Gates of Olympus 1000 | 101,000 | https://slotaudit.com/studies/gates-of-olympus-1000-standard-v-ante |\r\n| Gates of Olympus Super Scatter | 102,000 | https://slotaudit.com/studies/gates-of-olympus-super-scatter-standard-v-ante-v-two-bonus-buys |\r\n| Starlight Princess 1000 | 101,000 | https://slotaudit.com/studies/starlight-princess-1000-standard-v-ante-v-bonus-buy |\r\n| Sugar Rush | 51,000 | https://slotaudit.com/studies/sugar-rush-50000-spins-1000-bonus-buys |\r\n| Sugar Rush 1000 | 52,000 | https://slotaudit.com/studies/sugar-rush-1000-spins-v-two-bonus-buys |\r\n| Sweet Bonanza 1000 | 102,000 | https://slotaudit.com/studies/sweet-bonanza-1000-standard-v-ante-v-two-bonus-buys |\r\n\r\n## How it was counted\r\n\r\nIn the words of each study: every paid round played in the provider's official USD demo was kept and matched to the balance before and after it. Each study's `manifest.json` (in the GitHub repository) records what was registered before counting, the file digests and the collector build. The method is at https://slotaudit.com/methodology.\r\n\r\n## Limits\r\n\r\n- Demo credits, not money. Demo play uses the same game client as real play, but a casino may run a lower RTP version of the same slot than the demo. What licensed casinos state on their own pages is at https://slotaudit.com/casinos.\r\n- One count per game is one sample. In a volatile slot a handful of rounds carry much of the return, so a sample of 50,000 spins can land well above or below the stated RTP. It is not proof of a game's true return and not a statement about any casino.\r\n- Nothing here says a slot is due, hot or cold.\r\n\r\n## Licence and credit\r\n\r\nData under CC BY 4.0. Credit SlotAudit and link the study page you used:\r\n\r\n> Matze Karajanov, \"SlotAudit data: 8 studies, 660,000 counted slot rounds from official studio demos\", SlotAudit, 2026. https://slotaudit.com/studies\r\n\r\n```bibtex\r\n@misc{slotaudit_data_2026,\r\n  author       = {Karajanov, Matze},\r\n  title        = {SlotAudit data: 8 studies, 660,000 counted slot rounds from official studio demos},\r\n  publisher    = {SlotAudit},\r\n  year         = {2026},\r\n  howpublished = {\\url{https://slotaudit.com/studies}}\r\n}\r\n```\r\n\r\nCasinos and studios do not pay SlotAudit for a number, a verdict or a place. The counts are self-published and not peer-reviewed. Contact: matze@slotaudit.com\r\n",
+  "id": "slotaudit/slotaudit-counted-slot-rounds",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0"
+    }
+  ],
+  "keywords": [
+    "gambling",
+    "games",
+    "probability",
+    "statistics"
+  ],
+  "resources": [
+    {
+      "path": "rounds.csv",
+      "description": "One row per paid round, 660,000 rows. Source: slotaudit.com/studies",
+      "schema": {
+        "fields": [
+          {
+            "name": "study",
+            "type": "string",
+            "description": "the study, as in its address https://slotaudit.com/studies/<study>"
+          },
+          {
+            "name": "mode",
+            "type": "string",
+            "description": "standard, ante, bonus_buy or super_bonus_buy"
+          },
+          {
+            "name": "session",
+            "type": "integer",
+            "description": "number of the playing session inside that mode"
+          },
+          {
+            "name": "round",
+            "type": "integer",
+            "description": "number of the paid round inside that mode, in the order played"
+          },
+          {
+            "name": "debit_credits",
+            "type": "number",
+            "description": "what the round cost, in demo credits"
+          },
+          {
+            "name": "return_credits",
+            "type": "number",
+            "description": "what the round paid back, in demo credits, free spins included"
+          },
+          {
+            "name": "free_spin_steps",
+            "type": "integer",
+            "description": "how many free spins the round contained; 0 means no feature"
+          }
+        ]
+      }
+    },
+    {
+      "path": "summary.csv",
+      "description": "One row per study and mode: stated RTP, observed return, 95% range, middle 100-spin stretch, study page"
+    }
+  ]
+}

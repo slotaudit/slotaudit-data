@@ -1,0 +1,99 @@
+cff-version: 1.2.0
+message: "If you use this data, please cite it as below and link the SlotAudit study page you used."
+type: dataset
+title: "SlotAudit data: 8 studies, 660,000 counted slot rounds from official studio demos"
+version: "1.0.0"
+date-released: 2026-12-19
+authors:
+  - family-names: Karajanov
+    given-names: Matze
+    affiliation: SlotAudit
+    website: https://slotaudit.com
+license: CC-BY-4.0
+url: "https://slotaudit.com/studies"
+repository: "https://github.com/Matzedoon/slotaudit-data"
+abstract: "Round-by-round results of online slots, counted by SlotAudit (https://slotaudit.com) in the studios' official demo versions: 8 studies, 660,000 paid rounds. Each study holds every paid round (mode, session, round, cost, return, free-spin steps), the figures the study page shows, a manifest of what was registered before counting with file digests, and a script that recomputes the figures. Demo credits, not money; a count of one sample, not proof of a game's true return and not a statement about any casino. The study pages with charts and plain answers are at https://slotaudit.com/studies; the method is at https://slotaudit.com/methodology."
+keywords:
+  - "slot machines"
+  - "online slots"
+  - "return to player"
+  - "RTP"
+  - "volatility"
+  - "gambling research"
+  - "bonus buy"
+  - "ante bet"
+  - "Pragmatic Play"
+  - "open data"
+references:
+  - type: report
+    title: "Big Bass Bonanza: what 50,000 standard spins paid back"
+    authors:
+      - family-names: Karajanov
+        given-names: Matze
+    publisher:
+      name: SlotAudit
+    date-published: 2026-12-17
+    url: "https://slotaudit.com/studies/big-bass-bonanza-50000-standard-spins"
+  - type: report
+    title: "Gates of Olympus 1000: 50,000 standard rounds v 50,000 ante rounds"
+    authors:
+      - family-names: Karajanov
+        given-names: Matze
+    publisher:
+      name: SlotAudit
+    date-published: 2026-12-15
+    url: "https://slotaudit.com/studies/gates-of-olympus-1000-standard-v-ante"
+  - type: report
+    title: "Gates of Olympus: 50,000 standard spins v 50,000 ante spins v 1,000 bonus buys"
+    authors:
+      - family-names: Karajanov
+        given-names: Matze
+    publisher:
+      name: SlotAudit
+    date-published: 2026-12-17
+    url: "https://slotaudit.com/studies/gates-of-olympus-standard-v-ante-v-bonus-buy"
+  - type: report
+    title: "Gates of Olympus Super Scatter: 50,000 standard spins v 50,000 ante spins v 1,000 of each bonus buy"
+    authors:
+      - family-names: Karajanov
+        given-names: Matze
+    publisher:
+      name: SlotAudit
+    date-published: 2026-12-18
+    url: "https://slotaudit.com/studies/gates-of-olympus-super-scatter-standard-v-ante-v-two-bonus-buys"
+  - type: report
+    title: "Starlight Princess 1000: 50,000 standard spins v 50,000 ante spins v 1,000 bonus buys"
+    authors:
+      - family-names: Karajanov
+        given-names: Matze
+    publisher:
+      name: SlotAudit
+    date-published: 2026-12-17
+    url: "https://slotaudit.com/studies/starlight-princess-1000-standard-v-ante-v-bonus-buy"
+  - type: report
+    title: "Sugar Rush 1000: 50,000 spins v 1,000 bonus buys v 1,000 super bonus buys"
+    authors:
+      - family-names: Karajanov
+        given-names: Matze
+    publisher:
+      name: SlotAudit
+    date-published: 2026-12-17
+    url: "https://slotaudit.com/studies/sugar-rush-1000-spins-v-two-bonus-buys"
+  - type: report
+    title: "Sugar Rush: what 50,000 spins and 1,000 bonus buys paid back"
+    authors:
+      - family-names: Karajanov
+        given-names: Matze
+    publisher:
+      name: SlotAudit
+    date-published: 2026-12-17
+    url: "https://slotaudit.com/studies/sugar-rush-50000-spins-1000-bonus-buys"
+  - type: report
+    title: "Sweet Bonanza 1000: 50,000 standard spins v 50,000 ante spins v 1,000 of each bonus buy"
+    authors:
+      - family-names: Karajanov
+        given-names: Matze
+    publisher:
+      name: SlotAudit
+    date-published: 2026-12-17
+    url: "https://slotaudit.com/studies/sweet-bonanza-1000-standard-v-ante-v-two-bonus-buys"

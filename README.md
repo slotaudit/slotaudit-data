@@ -109,6 +109,15 @@ Citing the whole collection:
 
 > Matze Karajanov, "SlotAudit data: 8 studies, 660,000 slot rounds", SlotAudit. https://slotaudit.com/studies
 
+## Files for citing, mirrors and code
+
+- `CITATION.cff` and `.zenodo.json`: how to cite this data (GitHub's "Cite this repository" reads the first).
+- `datapackage.json`: a Frictionless Data Package that describes every table, with its columns, size and SHA-256 digest.
+- `summary.csv`: one row per study and mode: the RTP the game states, what the sample paid back, its 95% range and the middle 100-spin stretch, with the study page.
+- `notebooks/median-session-vs-stated-rtp.ipynb`: the usual 100 spins against the stated RTP; it runs as is on this folder.
+- `python/`: a small Python loader, `pip install ./python`, then `slotaudit.load_rounds(...)`.
+- `tools/`: the scripts that write the files above (`node tools/build-metadata.mjs`) and the mirror folders (`node tools/build-mirrors.mjs`).
+
 ## Who counts
 
 SlotAudit is run by Matze Karajanov. Casinos and studios do not pay for a number, a verdict or a place on the site. The counts are self-published and not peer-reviewed; texts are written with AI assistance and checked against the round files. Wrong somewhere: https://slotaudit.com/corrections tells you how to say so.

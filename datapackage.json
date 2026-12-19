@@ -1,0 +1,722 @@
+{
+  "profile": "tabular-data-package",
+  "name": "slotaudit-data",
+  "id": "https://github.com/Matzedoon/slotaudit-data",
+  "title": "SlotAudit data: 8 studies, 660,000 counted slot rounds from official studio demos",
+  "description": "Round-by-round results of online slots, counted by SlotAudit (https://slotaudit.com) in the studios' official demo versions: 8 studies, 660,000 paid rounds. Each study holds every paid round (mode, session, round, cost, return, free-spin steps), the figures the study page shows, a manifest of what was registered before counting with file digests, and a script that recomputes the figures. Demo credits, not money; a count of one sample, not proof of a game's true return and not a statement about any casino. The study pages with charts and plain answers are at https://slotaudit.com/studies; the method is at https://slotaudit.com/methodology.",
+  "version": "1.0.0",
+  "created": "2026-12-19T00:00:00Z",
+  "homepage": "https://slotaudit.com/studies",
+  "keywords": [
+    "slot machines",
+    "online slots",
+    "return to player",
+    "RTP",
+    "volatility",
+    "gambling research",
+    "bonus buy",
+    "ante bet",
+    "Pragmatic Play",
+    "open data"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0 International",
+      "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "SlotAudit",
+      "path": "https://slotaudit.com"
+    }
+  ],
+  "contributors": [
+    {
+      "title": "Matze Karajanov",
+      "role": "author",
+      "organization": "SlotAudit",
+      "path": "https://slotaudit.com"
+    }
+  ],
+  "resources": [
+    {
+      "name": "summary",
+      "path": "summary.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "One row per study and mode: stated RTP, observed return, its 95% range and the middle 100-spin stretch",
+      "schema": {
+        "fields": [
+          {
+            "name": "study",
+            "type": "string"
+          },
+          {
+            "name": "game",
+            "type": "string"
+          },
+          {
+            "name": "studio",
+            "type": "string"
+          },
+          {
+            "name": "published",
+            "type": "date"
+          },
+          {
+            "name": "mode",
+            "type": "string"
+          },
+          {
+            "name": "paid_rounds",
+            "type": "integer"
+          },
+          {
+            "name": "sessions",
+            "type": "integer"
+          },
+          {
+            "name": "cost_per_round_credits",
+            "type": "number"
+          },
+          {
+            "name": "stated_rtp_percent",
+            "type": "number"
+          },
+          {
+            "name": "observed_return_percent",
+            "type": "number"
+          },
+          {
+            "name": "observed_return_ci95_low",
+            "type": "string"
+          },
+          {
+            "name": "observed_return_ci95_high",
+            "type": "string"
+          },
+          {
+            "name": "middle_100_spin_return_percent",
+            "type": "number"
+          },
+          {
+            "name": "study_page",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "big-bass-bonanza-50000-standard-spins",
+      "path": "studies/big-bass-bonanza-50000-standard-spins/rounds.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "Big Bass Bonanza: what 50,000 standard spins paid back",
+      "description": "Big Bass Bonanza by Pragmatic Play: 50,000 paid rounds in the official demo. Study page: https://slotaudit.com/studies/big-bass-bonanza-50000-standard-spins",
+      "bytes": 1785877,
+      "hash": "sha256:a5d93f7989167d80acc4a313d7c1db29c8553d77f3e0ee6a64bd1e56bd8d9504",
+      "sources": [
+        {
+          "title": "Big Bass Bonanza: what 50,000 standard spins paid back",
+          "path": "https://slotaudit.com/studies/big-bass-bonanza-50000-standard-spins"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "mode",
+            "type": "string",
+            "description": "which way of playing the round belongs to: standard, ante, bonus_buy or super_bonus_buy",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "standard",
+                "ante",
+                "bonus_buy",
+                "super_bonus_buy"
+              ]
+            }
+          },
+          {
+            "name": "session",
+            "type": "integer",
+            "description": "number of the playing session inside that mode",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "round",
+            "type": "integer",
+            "description": "number of the paid round inside that mode, in the order played",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "debit_credits",
+            "type": "number",
+            "description": "what the round cost, in demo credits",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "return_credits",
+            "type": "number",
+            "description": "what the round paid back, in demo credits, free spins included",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "free_spin_steps",
+            "type": "integer",
+            "description": "how many free spins the round contained; 0 means no feature",
+            "constraints": {
+              "required": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "gates-of-olympus-1000-standard-v-ante",
+      "path": "studies/gates-of-olympus-1000-standard-v-ante/rounds.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "Gates of Olympus 1000: 50,000 standard rounds v 50,000 ante rounds",
+      "description": "Gates of Olympus 1000 by Pragmatic Play: 101,000 paid rounds in the official demo. Study page: https://slotaudit.com/studies/gates-of-olympus-1000-standard-v-ante",
+      "bytes": 3409640,
+      "hash": "sha256:016c2ded3e3fe5134afc1ea39c9be855e6b1905cdd1d40521d2b4a4757146452",
+      "sources": [
+        {
+          "title": "Gates of Olympus 1000: 50,000 standard rounds v 50,000 ante rounds",
+          "path": "https://slotaudit.com/studies/gates-of-olympus-1000-standard-v-ante"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "mode",
+            "type": "string",
+            "description": "which way of playing the round belongs to: standard, ante, bonus_buy or super_bonus_buy",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "standard",
+                "ante",
+                "bonus_buy",
+                "super_bonus_buy"
+              ]
+            }
+          },
+          {
+            "name": "session",
+            "type": "integer",
+            "description": "number of the playing session inside that mode",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "round",
+            "type": "integer",
+            "description": "number of the paid round inside that mode, in the order played",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "debit_credits",
+            "type": "number",
+            "description": "what the round cost, in demo credits",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "return_credits",
+            "type": "number",
+            "description": "what the round paid back, in demo credits, free spins included",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "free_spin_steps",
+            "type": "integer",
+            "description": "how many free spins the round contained; 0 means no feature",
+            "constraints": {
+              "required": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "gates-of-olympus-standard-v-ante-v-bonus-buy",
+      "path": "studies/gates-of-olympus-standard-v-ante-v-bonus-buy/rounds.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "Gates of Olympus: 50,000 standard spins v 50,000 ante spins v 1,000 bonus buys",
+      "description": "Gates of Olympus by Pragmatic Play: 101,000 paid rounds in the official demo. Study page: https://slotaudit.com/studies/gates-of-olympus-standard-v-ante-v-bonus-buy",
+      "bytes": 3410670,
+      "hash": "sha256:84778f57af1a68c279857ecc925464d77355f26a5bd5bcc7067b40ccb486de4f",
+      "sources": [
+        {
+          "title": "Gates of Olympus: 50,000 standard spins v 50,000 ante spins v 1,000 bonus buys",
+          "path": "https://slotaudit.com/studies/gates-of-olympus-standard-v-ante-v-bonus-buy"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "mode",
+            "type": "string",
+            "description": "which way of playing the round belongs to: standard, ante, bonus_buy or super_bonus_buy",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "standard",
+                "ante",
+                "bonus_buy",
+                "super_bonus_buy"
+              ]
+            }
+          },
+          {
+            "name": "session",
+            "type": "integer",
+            "description": "number of the playing session inside that mode",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "round",
+            "type": "integer",
+            "description": "number of the paid round inside that mode, in the order played",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "debit_credits",
+            "type": "number",
+            "description": "what the round cost, in demo credits",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "return_credits",
+            "type": "number",
+            "description": "what the round paid back, in demo credits, free spins included",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "free_spin_steps",
+            "type": "integer",
+            "description": "how many free spins the round contained; 0 means no feature",
+            "constraints": {
+              "required": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "gates-of-olympus-super-scatter-standard-v-ante-v-two-bonus-buys",
+      "path": "studies/gates-of-olympus-super-scatter-standard-v-ante-v-two-bonus-buys/rounds.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "Gates of Olympus Super Scatter: 50,000 standard spins v 50,000 ante spins v 1,000 of each bonus buy",
+      "description": "Gates of Olympus Super Scatter by Pragmatic Play: 102,000 paid rounds in the official demo. Study page: https://slotaudit.com/studies/gates-of-olympus-super-scatter-standard-v-ante-v-two-bonus-buys",
+      "bytes": 3455643,
+      "hash": "sha256:1be9c43b94a1f19a455a60038460c42ccdf9301dd4eec0f5bd2a8fa3b507e8b5",
+      "sources": [
+        {
+          "title": "Gates of Olympus Super Scatter: 50,000 standard spins v 50,000 ante spins v 1,000 of each bonus buy",
+          "path": "https://slotaudit.com/studies/gates-of-olympus-super-scatter-standard-v-ante-v-two-bonus-buys"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "mode",
+            "type": "string",
+            "description": "which way of playing the round belongs to: standard, ante, bonus_buy or super_bonus_buy",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "standard",
+                "ante",
+                "bonus_buy",
+                "super_bonus_buy"
+              ]
+            }
+          },
+          {
+            "name": "session",
+            "type": "integer",
+            "description": "number of the playing session inside that mode",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "round",
+            "type": "integer",
+            "description": "number of the paid round inside that mode, in the order played",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "debit_credits",
+            "type": "number",
+            "description": "what the round cost, in demo credits",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "return_credits",
+            "type": "number",
+            "description": "what the round paid back, in demo credits, free spins included",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "free_spin_steps",
+            "type": "integer",
+            "description": "how many free spins the round contained; 0 means no feature",
+            "constraints": {
+              "required": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "starlight-princess-1000-standard-v-ante-v-bonus-buy",
+      "path": "studies/starlight-princess-1000-standard-v-ante-v-bonus-buy/rounds.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "Starlight Princess 1000: 50,000 standard spins v 50,000 ante spins v 1,000 bonus buys",
+      "description": "Starlight Princess 1000 by Pragmatic Play: 101,000 paid rounds in the official demo. Study page: https://slotaudit.com/studies/starlight-princess-1000-standard-v-ante-v-bonus-buy",
+      "bytes": 3409971,
+      "hash": "sha256:75b782ea4db307f798abc5cab349ce718c281dfd76525c871e8b4a7549da79fd",
+      "sources": [
+        {
+          "title": "Starlight Princess 1000: 50,000 standard spins v 50,000 ante spins v 1,000 bonus buys",
+          "path": "https://slotaudit.com/studies/starlight-princess-1000-standard-v-ante-v-bonus-buy"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "mode",
+            "type": "string",
+            "description": "which way of playing the round belongs to: standard, ante, bonus_buy or super_bonus_buy",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "standard",
+                "ante",
+                "bonus_buy",
+                "super_bonus_buy"
+              ]
+            }
+          },
+          {
+            "name": "session",
+            "type": "integer",
+            "description": "number of the playing session inside that mode",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "round",
+            "type": "integer",
+            "description": "number of the paid round inside that mode, in the order played",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "debit_credits",
+            "type": "number",
+            "description": "what the round cost, in demo credits",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "return_credits",
+            "type": "number",
+            "description": "what the round paid back, in demo credits, free spins included",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "free_spin_steps",
+            "type": "integer",
+            "description": "how many free spins the round contained; 0 means no feature",
+            "constraints": {
+              "required": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "sugar-rush-1000-spins-v-two-bonus-buys",
+      "path": "studies/sugar-rush-1000-spins-v-two-bonus-buys/rounds.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "Sugar Rush 1000: 50,000 spins v 1,000 bonus buys v 1,000 super bonus buys",
+      "description": "Sugar Rush 1000 by Pragmatic Play: 52,000 paid rounds in the official demo. Study page: https://slotaudit.com/studies/sugar-rush-1000-spins-v-two-bonus-buys",
+      "bytes": 1871457,
+      "hash": "sha256:e8af965f16c3981dba55c5b6c9f52e48645f07608b62355801e454f5aed8266e",
+      "sources": [
+        {
+          "title": "Sugar Rush 1000: 50,000 spins v 1,000 bonus buys v 1,000 super bonus buys",
+          "path": "https://slotaudit.com/studies/sugar-rush-1000-spins-v-two-bonus-buys"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "mode",
+            "type": "string",
+            "description": "which way of playing the round belongs to: standard, ante, bonus_buy or super_bonus_buy",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "standard",
+                "ante",
+                "bonus_buy",
+                "super_bonus_buy"
+              ]
+            }
+          },
+          {
+            "name": "session",
+            "type": "integer",
+            "description": "number of the playing session inside that mode",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "round",
+            "type": "integer",
+            "description": "number of the paid round inside that mode, in the order played",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "debit_credits",
+            "type": "number",
+            "description": "what the round cost, in demo credits",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "return_credits",
+            "type": "number",
+            "description": "what the round paid back, in demo credits, free spins included",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "free_spin_steps",
+            "type": "integer",
+            "description": "how many free spins the round contained; 0 means no feature",
+            "constraints": {
+              "required": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "sugar-rush-50000-spins-1000-bonus-buys",
+      "path": "studies/sugar-rush-50000-spins-1000-bonus-buys/rounds.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "Sugar Rush: what 50,000 spins and 1,000 bonus buys paid back",
+      "description": "Sugar Rush by Pragmatic Play: 51,000 paid rounds in the official demo. Study page: https://slotaudit.com/studies/sugar-rush-50000-spins-1000-bonus-buys",
+      "bytes": 1824487,
+      "hash": "sha256:3c0f33fa15c25f85fa6d099e50d9f2d0a901e638495144c001e07f9ee3db4625",
+      "sources": [
+        {
+          "title": "Sugar Rush: what 50,000 spins and 1,000 bonus buys paid back",
+          "path": "https://slotaudit.com/studies/sugar-rush-50000-spins-1000-bonus-buys"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "mode",
+            "type": "string",
+            "description": "which way of playing the round belongs to: standard, ante, bonus_buy or super_bonus_buy",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "standard",
+                "ante",
+                "bonus_buy",
+                "super_bonus_buy"
+              ]
+            }
+          },
+          {
+            "name": "session",
+            "type": "integer",
+            "description": "number of the playing session inside that mode",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "round",
+            "type": "integer",
+            "description": "number of the paid round inside that mode, in the order played",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "debit_credits",
+            "type": "number",
+            "description": "what the round cost, in demo credits",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "return_credits",
+            "type": "number",
+            "description": "what the round paid back, in demo credits, free spins included",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "free_spin_steps",
+            "type": "integer",
+            "description": "how many free spins the round contained; 0 means no feature",
+            "constraints": {
+              "required": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "sweet-bonanza-1000-standard-v-ante-v-two-bonus-buys",
+      "path": "studies/sweet-bonanza-1000-standard-v-ante-v-two-bonus-buys/rounds.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "Sweet Bonanza 1000: 50,000 standard spins v 50,000 ante spins v 1,000 of each bonus buy",
+      "description": "Sweet Bonanza 1000 by Pragmatic Play: 102,000 paid rounds in the official demo. Study page: https://slotaudit.com/studies/sweet-bonanza-1000-standard-v-ante-v-two-bonus-buys",
+      "bytes": 3459633,
+      "hash": "sha256:1e3d0bab667a0e55552f524eb30ca4ae5b40edd1bbaa09151e5d2a90a5cf49ef",
+      "sources": [
+        {
+          "title": "Sweet Bonanza 1000: 50,000 standard spins v 50,000 ante spins v 1,000 of each bonus buy",
+          "path": "https://slotaudit.com/studies/sweet-bonanza-1000-standard-v-ante-v-two-bonus-buys"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "mode",
+            "type": "string",
+            "description": "which way of playing the round belongs to: standard, ante, bonus_buy or super_bonus_buy",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "standard",
+                "ante",
+                "bonus_buy",
+                "super_bonus_buy"
+              ]
+            }
+          },
+          {
+            "name": "session",
+            "type": "integer",
+            "description": "number of the playing session inside that mode",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "round",
+            "type": "integer",
+            "description": "number of the paid round inside that mode, in the order played",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "debit_credits",
+            "type": "number",
+            "description": "what the round cost, in demo credits",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "return_credits",
+            "type": "number",
+            "description": "what the round paid back, in demo credits, free spins included",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "free_spin_steps",
+            "type": "integer",
+            "description": "how many free spins the round contained; 0 means no feature",
+            "constraints": {
+              "required": true
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

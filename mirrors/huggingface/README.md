@@ -1,0 +1,94 @@
+---
+license: cc-by-4.0
+pretty_name: SlotAudit counted slot rounds
+language:
+- en
+tags:
+- gambling
+- slot-machines
+- return-to-player
+- volatility
+- statistics
+- tabular
+size_categories:
+- 100K<n<1M
+configs:
+- config_name: rounds
+  data_files: rounds.csv
+  default: true
+- config_name: summary
+  data_files: summary.csv
+---
+
+# SlotAudit counted slot rounds
+
+Every paid round of eight counts of online slots, played in the studios' official demos by [SlotAudit](https://slotaudit.com/studies): **660,000 paid rounds** of eight Pragmatic Play slots, with the standard spin, the ante bet and the bonus buys where a game has them.
+
+**The source is slotaudit.com.** Each study page there has the charts, the plain answers and the limits of the sample. This copy holds the rounds so anyone can check the arithmetic. The method is at https://slotaudit.com/methodology; corrections are logged at https://slotaudit.com/corrections. The same files, with manifests and a script per study that recomputes its figures, are at https://github.com/Matzedoon/slotaudit-data.
+
+## What is in it
+
+| Config | File | Rows | What a row is |
+|---|---|---|---|
+| `rounds` (default) | `rounds.csv` | 660,000 | one paid round |
+| `summary` | `summary.csv` | 24 | one study and mode: stated RTP, what the sample paid back, its 95% range, the middle 100-spin stretch |
+
+`rounds.csv` columns:
+
+- `study`: the study, as in its address `https://slotaudit.com/studies/<study>`
+- `mode`: `standard`, `ante`, `bonus_buy` or `super_bonus_buy`
+- `session`: number of the playing session inside that mode
+- `round`: number of the paid round inside that mode, in the order played
+- `debit_credits`: what the round cost, in demo credits
+- `return_credits`: what the round paid back, in demo credits, free spins included
+- `free_spin_steps`: how many free spins the round contained; 0 means no feature
+
+The return of a mode is the sum of `return_credits` divided by the sum of `debit_credits` over its rows.
+
+```python
+from datasets import load_dataset
+rounds = load_dataset("<this repository>", "rounds", split="train").to_pandas()
+by_mode = rounds.groupby(["study", "mode"])[["debit_credits", "return_credits"]].sum()
+print(100 * by_mode.return_credits / by_mode.debit_credits)
+```
+
+## The studies
+
+| Game | Paid rounds | Study page |
+|---|---|---|
+| Big Bass Bonanza | 50,000 | https://slotaudit.com/studies/big-bass-bonanza-50000-standard-spins |
+| Gates of Olympus | 101,000 | https://slotaudit.com/studies/gates-of-olympus-standard-v-ante-v-bonus-buy |
+| Gates of Olympus 1000 | 101,000 | https://slotaudit.com/studies/gates-of-olympus-1000-standard-v-ante |
+| Gates of Olympus Super Scatter | 102,000 | https://slotaudit.com/studies/gates-of-olympus-super-scatter-standard-v-ante-v-two-bonus-buys |
+| Starlight Princess 1000 | 101,000 | https://slotaudit.com/studies/starlight-princess-1000-standard-v-ante-v-bonus-buy |
+| Sugar Rush | 51,000 | https://slotaudit.com/studies/sugar-rush-50000-spins-1000-bonus-buys |
+| Sugar Rush 1000 | 52,000 | https://slotaudit.com/studies/sugar-rush-1000-spins-v-two-bonus-buys |
+| Sweet Bonanza 1000 | 102,000 | https://slotaudit.com/studies/sweet-bonanza-1000-standard-v-ante-v-two-bonus-buys |
+
+## How it was counted
+
+In the words of each study: every paid round played in the provider's official USD demo was kept and matched to the balance before and after it. Each study's `manifest.json` (in the GitHub repository) records what was registered before counting, the file digests and the collector build. The method is at https://slotaudit.com/methodology.
+
+## Limits
+
+- Demo credits, not money. Demo play uses the same game client as real play, but a casino may run a lower RTP version of the same slot than the demo. What licensed casinos state on their own pages is at https://slotaudit.com/casinos.
+- One count per game is one sample. In a volatile slot a handful of rounds carry much of the return, so a sample of 50,000 spins can land well above or below the stated RTP. It is not proof of a game's true return and not a statement about any casino.
+- Nothing here says a slot is due, hot or cold.
+
+## Licence and credit
+
+Data under CC BY 4.0. Credit SlotAudit and link the study page you used:
+
+> Matze Karajanov, "SlotAudit data: 8 studies, 660,000 counted slot rounds from official studio demos", SlotAudit, 2026. https://slotaudit.com/studies
+
+```bibtex
+@misc{slotaudit_data_2026,
+  author       = {Karajanov, Matze},
+  title        = {SlotAudit data: 8 studies, 660,000 counted slot rounds from official studio demos},
+  publisher    = {SlotAudit},
+  year         = {2026},
+  howpublished = {\url{https://slotaudit.com/studies}}
+}
+```
+
+Casinos and studios do not pay SlotAudit for a number, a verdict or a place. The counts are self-published and not peer-reviewed. Contact: matze@slotaudit.com

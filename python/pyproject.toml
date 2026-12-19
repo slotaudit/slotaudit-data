@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "slotaudit"
+version = "0.1.0"
+description = "Load the open round files of SlotAudit's slot studies and replay them as player sessions."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+authors = [{ name = "Matze Karajanov", email = "matze@slotaudit.com" }]
+keywords = ["slots", "rtp", "return to player", "volatility", "gambling research", "open data"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Intended Audience :: Science/Research",
+  "Topic :: Scientific/Engineering :: Information Analysis",
+]
+dependencies = []
+
+[project.optional-dependencies]
+pandas = ["pandas>=1.5"]
+test = ["pytest>=7"]
+
+[project.urls]
+Homepage = "https://slotaudit.com/studies"
+Method = "https://slotaudit.com/methodology"
+Data = "https://github.com/Matzedoon/slotaudit-data"
+
+[tool.setuptools.packages.find]
+where = ["src"]

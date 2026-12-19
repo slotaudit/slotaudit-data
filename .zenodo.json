@@ -1,0 +1,96 @@
+{
+  "upload_type": "dataset",
+  "title": "SlotAudit data: 8 studies, 660,000 counted slot rounds from official studio demos",
+  "version": "1.0.0",
+  "language": "eng",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "imprint_publisher": "SlotAudit",
+  "creators": [
+    {
+      "name": "Karajanov, Matze",
+      "affiliation": "SlotAudit"
+    }
+  ],
+  "description": "<p>Round-by-round results of online slots, counted by SlotAudit (https://slotaudit.com) in the studios' official demo versions: 8 studies, 660,000 paid rounds. Each study holds every paid round (mode, session, round, cost, return, free-spin steps), the figures the study page shows, a manifest of what was registered before counting with file digests, and a script that recomputes the figures. Demo credits, not money; a count of one sample, not proof of a game's true return and not a statement about any casino. The study pages with charts and plain answers are at https://slotaudit.com/studies; the method is at https://slotaudit.com/methodology.</p><p>Studies in this version:</p><ul><li><a href=\"https://slotaudit.com/studies/big-bass-bonanza-50000-standard-spins\">Big Bass Bonanza: what 50,000 standard spins paid back</a> (50,000 rounds)</li><li><a href=\"https://slotaudit.com/studies/gates-of-olympus-1000-standard-v-ante\">Gates of Olympus 1000: 50,000 standard rounds v 50,000 ante rounds</a> (101,000 rounds)</li><li><a href=\"https://slotaudit.com/studies/gates-of-olympus-standard-v-ante-v-bonus-buy\">Gates of Olympus: 50,000 standard spins v 50,000 ante spins v 1,000 bonus buys</a> (101,000 rounds)</li><li><a href=\"https://slotaudit.com/studies/gates-of-olympus-super-scatter-standard-v-ante-v-two-bonus-buys\">Gates of Olympus Super Scatter: 50,000 standard spins v 50,000 ante spins v 1,000 of each bonus buy</a> (102,000 rounds)</li><li><a href=\"https://slotaudit.com/studies/starlight-princess-1000-standard-v-ante-v-bonus-buy\">Starlight Princess 1000: 50,000 standard spins v 50,000 ante spins v 1,000 bonus buys</a> (101,000 rounds)</li><li><a href=\"https://slotaudit.com/studies/sugar-rush-1000-spins-v-two-bonus-buys\">Sugar Rush 1000: 50,000 spins v 1,000 bonus buys v 1,000 super bonus buys</a> (52,000 rounds)</li><li><a href=\"https://slotaudit.com/studies/sugar-rush-50000-spins-1000-bonus-buys\">Sugar Rush: what 50,000 spins and 1,000 bonus buys paid back</a> (51,000 rounds)</li><li><a href=\"https://slotaudit.com/studies/sweet-bonanza-1000-standard-v-ante-v-two-bonus-buys\">Sweet Bonanza 1000: 50,000 standard spins v 50,000 ante spins v 1,000 of each bonus buy</a> (102,000 rounds)</li></ul><p>Data files (rounds.csv, analysis.json, manifest.json, summary.csv) under CC BY 4.0; scripts under MIT. Credit SlotAudit and link the study page you used.</p>",
+  "keywords": [
+    "slot machines",
+    "online slots",
+    "return to player",
+    "RTP",
+    "volatility",
+    "gambling research",
+    "bonus buy",
+    "ante bet",
+    "Pragmatic Play",
+    "open data"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://slotaudit.com/studies",
+      "relation": "isSupplementTo",
+      "scheme": "url",
+      "resource_type": "publication-report"
+    },
+    {
+      "identifier": "https://slotaudit.com/methodology",
+      "relation": "isDocumentedBy",
+      "scheme": "url",
+      "resource_type": "publication-other"
+    },
+    {
+      "identifier": "https://slotaudit.com/studies/big-bass-bonanza-50000-standard-spins",
+      "relation": "isSupplementTo",
+      "scheme": "url",
+      "resource_type": "publication-report"
+    },
+    {
+      "identifier": "https://slotaudit.com/studies/gates-of-olympus-1000-standard-v-ante",
+      "relation": "isSupplementTo",
+      "scheme": "url",
+      "resource_type": "publication-report"
+    },
+    {
+      "identifier": "https://slotaudit.com/studies/gates-of-olympus-standard-v-ante-v-bonus-buy",
+      "relation": "isSupplementTo",
+      "scheme": "url",
+      "resource_type": "publication-report"
+    },
+    {
+      "identifier": "https://slotaudit.com/studies/gates-of-olympus-super-scatter-standard-v-ante-v-two-bonus-buys",
+      "relation": "isSupplementTo",
+      "scheme": "url",
+      "resource_type": "publication-report"
+    },
+    {
+      "identifier": "https://slotaudit.com/studies/starlight-princess-1000-standard-v-ante-v-bonus-buy",
+      "relation": "isSupplementTo",
+      "scheme": "url",
+      "resource_type": "publication-report"
+    },
+    {
+      "identifier": "https://slotaudit.com/studies/sugar-rush-1000-spins-v-two-bonus-buys",
+      "relation": "isSupplementTo",
+      "scheme": "url",
+      "resource_type": "publication-report"
+    },
+    {
+      "identifier": "https://slotaudit.com/studies/sugar-rush-50000-spins-1000-bonus-buys",
+      "relation": "isSupplementTo",
+      "scheme": "url",
+      "resource_type": "publication-report"
+    },
+    {
+      "identifier": "https://slotaudit.com/studies/sweet-bonanza-1000-standard-v-ante-v-two-bonus-buys",
+      "relation": "isSupplementTo",
+      "scheme": "url",
+      "resource_type": "publication-report"
+    },
+    {
+      "identifier": "https://github.com/Matzedoon/slotaudit-data",
+      "relation": "isSupplementTo",
+      "scheme": "url",
+      "resource_type": "dataset"
+    }
+  ]
+}
