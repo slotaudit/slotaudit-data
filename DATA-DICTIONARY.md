@@ -7,11 +7,13 @@ Every file in this repository, what a row or field is, and its unit. Source of e
 | Column | Type | Unit | Meaning |
 |---|---|---|---|
 | `mode` | text | | the way of playing: `standard` (spin), `ante` (ante bet), `bonus_buy`, `super_bonus_buy` |
-| `session` | integer | | number of the playing session inside that mode |
-| `round` | integer | | number of the paid round inside that mode, in the order played |
+| `session` | integer | | number of the playing session inside that mode; numbering starts again at 1 in every mode |
+| `round` | integer | | number of the paid round inside that session, in the order played; it starts again at 1 in every session |
 | `debit_credits` | decimal | demo credits | what the round cost |
 | `return_credits` | decimal | demo credits | what the round paid back, free spins included |
 | `free_spin_steps` | integer | spins | how many free spins the round contained; 0 means no feature |
+
+Within a mode the rows run session by session, and inside a session in the order played: a mode's rows are its sessions laid end to end. A round is identified by `mode`, `session` and `round` together.
 
 The return of a mode, in percent, is 100 × the sum of `return_credits` divided by the sum of `debit_credits` over its rows. Demo credits, not money.
 
@@ -36,7 +38,7 @@ The return of a mode, in percent, is 100 × the sum of `return_credits` divided 
 
 ## `studies/<study>/manifest.json`
 
-What was registered before counting and how to check the files: the game and its version (`measurement.providerGameId`, `nativeVersion`), the RTP the demo states per mode (`measurement.rtp.percentByMode`), stakes and targets per mode (`cohorts`), the column list (`fields`), rounds outside the count, and the SHA-256 digest and size of each file (`files`).
+What was registered before counting and how to check the files: the game and its version (`measurement.providerGameId`, `nativeVersion`), the RTP the demo states per mode (`measurement.rtp.percentByMode`; where the demo shows none, `measurement.rtp.basis` is `unavailable` and there is no `percentByMode`), stakes and targets per mode (`cohorts`), the column list (`fields`), rounds outside the count, and the SHA-256 digest and size of each file (`files`).
 
 ## `summary.csv` (one row per study and mode)
 
@@ -44,7 +46,8 @@ What was registered before counting and how to check the files: the game and its
 |---|---|---|
 | `study`, `game`, `studio`, `published`, `study_page` | text, date | the study and its page on slotaudit.com |
 | `mode`, `paid_rounds`, `sessions`, `cost_per_round_credits` | text, integer, decimal | the mode and its size |
-| `stated_rtp_percent` | decimal | the RTP the demo states for the mode |
+| `stated_rtp_percent` | decimal | the RTP stated for the mode, in percent |
+| `stated_rtp_source` | text | who states it: `game`, the demo itself for this mode (`manifest.json`), or `studio`, the studio's own game page where the demo shows no RTP (so far The Dog House: 96.51 from https://www.pragmaticplay.com/en/games/the-dog-house-slot/, read 2026-12-16) |
 | `observed_return_percent`, `observed_return_ci95_low`, `observed_return_ci95_high` | decimal | what the sample paid back, with its 95% range (from `analysis.json`) |
 | `middle_100_spin_return_percent` | decimal | median return of consecutive runs of 100 paid rounds of the mode, in the order played, sessions end to end (the rule of the study pages, which print it rounded); empty for bonus buys |
 

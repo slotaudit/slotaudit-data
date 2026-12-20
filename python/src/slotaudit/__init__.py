@@ -18,4 +18,4 @@ __all__ = [
     "Round", "data_location", "load_rounds", "modes", "stated_rtp", "studies", "study_page",
     "middle_stretch", "quantile", "return_percent", "simulate_sessions", "stretch_returns", "to_dataframe",
 ]
-__version__ = "0.1.0"
+__version__ = "0.1.1"

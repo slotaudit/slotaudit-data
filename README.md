@@ -1,21 +1,25 @@
 # SlotAudit data: every counted slot round, open
 
-Round-by-round results of online slots, counted by [SlotAudit](https://slotaudit.com) in the studios' official demos: **8 studies, 660,000 paid rounds**. Each study states the game's RTP as the studio gives it and what the count returned, for standard spins, the ante bet and the bonus buy where the game has them.
+Round-by-round results of online slots, counted by [SlotAudit](https://slotaudit.com) in the studios' official demos: **10 studies, 811,000 paid rounds**. Each study states the game's RTP as the studio gives it and what the count returned, for standard spins, the ante bet and the bonus buy where the game has them.
 
 The source is **https://slotaudit.com**. Every study there has the charts, the answers in plain words and the limits of the sample. This repository holds the raw rounds so anyone can check the arithmetic, and the RTP that licensed online casinos state on their own public game pages (stated by the casino, not measured; https://slotaudit.com/casinos).
+
+**Query the data in your browser:** https://data.slotaudit.com. Read-only and built from this repository: filter the rounds, the summary and the casino table, or write SQL.
 
 ## The studies
 
 | Slot | Studio | Paid rounds | Short answer | Study on SlotAudit |
 |---|---|---|---|---|
-| Big Bass Bonanza | Pragmatic Play | 50,000 | Play 100 spins of Big Bass Bonanza and the usual result is that you get about 74% of your stake back; 35 sessions in 100 end ahead. | [study](https://slotaudit.com/studies/big-bass-bonanza-50000-standard-spins) · [data](studies/big-bass-bonanza-50000-standard-spins/) |
-| Gates of Olympus | Pragmatic Play | 101,000 | Play 100 spins of Gates of Olympus and the usual result is that you get about 62% of your stake back on the standard bet and 58% on the ante bet; about 1 session in 4 ends ahead on either. | [study](https://slotaudit.com/studies/gates-of-olympus-standard-v-ante-v-bonus-buy) · [data](studies/gates-of-olympus-standard-v-ante-v-bonus-buy/) |
-| Gates of Olympus 1000 | Pragmatic Play | 101,000 | Play 100 spins of Gates of Olympus 1000 and the usual result is that you get about 62% of your stake back on the standard bet and 61% on the ante bet. | [study](https://slotaudit.com/studies/gates-of-olympus-1000-standard-v-ante) · [data](studies/gates-of-olympus-1000-standard-v-ante/) |
-| Gates of Olympus Super Scatter | Pragmatic Play | 102,000 | Play 100 spins of Gates of Olympus Super Scatter and you usually get about 55% of your stake back on the standard bet and 51% on the ante bet, which costs half more. | [study](https://slotaudit.com/studies/gates-of-olympus-super-scatter-standard-v-ante-v-two-bonus-buys) · [data](studies/gates-of-olympus-super-scatter-standard-v-ante-v-two-bonus-buys/) |
-| Starlight Princess 1000 | Pragmatic Play | 101,000 | Play 100 spins of Starlight Princess 1000 and the usual result is that you get about 63% of your stake back on the standard bet and 58% on the ante bet. | [study](https://slotaudit.com/studies/starlight-princess-1000-standard-v-ante-v-bonus-buy) · [data](studies/starlight-princess-1000-standard-v-ante-v-bonus-buy/) |
-| Sugar Rush | Pragmatic Play | 51,000 | Play 100 spins of Sugar Rush and the usual result is that you get about 66% of your stake back; 27 sessions in 100 end ahead. | [study](https://slotaudit.com/studies/sugar-rush-50000-spins-1000-bonus-buys) · [data](studies/sugar-rush-50000-spins-1000-bonus-buys/) |
-| Sugar Rush 1000 | Pragmatic Play | 52,000 | Play 100 spins of Sugar Rush 1000 and you usually get about 65% of your stake back; 22 sessions in 100 end ahead, and free spins start once every 314 spins. | [study](https://slotaudit.com/studies/sugar-rush-1000-spins-v-two-bonus-buys) · [data](studies/sugar-rush-1000-spins-v-two-bonus-buys/) |
-| Sweet Bonanza 1000 | Pragmatic Play | 102,000 | Play 100 spins of Sweet Bonanza 1000 and you usually get about 79% of your stake back on the standard bet and 69% on the ante bet; 24 sessions in 100 end ahead on either. | [study](https://slotaudit.com/studies/sweet-bonanza-1000-standard-v-ante-v-two-bonus-buys) · [data](studies/sweet-bonanza-1000-standard-v-ante-v-two-bonus-buys/) |
+| Big Bass Bonanza | Pragmatic Play | 50,000 | Put 100 spins on Big Bass Bonanza at 1 a spin and you usually walk away with about 74 of your 100. | [study](https://slotaudit.com/studies/big-bass-bonanza-50000-standard-spins) · [data](studies/big-bass-bonanza-50000-standard-spins/) |
+| Gates of Olympus | Pragmatic Play | 101,000 | Put 100 spins on Gates of Olympus at 1 a spin and you usually walk away with about 62 of your 100. | [study](https://slotaudit.com/studies/gates-of-olympus-standard-v-ante-v-bonus-buy) · [data](studies/gates-of-olympus-standard-v-ante-v-bonus-buy/) |
+| Gates of Olympus 1000 | Pragmatic Play | 101,000 | Put 100 spins on Gates of Olympus 1000 at 1 a spin and you usually walk away with about 62 of your 100. | [study](https://slotaudit.com/studies/gates-of-olympus-1000-standard-v-ante) · [data](studies/gates-of-olympus-1000-standard-v-ante/) |
+| Gates of Olympus Super Scatter | Pragmatic Play | 102,000 | Put 100 spins on Gates of Olympus Super Scatter at 1 a spin and you usually walk away with about 55 of your 100. | [study](https://slotaudit.com/studies/gates-of-olympus-super-scatter-standard-v-ante-v-two-bonus-buys) · [data](studies/gates-of-olympus-super-scatter-standard-v-ante-v-two-bonus-buys/) |
+| Starlight Princess 1000 | Pragmatic Play | 101,000 | Put 100 spins on Starlight Princess 1000 at 1 a spin and you usually walk away with about 63 of your 100. | [study](https://slotaudit.com/studies/starlight-princess-1000-standard-v-ante-v-bonus-buy) · [data](studies/starlight-princess-1000-standard-v-ante-v-bonus-buy/) |
+| Sugar Rush | Pragmatic Play | 51,000 | Put 100 spins on Sugar Rush at 1 a spin and you usually walk away with about 66 of your 100. | [study](https://slotaudit.com/studies/sugar-rush-50000-spins-1000-bonus-buys) · [data](studies/sugar-rush-50000-spins-1000-bonus-buys/) |
+| Sugar Rush 1000 | Pragmatic Play | 52,000 | Put 100 spins on Sugar Rush 1000 at 1 a spin and you usually walk away with about 65 of your 100. | [study](https://slotaudit.com/studies/sugar-rush-1000-spins-v-two-bonus-buys) · [data](studies/sugar-rush-1000-spins-v-two-bonus-buys/) |
+| Sweet Bonanza 1000 | Pragmatic Play | 102,000 | Put 100 spins on Sweet Bonanza 1000 at 1 a spin and you usually walk away with about 79 of your 100. | [study](https://slotaudit.com/studies/sweet-bonanza-1000-standard-v-ante-v-two-bonus-buys) · [data](studies/sweet-bonanza-1000-standard-v-ante-v-two-bonus-buys/) |
+| The Dog House | Pragmatic Play | 100,000 | Put 100 spins on The Dog House at 1 a spin and you usually walk away with about 55 of your 100. | [study](https://slotaudit.com/studies/the-dog-house-100000-standard-spins) · [data](studies/the-dog-house-100000-standard-spins/) |
+| The Dog House – Dog or Alive | Pragmatic Play | 51,000 | Put 100 spins on The Dog House – Dog or Alive at 1 a spin and you usually walk away with about 55 of your 100. | [study](https://slotaudit.com/studies/the-dog-house-dog-or-alive-50000-spins-1000-bonus-buys) · [data](studies/the-dog-house-dog-or-alive-50000-spins-1000-bonus-buys/) |
 
 All studies and what is being counted now: https://slotaudit.com/studies
 
@@ -86,6 +90,18 @@ All studies and what is being counted now: https://slotaudit.com/studies
 - [How often does Sweet Bonanza 1000 pay a big win, and how much does it matter?](studies/sweet-bonanza-1000-standard-v-ante-v-two-bonus-buys/README.md) · [Sweet Bonanza 1000 on SlotAudit](https://slotaudit.com/studies/sweet-bonanza-1000-standard-v-ante-v-two-bonus-buys)
 - [How long does a bankroll last on Sweet Bonanza 1000?](studies/sweet-bonanza-1000-standard-v-ante-v-two-bonus-buys/README.md) · [Sweet Bonanza 1000 on SlotAudit](https://slotaudit.com/studies/sweet-bonanza-1000-standard-v-ante-v-two-bonus-buys)
 - [Is the Sweet Bonanza 1000 RTP real, and how much of a session is luck?](studies/sweet-bonanza-1000-standard-v-ante-v-two-bonus-buys/README.md) · [Sweet Bonanza 1000 on SlotAudit](https://slotaudit.com/studies/sweet-bonanza-1000-standard-v-ante-v-two-bonus-buys)
+- [What do 100 spins on The Dog House usually give back?](studies/the-dog-house-100000-standard-spins/README.md) · [The Dog House on SlotAudit](https://slotaudit.com/studies/the-dog-house-100000-standard-spins)
+- [How many spins does it take to hit free spins on The Dog House?](studies/the-dog-house-100000-standard-spins/README.md) · [The Dog House on SlotAudit](https://slotaudit.com/studies/the-dog-house-100000-standard-spins)
+- [How often does The Dog House pay a big win, and how much does it matter?](studies/the-dog-house-100000-standard-spins/README.md) · [The Dog House on SlotAudit](https://slotaudit.com/studies/the-dog-house-100000-standard-spins)
+- [How long does a bankroll last on The Dog House?](studies/the-dog-house-100000-standard-spins/README.md) · [The Dog House on SlotAudit](https://slotaudit.com/studies/the-dog-house-100000-standard-spins)
+- [Is the The Dog House RTP real, and how much of a session is luck?](studies/the-dog-house-100000-standard-spins/README.md) · [The Dog House on SlotAudit](https://slotaudit.com/studies/the-dog-house-100000-standard-spins)
+- [What do 100 spins on The Dog House – Dog or Alive usually give back?](studies/the-dog-house-dog-or-alive-50000-spins-1000-bonus-buys/README.md) · [The Dog House – Dog or Alive on SlotAudit](https://slotaudit.com/studies/the-dog-house-dog-or-alive-50000-spins-1000-bonus-buys)
+- [How many spins does it take to hit free spins on The Dog House – Dog or Alive?](studies/the-dog-house-dog-or-alive-50000-spins-1000-bonus-buys/README.md) · [The Dog House – Dog or Alive on SlotAudit](https://slotaudit.com/studies/the-dog-house-dog-or-alive-50000-spins-1000-bonus-buys)
+- [What does a The Dog House – Dog or Alive bonus buy usually pay?](studies/the-dog-house-dog-or-alive-50000-spins-1000-bonus-buys/README.md) · [The Dog House – Dog or Alive on SlotAudit](https://slotaudit.com/studies/the-dog-house-dog-or-alive-50000-spins-1000-bonus-buys)
+- [Is it better to buy the bonus or spin for it on The Dog House – Dog or Alive?](studies/the-dog-house-dog-or-alive-50000-spins-1000-bonus-buys/README.md) · [The Dog House – Dog or Alive on SlotAudit](https://slotaudit.com/studies/the-dog-house-dog-or-alive-50000-spins-1000-bonus-buys)
+- [How often does The Dog House – Dog or Alive pay a big win, and how much does it matter?](studies/the-dog-house-dog-or-alive-50000-spins-1000-bonus-buys/README.md) · [The Dog House – Dog or Alive on SlotAudit](https://slotaudit.com/studies/the-dog-house-dog-or-alive-50000-spins-1000-bonus-buys)
+- [How long does a bankroll last on The Dog House – Dog or Alive?](studies/the-dog-house-dog-or-alive-50000-spins-1000-bonus-buys/README.md) · [The Dog House – Dog or Alive on SlotAudit](https://slotaudit.com/studies/the-dog-house-dog-or-alive-50000-spins-1000-bonus-buys)
+- [Is the The Dog House – Dog or Alive RTP real, and how much of a session is luck?](studies/the-dog-house-dog-or-alive-50000-spins-1000-bonus-buys/README.md) · [The Dog House – Dog or Alive on SlotAudit](https://slotaudit.com/studies/the-dog-house-dog-or-alive-50000-spins-1000-bonus-buys)
 
 ## More on slotaudit.com
 
@@ -104,7 +120,7 @@ RTP (return to player) is the share of all stakes a game pays back over a very l
 - `CITATION.cff` and `.zenodo.json`: how to cite this data (GitHub's "Cite this repository" reads the first; the DOI https://doi.org/10.5281/zenodo.25420147 covers every version).
 - `DATA-DICTIONARY.md`: every file and column, with units and meanings.
 - `datapackage.json`: a Frictionless Data Package that describes every table, with its columns, size and SHA-256 digest.
-- `summary.csv`: one row per study and mode: the RTP the game states, what the sample paid back, its 95% range and the middle 100-spin stretch, with the study page.
+- `summary.csv`: one row per study and mode: the stated RTP and who states it (the game, or the studio where the demo shows none), what the sample paid back, its 95% range and the middle 100-spin stretch, with the study page.
 - `casinos/stated-rtp.csv`: the RTP licensed online casinos state on their own public game pages, beside the studio's top figure, one row per figure with the date and the casino page. Stated by the casino, not measured; source https://slotaudit.com/casinos. How to read it: `casinos/README.md`. Data brief 1 on these figures: https://doi.org/10.5281/zenodo.25420936.
 - `notebooks/median-session-vs-stated-rtp.ipynb`: the usual 100 spins against the stated RTP; it runs as is on this folder.
 - `notebooks/why-10000-spins-are-still-noisy.ipynb`: why an average over 10,000 heavy-tailed rounds is still unstable; opens in Colab (https://colab.research.google.com/github/slotaudit/slotaudit-data/blob/main/notebooks/why-10000-spins-are-still-noisy.ipynb).
@@ -132,4 +148,4 @@ Data files are under **CC BY 4.0**, scripts under **MIT** (see `LICENSE-DATA.md`
 
 Citing the whole collection:
 
-> Matze Karajanov, "SlotAudit data: 8 studies, 660,000 slot rounds", SlotAudit. https://slotaudit.com/studies. https://doi.org/10.5281/zenodo.25420147
+> Matze Karajanov, "SlotAudit data: 10 studies, 811,000 slot rounds", SlotAudit. https://slotaudit.com/studies. https://doi.org/10.5281/zenodo.25420147

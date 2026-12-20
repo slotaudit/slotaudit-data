@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 4,
+  "state": "VERIFIED_LOCAL_PUBLICATION_STAGE",
+  "study": "the-dog-house-dog-or-alive-20261220-matze-v1",
+  "gameSlug": "the-dog-house-dog-or-alive",
+  "source": "official_provider_demo",
+  "currency": "USD",
+  "protocolSha256": "ee7b3eb016251304d70fe657280860e8fe76a3f671de331108cca217abc7a312",
+  "sourceEvidenceSha256": "c81dd267d6f9b539946fc8ace2118603caf54aa356a9b189b48ea778c58ac8e1",
+  "measurement": {
+    "providerGameId": "vs20doghouse2",
+    "rtp": {
+      "basis": "native_by_mode",
+      "percentByMode": {
+        "standard": "96.52",
+        "bonus_buy": "96.54"
+      },
+      "evidence": {
+        "kind": "native_rtp_disclosure",
+        "sha256": "536d55f6592d5cdb129d491c63c9136842464ac301c33e93ae6c6e20b57cd1b6"
+      }
+    }
+  },
+  "cohorts": {
+    "baseStake": "0.200000",
+    "targets": {
+      "standard": 50000,
+      "bonus_buy": 1000
+    },
+    "actualWagers": {
+      "standard": "0.20",
+      "bonus_buy": "20.00"
+    },
+    "sessionsPerMode": {
+      "standard": 50,
+      "bonus_buy": 50
+    },
+    "fixedOutlayCredits": "20.000000",
+    "baseFixedOutlayCredits": "20.000000"
+  },
+  "fields": [
+    "mode",
+    "session",
+    "round",
+    "debit_credits",
+    "return_credits",
+    "free_spin_steps"
+  ],
+  "roundsOutsideTheCount": {
+    "maximumWinMultiplier": 10000,
+    "openRounds": [],
+    "settledNotAccepted": [],
+    "sessionsExcludedInFull": []
+  },
+  "files": {
+    "rounds.csv": {
+      "sha256": "06e5a0fcf799e08d1f146f730f6a58bea42af672112f7ccd400217066d0e2f09",
+      "bytes": 1823771
+    },
+    "analysis.json": {
+      "sha256": "2c74bf0154e4825cbd4a8efb1667bb137bd3ed7c5b41fec1c1aaec7bf4c74279",
+      "bytes": 4352
+    },
+    "reproduce.cjs": {
+      "sha256": "3bdc6f5afa638deab7dc786c5f542962fd8aa597917982a6d4de97893d91e57b",
+      "bytes": 27843
+    }
+  }
+}

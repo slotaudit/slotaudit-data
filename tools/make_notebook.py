@@ -50,8 +50,8 @@ print(f"{len(rounds):,} paid rounds in {rounds['study'].nunique()} studies, read
 rounds.head()"""),
     md("""## Three figures per game
 
-- **Stated RTP**: what the game's demo states for that way of playing.
-- **Whole sample**: what all 50,000 counted spins paid back, cost divided into return.
+- **Stated RTP**: what the game's demo states for that way of playing or, where the demo shows none, the studio's own figure (`stated_rtp_source` in `summary.csv` says which).
+- **Whole sample**: what every counted spin of that mode paid back, cost divided into return.
 - **Middle 100-spin stretch**: cut the spins of one mode, in the order played, into runs of 100 and take the median return. Half of the real stretches did better, half did worse. This is the rule the study pages use."""),
     code("""def stretches(group, size=100):
     cost = group['debit_credits'].to_numpy()
@@ -75,7 +75,7 @@ for (study, mode), group in rounds.groupby(['study', 'mode'], sort=False):
     })
 table = pd.DataFrame(rows).sort_values('middle_100').reset_index(drop=True)
 table.drop(columns=['study']).style.format({'stated_rtp': '{:.2f}%', 'whole_sample': '{:.2f}%', 'middle_100': '{:.1f}%', 'stretches_ahead': '{:.0%}', 'spins': '{:,}'})"""),
-    code("""fig, ax = plt.subplots(figsize=(10, 6.5))
+    code("""fig, ax = plt.subplots(figsize=(10, 7.5))
 y = np.arange(len(table))
 ax.hlines(y, table['middle_100'], table['stated_rtp'], color='#2747F5', alpha=0.35, lw=2)
 ax.plot(table['stated_rtp'], y, '|', color='#10131F', ms=14, mew=2.5, label='stated RTP')
@@ -87,10 +87,10 @@ ax.set_xlim(40, 120)
 ax.set_xlabel('share of the stake paid back (%)')
 ax.grid(axis='x', color='#D5D7DD')
 ax.spines[['top', 'right', 'left']].set_visible(False)
-ax.legend(loc='lower right', frameon=False)
+fig.legend(loc='lower center', bbox_to_anchor=(0.55, 0.02), ncol=3, frameon=False)  # below the plot: the last rows reach the right edge
 ax.set_title('The RTP is an average. The usual 100 spins paid back far less.', loc='left', fontweight='bold')
 fig.text(0.01, 0.005, 'Source: SlotAudit, slotaudit.com/studies · data CC BY 4.0', fontsize=8, color='#5B6070')
-plt.tight_layout()
+plt.tight_layout(rect=(0, 0.06, 1, 1))
 plt.show()"""),
     code("""print(f"Middle 100-spin stretch: {table['middle_100'].min():.1f}% to {table['middle_100'].max():.1f}% of the stake")
 print(f"Stated RTP:              {table['stated_rtp'].min():.2f}% to {table['stated_rtp'].max():.2f}%")
@@ -135,7 +135,7 @@ plt.show()"""),
 - A casino can run the same slot at a lower RTP version than the demo. What licensed casinos state on their own pages is on [slotaudit.com/casinos](https://slotaudit.com/casinos).
 - Nothing here says a slot is due, hot or cold: see [Is a slot ever due?](https://slotaudit.com/guides/is-a-slot-ever-due)
 
-Cite: Matze Karajanov, *SlotAudit data*, SlotAudit, 2026. https://slotaudit.com/studies, with a link to the study page you used (in the `study_page` column)."""),
+Cite: Matze Karajanov, *SlotAudit data*, SlotAudit, 2026. https://doi.org/10.5281/zenodo.25420147, with a link to the study page you used (in the `study_page` column)."""),
 ]
 
 nb = nbformat.v4.new_notebook(cells=cells, metadata={"kernelspec": {"name": "python3", "display_name": "Python 3", "language": "python"}, "language_info": {"name": "python"}})

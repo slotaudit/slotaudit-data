@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 4,
+  "state": "VERIFIED_LOCAL_PUBLICATION_STAGE",
+  "study": "the-dog-house-20261219-matze-v1",
+  "gameSlug": "the-dog-house-slot",
+  "source": "official_provider_demo",
+  "currency": "USD",
+  "protocolSha256": "1a97dfc72b72f5a79b6c70d7302336a9046b8773452ebd4f2d2b0eb346f26e3b",
+  "sourceEvidenceSha256": "b05aefc7047ff9375e252d394849522df3594a56161b05d4d8dcfa71dfe12313",
+  "measurement": {
+    "providerGameId": "vs20doghouse",
+    "rtp": {
+      "basis": "unavailable"
+    }
+  },
+  "cohorts": {
+    "baseStake": "0.200000",
+    "targets": {
+      "standard": 100000
+    },
+    "actualWagers": {
+      "standard": "0.20"
+    },
+    "sessionsPerMode": {
+      "standard": 100
+    },
+    "fixedOutlayCredits": "20.000000",
+    "baseFixedOutlayCredits": "20.000000"
+  },
+  "fields": [
+    "mode",
+    "session",
+    "round",
+    "debit_credits",
+    "return_credits",
+    "free_spin_steps"
+  ],
+  "roundsOutsideTheCount": {
+    "maximumWinMultiplier": 6750,
+    "openRounds": [],
+    "settledNotAccepted": [],
+    "sessionsExcludedInFull": []
+  },
+  "files": {
+    "rounds.csv": {
+      "sha256": "295c2580ce7091ca25d31d18230ce62aa6422bf83e99a594fa90dc4109915d0d",
+      "bytes": 3582176
+    },
+    "analysis.json": {
+      "sha256": "b6aa68a3e5c4ab196f7f4d34b134213fbeb2f5fee43883bac86cad557d584db0",
+      "bytes": 2858
+    },
+    "reproduce.cjs": {
+      "sha256": "3bdc6f5afa638deab7dc786c5f542962fd8aa597917982a6d4de97893d91e57b",
+      "bytes": 27843
+    }
+  }
+}

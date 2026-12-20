@@ -2,7 +2,7 @@
 
 **Sugar Rush 1000** by Pragmatic Play: 52,000 paid rounds, every one in `rounds.csv`.
 
-Play 100 spins of Sugar Rush 1000 and you usually get about 65% of your stake back; 22 sessions in 100 end ahead, and free spins start once every 314 spins.
+Put 100 spins on Sugar Rush 1000 at 1 a spin and you usually walk away with about 65 of your 100.
 
 The full study, with charts and the working behind each answer, is on SlotAudit: **https://slotaudit.com/studies/sugar-rush-1000-spins-v-two-bonus-buys**
 
@@ -75,7 +75,7 @@ Columns of `rounds.csv`:
 
 - `mode`: which way of playing the round belongs to (standard spin, ante bet, bonus buy)
 - `session`: number of the playing session inside that mode
-- `round`: number of the paid round inside that mode, in the order played
+- `round`: number of the paid round inside that session, in the order played; it starts again at 1 in every session
 - `debit_credits`: what the round cost, in demo credits
 - `return_credits`: what the round paid back, in demo credits, free spins included
 - `free_spin_steps`: how many free spins the round contained; 0 means no feature

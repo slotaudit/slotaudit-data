@@ -92,11 +92,16 @@ def load_rounds(slug: str, mode: Optional[str] = None) -> List[Round]:
 
 
 def modes(slug: str) -> List[str]:
-    """The modes of a study (standard, ante, bonus_buy, super_bonus_buy), as the manifest lists them."""
-    return list(stated_rtp(slug))
+    """The modes of a study (standard, ante, bonus_buy, super_bonus_buy), as registered before counting."""
+    manifest = json.loads(_read(f"studies/{slug}/manifest.json"))
+    return list(manifest["cohorts"]["targets"])
 
 
 def stated_rtp(slug: str) -> Dict[str, float]:
-    """The RTP in percent the studio's demo states for each mode of the study."""
+    """The RTP in percent the studio's demo states for each mode of the study.
+
+    Empty where the demo shows no RTP (The Dog House). The studio's own figure is then in
+    summary.csv, with `stated_rtp_source` "studio" instead of "game".
+    """
     manifest = json.loads(_read(f"studies/{slug}/manifest.json"))
-    return {mode: float(value) for mode, value in manifest["measurement"]["rtp"]["percentByMode"].items()}
+    return {mode: float(value) for mode, value in manifest["measurement"]["rtp"].get("percentByMode", {}).items()}

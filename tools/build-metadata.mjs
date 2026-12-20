@@ -16,9 +16,24 @@ const repository = 'https://github.com/slotaudit/slotaudit-data';
 // Matze Karajanov's ORCID iD (signed in by himself, 19 December 2026).
 const orcid = '0009-0004-4790-4717';
 const doi = fs.existsSync(path.join(root, 'tools/doi.json')) ? JSON.parse(fs.readFileSync(path.join(root, 'tools/doi.json'), 'utf8')) : {};
+// The version DOI exists only after Zenodo archived that release: versions['1.1.0'] is written in afterwards.
+const versionDoi = doi.versions?.[version] ?? null;
 
 const quantile = (sorted, p) => { const at = (sorted.length - 1) * p, low = Math.floor(at); return sorted[low] + (sorted[Math.ceil(at)] - sorted[low]) * (at - low); };
 const modeName = { standard: 'standard spin', ante: 'ante bet', bonus_buy: 'bonus buy', super_bonus_buy: 'super bonus buy' };
+
+// The demo of these games shows no RTP, so the figure is the studio's own, from its game page. A new study without a
+// native RTP stops here until its studio figure and source are written in, so no row ever carries a guessed RTP.
+const studioRtp = {
+  'the-dog-house-100000-standard-spins': { standard: 96.51, source: 'https://www.pragmaticplay.com/en/games/the-dog-house-slot/', readOn: '2026-12-16' },
+};
+const statedRtp = (slug, manifest, mode) => {
+  const native = manifest.measurement.rtp.percentByMode?.[mode];
+  if (native != null) return { value: Number(native), source: 'game' };
+  const studio = studioRtp[slug]?.[mode];
+  if (studio != null) return { value: studio, source: 'studio' };
+  throw new Error(`${slug}: the demo states no RTP for ${mode}; add the studio's figure and source to studioRtp`);
+};
 
 const studies = fs.readdirSync(path.join(root, 'studies')).sort().map(slug => {
   const dir = path.join(root, 'studies', slug);
@@ -57,7 +72,7 @@ const studies = fs.readdirSync(path.join(root, 'studies')).sort().map(slug => {
     }
     return {
       mode, label: modeName[mode] ?? mode, kind: isBuy ? 'buy' : 'spin', rounds: rows.length, sessions: new Set(rows.map(r => r.session)).size,
-      costCredits: rows[0].cost, statedRtp: Number(manifest.measurement.rtp.percentByMode[mode]),
+      costCredits: rows[0].cost, stated: statedRtp(slug, manifest, mode),
       observedRtp: a.observedReturnPercent, ci95: a.returnPercentInterval95, middle100,
     };
   });
@@ -81,15 +96,22 @@ const keywords = ['slot machines', 'online slots', 'return to player', 'RTP', 'v
 
 // summary.csv
 const q = v => /[",\n]/.test(String(v)) ? `"${String(v).replaceAll('"', '""')}"` : String(v);
-const summary = [['study', 'game', 'studio', 'published', 'mode', 'paid_rounds', 'sessions', 'cost_per_round_credits', 'stated_rtp_percent', 'observed_return_percent', 'observed_return_ci95_low', 'observed_return_ci95_high', 'middle_100_spin_return_percent', 'study_page']];
-for (const s of studies) for (const m of s.modes) summary.push([s.slug, s.game, s.studio, s.published, m.mode, m.rounds, m.sessions, m.costCredits.toFixed(2), m.statedRtp.toFixed(2), m.observedRtp.toFixed(2), m.ci95[0].toFixed(2), m.ci95[1].toFixed(2), m.middle100 == null ? '' : m.middle100.toFixed(2), s.url]);
+const summary = [['study', 'game', 'studio', 'published', 'mode', 'paid_rounds', 'sessions', 'cost_per_round_credits', 'stated_rtp_percent', 'stated_rtp_source', 'observed_return_percent', 'observed_return_ci95_low', 'observed_return_ci95_high', 'middle_100_spin_return_percent', 'study_page']];
+for (const s of studies) for (const m of s.modes) summary.push([s.slug, s.game, s.studio, s.published, m.mode, m.rounds, m.sessions, m.costCredits.toFixed(2), m.stated.value.toFixed(2), m.stated.source, m.observedRtp.toFixed(2), m.ci95[0].toFixed(2), m.ci95[1].toFixed(2), m.middle100 == null ? '' : m.middle100.toFixed(2), s.url]);
 fs.writeFileSync(path.join(root, 'summary.csv'), summary.map(row => row.map(q).join(',')).join('\n') + '\n');
 
 // datapackage.json (Frictionless Data Package v1)
+const summaryColumns = {
+  study: 'the study, as in its address https://slotaudit.com/studies/<study>', game: 'the slot', studio: 'its studio', published: 'the day the study was published', mode: 'standard, ante, bonus_buy or super_bonus_buy',
+  paid_rounds: 'paid rounds counted in the mode', sessions: 'playing sessions in the mode', cost_per_round_credits: 'what one round cost, in demo credits',
+  stated_rtp_percent: 'the RTP stated for the mode, in percent', stated_rtp_source: "who states it: game (the demo itself) or studio (the studio's own game page, where the demo shows no RTP)",
+  observed_return_percent: 'what the sample paid back, in percent of what it staked', observed_return_ci95_low: 'lower end of its 95% range, in percent', observed_return_ci95_high: 'upper end of its 95% range, in percent',
+  middle_100_spin_return_percent: 'median return of consecutive runs of 100 paid rounds, in percent; empty for bonus buys', study_page: 'the study page on slotaudit.com',
+};
 const roundsSchema = { fields: [
   { name: 'mode', type: 'string', description: 'which way of playing the round belongs to: standard, ante, bonus_buy or super_bonus_buy', constraints: { required: true, enum: ['standard', 'ante', 'bonus_buy', 'super_bonus_buy'] } },
-  { name: 'session', type: 'integer', description: 'number of the playing session inside that mode', constraints: { required: true } },
-  { name: 'round', type: 'integer', description: 'number of the paid round inside that mode, in the order played', constraints: { required: true } },
+  { name: 'session', type: 'integer', description: 'number of the playing session inside that mode; it starts again at 1 in every mode', constraints: { required: true } },
+  { name: 'round', type: 'integer', description: 'number of the paid round inside that session, in the order played; it starts again at 1 in every session', constraints: { required: true } },
   { name: 'debit_credits', type: 'number', description: 'what the round cost, in demo credits', constraints: { required: true } },
   { name: 'return_credits', type: 'number', description: 'what the round paid back, in demo credits, free spins included', constraints: { required: true } },
   { name: 'free_spin_steps', type: 'integer', description: 'how many free spins the round contained; 0 means no feature', constraints: { required: true } },
@@ -101,7 +123,7 @@ const datapackage = {
   sources: [{ title: 'SlotAudit', path: site }],
   contributors: [{ title: 'Matze Karajanov', role: 'author', organization: 'SlotAudit', path: `https://orcid.org/${orcid}` }],
   resources: [
-    { name: 'summary', path: 'summary.csv', profile: 'tabular-data-resource', format: 'csv', mediatype: 'text/csv', encoding: 'utf-8', title: 'One row per study and mode: stated RTP, observed return, its 95% range and the middle 100-spin stretch', schema: { fields: summary[0].map(name => ({ name, type: /percent|credits/.test(name) ? 'number' : /rounds|sessions/.test(name) ? 'integer' : name === 'published' ? 'date' : 'string' })) } },
+    { name: 'summary', path: 'summary.csv', profile: 'tabular-data-resource', format: 'csv', mediatype: 'text/csv', encoding: 'utf-8', title: 'One row per study and mode: stated RTP, observed return, its 95% range and the middle 100-spin stretch', schema: { fields: summary[0].map(name => ({ name, type: /percent|credits|ci95/.test(name) ? 'number' : /rounds|sessions/.test(name) ? 'integer' : name === 'published' ? 'date' : 'string', description: summaryColumns[name] })) } },
     ...(hasCasinos ? [{
       name: 'casino-stated-rtp', path: 'casinos/stated-rtp.csv', profile: 'tabular-data-resource', format: 'csv', mediatype: 'text/csv', encoding: 'utf-8',
       title: 'The RTP licensed casinos state on their own public game pages, beside the studio\'s top figure (stated by the casino, not measured)',
@@ -160,7 +182,7 @@ const cff = [
   `abstract: ${y(abstract)}`,
   'keywords:',
   ...keywords.map(k => `  - ${y(k)}`),
-  ...(doi.concept || doi.version ? ['identifiers:', ...(doi.concept ? ['  - type: doi', `    value: ${doi.concept}`, `    description: ${y('Concept DOI: all versions')}`] : []), ...(doi.version ? ['  - type: doi', `    value: ${doi.version}`, `    description: ${y(`This version (${version})`)}`] : [])] : []),
+  ...(doi.concept || versionDoi ? ['identifiers:', ...(doi.concept ? ['  - type: doi', `    value: ${doi.concept}`, `    description: ${y('Concept DOI: all versions')}`] : []), ...(versionDoi ? ['  - type: doi', `    value: ${versionDoi}`, `    description: ${y(`This version (${version})`)}`] : [])] : []),
   'references:',
   ...studies.flatMap(s => [
     '  - type: report',
@@ -176,4 +198,55 @@ const cff = [
   ]),
 ];
 fs.writeFileSync(path.join(root, 'CITATION.cff'), cff.join('\n') + '\n');
-console.log(`${studies.length} studies, ${fmt(total)} rounds; summary.csv, datapackage.json, .zenodo.json, CITATION.cff written (version ${version}, ${released})`);
+// The mirror cards (Kaggle, Hugging Face, Dataverse, OSF) carry the counts and the study lists of this version.
+const word = n => ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'][n] ?? String(n);
+const makers = [...new Set(studies.map(s => s.studio))];
+const slotsPhrase = `${word(new Set(studies.map(s => s.game)).size)} ${makers.length === 1 ? `${makers[0]} ` : ''}slots`;
+const summaryRows = summary.length - 1;
+const byGame = [...studies].sort((a, b) => a.game.localeCompare(b.game) || a.slug.localeCompare(b.slug));
+const studyTable = byGame.map(s => `| ${s.game} | ${fmt(s.rounds)} | ${s.url} |`).join('\n');
+const studyBullets = byGame.map(s => `- ${s.title} (${s.published}): ${s.url}`).join('\n');
+const put = (text, pattern, value, where) => { const hits = text.match(new RegExp(pattern, 'g')) ?? []; if (hits.length !== 1) throw new Error(`${where}: ${hits.length} matches for ${pattern}`); return text.replace(pattern, () => value); };
+const putAll = (text, pattern, value, where) => { if (!pattern.test(text)) throw new Error(`${where}: no match for ${pattern}`); return text.replace(new RegExp(pattern, 'g'), () => value); };
+const countSentence = (text, where) => put(text, /\d+ studies, [\d,]+ paid rounds of [^,]+? slots,/, `${studies.length} studies, ${fmt(total)} paid rounds of ${slotsPhrase},`, where);
+const cardText = (text, where) => {
+  let out = put(text, /Every paid round of [\w-]+ counts of online slots/, `Every paid round of ${word(studies.length)} counts of online slots`, where);
+  out = put(out, /\*\*[\d,]+ paid rounds\*\* of [^,]+? slots,/, `**${fmt(total)} paid rounds** of ${slotsPhrase},`, where);
+  out = put(out, /(\| Game \| Paid rounds \| Study page \|\n\|---\|---\|---\|\n)(?:\|[^\n]*\n)+/, `| Game | Paid rounds | Study page |\n|---|---|---|\n${studyTable}\n`, where);
+  return putAll(out, /SlotAudit data: \d+ studies, [\d,]+ counted slot rounds from official studio demos/, collectionTitle, where);
+};
+const card = (file, change) => { const at = path.join(root, 'mirrors', file); if (fs.existsSync(at)) fs.writeFileSync(at, change(fs.readFileSync(at, 'utf8'), `mirrors/${file}`)); };
+card('huggingface/README.md', (text, where) => {
+  let out = cardText(text, where);
+  out = put(out, /\| `rounds` \(default\) \| `rounds\.csv` \| [\d,]+ \|/, `| \`rounds\` (default) | \`rounds.csv\` | ${fmt(total)} |`, where);
+  return put(out, /\| `summary` \| `summary\.csv` \| \d+ \|[^|\n]*\|/, `| \`summary\` | \`summary.csv\` | ${summaryRows} | one study and mode: the stated RTP and who states it, what the sample paid back, its 95% range, the middle 100-spin stretch |`, where);
+});
+card('kaggle/dataset/dataset-metadata.json', (text, where) => {
+  const k = JSON.parse(text);
+  k.title = `SlotAudit: ${fmt(total)} counted slot rounds`;
+  k.subtitle = `Every paid round of ${studies.length} slot counts in official studio demos, with stated RTP`;
+  let d = cardText(k.description, where);
+  d = put(d, /\| `rounds\/rounds\.csv` \| [\d,]+ \|/, `| \`rounds/rounds.csv\` | ${fmt(total)} |`, where);
+  d = put(d, /\| `summary\.csv` \| \d+ \|[^|\n]*\|/, `| \`summary.csv\` | ${summaryRows} | one study and mode: the stated RTP and who states it, what the sample paid back, its 95% range, the middle 100-spin stretch |`, where);
+  k.description = d;
+  k.resources = k.resources.map(r => r.path === 'rounds/rounds.csv' ? { ...r, description: `One row per paid round, ${fmt(total)} rows. Source: slotaudit.com/studies`, schema: { fields: [{ name: 'study', type: 'string', description: 'the study, as in its address https://slotaudit.com/studies/<study>' }, ...roundsSchema.fields.map(({ name, type, description }) => ({ name, type, description }))] } } : r);
+  return JSON.stringify(k, null, 2) + '\n';
+});
+for (const [file, heading] of [['osf/README.md', 'Studies in this project:'], ['dataverse/README.md', 'Studies in this deposit:']]) card(file, (text, where) => {
+  let out = countSentence(text, where);
+  out = put(out, /per study and mode, the (?:RTP the game states|stated RTP and who states it), what the sample paid back/, 'per study and mode, the stated RTP and who states it, what the sample paid back', where);
+  out = put(out, new RegExp(`${heading}\\n\\n(?:- [^\\n]*\\n)+`), `${heading}\n\n${studyBullets}\n`, where);
+  return /SlotAudit data: \d+ studies/.test(out) ? putAll(out, /SlotAudit data: \d+ studies, [\d,]+ counted slot rounds from official studio demos/, collectionTitle, where) : out;
+});
+card('dataverse/dataset.json', (text, where) => {
+  const j = JSON.parse(text), fields = j.datasetVersion.metadataBlocks.citation.fields, field = name => fields.find(x => x.typeName === name);
+  field('title').value = `${collectionTitle}${hasCasinos ? ', and the RTP licensed casinos state' : ''}`;
+  const desc = field('dsDescription').value[0].dsDescriptionValue;
+  desc.value = put(countSentence(desc.value, where), /per study and mode, the (?:RTP the game states|stated RTP and who states it), what the sample paid back/, 'per study and mode, the stated RTP and who states it, what the sample paid back', where);
+  const pub = field('publication'), one = (citation, url) => ({ publicationCitation: { typeName: 'publicationCitation', multiple: false, typeClass: 'primitive', value: citation }, publicationURL: { typeName: 'publicationURL', multiple: false, typeClass: 'primitive', value: url } });
+  const others = pub.value.filter(v => !v.publicationURL?.value?.startsWith(`${site}/studies/`));
+  pub.value = [...byGame.map(s => one(`Karajanov, M. (2026). ${s.title}. SlotAudit, ${s.published}.`, s.url)), ...others];
+  return JSON.stringify(j, null, 2) + '\n';
+});
+
+console.log(`${studies.length} studies, ${fmt(total)} rounds; summary.csv, datapackage.json, .zenodo.json, CITATION.cff and the mirror cards written (version ${version}, ${released})`);
