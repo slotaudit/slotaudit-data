@@ -20,7 +20,7 @@ The middle wait between free-spin features was 140 spins on the standard bet. 1 
 
 Source and charts: https://slotaudit.com/studies/the-dog-house-dog-or-alive-50000-spins-1000-bonus-buys
 
-### What does a The Dog House – Dog or Alive bonus buy usually pay?
+### What does a bonus buy on The Dog House – Dog or Alive usually pay?
 
 The middle bonus buy paid back 25.2× the bet on a price of 100×, which is 25% of its cost. 27.5% of 1,000 buys paid the price back or more, 1 in 4 paid under 9×, and the largest paid 2,333.3×.
 
@@ -44,7 +44,7 @@ A budget of 100 bets lasted a middle 223 spins on the standard bet, and 61% of t
 
 Source and charts: https://slotaudit.com/studies/the-dog-house-dog-or-alive-50000-spins-1000-bonus-buys
 
-### Is the The Dog House – Dog or Alive RTP real, and how much of a session is luck?
+### Is the RTP of The Dog House – Dog or Alive real, and how much of a session is luck?
 
 Over 50,000 standard spins the game returned 94.67% against the 96.52% the game itself states, and that figure sits inside the 95% range of 84.93% to 104.92%. Pragmatic Play's web page for the slot lists 96.08%, which is inside that range as well. Over 100 spins, 8 in 10 stretches landed anywhere between 23% and 223%. Over all 50,000, the same 8 in 10 narrows to 88% to 101%.
 
@@ -61,7 +61,7 @@ Source and charts: https://slotaudit.com/studies/the-dog-house-dog-or-alive-5000
 
 Columns of `rounds.csv`:
 
-- `mode`: which way of playing the round belongs to (standard spin, ante bet, bonus buy)
+- `mode`: which way of playing the round belongs to: `standard` (standard spin) and `bonus_buy` (bonus buy, 100× the bet)
 - `session`: number of the playing session inside that mode
 - `round`: number of the paid round inside that session, in the order played; it starts again at 1 in every session
 - `debit_credits`: what the round cost, in demo credits
@@ -73,6 +73,17 @@ Return to player (RTP) of a mode is the sum of `return_credits` divided by the s
 ## How it was counted
 
 Every paid round of The Dog House – Dog or Alive played in the provider's official USD demo was kept and matched to the balance before and after it. Demo credits, not money. The method is at https://slotaudit.com/methodology and corrections are logged at https://slotaudit.com/corrections.
+
+## Limits
+
+- One game, one configuration, one stake: the official USD demo of The Dog House – Dog or Alive at a 0.20-credit bet on all twenty lines, and the bonus buy at 100× that bet, 20 credits. The game names a return of 96.52% for the standard bet and 96.54% for the bonus buy, and a maximum win of 10,000×. A casino can run this game at a different stated return, and I did not measure real-money play.
+- All 51,000 rounds were collected on 20 December 2026, in 100 planned sessions: 50 of 1,000 standard spins and 50 of 20 bonus buys. Every session ran to its end. Every paid round has a final result, nothing was estimated and nothing was left out.
+- The two ways of playing are counted apart and never added together. A bonus buy stakes 100 bets on one round, so the 1,000 buys carry twice the money of the 50,000 spins and far fewer rounds.
+- The software that presses the button ran the game faster than normal speed, from the first spin. The plain spins ran on the game's own turbo spin, the space bar held down and let go as soon as free spins started. These rules were part of the registration. Results come from the provider server, and every round was matched against the demo balance before and after it.
+- The recording software was build 2.0.366 from the first round to the last. The plan for this study allowed no replacement of it, and none was needed.
+- Targets, stake and the analysis were fixed before collection started, and both counts ran to their registered targets. I did not rehearse the publishing step and no file of interim figures exists. While the count ran, the progress report showed rounds counted and no returns. With a 95% range, one in twenty misses its true value by chance.
+- The ranges are built by resampling my own sessions, so they cannot hold a round that did not land. The largest spin here paid 1,046.8× and the largest buy 2,333.3×, on a slot that states 10,000×. Whatever part of the stated return sits above those rounds is missing from this count.
+- The Dog House, the first game of this series, is a different game with its own count of 100,000 spins. Nothing counted there is in these figures, and nothing counted here is in those.
 
 ## What this is not
 

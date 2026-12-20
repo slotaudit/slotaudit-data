@@ -67,7 +67,7 @@ Source and charts: https://slotaudit.com/studies/gates-of-olympus-standard-v-ant
 
 Columns of `rounds.csv`:
 
-- `mode`: which way of playing the round belongs to (standard spin, ante bet, bonus buy)
+- `mode`: which way of playing the round belongs to: `standard` (standard spin), `ante` (ante bet, 1.25× the bet) and `bonus_buy` (bonus buy, 100× the bet)
 - `session`: number of the playing session inside that mode
 - `round`: number of the paid round inside that session, in the order played; it starts again at 1 in every session
 - `debit_credits`: what the round cost, in demo credits
@@ -79,6 +79,16 @@ Return to player (RTP) of a mode is the sum of `return_credits` divided by the s
 ## How it was counted
 
 Every paid round of Gates of Olympus played in the provider's official USD demo was kept and matched to the balance before and after it. Demo credits, not money. The method is at https://slotaudit.com/methodology and corrections are logged at https://slotaudit.com/corrections.
+
+## Limits
+
+- One game, one configuration, one stake: the official USD demo of the original Gates of Olympus at a 0.20-credit bet, 0.25 with the ante bet on. A casino can run this game at a different stated return, and I did not measure real-money play.
+- All 101,000 rounds were collected on 16 and 17 December 2026, in 50 planned sessions per bet: 1,000 standard spins, 1,000 ante spins or 20 bonus buys each. Four sessions stopped early for technical reasons: one ante session after 879 spins, when a click on the spin button got no answer from the game, one bonus buy session after 9 buys during a two-minute provider outage, and two standard sessions that were cut off after 630 and 352 spins. Each was finished in a fresh session under a plan registered before the restart, which is why the rounds file holds 52 standard sessions and 51 each for ante and the bonus buy.
+- Every paid round has a final result. No round stopped halfway, no bonus buy was excluded, and nothing was estimated.
+- The software that presses the button ran the game faster than normal speed. The first 4,000 standard spins and 4,000 ante spins were clicked one at a time. After that the plain spins ran on the game's own turbo spin, the space bar held down, in up to four sessions side by side. When about 13,000 spins of each bet were in, I registered one more change: the key is let go as soon as free spins start. Bonus buys were clicked one at a time throughout. Results come from the provider server, and every round was matched against the demo balance before and after it.
+- Targets, stakes and the analysis were fixed before collection started, and the count ran to its registered targets. About an hour before the last round I rehearsed the publishing step once on the rounds that were in, which wrote interim figures to a scratch file. No stake, target or stopping point changed after it. Three return ranges are reported side by side; with 95% ranges, one in twenty misses its true value by chance.
+- The ranges are built by resampling my own sessions, so they cannot hold a round that did not land. The slot states a maximum win of 5,000× the bet and the largest round here paid 1,134.05×. Whatever part of the stated 96.50% sits above that is missing from all three counts. That is one way a count comes in low. A mode that pays less than stated is another, and 101,000 rounds cannot tell the two apart.
+- An earlier count of this slot, started in November 2026, is kept apart and none of its rounds are in this study. Gates of Olympus 1000 is a different game with its own study at /studies/gates-of-olympus-1000-standard-v-ante; none of its rounds are in these figures either.
 
 ## What this is not
 

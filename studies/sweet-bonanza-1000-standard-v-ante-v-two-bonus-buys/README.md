@@ -79,7 +79,7 @@ Source and charts: https://slotaudit.com/studies/sweet-bonanza-1000-standard-v-a
 
 Columns of `rounds.csv`:
 
-- `mode`: which way of playing the round belongs to (standard spin, ante bet, bonus buy)
+- `mode`: which way of playing the round belongs to: `standard` (standard spin), `ante` (ante bet, 1.25× the bet), `bonus_buy` (bonus buy, 100× the bet) and `super_bonus_buy` (super bonus buy, 500× the bet)
 - `session`: number of the playing session inside that mode
 - `round`: number of the paid round inside that session, in the order played; it starts again at 1 in every session
 - `debit_credits`: what the round cost, in demo credits
@@ -91,6 +91,16 @@ Return to player (RTP) of a mode is the sum of `return_credits` divided by the s
 ## How it was counted
 
 Every paid round of Sweet Bonanza 1000 played in the provider's official USD demo was kept and matched to the balance before and after it. Demo credits, not money. The method is at https://slotaudit.com/methodology and corrections are logged at https://slotaudit.com/corrections.
+
+## Limits
+
+- One game, one configuration, one stake: the official USD demo of Sweet Bonanza 1000 at a 0.20-credit bet, 0.25 with the ante bet on. A casino can run this game at a different stated return, and I did not measure real-money play.
+- All 102,000 rounds were collected on 16 and 17 December 2026, in 50 planned sessions per mode: 1,000 standard spins, 1,000 ante spins, 20 bonus buys or 20 super bonus buys each. Six sessions stopped early for technical reasons. Three standard sessions stopped after 775, 140 and 561 spins, each time when a click on the spin button came too soon after a win and the game did not take it. One ante session stopped after 505 spins because my software could not read a feature that won extra free spins on its last free spin. The game had settled that round to the cent. I replaced the software with a build that reads that case, the 9,160 rounds of the 20 sessions sealed before it were replayed through both builds and gave identical records, and the 505 spins of the stopped session were kept whatever they paid. The session that finished it stopped after 458 spins during a short provider outage, and one more ante session was cut off after 822 spins. Each was finished in a fresh session under a plan registered before the restart, which is why the rounds file holds 53 standard sessions and 53 ante sessions. No buy session stopped.
+- One paid ante spin has no final result and is not among the 50,000. It is listed with its bounds below and in the manifest, and nothing was estimated for it. Every other paid round has a final result, and no buy of either kind was excluded.
+- The software that presses the button ran the game faster than normal speed. The first 5,000 standard spins and about 4,960 ante spins were clicked one at a time. After that the plain spins ran on the game's own turbo spin, the space bar held down, in up to four sessions side by side. When about 9,000 spins of each bet were in, I registered one more change: the key is let go as soon as free spins start. Both kinds of buy were clicked one at a time throughout. Results come from the provider server, and every round was matched against the demo balance before and after it.
+- Targets, stakes and the analysis were fixed before collection started, and the count ran to its registered targets. About two hours before the last round I rehearsed the publishing step once on the rounds that were in, which wrote interim figures to a scratch file. No stake, target or stopping point changed after it. Four return ranges are reported side by side; with 95% ranges, one in twenty misses its true value by chance.
+- The ranges are built by resampling my own sessions, so they cannot hold a round that did not land, and they are a rough picture when a few rounds carry the total, as four do on the standard bet. The slot states a maximum win of 25,000× the bet. The largest round here paid 18,062.5×, on a super bonus buy, and the largest on a spin paid 3,990.3×.
+- An earlier count of this slot, started in November 2026, is kept apart and none of its rounds are in this study. The original Sweet Bonanza is a different game, and nothing counted on it is in these figures.
 
 ## What this is not
 

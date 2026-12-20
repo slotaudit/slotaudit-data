@@ -61,7 +61,7 @@ Source and charts: https://slotaudit.com/studies/sugar-rush-50000-spins-1000-bon
 
 Columns of `rounds.csv`:
 
-- `mode`: which way of playing the round belongs to (standard spin, ante bet, bonus buy)
+- `mode`: which way of playing the round belongs to: `standard` (standard spin) and `bonus_buy` (bonus buy, 100× the bet)
 - `session`: number of the playing session inside that mode
 - `round`: number of the paid round inside that session, in the order played; it starts again at 1 in every session
 - `debit_credits`: what the round cost, in demo credits
@@ -73,6 +73,17 @@ Return to player (RTP) of a mode is the sum of `return_credits` divided by the s
 ## How it was counted
 
 Every paid round of Sugar Rush played in the provider's official USD demo was kept and matched to the balance before and after it. Demo credits, not money. The method is at https://slotaudit.com/methodology and corrections are logged at https://slotaudit.com/corrections.
+
+## Limits
+
+- One game, one configuration, one stake: the official USD demo at a 0.20-credit bet. A casino can run this game at a different stated return, and I did not measure real-money play.
+- All 51,000 rounds were collected on 16 and 17 December 2026, in 50 planned sessions of 1,000 spins and 50 of 20 bonus buys. Four sessions stopped early for technical reasons: a provider outage, two sessions that were cut off, and one buy session in which my software could not read a feature that won extra free spins on its last free spin. The game had settled that round to the cent. I replaced the software with a build that reads that case, every round recorded before was replayed through both builds and gave identical records, and the rounds of the stopped session were kept whatever they paid. Each stopped session was finished in a fresh one under a plan registered before the restart, which is why the rounds file holds 53 spin sessions and 51 buy sessions.
+- One paid spin has no final result and is not among the 50,000. It is listed with its bounds below and in the manifest. Nothing was estimated for it.
+- 47 more spins finished but were sent after a session had reached its registered 1,000: the turbo spin ran on for 1, 20 and 26 spins in three sessions. The first 1,000 of each session count, by order, and the 47 are listed in the manifest with what they paid.
+- The software that presses the button ran the game faster than normal speed. The first 3,210 spins were clicked one at a time. After that the plain spins ran on the game's own turbo spin, the space bar held down, in up to four sessions side by side. For the last 30,282 spins the key was also let go whenever free spins started. The bonus buys were clicked one at a time throughout. Results come from the provider server, and every round was matched against the demo balance before and after it.
+- Targets, stake and the analysis were fixed before collection started, and the count ran to its registered targets. About an hour before the last round I rehearsed the publishing step once on the rounds that were in, which wrote interim figures to a scratch file. No stake, target or stopping point changed after it. Two ranges are reported side by side; with 95% ranges, one in twenty misses its true value by chance.
+- An earlier, shorter count of this slot is kept apart and none of its rounds are in this study.
+- 50,000 spins and 1,000 buys are small against a slot that can pay 5,000× the bet. The largest round here paid 3,021.85×, and resampling cannot show a rare outcome that did not occur in the data. Resampling is also unreliable when three rounds carry the total, as they do on the standard bet, so the standard range is a rough picture and not a test against the stated 96.50%.
 
 ## What this is not
 

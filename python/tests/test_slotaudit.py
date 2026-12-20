@@ -8,7 +8,8 @@ import slotaudit
 
 ROOT = Path(__file__).resolve().parents[2]
 
-# What the live study pages print for "the middle 100-spin stretch", read on slotaudit.com on 2026-12-19 and, for the two Dog House studies, 2026-12-20.
+# What the live study pages print for "the middle 100-spin stretch", read on slotaudit.com on 2026-12-19, for the two Dog House studies on 2026-12-20
+# and for The Dog House Megaways on 2026-12-21.
 PAGE_MIDDLE_100 = {
     ("big-bass-bonanza-50000-standard-spins", "standard"): 74,
     ("gates-of-olympus-1000-standard-v-ante", "standard"): 62,
@@ -25,7 +26,9 @@ PAGE_MIDDLE_100 = {
     ("sweet-bonanza-1000-standard-v-ante-v-two-bonus-buys", "ante"): 69,
     ("the-dog-house-100000-standard-spins", "standard"): 55,
     ("the-dog-house-dog-or-alive-50000-spins-1000-bonus-buys", "standard"): 55,
+    ("the-dog-house-megaways-50000-spins-2000-bonus-buys", "standard"): 64,
 }
+MEGAWAYS = "the-dog-house-megaways-50000-spins-2000-bonus-buys"
 
 
 def test_reads_this_checkout():
@@ -63,6 +66,37 @@ def test_a_demo_without_an_rtp_gives_none_and_the_summary_names_the_studio():
     assert slotaudit.stated_rtp(slug) == {}
     rows = [row for row in csv.DictReader((ROOT / "summary.csv").open(encoding="utf-8")) if row["study"] == slug]
     assert [(row["stated_rtp_percent"], row["stated_rtp_source"]) for row in rows] == [("96.51", "studio")]
+
+
+def test_one_studio_figure_for_the_whole_game_stands_in_the_standard_row_only():
+    assert slotaudit.stated_rtp(MEGAWAYS) == {}
+    rows = [row for row in csv.DictReader((ROOT / "summary.csv").open(encoding="utf-8")) if row["study"] == MEGAWAYS]
+    assert [(row["mode"], row["stated_rtp_percent"], row["stated_rtp_source"]) for row in rows] == [
+        ("standard", "96.55", "studio"), ("bonus_buy_raining_wilds", "", ""), ("bonus_buy_sticky_wilds", "", "")]
+
+
+def test_two_buys_at_one_price_load_as_two_modes():
+    analysis = json.loads((ROOT / "studies" / MEGAWAYS / "analysis.json").read_text(encoding="utf-8"))
+    assert slotaudit.modes(MEGAWAYS) == ["standard", "bonus_buy_raining_wilds", "bonus_buy_sticky_wilds"]
+    raining = slotaudit.load_rounds(MEGAWAYS, mode="bonus_buy_raining_wilds")
+    sticky = slotaudit.load_rounds(MEGAWAYS, mode="bonus_buy_sticky_wilds")
+    assert len(raining) == len(sticky) == 1000
+    assert {r.cost for r in raining} == {r.cost for r in sticky} == {20.0}
+    gap = slotaudit.return_percent(sticky) - slotaudit.return_percent(raining)
+    assert gap == pytest.approx(analysis["stickyMinusRainingWildsBuy"]["returnPercentagePoints"], abs=1e-9)
+
+
+def test_open_rounds_without_a_maximum_win_have_no_upper_bound():
+    analysis = json.loads((ROOT / "studies" / MEGAWAYS / "analysis.json").read_text(encoding="utf-8"))
+    manifest = json.loads((ROOT / "studies" / MEGAWAYS / "manifest.json").read_text(encoding="utf-8"))
+    outside = analysis["roundsOutsideTheCount"]
+    assert outside["maximumWinMultiplier"] is None and outside["openRounds"] == 3
+    for mode, figures in outside["modes"].items():
+        assert figures["openHighReturnCredits"] is None and figures["returnPercentOpenAtHigh"] is None
+        rounds = slotaudit.load_rounds(MEGAWAYS, mode=mode)
+        low = 100 * (sum(r.paid for r in rounds) + float(figures["openLowReturnCredits"])) / (sum(r.cost for r in rounds) + float(figures["openDebitCredits"]))
+        assert low == pytest.approx(figures["returnPercentOpenAtLow"], abs=1e-9)
+    assert all(item["highReturnCredits"] is None for item in manifest["roundsOutsideTheCount"]["openRounds"])
 
 
 @pytest.mark.parametrize("slug", sorted(p.name for p in (ROOT / "studies").iterdir() if p.is_dir()))

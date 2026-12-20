@@ -92,7 +92,11 @@ def load_rounds(slug: str, mode: Optional[str] = None) -> List[Round]:
 
 
 def modes(slug: str) -> List[str]:
-    """The modes of a study (standard, ante, bonus_buy, super_bonus_buy), as registered before counting."""
+    """The modes of a study, as registered before counting.
+
+    So far: standard, ante, bonus_buy, super_bonus_buy, and on The Dog House Megaways
+    bonus_buy_raining_wilds and bonus_buy_sticky_wilds, its two bonus buys at the same price.
+    """
     manifest = json.loads(_read(f"studies/{slug}/manifest.json"))
     return list(manifest["cohorts"]["targets"])
 
@@ -100,8 +104,9 @@ def modes(slug: str) -> List[str]:
 def stated_rtp(slug: str) -> Dict[str, float]:
     """The RTP in percent the studio's demo states for each mode of the study.
 
-    Empty where the demo shows no RTP (The Dog House). The studio's own figure is then in
-    summary.csv, with `stated_rtp_source` "studio" instead of "game".
+    Empty where the demo shows no RTP (The Dog House, The Dog House Megaways). Where the studio
+    gives a figure of its own, it is in summary.csv, with `stated_rtp_source` "studio" instead of
+    "game"; a mode without one has both columns empty there.
     """
     manifest = json.loads(_read(f"studies/{slug}/manifest.json"))
     return {mode: float(value) for mode, value in manifest["measurement"]["rtp"].get("percentByMode", {}).items()}

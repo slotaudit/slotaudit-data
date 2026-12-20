@@ -1,9 +1,9 @@
 cff-version: 1.2.0
 message: "If you use this data, please cite it as below and link the SlotAudit study page you used."
 type: dataset
-title: "SlotAudit data: 10 studies, 811,000 counted slot rounds from official studio demos"
-version: "1.1.0"
-date-released: 2026-12-20
+title: "SlotAudit data: 11 studies, 863,000 counted slot rounds from official studio demos"
+version: "1.2.0"
+date-released: 2026-12-21
 doi: 10.5281/zenodo.25420147
 authors:
   - family-names: Karajanov
@@ -14,7 +14,7 @@ authors:
 license: CC-BY-4.0
 url: "https://slotaudit.com/studies"
 repository: "https://github.com/slotaudit/slotaudit-data"
-abstract: "Round-by-round results of online slots, counted by SlotAudit (https://slotaudit.com) in the studios' official demo versions: 10 studies, 811,000 paid rounds. Each study holds every paid round (mode, session, round, cost, return, free-spin steps), its analysis.json (the returns with their 95% ranges and the other figures of that file), a manifest of what was registered before counting with file digests, and reproduce.cjs, which rebuilds analysis.json from the rounds. Demo credits, not money; a count of one sample, not proof of a game's true return and not a statement about any casino. The study pages with charts and plain answers are at https://slotaudit.com/studies; the method is at https://slotaudit.com/methodology. A second table, casinos/stated-rtp.csv, lists the RTP that licensed online casinos state on their own public game pages beside the studio's top figure (357 rows): stated by the casino, not measured; source https://slotaudit.com/casinos."
+abstract: "Round-by-round results of online slots, counted by SlotAudit (https://slotaudit.com) in the studios' official demo versions: 11 studies, 863,000 paid rounds. Each study holds every paid round (mode, session, round, cost, return, free-spin steps), its analysis.json (the returns with their 95% ranges and the other figures of that file), a manifest of what was registered before counting with file digests, and reproduce.cjs, which rebuilds analysis.json from the rounds. Demo credits, not money; a count of one sample, not proof of a game's true return and not a statement about any casino. The study pages with charts and plain answers are at https://slotaudit.com/studies; the method is at https://slotaudit.com/methodology. A second table, casinos/stated-rtp.csv, lists the RTP that licensed online casinos state on their own public game pages beside the studio's top figure (357 rows): stated by the casino, not measured; source https://slotaudit.com/casinos."
 keywords:
   - "slot machines"
   - "online slots"
@@ -35,9 +35,6 @@ identifiers:
   - type: doi
     value: 10.5281/zenodo.25420147
     description: "Concept DOI: all versions"
-  - type: doi
-    value: 10.5281/zenodo.25462407
-    description: "This version (1.1.0)"
 references:
   - type: report
     title: "Big Bass Bonanza: what 50,000 standard spins paid back"
@@ -139,3 +136,13 @@ references:
       name: SlotAudit
     date-published: 2026-12-20
     url: "https://slotaudit.com/studies/the-dog-house-dog-or-alive-50000-spins-1000-bonus-buys"
+  - type: report
+    title: "The Dog House Megaways: what 50,000 spins and 2,000 bonus buys paid back"
+    authors:
+      - family-names: Karajanov
+        given-names: Matze
+        orcid: "https://orcid.org/0009-0004-4790-4717"
+    publisher:
+      name: SlotAudit
+    date-published: 2026-12-20
+    url: "https://slotaudit.com/studies/the-dog-house-megaways-50000-spins-2000-bonus-buys"

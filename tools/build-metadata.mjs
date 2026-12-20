@@ -20,18 +20,26 @@ const doi = fs.existsSync(path.join(root, 'tools/doi.json')) ? JSON.parse(fs.rea
 const versionDoi = doi.versions?.[version] ?? null;
 
 const quantile = (sorted, p) => { const at = (sorted.length - 1) * p, low = Math.floor(at); return sorted[low] + (sorted[Math.ceil(at)] - sorted[low]) * (at - low); };
-const modeName = { standard: 'standard spin', ante: 'ante bet', bonus_buy: 'bonus buy', super_bonus_buy: 'super bonus buy' };
+// Every way of playing a study has counted so far, in the order the data dictionary gives them. A study with a mode not
+// listed here stops the build until the dictionary, the cards, the Python loader and the R package know it.
+const allModes = ['standard', 'ante', 'bonus_buy', 'super_bonus_buy', 'bonus_buy_raining_wilds', 'bonus_buy_sticky_wilds'];
+const modeName = { standard: 'standard spin', ante: 'ante bet', bonus_buy: 'bonus buy', super_bonus_buy: 'super bonus buy', bonus_buy_raining_wilds: 'Raining Wilds bonus buy', bonus_buy_sticky_wilds: 'Sticky Wilds bonus buy' };
+const orList = items => items.length > 1 ? `${items.slice(0, -1).join(', ')} or ${items.at(-1)}` : items.join('');
 
-// The demo of these games shows no RTP, so the figure is the studio's own, from its game page. A new study without a
-// native RTP stops here until its studio figure and source are written in, so no row ever carries a guessed RTP.
+// The demo of these games shows no RTP, so the figure is the studio's own, from its game page. The studio states one RTP for
+// the whole game: it stands in the standard row. A buy listed under none has no stated figure of its own, so its row is left
+// empty. A new study without a native RTP stops here until its studio figure and source are written in, so no row ever
+// carries a guessed RTP.
 const studioRtp = {
   'the-dog-house-100000-standard-spins': { standard: 96.51, source: 'https://www.pragmaticplay.com/en/games/the-dog-house-slot/', readOn: '2026-12-16' },
+  'the-dog-house-megaways-50000-spins-2000-bonus-buys': { standard: 96.55, none: ['bonus_buy_raining_wilds', 'bonus_buy_sticky_wilds'], source: 'https://www.pragmaticplay.com/en/games/the-dog-house-megaways-slot/', readOn: '2026-12-16' },
 };
 const statedRtp = (slug, manifest, mode) => {
   const native = manifest.measurement.rtp.percentByMode?.[mode];
   if (native != null) return { value: Number(native), source: 'game' };
-  const studio = studioRtp[slug]?.[mode];
-  if (studio != null) return { value: studio, source: 'studio' };
+  const studio = studioRtp[slug];
+  if (studio?.[mode] != null) return { value: studio[mode], source: 'studio' };
+  if (studio?.none?.includes(mode)) return { value: null, source: '' };
   throw new Error(`${slug}: the demo states no RTP for ${mode}; add the studio's figure and source to studioRtp`);
 };
 
@@ -58,6 +66,7 @@ const studies = fs.readdirSync(path.join(root, 'studies')).sort().map(slug => {
   }
   const base = Number(manifest.cohorts.baseStake);
   const modes = [...byMode].map(([mode, rows]) => {
+    if (!allModes.includes(mode)) throw new Error(`${slug}: mode ${mode} is new; add it to allModes and describe it in DATA-DICTIONARY.md, the cards, python/ and slotauditr`);
     const a = analysis.modes[mode];
     const isBuy = rows[0].cost >= 10 * base;
     let middle100 = null;
@@ -97,19 +106,19 @@ const keywords = ['slot machines', 'online slots', 'return to player', 'RTP', 'v
 // summary.csv
 const q = v => /[",\n]/.test(String(v)) ? `"${String(v).replaceAll('"', '""')}"` : String(v);
 const summary = [['study', 'game', 'studio', 'published', 'mode', 'paid_rounds', 'sessions', 'cost_per_round_credits', 'stated_rtp_percent', 'stated_rtp_source', 'observed_return_percent', 'observed_return_ci95_low', 'observed_return_ci95_high', 'middle_100_spin_return_percent', 'study_page']];
-for (const s of studies) for (const m of s.modes) summary.push([s.slug, s.game, s.studio, s.published, m.mode, m.rounds, m.sessions, m.costCredits.toFixed(2), m.stated.value.toFixed(2), m.stated.source, m.observedRtp.toFixed(2), m.ci95[0].toFixed(2), m.ci95[1].toFixed(2), m.middle100 == null ? '' : m.middle100.toFixed(2), s.url]);
+for (const s of studies) for (const m of s.modes) summary.push([s.slug, s.game, s.studio, s.published, m.mode, m.rounds, m.sessions, m.costCredits.toFixed(2), m.stated.value == null ? '' : m.stated.value.toFixed(2), m.stated.source, m.observedRtp.toFixed(2), m.ci95[0].toFixed(2), m.ci95[1].toFixed(2), m.middle100 == null ? '' : m.middle100.toFixed(2), s.url]);
 fs.writeFileSync(path.join(root, 'summary.csv'), summary.map(row => row.map(q).join(',')).join('\n') + '\n');
 
 // datapackage.json (Frictionless Data Package v1)
 const summaryColumns = {
-  study: 'the study, as in its address https://slotaudit.com/studies/<study>', game: 'the slot', studio: 'its studio', published: 'the day the study was published', mode: 'standard, ante, bonus_buy or super_bonus_buy',
+  study: 'the study, as in its address https://slotaudit.com/studies/<study>', game: 'the slot', studio: 'its studio', published: 'the day the study was published', mode: orList(allModes),
   paid_rounds: 'paid rounds counted in the mode', sessions: 'playing sessions in the mode', cost_per_round_credits: 'what one round cost, in demo credits',
-  stated_rtp_percent: 'the RTP stated for the mode, in percent', stated_rtp_source: "who states it: game (the demo itself) or studio (the studio's own game page, where the demo shows no RTP)",
+  stated_rtp_percent: 'the RTP stated for the mode, in percent; empty where no figure is stated for that mode', stated_rtp_source: "who states it: game (the demo itself) or studio (the studio's own game page, where the demo shows no RTP); empty with the figure",
   observed_return_percent: 'what the sample paid back, in percent of what it staked', observed_return_ci95_low: 'lower end of its 95% range, in percent', observed_return_ci95_high: 'upper end of its 95% range, in percent',
   middle_100_spin_return_percent: 'median return of consecutive runs of 100 paid rounds, in percent; empty for bonus buys', study_page: 'the study page on slotaudit.com',
 };
 const roundsSchema = { fields: [
-  { name: 'mode', type: 'string', description: 'which way of playing the round belongs to: standard, ante, bonus_buy or super_bonus_buy', constraints: { required: true, enum: ['standard', 'ante', 'bonus_buy', 'super_bonus_buy'] } },
+  { name: 'mode', type: 'string', description: `which way of playing the round belongs to: ${orList(allModes)}`, constraints: { required: true, enum: allModes } },
   { name: 'session', type: 'integer', description: 'number of the playing session inside that mode; it starts again at 1 in every mode', constraints: { required: true } },
   { name: 'round', type: 'integer', description: 'number of the paid round inside that session, in the order played; it starts again at 1 in every session', constraints: { required: true } },
   { name: 'debit_credits', type: 'number', description: 'what the round cost, in demo credits', constraints: { required: true } },
@@ -207,6 +216,7 @@ const byGame = [...studies].sort((a, b) => a.game.localeCompare(b.game) || a.slu
 const studyTable = byGame.map(s => `| ${s.game} | ${fmt(s.rounds)} | ${s.url} |`).join('\n');
 const studyBullets = byGame.map(s => `- ${s.title} (${s.published}): ${s.url}`).join('\n');
 const put = (text, pattern, value, where) => { const hits = text.match(new RegExp(pattern, 'g')) ?? []; if (hits.length !== 1) throw new Error(`${where}: ${hits.length} matches for ${pattern}`); return text.replace(pattern, () => value); };
+const modeLine = `- \`mode\`: ${orList(allModes.map(m => `\`${m}\``))}`;
 const putAll = (text, pattern, value, where) => { if (!pattern.test(text)) throw new Error(`${where}: no match for ${pattern}`); return text.replace(new RegExp(pattern, 'g'), () => value); };
 const countSentence = (text, where) => put(text, /\d+ studies, [\d,]+ paid rounds of [^,]+? slots,/, `${studies.length} studies, ${fmt(total)} paid rounds of ${slotsPhrase},`, where);
 const cardText = (text, where) => {
@@ -218,6 +228,7 @@ const cardText = (text, where) => {
 const card = (file, change) => { const at = path.join(root, 'mirrors', file); if (fs.existsSync(at)) fs.writeFileSync(at, change(fs.readFileSync(at, 'utf8'), `mirrors/${file}`)); };
 card('huggingface/README.md', (text, where) => {
   let out = cardText(text, where);
+  out = put(out, /- `mode`: [^\n]+/, modeLine, where);
   out = put(out, /\| `rounds` \(default\) \| `rounds\.csv` \| [\d,]+ \|/, `| \`rounds\` (default) | \`rounds.csv\` | ${fmt(total)} |`, where);
   return put(out, /\| `summary` \| `summary\.csv` \| \d+ \|[^|\n]*\|/, `| \`summary\` | \`summary.csv\` | ${summaryRows} | one study and mode: the stated RTP and who states it, what the sample paid back, its 95% range, the middle 100-spin stretch |`, where);
 });
@@ -226,6 +237,7 @@ card('kaggle/dataset/dataset-metadata.json', (text, where) => {
   k.title = `SlotAudit: ${fmt(total)} counted slot rounds`;
   k.subtitle = `Every paid round of ${studies.length} slot counts in official studio demos, with stated RTP`;
   let d = cardText(k.description, where);
+  d = put(d, /- `mode`: [^\n]+/, modeLine, where);
   d = put(d, /\| `rounds\/rounds\.csv` \| [\d,]+ \|/, `| \`rounds/rounds.csv\` | ${fmt(total)} |`, where);
   d = put(d, /\| `summary\.csv` \| \d+ \|[^|\n]*\|/, `| \`summary.csv\` | ${summaryRows} | one study and mode: the stated RTP and who states it, what the sample paid back, its 95% range, the middle 100-spin stretch |`, where);
   k.description = d;

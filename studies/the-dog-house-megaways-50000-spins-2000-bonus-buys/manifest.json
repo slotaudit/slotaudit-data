@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 4,
+  "state": "VERIFIED_LOCAL_PUBLICATION_STAGE",
+  "study": "the-dog-house-megaways-slot-20261220-matze-v1",
+  "gameSlug": "the-dog-house-megaways-slot",
+  "source": "official_provider_demo",
+  "currency": "USD",
+  "protocolSha256": "61fb9636cd4cbb982cd04e6c20f3f1ca716aa16ba7d8cfaa5a1e8d6eb4df081d",
+  "sourceEvidenceSha256": "cf159c8aafbe08922d78800b59135a44e00fcbfd5de47b863a59a77989a16e3f",
+  "measurement": {
+    "providerGameId": "vswaysdogs",
+    "rtp": {
+      "basis": "unavailable"
+    }
+  },
+  "cohorts": {
+    "baseStake": "0.200000",
+    "targets": {
+      "standard": 50000,
+      "bonus_buy_raining_wilds": 1000,
+      "bonus_buy_sticky_wilds": 1000
+    },
+    "actualWagers": {
+      "standard": "0.20",
+      "bonus_buy_raining_wilds": "20.00",
+      "bonus_buy_sticky_wilds": "20.00"
+    },
+    "sessionsPerMode": {
+      "standard": 51,
+      "bonus_buy_raining_wilds": 51,
+      "bonus_buy_sticky_wilds": 51
+    },
+    "fixedOutlayCredits": "20.000000",
+    "baseFixedOutlayCredits": "20.000000"
+  },
+  "fields": [
+    "mode",
+    "session",
+    "round",
+    "debit_credits",
+    "return_credits",
+    "free_spin_steps"
+  ],
+  "roundsOutsideTheCount": {
+    "maximumWinMultiplier": null,
+    "openRounds": [
+      {
+        "mode": "bonus_buy_raining_wilds",
+        "session": 11,
+        "afterRound": 11,
+        "kind": "unanswered",
+        "debitCredits": "20.000000",
+        "lowReturnCredits": "4.800000",
+        "highReturnCredits": null,
+        "freeSpinCounter": 6,
+        "freeSpinsAwarded": 15
+      },
+      {
+        "mode": "bonus_buy_sticky_wilds",
+        "session": 11,
+        "afterRound": 11,
+        "kind": "unanswered",
+        "debitCredits": "20.000000",
+        "lowReturnCredits": "9.020000",
+        "highReturnCredits": null,
+        "freeSpinCounter": null,
+        "freeSpinsAwarded": null
+      },
+      {
+        "mode": "standard",
+        "session": 12,
+        "afterRound": 549,
+        "kind": "unanswered",
+        "debitCredits": "0.200000",
+        "lowReturnCredits": "0.000000",
+        "highReturnCredits": null,
+        "freeSpinCounter": null,
+        "freeSpinsAwarded": null
+      }
+    ],
+    "settledNotAccepted": [],
+    "sessionsExcludedInFull": []
+  },
+  "files": {
+    "rounds.csv": {
+      "sha256": "d3d59a900b4aaf1943636779883fe60edd886e0e43db8c6019f445dd3eac5ee2",
+      "bytes": 1887674
+    },
+    "analysis.json": {
+      "sha256": "50d21226ebd77229207ba9559a78d9f4816acb311a474be70ab479c15da34d53",
+      "bytes": 8057
+    },
+    "reproduce.cjs": {
+      "sha256": "cc25130a5dc61a228ce015cb9439f515625039e12129df38d4e5fa27e7055a67",
+      "bytes": 29043
+    }
+  }
+}

@@ -6,7 +6,7 @@ Every file in this repository, what a row or field is, and its unit. Source of e
 
 | Column | Type | Unit | Meaning |
 |---|---|---|---|
-| `mode` | text | | the way of playing: `standard` (spin), `ante` (ante bet), `bonus_buy`, `super_bonus_buy` |
+| `mode` | text | | the way of playing: `standard` (spin), `ante` (ante bet), `bonus_buy`, `super_bonus_buy`, and on The Dog House Megaways `bonus_buy_raining_wilds` and `bonus_buy_sticky_wilds`, its two bonus buys at the same price (100× the bet) that start different free spins. When its standard spins landed the free spins, the count always picked Raining Wilds |
 | `session` | integer | | number of the playing session inside that mode; numbering starts again at 1 in every mode |
 | `round` | integer | | number of the paid round inside that session, in the order played; it starts again at 1 in every session |
 | `debit_credits` | decimal | demo credits | what the round cost |
@@ -34,11 +34,13 @@ The return of a mode, in percent, is 100 × the sum of `return_credits` divided 
 | `largestRoundShareOfReturn`, `topOnePercentShareOfReturn`, `returnPercentWithoutLargestRound` | how much of the return the largest round and the top 1% of rounds carried, and the return without the largest round |
 | `fixedRoundReplay`, `fixedOutlayReplay` | the rounds cut into non-overlapping windows (a fixed number of rounds, or a fixed outlay) inside sessions: net result percentiles, the share of windows that lost, the median drawdown |
 
-`roundsOutsideTheCount` (where present) lists paid rounds that are on file but not in the figures, such as rounds that never finished, with their bounds. The study pages also show figures cut from the same rounds when the site is built (waits for free spins, budgets, session paths, the middle 100-spin stretch); those are not in this file and `reproduce.cjs` does not rebuild them. `summary.csv` and the Python loader reproduce the middle 100-spin stretch with the pages' rule.
+Comparisons between two modes of one study sit beside `modes`, named for the first mode minus the second: `anteMinusStandard`, `superMinusRegularBuy` (super bonus buy minus bonus buy) and `stickyMinusRainingWildsBuy` (Sticky Wilds bonus buy minus Raining Wilds bonus buy). Each holds the difference in return in percentage points (`returnPercentagePoints`, with `returnInterval95`) and in features started per 100 credits (`featureStartsPer100Credits`, with `featureStartsInterval95`). The comparisons of two buys add the difference of the median round as a multiple of its price (`medianReturnInDebitMultiples`) and of the share of rounds that paid their price back, in percentage points (`breakEvenPercentagePoints`). A 95% range that holds 0 does not rank the two modes.
+
+`roundsOutsideTheCount` (where present) lists paid rounds that are on file but not in the figures, such as rounds that never finished, with their bounds: per mode, the return with every open round at what it had paid when it stopped (`returnPercentOpenAtLow`) and at the game's maximum win (`returnPercentOpenAtHigh`). Where the game states no maximum win (`maximumWinMultiplier` is null; so far The Dog House Megaways), an open round has a low bound only: `openHighReturnCredits` and `returnPercentOpenAtHigh` are null and no upper figure is given. The study pages also show figures cut from the same rounds when the site is built (waits for free spins, budgets, session paths, the middle 100-spin stretch); those are not in this file and `reproduce.cjs` does not rebuild them. `summary.csv` and the Python loader reproduce the middle 100-spin stretch with the pages' rule.
 
 ## `studies/<study>/manifest.json`
 
-What was registered before counting and how to check the files: the game and its version (`measurement.providerGameId`, `nativeVersion`), the RTP the demo states per mode (`measurement.rtp.percentByMode`; where the demo shows none, `measurement.rtp.basis` is `unavailable` and there is no `percentByMode`), stakes and targets per mode (`cohorts`), the column list (`fields`), rounds outside the count, and the SHA-256 digest and size of each file (`files`).
+What was registered before counting and how to check the files: the game and its version (`measurement.providerGameId`, `nativeVersion`), the RTP the demo states per mode (`measurement.rtp.percentByMode`; where the demo shows none, `measurement.rtp.basis` is `unavailable` and there is no `percentByMode`), stakes and targets per mode (`cohorts`), the column list (`fields`), rounds outside the count (`roundsOutsideTheCount`: each open round with its mode, session, the round it followed, its cost and its bounds in credits; `highReturnCredits` is null where the game states no maximum win), and the SHA-256 digest and size of each file (`files`).
 
 ## `summary.csv` (one row per study and mode)
 
@@ -46,8 +48,8 @@ What was registered before counting and how to check the files: the game and its
 |---|---|---|
 | `study`, `game`, `studio`, `published`, `study_page` | text, date | the study and its page on slotaudit.com |
 | `mode`, `paid_rounds`, `sessions`, `cost_per_round_credits` | text, integer, decimal | the mode and its size |
-| `stated_rtp_percent` | decimal | the RTP stated for the mode, in percent |
-| `stated_rtp_source` | text | who states it: `game`, the demo itself for this mode (`manifest.json`), or `studio`, the studio's own game page where the demo shows no RTP (so far The Dog House: 96.51 from https://www.pragmaticplay.com/en/games/the-dog-house-slot/, read 2026-12-16) |
+| `stated_rtp_percent` | decimal | the RTP stated for the mode, in percent; empty where no figure is stated for that mode |
+| `stated_rtp_source` | text | who states it: `game`, the demo itself for this mode (`manifest.json`), or `studio`, the studio's own game page where the demo shows no RTP (so far The Dog House: 96.51 from https://www.pragmaticplay.com/en/games/the-dog-house-slot/, read 2026-12-16; The Dog House Megaways: 96.55 for the whole game, from https://www.pragmaticplay.com/en/games/the-dog-house-megaways-slot/, read 2026-12-16, in its standard row). Empty with the figure: the two bonus buys of The Dog House Megaways have no stated figure of their own |
 | `observed_return_percent`, `observed_return_ci95_low`, `observed_return_ci95_high` | decimal | what the sample paid back, with its 95% range (from `analysis.json`) |
 | `middle_100_spin_return_percent` | decimal | median return of consecutive runs of 100 paid rounds of the mode, in the order played, sessions end to end (the rule of the study pages, which print it rounded); empty for bonus buys |
 

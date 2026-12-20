@@ -67,7 +67,7 @@ Source and charts: https://slotaudit.com/studies/gates-of-olympus-1000-standard-
 
 Columns of `rounds.csv`:
 
-- `mode`: which way of playing the round belongs to (standard spin, ante bet, bonus buy)
+- `mode`: which way of playing the round belongs to: `standard` (standard spin), `ante` (ante bet, 1.25× the bet) and `bonus_buy` (bonus buy, 100× the bet)
 - `session`: number of the playing session inside that mode
 - `round`: number of the paid round inside that session, in the order played; it starts again at 1 in every session
 - `debit_credits`: what the round cost, in demo credits
@@ -79,6 +79,16 @@ Return to player (RTP) of a mode is the sum of `return_credits` divided by the s
 ## How it was counted
 
 Every paid round of Gates of Olympus 1000 played in the provider's official USD demo was kept and matched to the balance before and after it. Demo credits, not money. The method is at https://slotaudit.com/methodology and corrections are logged at https://slotaudit.com/corrections.
+
+## Limits
+
+- One game, one configuration, one stake: the official USD demo at a 0.20-credit base stake. A casino can run this game at a different stated return, and I did not measure real-money play.
+- The rounds were collected on 18 November and 14 to 15 December 2026, in sessions of about 1,000 rounds per bet. Collection paused eight times, and a pause stopped every session that was playing, so twelve sessions ended early: five of standard spins (after 461, 721, 126, 8 and 285 spins), two of ante spins (after 351 and 541) and five of bonus buys (after 1, 12, 6, 3 and 13 buys). The eight causes, in order: a bonus buy that did not reach its end within the time my software waited for it; a bought feature the game had settled and my software could not read; a second bonus buy that did not reach its end in time; twice a session that failed to set itself up, before any paid click; a purchase my software declined to confirm a second time; the computer running out of memory, which is the excluded buy below; and Windows refusing to save a progress file. Each time every round that had finished was kept and the rest was played in fresh sessions under a plan registered before the restart. After the feature it could not read, the software was corrected, and all 18,065 rounds on file by then (9,000 standard spins, 8,892 ante spins, 173 purchases) were read again with the corrected software before the count went on. I have no replay through the old and the new build side by side to show for that one. The game configuration was checked against the same recorded lock each time.
+- One bonus buy is excluded. The software that presses the button ran out of memory after the purchase and before the result was recorded, so its return is unknown. It is not among the 1,000 purchases and no value was estimated for it. Counted as paying nothing, the 1,001 purchases returned 90.17%. Counted at the game's stated maximum win of 15,000× the bet, they returned 105.16%. The true figure for all 1,001 lies between those two.
+- The software that presses the button played the animations faster than normal speed. Results come from the provider server, and every round was matched against the demo balance before and after it.
+- Targets, stakes and the analysis were fixed before collection started, and no result was computed before the last round was in. Three ranges are reported side by side; with 95% ranges, one in twenty misses its true value by chance.
+- 50,000 rounds is small against a payout distribution with rounds above 6,000 times the stake. Resampling cannot show a rare outcome that did not occur in the data.
+- Resampling is also unreliable when three rounds carry the total, as they do on the ante bet here, so the ante return range is a rough picture and not a test against the stated 96.50%.
 
 ## What this is not
 

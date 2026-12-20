@@ -2,10 +2,10 @@
   "profile": "tabular-data-package",
   "name": "slotaudit-data",
   "id": "https://doi.org/10.5281/zenodo.25420147",
-  "title": "SlotAudit data: 10 studies, 811,000 counted slot rounds from official studio demos",
-  "description": "Round-by-round results of online slots, counted by SlotAudit (https://slotaudit.com) in the studios' official demo versions: 10 studies, 811,000 paid rounds. Each study holds every paid round (mode, session, round, cost, return, free-spin steps), its analysis.json (the returns with their 95% ranges and the other figures of that file), a manifest of what was registered before counting with file digests, and reproduce.cjs, which rebuilds analysis.json from the rounds. Demo credits, not money; a count of one sample, not proof of a game's true return and not a statement about any casino. The study pages with charts and plain answers are at https://slotaudit.com/studies; the method is at https://slotaudit.com/methodology. A second table, casinos/stated-rtp.csv, lists the RTP that licensed online casinos state on their own public game pages beside the studio's top figure (357 rows): stated by the casino, not measured; source https://slotaudit.com/casinos.",
-  "version": "1.1.0",
-  "created": "2026-12-20T00:00:00Z",
+  "title": "SlotAudit data: 11 studies, 863,000 counted slot rounds from official studio demos",
+  "description": "Round-by-round results of online slots, counted by SlotAudit (https://slotaudit.com) in the studios' official demo versions: 11 studies, 863,000 paid rounds. Each study holds every paid round (mode, session, round, cost, return, free-spin steps), its analysis.json (the returns with their 95% ranges and the other figures of that file), a manifest of what was registered before counting with file digests, and reproduce.cjs, which rebuilds analysis.json from the rounds. Demo credits, not money; a count of one sample, not proof of a game's true return and not a statement about any casino. The study pages with charts and plain answers are at https://slotaudit.com/studies; the method is at https://slotaudit.com/methodology. A second table, casinos/stated-rtp.csv, lists the RTP that licensed online casinos state on their own public game pages beside the studio's top figure (357 rows): stated by the casino, not measured; source https://slotaudit.com/casinos.",
+  "version": "1.2.0",
+  "created": "2026-12-21T00:00:00Z",
   "homepage": "https://slotaudit.com/studies",
   "keywords": [
     "slot machines",
@@ -79,7 +79,7 @@
           {
             "name": "mode",
             "type": "string",
-            "description": "standard, ante, bonus_buy or super_bonus_buy"
+            "description": "standard, ante, bonus_buy, super_bonus_buy, bonus_buy_raining_wilds or bonus_buy_sticky_wilds"
           },
           {
             "name": "paid_rounds",
@@ -99,12 +99,12 @@
           {
             "name": "stated_rtp_percent",
             "type": "number",
-            "description": "the RTP stated for the mode, in percent"
+            "description": "the RTP stated for the mode, in percent; empty where no figure is stated for that mode"
           },
           {
             "name": "stated_rtp_source",
             "type": "string",
-            "description": "who states it: game (the demo itself) or studio (the studio's own game page, where the demo shows no RTP)"
+            "description": "who states it: game (the demo itself) or studio (the studio's own game page, where the demo shows no RTP); empty with the figure"
           },
           {
             "name": "observed_return_percent",
@@ -286,14 +286,16 @@
           {
             "name": "mode",
             "type": "string",
-            "description": "which way of playing the round belongs to: standard, ante, bonus_buy or super_bonus_buy",
+            "description": "which way of playing the round belongs to: standard, ante, bonus_buy, super_bonus_buy, bonus_buy_raining_wilds or bonus_buy_sticky_wilds",
             "constraints": {
               "required": true,
               "enum": [
                 "standard",
                 "ante",
                 "bonus_buy",
-                "super_bonus_buy"
+                "super_bonus_buy",
+                "bonus_buy_raining_wilds",
+                "bonus_buy_sticky_wilds"
               ]
             }
           },
@@ -362,14 +364,16 @@
           {
             "name": "mode",
             "type": "string",
-            "description": "which way of playing the round belongs to: standard, ante, bonus_buy or super_bonus_buy",
+            "description": "which way of playing the round belongs to: standard, ante, bonus_buy, super_bonus_buy, bonus_buy_raining_wilds or bonus_buy_sticky_wilds",
             "constraints": {
               "required": true,
               "enum": [
                 "standard",
                 "ante",
                 "bonus_buy",
-                "super_bonus_buy"
+                "super_bonus_buy",
+                "bonus_buy_raining_wilds",
+                "bonus_buy_sticky_wilds"
               ]
             }
           },
@@ -438,14 +442,16 @@
           {
             "name": "mode",
             "type": "string",
-            "description": "which way of playing the round belongs to: standard, ante, bonus_buy or super_bonus_buy",
+            "description": "which way of playing the round belongs to: standard, ante, bonus_buy, super_bonus_buy, bonus_buy_raining_wilds or bonus_buy_sticky_wilds",
             "constraints": {
               "required": true,
               "enum": [
                 "standard",
                 "ante",
                 "bonus_buy",
-                "super_bonus_buy"
+                "super_bonus_buy",
+                "bonus_buy_raining_wilds",
+                "bonus_buy_sticky_wilds"
               ]
             }
           },
@@ -514,14 +520,16 @@
           {
             "name": "mode",
             "type": "string",
-            "description": "which way of playing the round belongs to: standard, ante, bonus_buy or super_bonus_buy",
+            "description": "which way of playing the round belongs to: standard, ante, bonus_buy, super_bonus_buy, bonus_buy_raining_wilds or bonus_buy_sticky_wilds",
             "constraints": {
               "required": true,
               "enum": [
                 "standard",
                 "ante",
                 "bonus_buy",
-                "super_bonus_buy"
+                "super_bonus_buy",
+                "bonus_buy_raining_wilds",
+                "bonus_buy_sticky_wilds"
               ]
             }
           },
@@ -590,14 +598,16 @@
           {
             "name": "mode",
             "type": "string",
-            "description": "which way of playing the round belongs to: standard, ante, bonus_buy or super_bonus_buy",
+            "description": "which way of playing the round belongs to: standard, ante, bonus_buy, super_bonus_buy, bonus_buy_raining_wilds or bonus_buy_sticky_wilds",
             "constraints": {
               "required": true,
               "enum": [
                 "standard",
                 "ante",
                 "bonus_buy",
-                "super_bonus_buy"
+                "super_bonus_buy",
+                "bonus_buy_raining_wilds",
+                "bonus_buy_sticky_wilds"
               ]
             }
           },
@@ -666,14 +676,16 @@
           {
             "name": "mode",
             "type": "string",
-            "description": "which way of playing the round belongs to: standard, ante, bonus_buy or super_bonus_buy",
+            "description": "which way of playing the round belongs to: standard, ante, bonus_buy, super_bonus_buy, bonus_buy_raining_wilds or bonus_buy_sticky_wilds",
             "constraints": {
               "required": true,
               "enum": [
                 "standard",
                 "ante",
                 "bonus_buy",
-                "super_bonus_buy"
+                "super_bonus_buy",
+                "bonus_buy_raining_wilds",
+                "bonus_buy_sticky_wilds"
               ]
             }
           },
@@ -742,14 +754,16 @@
           {
             "name": "mode",
             "type": "string",
-            "description": "which way of playing the round belongs to: standard, ante, bonus_buy or super_bonus_buy",
+            "description": "which way of playing the round belongs to: standard, ante, bonus_buy, super_bonus_buy, bonus_buy_raining_wilds or bonus_buy_sticky_wilds",
             "constraints": {
               "required": true,
               "enum": [
                 "standard",
                 "ante",
                 "bonus_buy",
-                "super_bonus_buy"
+                "super_bonus_buy",
+                "bonus_buy_raining_wilds",
+                "bonus_buy_sticky_wilds"
               ]
             }
           },
@@ -818,14 +832,16 @@
           {
             "name": "mode",
             "type": "string",
-            "description": "which way of playing the round belongs to: standard, ante, bonus_buy or super_bonus_buy",
+            "description": "which way of playing the round belongs to: standard, ante, bonus_buy, super_bonus_buy, bonus_buy_raining_wilds or bonus_buy_sticky_wilds",
             "constraints": {
               "required": true,
               "enum": [
                 "standard",
                 "ante",
                 "bonus_buy",
-                "super_bonus_buy"
+                "super_bonus_buy",
+                "bonus_buy_raining_wilds",
+                "bonus_buy_sticky_wilds"
               ]
             }
           },
@@ -894,14 +910,16 @@
           {
             "name": "mode",
             "type": "string",
-            "description": "which way of playing the round belongs to: standard, ante, bonus_buy or super_bonus_buy",
+            "description": "which way of playing the round belongs to: standard, ante, bonus_buy, super_bonus_buy, bonus_buy_raining_wilds or bonus_buy_sticky_wilds",
             "constraints": {
               "required": true,
               "enum": [
                 "standard",
                 "ante",
                 "bonus_buy",
-                "super_bonus_buy"
+                "super_bonus_buy",
+                "bonus_buy_raining_wilds",
+                "bonus_buy_sticky_wilds"
               ]
             }
           },
@@ -970,14 +988,94 @@
           {
             "name": "mode",
             "type": "string",
-            "description": "which way of playing the round belongs to: standard, ante, bonus_buy or super_bonus_buy",
+            "description": "which way of playing the round belongs to: standard, ante, bonus_buy, super_bonus_buy, bonus_buy_raining_wilds or bonus_buy_sticky_wilds",
             "constraints": {
               "required": true,
               "enum": [
                 "standard",
                 "ante",
                 "bonus_buy",
-                "super_bonus_buy"
+                "super_bonus_buy",
+                "bonus_buy_raining_wilds",
+                "bonus_buy_sticky_wilds"
+              ]
+            }
+          },
+          {
+            "name": "session",
+            "type": "integer",
+            "description": "number of the playing session inside that mode; it starts again at 1 in every mode",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "round",
+            "type": "integer",
+            "description": "number of the paid round inside that session, in the order played; it starts again at 1 in every session",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "debit_credits",
+            "type": "number",
+            "description": "what the round cost, in demo credits",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "return_credits",
+            "type": "number",
+            "description": "what the round paid back, in demo credits, free spins included",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "free_spin_steps",
+            "type": "integer",
+            "description": "how many free spins the round contained; 0 means no feature",
+            "constraints": {
+              "required": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "the-dog-house-megaways-50000-spins-2000-bonus-buys",
+      "path": "studies/the-dog-house-megaways-50000-spins-2000-bonus-buys/rounds.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "The Dog House Megaways: what 50,000 spins and 2,000 bonus buys paid back",
+      "description": "The Dog House Megaways by Pragmatic Play: 52,000 paid rounds in the official demo. Study page: https://slotaudit.com/studies/the-dog-house-megaways-50000-spins-2000-bonus-buys",
+      "bytes": 1887674,
+      "hash": "sha256:d3d59a900b4aaf1943636779883fe60edd886e0e43db8c6019f445dd3eac5ee2",
+      "sources": [
+        {
+          "title": "The Dog House Megaways: what 50,000 spins and 2,000 bonus buys paid back",
+          "path": "https://slotaudit.com/studies/the-dog-house-megaways-50000-spins-2000-bonus-buys"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "mode",
+            "type": "string",
+            "description": "which way of playing the round belongs to: standard, ante, bonus_buy, super_bonus_buy, bonus_buy_raining_wilds or bonus_buy_sticky_wilds",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "standard",
+                "ante",
+                "bonus_buy",
+                "super_bonus_buy",
+                "bonus_buy_raining_wilds",
+                "bonus_buy_sticky_wilds"
               ]
             }
           },

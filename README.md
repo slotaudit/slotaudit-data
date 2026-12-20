@@ -1,6 +1,6 @@
 # SlotAudit data: every counted slot round, open
 
-Round-by-round results of online slots, counted by [SlotAudit](https://slotaudit.com) in the studios' official demos: **10 studies, 811,000 paid rounds**. Each study states the game's RTP as the studio gives it and what the count returned, for standard spins, the ante bet and the bonus buy where the game has them.
+Round-by-round results of online slots, counted by [SlotAudit](https://slotaudit.com) in the studios' official demos: **11 studies, 863,000 paid rounds**. Each study states the game's RTP as the studio gives it and what the count returned, for standard spins, the ante bet and the bonus buy where the game has them.
 
 The source is **https://slotaudit.com**. Every study there has the charts, the answers in plain words and the limits of the sample. This repository holds the raw rounds so anyone can check the arithmetic, and the RTP that licensed online casinos state on their own public game pages (stated by the casino, not measured; https://slotaudit.com/casinos).
 
@@ -20,6 +20,7 @@ The source is **https://slotaudit.com**. Every study there has the charts, the a
 | Sweet Bonanza 1000 | Pragmatic Play | 102,000 | Put 100 spins on Sweet Bonanza 1000 at 1 a spin and you usually walk away with about 79 of your 100. | [study](https://slotaudit.com/studies/sweet-bonanza-1000-standard-v-ante-v-two-bonus-buys) · [data](studies/sweet-bonanza-1000-standard-v-ante-v-two-bonus-buys/) |
 | The Dog House | Pragmatic Play | 100,000 | Put 100 spins on The Dog House at 1 a spin and you usually walk away with about 55 of your 100. | [study](https://slotaudit.com/studies/the-dog-house-100000-standard-spins) · [data](studies/the-dog-house-100000-standard-spins/) |
 | The Dog House – Dog or Alive | Pragmatic Play | 51,000 | Put 100 spins on The Dog House – Dog or Alive at 1 a spin and you usually walk away with about 55 of your 100. | [study](https://slotaudit.com/studies/the-dog-house-dog-or-alive-50000-spins-1000-bonus-buys) · [data](studies/the-dog-house-dog-or-alive-50000-spins-1000-bonus-buys/) |
+| The Dog House Megaways | Pragmatic Play | 52,000 | Put 100 spins on The Dog House Megaways at 1 a spin and you usually walk away with about 64 of your 100. | [study](https://slotaudit.com/studies/the-dog-house-megaways-50000-spins-2000-bonus-buys) · [data](studies/the-dog-house-megaways-50000-spins-2000-bonus-buys/) |
 
 All studies and what is being counted now: https://slotaudit.com/studies
 
@@ -94,14 +95,23 @@ All studies and what is being counted now: https://slotaudit.com/studies
 - [How many spins does it take to hit free spins on The Dog House?](studies/the-dog-house-100000-standard-spins/README.md) · [The Dog House on SlotAudit](https://slotaudit.com/studies/the-dog-house-100000-standard-spins)
 - [How often does The Dog House pay a big win, and how much does it matter?](studies/the-dog-house-100000-standard-spins/README.md) · [The Dog House on SlotAudit](https://slotaudit.com/studies/the-dog-house-100000-standard-spins)
 - [How long does a bankroll last on The Dog House?](studies/the-dog-house-100000-standard-spins/README.md) · [The Dog House on SlotAudit](https://slotaudit.com/studies/the-dog-house-100000-standard-spins)
-- [Is the The Dog House RTP real, and how much of a session is luck?](studies/the-dog-house-100000-standard-spins/README.md) · [The Dog House on SlotAudit](https://slotaudit.com/studies/the-dog-house-100000-standard-spins)
+- [Is the RTP of The Dog House real, and how much of a session is luck?](studies/the-dog-house-100000-standard-spins/README.md) · [The Dog House on SlotAudit](https://slotaudit.com/studies/the-dog-house-100000-standard-spins)
 - [What do 100 spins on The Dog House – Dog or Alive usually give back?](studies/the-dog-house-dog-or-alive-50000-spins-1000-bonus-buys/README.md) · [The Dog House – Dog or Alive on SlotAudit](https://slotaudit.com/studies/the-dog-house-dog-or-alive-50000-spins-1000-bonus-buys)
 - [How many spins does it take to hit free spins on The Dog House – Dog or Alive?](studies/the-dog-house-dog-or-alive-50000-spins-1000-bonus-buys/README.md) · [The Dog House – Dog or Alive on SlotAudit](https://slotaudit.com/studies/the-dog-house-dog-or-alive-50000-spins-1000-bonus-buys)
-- [What does a The Dog House – Dog or Alive bonus buy usually pay?](studies/the-dog-house-dog-or-alive-50000-spins-1000-bonus-buys/README.md) · [The Dog House – Dog or Alive on SlotAudit](https://slotaudit.com/studies/the-dog-house-dog-or-alive-50000-spins-1000-bonus-buys)
+- [What does a bonus buy on The Dog House – Dog or Alive usually pay?](studies/the-dog-house-dog-or-alive-50000-spins-1000-bonus-buys/README.md) · [The Dog House – Dog or Alive on SlotAudit](https://slotaudit.com/studies/the-dog-house-dog-or-alive-50000-spins-1000-bonus-buys)
 - [Is it better to buy the bonus or spin for it on The Dog House – Dog or Alive?](studies/the-dog-house-dog-or-alive-50000-spins-1000-bonus-buys/README.md) · [The Dog House – Dog or Alive on SlotAudit](https://slotaudit.com/studies/the-dog-house-dog-or-alive-50000-spins-1000-bonus-buys)
 - [How often does The Dog House – Dog or Alive pay a big win, and how much does it matter?](studies/the-dog-house-dog-or-alive-50000-spins-1000-bonus-buys/README.md) · [The Dog House – Dog or Alive on SlotAudit](https://slotaudit.com/studies/the-dog-house-dog-or-alive-50000-spins-1000-bonus-buys)
 - [How long does a bankroll last on The Dog House – Dog or Alive?](studies/the-dog-house-dog-or-alive-50000-spins-1000-bonus-buys/README.md) · [The Dog House – Dog or Alive on SlotAudit](https://slotaudit.com/studies/the-dog-house-dog-or-alive-50000-spins-1000-bonus-buys)
-- [Is the The Dog House – Dog or Alive RTP real, and how much of a session is luck?](studies/the-dog-house-dog-or-alive-50000-spins-1000-bonus-buys/README.md) · [The Dog House – Dog or Alive on SlotAudit](https://slotaudit.com/studies/the-dog-house-dog-or-alive-50000-spins-1000-bonus-buys)
+- [Is the RTP of The Dog House – Dog or Alive real, and how much of a session is luck?](studies/the-dog-house-dog-or-alive-50000-spins-1000-bonus-buys/README.md) · [The Dog House – Dog or Alive on SlotAudit](https://slotaudit.com/studies/the-dog-house-dog-or-alive-50000-spins-1000-bonus-buys)
+- [What do 100 spins on The Dog House Megaways usually give back?](studies/the-dog-house-megaways-50000-spins-2000-bonus-buys/README.md) · [The Dog House Megaways on SlotAudit](https://slotaudit.com/studies/the-dog-house-megaways-50000-spins-2000-bonus-buys)
+- [How many spins does it take to hit free spins on The Dog House Megaways?](studies/the-dog-house-megaways-50000-spins-2000-bonus-buys/README.md) · [The Dog House Megaways on SlotAudit](https://slotaudit.com/studies/the-dog-house-megaways-50000-spins-2000-bonus-buys)
+- [What does a Raining Wilds bonus buy on The Dog House Megaways usually pay?](studies/the-dog-house-megaways-50000-spins-2000-bonus-buys/README.md) · [The Dog House Megaways on SlotAudit](https://slotaudit.com/studies/the-dog-house-megaways-50000-spins-2000-bonus-buys)
+- [What does a Sticky Wilds bonus buy on The Dog House Megaways usually pay?](studies/the-dog-house-megaways-50000-spins-2000-bonus-buys/README.md) · [The Dog House Megaways on SlotAudit](https://slotaudit.com/studies/the-dog-house-megaways-50000-spins-2000-bonus-buys)
+- [Which The Dog House Megaways bonus buy pays back more, Raining Wilds or Sticky Wilds?](studies/the-dog-house-megaways-50000-spins-2000-bonus-buys/README.md) · [The Dog House Megaways on SlotAudit](https://slotaudit.com/studies/the-dog-house-megaways-50000-spins-2000-bonus-buys)
+- [Is it better to buy the bonus or spin for it on The Dog House Megaways?](studies/the-dog-house-megaways-50000-spins-2000-bonus-buys/README.md) · [The Dog House Megaways on SlotAudit](https://slotaudit.com/studies/the-dog-house-megaways-50000-spins-2000-bonus-buys)
+- [How often does The Dog House Megaways pay a big win, and how much does it matter?](studies/the-dog-house-megaways-50000-spins-2000-bonus-buys/README.md) · [The Dog House Megaways on SlotAudit](https://slotaudit.com/studies/the-dog-house-megaways-50000-spins-2000-bonus-buys)
+- [How long does a bankroll last on The Dog House Megaways?](studies/the-dog-house-megaways-50000-spins-2000-bonus-buys/README.md) · [The Dog House Megaways on SlotAudit](https://slotaudit.com/studies/the-dog-house-megaways-50000-spins-2000-bonus-buys)
+- [Is the RTP of The Dog House Megaways real, and how much of a session is luck?](studies/the-dog-house-megaways-50000-spins-2000-bonus-buys/README.md) · [The Dog House Megaways on SlotAudit](https://slotaudit.com/studies/the-dog-house-megaways-50000-spins-2000-bonus-buys)
 
 ## More on slotaudit.com
 
@@ -148,4 +158,4 @@ Data files are under **CC BY 4.0**, scripts under **MIT** (see `LICENSE-DATA.md`
 
 Citing the whole collection:
 
-> Matze Karajanov, "SlotAudit data: 10 studies, 811,000 slot rounds", SlotAudit. https://slotaudit.com/studies. https://doi.org/10.5281/zenodo.25420147
+> Matze Karajanov, "SlotAudit data: 11 studies, 863,000 slot rounds", SlotAudit. https://slotaudit.com/studies. https://doi.org/10.5281/zenodo.25420147

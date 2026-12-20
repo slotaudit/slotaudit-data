@@ -32,7 +32,7 @@ A budget of 100 bets lasted a middle 236 spins, and 61% of those budgets saw fre
 
 Source and charts: https://slotaudit.com/studies/the-dog-house-100000-standard-spins
 
-### Is the The Dog House RTP real, and how much of a session is luck?
+### Is the RTP of The Dog House real, and how much of a session is luck?
 
 Over 100,000 standard spins the game returned 99.99%, with a 95% range of 92.00% to 108.77%. Over 100 spins, 8 in 10 stretches landed anywhere between 27% and 216%. Over all 100,000, the same 8 in 10 narrows to 95% to 106%.
 
@@ -49,7 +49,7 @@ Source and charts: https://slotaudit.com/studies/the-dog-house-100000-standard-s
 
 Columns of `rounds.csv`:
 
-- `mode`: which way of playing the round belongs to (standard spin, ante bet, bonus buy)
+- `mode`: which way of playing the round belongs to: `standard` (standard spin)
 - `session`: number of the playing session inside that mode
 - `round`: number of the paid round inside that session, in the order played; it starts again at 1 in every session
 - `debit_credits`: what the round cost, in demo credits
@@ -61,6 +61,16 @@ Return to player (RTP) of a mode is the sum of `return_credits` divided by the s
 ## How it was counted
 
 Every paid round of The Dog House played in the provider's official USD demo was kept and matched to the balance before and after it. Demo credits, not money. The method is at https://slotaudit.com/methodology and corrections are logged at https://slotaudit.com/corrections.
+
+## Limits
+
+- One game, one configuration, one stake: the official USD demo of The Dog House at a 0.20-credit bet on all twenty lines. The game itself names one return, 96.51%, for the whole game, and its intro screen says "win up to 6,750× bet". A casino can run this game at a different stated return, and I did not measure real-money play.
+- All 100,000 rounds were collected between the evening of 19 December and the morning of 20 December 2026, in 100 planned sessions of 1,000 spins, one session at a time. Every session ran to its 1,000 spins. Every paid round has a final result, nothing was estimated and nothing was left out.
+- The software that presses the button ran the game faster than normal speed, from the first spin. The plain spins ran on the game's own turbo spin, the space bar held down and let go as soon as free spins started. These rules were part of the registration. Results come from the provider server, and every round was matched against the demo balance before and after it.
+- The recording software was build 2.0.366 from the first round to the last. The plan for this study allowed no replacement of it, and none was needed.
+- Target, stake and the analysis were fixed before collection started, and the count ran to its registered target. I did not rehearse the publishing step and no file of interim figures exists. While the count ran, the progress report showed rounds counted and no returns. The one thing I did see before the end was the largest single payout so far, part of a check that no round had reached the game's maximum win. With a 95% range, one in twenty misses its true value by chance.
+- The range is built by resampling my own sessions, so it cannot hold a round that did not land. The largest round here paid 1,183.9× on a slot that advertises 6,750×. Whatever part of the stated return sits above that is missing from this count, and still the count came in above the stated figure, because the rounds between 600× and 1,200× landed a little more often than they will in the long run, or a little less; 100,000 spins cannot say which.
+- An earlier count of this slot, 3,203 spins, was stopped for technical faults in my own software. Its rounds are kept apart and none of them are in this study. The Dog House Megaways, Dog or Alive and the other sequels are different games, and nothing counted on them is in these figures.
 
 ## What this is not
 

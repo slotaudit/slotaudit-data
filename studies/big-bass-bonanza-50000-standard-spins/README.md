@@ -49,7 +49,7 @@ Source and charts: https://slotaudit.com/studies/big-bass-bonanza-50000-standard
 
 Columns of `rounds.csv`:
 
-- `mode`: which way of playing the round belongs to (standard spin, ante bet, bonus buy)
+- `mode`: which way of playing the round belongs to: `standard` (standard spin)
 - `session`: number of the playing session inside that mode
 - `round`: number of the paid round inside that session, in the order played; it starts again at 1 in every session
 - `debit_credits`: what the round cost, in demo credits
@@ -61,6 +61,16 @@ Return to player (RTP) of a mode is the sum of `return_credits` divided by the s
 ## How it was counted
 
 Every paid round of Big Bass Bonanza played in the provider's official USD demo was kept and matched to the balance before and after it. Demo credits, not money. The method is at https://slotaudit.com/methodology and corrections are logged at https://slotaudit.com/corrections.
+
+## Limits
+
+- One game, one configuration, one stake: the official USD demo at a 0.10-credit bet on all ten lines. A casino can run this game at a different stated return, and I did not measure real-money play.
+- All 50,000 rounds were collected on 16 December 2026, in 50 planned sessions of 1,000 spins. Three sessions stopped early for technical reasons: a provider outage, a game that stood still and a session that was cut off. Each was finished in a fresh session under a plan registered before the restart, which is why the rounds file holds 53 sessions.
+- Two paid rounds have no final result and are not among the 50,000. They are listed with their bounds below and in the manifest. Nothing was estimated for them.
+- The software that presses the button ran the game faster than normal speed. The first 9,713 rounds were clicked one at a time. After that the plain spins ran on the game's own turbo spin, the space bar held down, in up to four sessions side by side. The key was let go whenever free spins started. Results come from the provider server, and every round was matched against the demo balance before and after it.
+- Target, stake and the analysis were fixed before collection started, and no result was computed before the last round was in. With a 95% range, one in twenty misses its true value by chance.
+- Earlier, shorter counts of this slot were stopped for technical faults in my own software. Their rounds are kept apart and none of them are in this study.
+- 50,000 spins is small against a slot that can pay 2,100× the bet. The largest round here paid 303.5×, so nothing near the maximum is in this sample, and resampling cannot show a rare outcome that did not occur in the data.
 
 ## What this is not
 
