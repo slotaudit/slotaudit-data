@@ -35,6 +35,9 @@ identifiers:
   - type: doi
     value: 10.5281/zenodo.25420147
     description: "Concept DOI: all versions"
+  - type: doi
+    value: 10.5281/zenodo.25465814
+    description: "This version (1.2.0)"
 references:
   - type: report
     title: "Big Bass Bonanza: what 50,000 standard spins paid back"
