@@ -71,7 +71,7 @@ print(100 * by_mode.return_credits / by_mode.debit_credits)
 
 ## How it was counted
 
-In the words of each study: every paid round played in the provider's official USD demo was kept and matched to the balance before and after it. Each study's `manifest.json` (in the GitHub repository) records what was registered before counting, the file digests and the collector build. The method is at https://slotaudit.com/methodology.
+In the words of each study: every paid round played in the provider's official USD demo was kept and matched to the balance before and after it. Each study's `manifest.json` (in the GitHub repository) records what was registered before counting and the file digests. The method is at https://slotaudit.com/methodology.
 
 ## Limits
 
