@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 4,
+  "state": "VERIFIED_LOCAL_PUBLICATION_STAGE",
+  "study": "starlight-princess-20261219-matze-v1",
+  "gameSlug": "starlight-princess",
+  "source": "official_provider_demo",
+  "currency": "USD",
+  "protocolSha256": "2a8ce0999ede20d4a19e29b3d09e845783d7bb717a2bf597906a1d161b9f8385",
+  "sourceEvidenceSha256": "696685a8ad3d70e252387ba5239897ba6eeec0d5d0897a6a5e62aa10b0f54bab",
+  "measurement": {
+    "providerGameId": "vs20starlight",
+    "rtp": {
+      "basis": "native_by_mode",
+      "percentByMode": {
+        "standard": "96.50",
+        "ante": "96.50",
+        "bonus_buy": "96.50"
+      },
+      "evidence": {
+        "kind": "native_rtp_disclosure",
+        "sha256": "a5adf8918751115d1d1325b7c4ef6403aa60ab6dc71df66d8aae1b21cd5482fd"
+      }
+    }
+  },
+  "cohorts": {
+    "baseStake": "0.200000",
+    "targets": {
+      "standard": 50000,
+      "ante": 50000,
+      "bonus_buy": 1000
+    },
+    "actualWagers": {
+      "standard": "0.20",
+      "ante": "0.25",
+      "bonus_buy": "20.00"
+    },
+    "sessionsPerMode": {
+      "standard": 51,
+      "ante": 51,
+      "bonus_buy": 54
+    },
+    "fixedOutlayCredits": "20.000000",
+    "baseFixedOutlayCredits": "20.000000"
+  },
+  "fields": [
+    "mode",
+    "session",
+    "round",
+    "debit_credits",
+    "return_credits",
+    "free_spin_steps"
+  ],
+  "roundsOutsideTheCount": {
+    "maximumWinMultiplier": 5000,
+    "openRounds": [
+      {
+        "mode": "standard",
+        "session": 33,
+        "afterRound": 827,
+        "kind": "unanswered",
+        "debitCredits": "0.200000",
+        "lowReturnCredits": "0.080000",
+        "highReturnCredits": "1000.000000",
+        "freeSpinCounter": null,
+        "freeSpinsAwarded": null
+      },
+      {
+        "mode": "ante",
+        "session": 33,
+        "afterRound": 51,
+        "kind": "unanswered",
+        "debitCredits": "0.250000",
+        "lowReturnCredits": "6.840000",
+        "highReturnCredits": "1000.000000",
+        "freeSpinCounter": 13,
+        "freeSpinsAwarded": 15
+      },
+      {
+        "mode": "bonus_buy",
+        "session": 37,
+        "afterRound": 1,
+        "kind": "unanswered",
+        "debitCredits": "20.000000",
+        "lowReturnCredits": "20.520000",
+        "highReturnCredits": "1000.000000",
+        "freeSpinCounter": 15,
+        "freeSpinsAwarded": 15
+      }
+    ],
+    "settledNotAccepted": [],
+    "sessionsExcludedInFull": []
+  },
+  "files": {
+    "rounds.csv": {
+      "sha256": "9a9d5e9c9249d74c0bf747781c1e94699725a640b584703817d002d48bd9a26e",
+      "bytes": 3409770
+    },
+    "analysis.json": {
+      "sha256": "a2677e2d635b0853963428513cf5f69f3b2f60bf053883cebee72b998f38f78a",
+      "bytes": 8156
+    },
+    "reproduce.cjs": {
+      "sha256": "cc25130a5dc61a228ce015cb9439f515625039e12129df38d4e5fa27e7055a67",
+      "bytes": 29043
+    }
+  }
+}

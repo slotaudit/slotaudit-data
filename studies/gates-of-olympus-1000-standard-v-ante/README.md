@@ -62,7 +62,7 @@ Source and charts: https://slotaudit.com/studies/gates-of-olympus-1000-standard-
 |---|---|
 | `rounds.csv` | one row per paid round, 101,000 rows |
 | `analysis.json` | the figures the study page shows, computed from `rounds.csv` |
-| `manifest.json` | what was registered before counting, the file digests and the collector build |
+| `manifest.json` | what was registered before counting and the file digests |
 | `reproduce.cjs` | recomputes `analysis.json` from `rounds.csv`; run `node reproduce.cjs` in this folder |
 
 Columns of `rounds.csv`:

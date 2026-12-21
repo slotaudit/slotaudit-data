@@ -56,7 +56,7 @@ Source and charts: https://slotaudit.com/studies/sugar-rush-50000-spins-1000-bon
 |---|---|
 | `rounds.csv` | one row per paid round, 51,000 rows |
 | `analysis.json` | the figures the study page shows, computed from `rounds.csv` |
-| `manifest.json` | what was registered before counting, the file digests and the collector build |
+| `manifest.json` | what was registered before counting and the file digests |
 | `reproduce.cjs` | recomputes `analysis.json` from `rounds.csv`; run `node reproduce.cjs` in this folder |
 
 Columns of `rounds.csv`:
