@@ -2,9 +2,9 @@
   "profile": "tabular-data-package",
   "name": "slotaudit-data",
   "id": "https://doi.org/10.5281/zenodo.25420147",
-  "title": "SlotAudit data: 12 studies, 964,000 counted slot rounds from official studio demos",
-  "description": "Round-by-round results of online slots, counted by SlotAudit (https://slotaudit.com) in the studios' official demo versions: 12 studies, 964,000 paid rounds. Each study holds every paid round (mode, session, round, cost, return, free-spin steps), its analysis.json (the returns with their 95% ranges and the other figures of that file), a manifest of what was registered before counting with file digests, and reproduce.cjs, which rebuilds analysis.json from the rounds. Demo credits, not money; a count of one sample, not proof of a game's true return and not a statement about any casino. The study pages with charts and plain answers are at https://slotaudit.com/studies; the method is at https://slotaudit.com/methodology. A second table, casinos/stated-rtp.csv, lists the RTP that licensed online casinos state on their own public game pages beside the studio's top figure (357 rows): stated by the casino, not measured; source https://slotaudit.com/casinos.",
-  "version": "1.3.0",
+  "title": "SlotAudit data: 13 studies, 1,066,000 counted slot rounds from official studio demos",
+  "description": "Round-by-round results of online slots, counted by SlotAudit (https://slotaudit.com) in the studios' official demo versions: 13 studies, 1,066,000 paid rounds. Each study holds every paid round (mode, session, round, cost, return, free-spin steps), its analysis.json (the returns with their 95% ranges and the other figures of that file), a manifest of what was registered before counting with file digests, and reproduce.cjs, which rebuilds analysis.json from the rounds. Demo credits, not money; a count of one sample, not proof of a game's true return and not a statement about any casino. The study pages with charts and plain answers are at https://slotaudit.com/studies; the method is at https://slotaudit.com/methodology. A second table, casinos/stated-rtp.csv, lists the RTP that licensed online casinos state on their own public game pages beside the studio's top figure (379 rows): stated by the casino, not measured; source https://slotaudit.com/casinos.",
+  "version": "1.4.0",
   "created": "2026-12-21T00:00:00Z",
   "homepage": "https://slotaudit.com/studies",
   "keywords": [
@@ -143,8 +143,8 @@
       "encoding": "utf-8",
       "title": "The RTP licensed casinos state on their own public game pages, beside the studio's top figure (stated by the casino, not measured)",
       "description": "One row per figure, read without an account, with the date and the casino page. Source: https://slotaudit.com/casinos. Licence holders are counted per market; rows with counted_once_with are left out of totals.",
-      "bytes": 176434,
-      "hash": "sha256:bd9bb19c6280263204c6570ab858c343cc20f5623baf8a9534db6576f4d944b6",
+      "bytes": 186676,
+      "hash": "sha256:2e58943c42e615c52fe8b137417de2be456873f7eb9159171c2d2812d46ee28b",
       "sources": [
         {
           "title": "SlotAudit: the RTP casinos state",
@@ -279,6 +279,84 @@
         {
           "title": "Big Bass Bonanza: what 50,000 standard spins paid back",
           "path": "https://slotaudit.com/studies/big-bass-bonanza-50000-standard-spins"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "mode",
+            "type": "string",
+            "description": "which way of playing the round belongs to: standard, ante, bonus_buy, super_bonus_buy, bonus_buy_raining_wilds or bonus_buy_sticky_wilds",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "standard",
+                "ante",
+                "bonus_buy",
+                "super_bonus_buy",
+                "bonus_buy_raining_wilds",
+                "bonus_buy_sticky_wilds"
+              ]
+            }
+          },
+          {
+            "name": "session",
+            "type": "integer",
+            "description": "number of the playing session inside that mode; it starts again at 1 in every mode",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "round",
+            "type": "integer",
+            "description": "number of the paid round inside that session, in the order played; it starts again at 1 in every session",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "debit_credits",
+            "type": "number",
+            "description": "what the round cost, in demo credits",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "return_credits",
+            "type": "number",
+            "description": "what the round paid back, in demo credits, free spins included",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "free_spin_steps",
+            "type": "integer",
+            "description": "how many free spins the round contained; 0 means no feature",
+            "constraints": {
+              "required": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "big-bass-splash-1000-standard-v-ante-v-two-bonus-buys",
+      "path": "studies/big-bass-splash-1000-standard-v-ante-v-two-bonus-buys/rounds.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "Big Bass Splash 1000: 50,000 standard spins v 50,000 ante spins v two bonus buys",
+      "description": "Big Bass Splash 1000 by Pragmatic Play: 102,000 paid rounds in the official demo. Study page: https://slotaudit.com/studies/big-bass-splash-1000-standard-v-ante-v-two-bonus-buys",
+      "bytes": 3455459,
+      "hash": "sha256:16b0d6c1831a06d6cf8c9edd599219de2a43d9819f61d65e1ce17715fa08614a",
+      "sources": [
+        {
+          "title": "Big Bass Splash 1000: 50,000 standard spins v 50,000 ante spins v two bonus buys",
+          "path": "https://slotaudit.com/studies/big-bass-splash-1000-standard-v-ante-v-two-bonus-buys"
         }
       ],
       "schema": {

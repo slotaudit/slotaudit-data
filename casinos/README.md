@@ -2,11 +2,11 @@
 
 **Source: https://slotaudit.com/casinos. Every figure here is stated by the casino, not measured.**
 
-One row per RTP figure that a licensed online casino printed on its own public game page, read by SlotAudit without an account, beside the highest version the slot's studio lists. 357 rows, read on 2026-12-16 to 2026-12-19. Country by country, casino by casino, with the picture kept of each page: https://slotaudit.com/casinos
+One row per RTP figure that a licensed online casino printed on its own public game page, read by SlotAudit without an account, beside the highest version the slot's studio lists. 379 rows, read on 2026-12-16 to 2026-12-21. Country by country, casino by casino, with the picture kept of each page: https://slotaudit.com/casinos
 
 ## What the rows add up to
 
-The totals count a page once where brands on one platform show the same page (`counted_once_with`), and licence holders per market, exactly as https://slotaudit.com/casinos counts them: at 71 casinos run by 54 licence holders a figure could be read; at 62 of them, run by 51 licence holders, 267 figures could be compared with the studio's top figure, and 196 were below it.
+The totals count a page once where brands on one platform show the same page (`counted_once_with`), and licence holders per market, exactly as https://slotaudit.com/casinos counts them: at 78 casinos run by 58 licence holders a figure could be read; at 69 of them, run by 55 licence holders, 286 figures could be compared with the studio's top figure, and 208 were below it.
 
 | Market | Regulator | Licence holders in the register | With figures read | Figures read | Figures compared | Below the studio's top | Country page |
 |---|---|---|---|---|---|---|---|
@@ -14,15 +14,15 @@ The totals count a page once where brands on one platform show the same page (`c
 | Sweden | Spelinspektionen | 75 | 6 | 58 | 42 | 26 | https://slotaudit.com/casinos/sweden |
 | Denmark | Spillemyndigheden | 39 | 5 | 48 | 41 | 32 | https://slotaudit.com/casinos/denmark |
 | Ontario | iGaming Ontario | 47 | 2 | 12 | 10 | 4 | https://slotaudit.com/casinos/ontario |
-| United Kingdom | Gambling Commission | 137 | 8 | 42 | 37 | 29 | https://slotaudit.com/casinos/united-kingdom |
+| United Kingdom | Gambling Commission | 137 | 10 | 46 | 40 | 29 | https://slotaudit.com/casinos/united-kingdom |
 | Germany | GGL | 36 | 6 | 42 | 28 | 28 | https://slotaudit.com/casinos/germany |
-| Spain | DGOJ | 61 | 6 | 44 | 30 | 23 | https://slotaudit.com/casinos/spain |
+| Spain | DGOJ | 61 | 7 | 60 | 44 | 35 | https://slotaudit.com/casinos/spain |
 | Italy | ADM | 46 | 2 | 6 | 5 | 4 | https://slotaudit.com/casinos/italy |
 | Romania | ONJN | 27 | 3 | 9 | 8 | 1 | https://slotaudit.com/casinos/romania |
 | Czechia | Ministry of Finance | 29 | 1 | 2 | 2 | 1 | https://slotaudit.com/casinos/czechia |
 | Latvia | State Revenue Service | 21 | 2 | 2 | 0 | 0 | https://slotaudit.com/casinos/latvia |
-| Colombia | Coljuegos | 15 | 1 | 7 | 7 | 0 | https://slotaudit.com/casinos/colombia |
-| Mexico | SEGOB (Dirección General de Juegos y Sorteos) | 19 | 1 | 5 | 5 | 5 | https://slotaudit.com/casinos/mexico |
+| Colombia | Coljuegos | 15 | 2 | 8 | 8 | 0 | https://slotaudit.com/casinos/colombia |
+| Mexico | SEGOB (Dirección General de Juegos y Sorteos) | 19 | 1 | 6 | 6 | 5 | https://slotaudit.com/casinos/mexico |
 | Peru | MINCETUR | 39 | 2 | 8 | 8 | 4 | https://slotaudit.com/casinos/peru |
 | Buenos Aires City | LOTBA | 11 | 1 | 5 | 5 | 5 | https://slotaudit.com/casinos/buenos-aires-city |
 

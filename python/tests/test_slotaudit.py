@@ -9,9 +9,11 @@ import slotaudit
 ROOT = Path(__file__).resolve().parents[2]
 
 # What the live study pages print for "the middle 100-spin stretch", read on slotaudit.com on 2026-12-19, for the two Dog House studies on 2026-12-20
-# and for The Dog House Megaways and Starlight Princess on 2026-12-21.
+# and for The Dog House Megaways, Starlight Princess and Big Bass Splash 1000 on 2026-12-21.
 PAGE_MIDDLE_100 = {
     ("big-bass-bonanza-50000-standard-spins", "standard"): 74,
+    ("big-bass-splash-1000-standard-v-ante-v-two-bonus-buys", "standard"): 64,
+    ("big-bass-splash-1000-standard-v-ante-v-two-bonus-buys", "ante"): 70,
     ("gates-of-olympus-1000-standard-v-ante", "standard"): 62,
     ("gates-of-olympus-1000-standard-v-ante", "ante"): 61,
     ("gates-of-olympus-standard-v-ante-v-bonus-buy", "standard"): 62,

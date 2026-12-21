@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 4,
+  "state": "VERIFIED_LOCAL_PUBLICATION_STAGE",
+  "study": "big-bass-splash-1000-20261220-matze-v1",
+  "gameSlug": "big-bass-splash-1000",
+  "source": "official_provider_demo",
+  "currency": "USD",
+  "protocolSha256": "c323b6c3e5d9bfd3e172eef9dcd58121d4063f2779fed2ef2b53abb0ea3f3c5a",
+  "sourceEvidenceSha256": "f3540aaf3ddaf8368e7fde4f2b4c180b068ff3505081ee887734b8a64318d365",
+  "measurement": {
+    "providerGameId": "vs10bbsplashx",
+    "rtp": {
+      "basis": "native_by_mode",
+      "percentByMode": {
+        "standard": "96.52",
+        "ante": "96.53",
+        "bonus_buy": "96.53",
+        "super_bonus_buy": "96.51"
+      },
+      "evidence": {
+        "kind": "native_rtp_disclosure",
+        "sha256": "1338b5168f7853b077b6af9d2caf5b8c524de9b37329e09e832048cd74d09515"
+      }
+    }
+  },
+  "cohorts": {
+    "baseStake": "0.100000",
+    "targets": {
+      "standard": 50000,
+      "ante": 50000,
+      "bonus_buy": 1000,
+      "super_bonus_buy": 1000
+    },
+    "actualWagers": {
+      "standard": "0.10",
+      "ante": "0.20",
+      "bonus_buy": "10.00",
+      "super_bonus_buy": "45.00"
+    },
+    "sessionsPerMode": {
+      "standard": 50,
+      "ante": 52,
+      "bonus_buy": 51,
+      "super_bonus_buy": 50
+    },
+    "fixedOutlayCredits": "90.000000",
+    "baseFixedOutlayCredits": "10.000000"
+  },
+  "fields": [
+    "mode",
+    "session",
+    "round",
+    "debit_credits",
+    "return_credits",
+    "free_spin_steps"
+  ],
+  "roundsOutsideTheCount": {
+    "maximumWinMultiplier": 25000,
+    "openRounds": [
+      {
+        "mode": "ante",
+        "session": 1,
+        "afterRound": 834,
+        "kind": "unanswered",
+        "debitCredits": "0.200000",
+        "lowReturnCredits": "0.000000",
+        "highReturnCredits": "2500.000000",
+        "freeSpinCounter": 1,
+        "freeSpinsAwarded": 10
+      },
+      {
+        "mode": "bonus_buy",
+        "session": 1,
+        "afterRound": 5,
+        "kind": "unanswered",
+        "debitCredits": "10.000000",
+        "lowReturnCredits": "6.220000",
+        "highReturnCredits": "2500.000000",
+        "freeSpinCounter": null,
+        "freeSpinsAwarded": null
+      }
+    ],
+    "settledNotAccepted": [],
+    "sessionsExcludedInFull": []
+  },
+  "files": {
+    "rounds.csv": {
+      "sha256": "16b0d6c1831a06d6cf8c9edd599219de2a43d9819f61d65e1ce17715fa08614a",
+      "bytes": 3455459
+    },
+    "analysis.json": {
+      "sha256": "086dca2fd9d11898e272628a7066fd625e7d5aa5da01ff343642d77593e38843",
+      "bytes": 9615
+    },
+    "reproduce.cjs": {
+      "sha256": "cc25130a5dc61a228ce015cb9439f515625039e12129df38d4e5fa27e7055a67",
+      "bytes": 29043
+    }
+  }
+}

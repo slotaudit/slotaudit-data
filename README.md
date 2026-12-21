@@ -1,6 +1,6 @@
 # SlotAudit data: every counted slot round, open
 
-Round-by-round results of online slots, counted by [SlotAudit](https://slotaudit.com) in the studios' official demos: **12 studies, 964,000 paid rounds**. Each study states the game's RTP as the studio gives it and what the count returned, for standard spins, the ante bet and the bonus buy where the game has them.
+Round-by-round results of online slots, counted by [SlotAudit](https://slotaudit.com) in the studios' official demos: **13 studies, 1,066,000 paid rounds**. Each study states the game's RTP as the studio gives it and what the count returned, for standard spins, the ante bet and the bonus buy where the game has them.
 
 The source is **https://slotaudit.com**. Every study there has the charts, the answers in plain words and the limits of the sample. This repository holds the raw rounds so anyone can check the arithmetic, and the RTP that licensed online casinos state on their own public game pages (stated by the casino, not measured; https://slotaudit.com/casinos).
 
@@ -11,6 +11,7 @@ The source is **https://slotaudit.com**. Every study there has the charts, the a
 | Slot | Studio | Paid rounds | Short answer | Study on SlotAudit |
 |---|---|---|---|---|
 | Big Bass Bonanza | Pragmatic Play | 50,000 | Put 100 spins on Big Bass Bonanza at 1 a spin and you usually walk away with about 74 of your 100. | [study](https://slotaudit.com/studies/big-bass-bonanza-50000-standard-spins) · [data](studies/big-bass-bonanza-50000-standard-spins/) |
+| Big Bass Splash 1000 | Pragmatic Play | 102,000 | Put 100 spins on Big Bass Splash 1000 at 1 a spin and you usually walk away with about 64 of your 100. | [study](https://slotaudit.com/studies/big-bass-splash-1000-standard-v-ante-v-two-bonus-buys) · [data](studies/big-bass-splash-1000-standard-v-ante-v-two-bonus-buys/) |
 | Gates of Olympus | Pragmatic Play | 101,000 | Put 100 spins on Gates of Olympus at 1 a spin and you usually walk away with about 62 of your 100. | [study](https://slotaudit.com/studies/gates-of-olympus-standard-v-ante-v-bonus-buy) · [data](studies/gates-of-olympus-standard-v-ante-v-bonus-buy/) |
 | Gates of Olympus 1000 | Pragmatic Play | 101,000 | Put 100 spins on Gates of Olympus 1000 at 1 a spin and you usually walk away with about 62 of your 100. | [study](https://slotaudit.com/studies/gates-of-olympus-1000-standard-v-ante) · [data](studies/gates-of-olympus-1000-standard-v-ante/) |
 | Gates of Olympus Super Scatter | Pragmatic Play | 102,000 | Put 100 spins on Gates of Olympus Super Scatter at 1 a spin and you usually walk away with about 55 of your 100. | [study](https://slotaudit.com/studies/gates-of-olympus-super-scatter-standard-v-ante-v-two-bonus-buys) · [data](studies/gates-of-olympus-super-scatter-standard-v-ante-v-two-bonus-buys/) |
@@ -32,6 +33,16 @@ All studies and what is being counted now: https://slotaudit.com/studies
 - [How often does Big Bass Bonanza pay a big win, and how much does it matter?](studies/big-bass-bonanza-50000-standard-spins/README.md) · [Big Bass Bonanza on SlotAudit](https://slotaudit.com/studies/big-bass-bonanza-50000-standard-spins)
 - [How long does a bankroll last on Big Bass Bonanza?](studies/big-bass-bonanza-50000-standard-spins/README.md) · [Big Bass Bonanza on SlotAudit](https://slotaudit.com/studies/big-bass-bonanza-50000-standard-spins)
 - [Is the Big Bass Bonanza RTP real, and how much of a session is luck?](studies/big-bass-bonanza-50000-standard-spins/README.md) · [Big Bass Bonanza on SlotAudit](https://slotaudit.com/studies/big-bass-bonanza-50000-standard-spins)
+- [Does the ante bet pay more on Big Bass Splash 1000?](studies/big-bass-splash-1000-standard-v-ante-v-two-bonus-buys/README.md) · [Big Bass Splash 1000 on SlotAudit](https://slotaudit.com/studies/big-bass-splash-1000-standard-v-ante-v-two-bonus-buys)
+- [What do 100 spins on Big Bass Splash 1000 usually give back?](studies/big-bass-splash-1000-standard-v-ante-v-two-bonus-buys/README.md) · [Big Bass Splash 1000 on SlotAudit](https://slotaudit.com/studies/big-bass-splash-1000-standard-v-ante-v-two-bonus-buys)
+- [How many spins does it take to hit free spins on Big Bass Splash 1000?](studies/big-bass-splash-1000-standard-v-ante-v-two-bonus-buys/README.md) · [Big Bass Splash 1000 on SlotAudit](https://slotaudit.com/studies/big-bass-splash-1000-standard-v-ante-v-two-bonus-buys)
+- [What does a Big Bass Splash 1000 bonus buy usually pay?](studies/big-bass-splash-1000-standard-v-ante-v-two-bonus-buys/README.md) · [Big Bass Splash 1000 on SlotAudit](https://slotaudit.com/studies/big-bass-splash-1000-standard-v-ante-v-two-bonus-buys)
+- [What does a Big Bass Splash 1000 super bonus buy usually pay?](studies/big-bass-splash-1000-standard-v-ante-v-two-bonus-buys/README.md) · [Big Bass Splash 1000 on SlotAudit](https://slotaudit.com/studies/big-bass-splash-1000-standard-v-ante-v-two-bonus-buys)
+- [Which Big Bass Splash 1000 bonus buy pays back more of its price, the 100× or the 450×?](studies/big-bass-splash-1000-standard-v-ante-v-two-bonus-buys/README.md) · [Big Bass Splash 1000 on SlotAudit](https://slotaudit.com/studies/big-bass-splash-1000-standard-v-ante-v-two-bonus-buys)
+- [Is it better to buy the bonus or spin for it on Big Bass Splash 1000?](studies/big-bass-splash-1000-standard-v-ante-v-two-bonus-buys/README.md) · [Big Bass Splash 1000 on SlotAudit](https://slotaudit.com/studies/big-bass-splash-1000-standard-v-ante-v-two-bonus-buys)
+- [How often does Big Bass Splash 1000 pay a big win, and how much does it matter?](studies/big-bass-splash-1000-standard-v-ante-v-two-bonus-buys/README.md) · [Big Bass Splash 1000 on SlotAudit](https://slotaudit.com/studies/big-bass-splash-1000-standard-v-ante-v-two-bonus-buys)
+- [How long does a bankroll last on Big Bass Splash 1000?](studies/big-bass-splash-1000-standard-v-ante-v-two-bonus-buys/README.md) · [Big Bass Splash 1000 on SlotAudit](https://slotaudit.com/studies/big-bass-splash-1000-standard-v-ante-v-two-bonus-buys)
+- [Is the Big Bass Splash 1000 RTP real, and how much of a session is luck?](studies/big-bass-splash-1000-standard-v-ante-v-two-bonus-buys/README.md) · [Big Bass Splash 1000 on SlotAudit](https://slotaudit.com/studies/big-bass-splash-1000-standard-v-ante-v-two-bonus-buys)
 - [Does the ante bet pay more on Gates of Olympus?](studies/gates-of-olympus-standard-v-ante-v-bonus-buy/README.md) · [Gates of Olympus on SlotAudit](https://slotaudit.com/studies/gates-of-olympus-standard-v-ante-v-bonus-buy)
 - [What do 100 spins on Gates of Olympus usually give back?](studies/gates-of-olympus-standard-v-ante-v-bonus-buy/README.md) · [Gates of Olympus on SlotAudit](https://slotaudit.com/studies/gates-of-olympus-standard-v-ante-v-bonus-buy)
 - [How many spins does it take to hit free spins on Gates of Olympus?](studies/gates-of-olympus-standard-v-ante-v-bonus-buy/README.md) · [Gates of Olympus on SlotAudit](https://slotaudit.com/studies/gates-of-olympus-standard-v-ante-v-bonus-buy)
@@ -167,4 +178,4 @@ Data files are under **CC BY 4.0**, scripts under **MIT** (see `LICENSE-DATA.md`
 
 Citing the whole collection:
 
-> Matze Karajanov, "SlotAudit data: 12 studies, 964,000 slot rounds", SlotAudit. https://slotaudit.com/studies. https://doi.org/10.5281/zenodo.25420147
+> Matze Karajanov, "SlotAudit data: 13 studies, 1,066,000 slot rounds", SlotAudit. https://slotaudit.com/studies. https://doi.org/10.5281/zenodo.25420147
