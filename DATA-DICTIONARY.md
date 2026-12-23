@@ -139,6 +139,36 @@ How it was counted: a bonus is a round with free spins (`free_spin_steps` above 
 
 How to read it: luck alone puts about 12 of the 231 rows outside their range; 14 are, 7 above and 7 below. The rows of one slot overlap, since the 10 spins before a bonus are also among the 25 and the 50. The slots are not thrown on one heap: the guide adds up the differences per slot. Wolf Gold 4 Pack is not in the file, because it has no free spins. Two scatters on the screen are not in the published rounds, so they are not tested.
 
+## `win-odds/stated.csv` (one row per slot, way of playing and RTP version)
+
+The odds Pragmatic Play itself states that a spin or a bought feature pays back **more than it cost**: **3,629 rows for 532 slots**. Stated by the studio, not measured. Source: https://slotaudit.com/guides/what-are-the-odds-of-winning-on-a-slot
+
+| Column | Type | Unit | Meaning |
+|---|---|---|---|
+| `slot` | text | | the slot, as in its address `https://slotaudit.com/games/<slot>` |
+| `option` | text | | the way of playing, in the studio's words: `Normal spin` is a standard spin, the others are ante bets and bought features. Beware the Deep Megaways states a best and a worst case for its buys, Zeus vs Hades – Gods of War states its odds per side |
+| `price_in_bets` | decimal | × the normal bet | what one round costs; empty where the studio's line could not be matched for certain with a priced option of the slot |
+| `rtp_version` | decimal | percent | the RTP version the odds belong to. Casinos also state versions that are not in the studio's list, so it is not complete |
+| `stated_one_in` | decimal | rounds | one round in this many pays back more than it cost |
+
+Where it comes from: the script that every Pragmatic Play demo loads before its first spin (https://demogamesfree.pragmaticplay.net/gs2c/common/v3/games-html5/operator_logos/logo_info.js), read on 23 December 2026. The game prints these odds only where a country asks for them. A slot is matched on the game code in the address of its demo, never on its name. Left out are Joker's Jewels, for which the script gives one RTP three times with three different odds, and one line each of Book of Vikings, John Hunter and the Book of Tut and Diamond Strike, which repeats or passes the RTP above it.
+
+## `win-odds/counted.csv` (one row per study and way of playing)
+
+Those odds beside the rounds in `studies/`: **56 ways of playing on 21 slots**, each against the highest RTP version the studio names. Source: https://slotaudit.com/guides/what-are-the-odds-of-winning-on-a-slot
+
+| Column | Type | Unit | Meaning |
+|---|---|---|---|
+| `slot`, `study`, `mode` | text | | the slot, its study and the way of playing, as in `rounds.csv` of that study |
+| `rounds` | integer | rounds | paid rounds counted |
+| `rounds_that_paid_something` | integer | rounds | how many of them paid anything back, their bonus included |
+| `rounds_that_paid_more_than_they_cost` | integer | rounds | how many of them paid back more than they cost |
+| `counted_one_in` | decimal | rounds | `rounds` divided by `rounds_that_paid_more_than_they_cost` |
+| `stated_one_in` | decimal | rounds | the studio's figure, from `stated.csv` |
+| `chance_of_a_gap_this_large` | decimal | 0 to 1 | the chance of a gap at least this large when the stated odds are right (two-sided binomial test; the normal curve where 200 or more such rounds are expected) |
+
+The script does not say what it calls winning, so two readings were held against the rounds. Read as "more than the price", no row differs by more than chance explains (limit: 0.05 divided by the number of rows). Read as "at least the price", 25 of the 56 rows of 23 December 2026 do. The Dog House Megaways has one stated line for its two bonus buys, so both of its rows stand beside that line. Zeus vs Hades – Gods of War has no row. Its rounds are all on the Hades side, so the lines to hold them against are the ones that end in `in Hades mode`.
+
 ## Licences
 
 Data (the files above): CC BY 4.0, see `LICENSE` and `LICENSE-DATA.md`. Scripts (`reproduce.cjs`, `tools/`, `python/`, `notebooks/`): MIT, see `LICENSE-CODE.md`.

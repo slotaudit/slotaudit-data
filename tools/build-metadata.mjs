@@ -128,7 +128,7 @@ const studies = fs.readdirSync(path.join(root, 'studies')).sort().map(slug => {
       middle100 = quantile(out.sort((x, y) => x - y), 0.5);
     }
     return {
-      mode, label: modeName[mode] ?? mode, kind: isBuy ? 'buy' : 'spin', rounds: rows.length, paying: rows.filter(r => r.paid > 0).length, sessions: new Set(rows.map(r => r.session)).size,
+      mode, label: modeName[mode] ?? mode, kind: isBuy ? 'buy' : 'spin', rounds: rows.length, paying: rows.filter(r => r.paid > 0).length, ahead: rows.filter(r => r.paid > r.cost + 1e-9).length, sessions: new Set(rows.map(r => r.session)).size,
       costCredits: rows[0].cost, stated: statedRtp(slug, manifest, mode),
       observedRtp: a.observedReturnPercent, ci95: a.returnPercentInterval95, middle100, signs: mode === 'standard' ? signsOf(rows) : null,
     };
@@ -261,11 +261,47 @@ for (const [slot, rows] of beforeSlots) {
   for (const row of rows) { besideChance.above += Number(row.difference_low_95) > 0; besideChance.below += Number(row.difference_high_95) < 0; }
 }
 const byLuck = Math.round(0.05 * (beforeBonus?.rows.length ?? 0));
+
+const winStated = guideTable({
+  name: 'odds-of-winning-stated', path: 'win-odds/stated.csv', guide: 'what-are-the-odds-of-winning-on-a-slot',
+  title: "Pragmatic Play's own odds that a spin or a bought feature pays back more than it cost (stated by the studio, not measured)",
+  about: rows => `One row per slot, way of playing and RTP version: ${fmt(rows.length)} rows for ${new Set(rows.map(row => row.slot)).size} slots. Stated by the studio, not measured.`,
+  fields: [
+    slotField,
+    { name: 'option', type: 'string', description: "the way of playing, in the studio's words; Normal spin is a standard spin", constraints: { required: true } },
+    { name: 'price_in_bets', type: 'number', description: "what one round costs, as a multiple of the normal bet; empty where the studio's line could not be matched for certain with a priced option of the slot", constraints: { minimum: 1 } },
+    figure('rtp_version', 'the RTP version the odds belong to, in percent', share),
+    figure('stated_one_in', 'one round in this many pays back more than it cost', { minimum: 1 }),
+  ],
+  primaryKey: ['slot', 'option', 'rtp_version'],
+});
+const winCounted = guideTable({
+  name: 'odds-of-winning-counted', path: 'win-odds/counted.csv', guide: 'what-are-the-odds-of-winning-on-a-slot',
+  title: "Pragmatic Play's stated odds of winning beside the counted rounds of the studies",
+  about: rows => `One row per study and way of playing: ${rows.length} rows, ${new Set(rows.map(row => row.slot)).size} slots.`,
+  fields: [
+    slotField,
+    { name: 'study', type: 'string', description: 'the study, as in its address https://slotaudit.com/studies/<study>', constraints: { required: true } },
+    { name: 'mode', type: 'string', description: 'which way of playing, as in rounds.csv of the study', constraints: { required: true, enum: allModes } },
+    { name: 'rounds', type: 'integer', description: 'paid rounds counted', constraints: { required: true, minimum: 1 } },
+    { name: 'rounds_that_paid_something', type: 'integer', description: 'how many of them paid anything back, their bonus included', constraints: { required: true, minimum: 0 } },
+    { name: 'rounds_that_paid_more_than_they_cost', type: 'integer', description: 'how many of them paid back more than they cost', constraints: { required: true, minimum: 1 } },
+    figure('counted_one_in', 'rounds divided by the rounds that paid back more than they cost', { minimum: 1 }),
+    figure('stated_one_in', "the studio's figure for the highest RTP version it names", { minimum: 1 }),
+    figure('chance_of_a_gap_this_large', 'the chance of a gap at least this large when the stated odds are right (two-sided binomial test; the normal curve where 200 or more such rounds are expected)', { minimum: 0, maximum: 1 }),
+  ],
+  primaryKey: ['study', 'mode'],
+});
+for (const row of winCounted?.rows ?? []) {
+  const own = studies.find(s => s.slug === row.study)?.modes.find(m => m.mode === row.mode), told = winStated?.rows.some(line => line.slot === row.slot && Number(line.stated_one_in) === Number(row.stated_one_in));
+  if (own?.rounds !== Number(row.rounds) || own.paying !== Number(row.rounds_that_paid_something) || own.ahead !== Number(row.rounds_that_paid_more_than_they_cost) || Math.abs(own.rounds / own.ahead - Number(row.counted_one_in)) > 0.0051 || !told || Number(row.chance_of_a_gap_this_large) < 0.05 / winCounted.rows.length) throw new Error(`win-odds/counted.csv: the ${row.mode} row of ${row.study} does not fit its rounds or win-odds/stated.csv, or differs by more than chance; take the files from the guide again or reword what the tables say`);
+}
 // What README.md, LICENSE-DATA.md and the abstract say about each guide; one whose files are not in this folder is left out.
 const guides = [
   { tables: [sameSlot], credit: 'for the slots under another name', says: () => `${sameSlot.rows.length} slots in ${sameGroups.length} groups that open with the same settings and carry the same stated figures under different names, found among 1,194 demos of ten studios` },
   { tables: [volatilityWord], credit: 'for the volatility word', says: () => `the volatility word on the rules screen of ${volatilityWord.rows.length} counted slots beside what 100 of their standard spins gave back` },
   { tables: [beforeBonus], credit: 'for the spins before a bonus', says: () => `what the spins just before a bonus and after a big win did on ${beforeSlots.size} counted slots, beside any spin on the same slot: ${besideChance.above + besideChance.below} of ${beforeBonus.rows.length} comparisons fall outside the range of chance, where luck alone gives about ${byLuck}` },
+  { tables: [winStated, winCounted], credit: "for the odds of winning, with a word that the stated ones are Pragmatic Play's own and not measured", says: () => `the odds Pragmatic Play itself states that a spin or a bought feature pays back more than it cost, for ${new Set(winStated.rows.map(row => row.slot)).size} slots and per RTP version (stated, not measured), and those odds beside the counts in this repository: ${winCounted.rows.length} ways of playing on ${new Set(winCounted.rows.map(row => row.slot)).size} slots, none of which differs by more than chance explains` },
 ].filter(guide => guide.tables.every(Boolean)).map(guide => ({ ...guide, url: guide.tables[0].guide, files: guide.tables.map(table => table.path) }));
 const guideTables = guides.flatMap(guide => guide.tables);
 const withOther = studies.filter(s => s.other);
@@ -442,6 +478,8 @@ if (beforeBonus) {
   rewrite('DATA-DICTIONARY.md', /\*\*\d+ comparisons on \d+ counted slots\*\*/, `**${beforeBonus.rows.length} comparisons on ${beforeSlots.size} counted slots**`);
   rewrite('DATA-DICTIONARY.md', /luck alone puts about \d+ of the \d+ rows outside their range; \d+ are, \d+ above and \d+ below\./, `luck alone puts about ${byLuck} of the ${beforeBonus.rows.length} rows outside their range; ${besideChance.above + besideChance.below} are, ${besideChance.above} above and ${besideChance.below} below.`);
 }
+if (winStated) rewrite('DATA-DICTIONARY.md', /\*\*[\d,]+ rows for \d+ slots\*\*/, `**${fmt(winStated.rows.length)} rows for ${new Set(winStated.rows.map(row => row.slot)).size} slots**`);
+if (winCounted) rewrite('DATA-DICTIONARY.md', /\*\*\d+ ways of playing on \d+ slots\*\*/, `**${winCounted.rows.length} ways of playing on ${new Set(winCounted.rows.map(row => row.slot)).size} slots**`);
 const countSentence = (text, where) => put(text, /\d+ studies, [\d,]+ paid rounds of [^,]+? slots,/, `${studies.length} studies, ${fmt(total)} paid rounds of ${slotsPhrase},`, where);
 const cardText = (text, where) => {
   let out = put(text, /Every paid round of [\w-]+ counts of online slots/, `Every paid round of ${word(studies.length)} counts of online slots`, where);

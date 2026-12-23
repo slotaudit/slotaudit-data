@@ -3,7 +3,7 @@
   "name": "slotaudit-data",
   "id": "https://doi.org/10.5281/zenodo.25420147",
   "title": "SlotAudit data: 22 studies, 1,777,000 counted slot rounds from official studio demos",
-  "description": "Round-by-round results of online slots, counted by SlotAudit (https://slotaudit.com) in the studios' official demo versions: 22 studies, 1,777,000 paid rounds. Each study holds every paid round (mode, session, round, cost, return, free-spin steps), its analysis.json (the returns with their 95% ranges and the other figures of that file), a manifest of what was registered before counting with file digests, and reproduce.cjs, which rebuilds analysis.json from the rounds. For Wolf Gold and Wolf Gold 4 Pack, other-bonuses.csv lists every counted round that started a bonus other than free spins (a respin or a bonus wheel): descriptive counts, read from the game's messages afterwards. Demo credits, not money; a count of one sample, not proof of a game's true return and not a statement about any casino. The study pages with charts and plain answers are at https://slotaudit.com/studies; the method is at https://slotaudit.com/methodology. A second table, casinos/stated-rtp.csv, lists the RTP that licensed online casinos state on their own public game pages beside the studio's top figure (379 rows): stated by the casino, not measured; source https://slotaudit.com/casinos. A third, time-of-day/hours.csv, gives the standard spins of 15 of the studies by the clock hour in which they were played; source https://slotaudit.com/guides/do-slots-pay-more-at-night. Tables that belong to a guide on the site: same-slot/groups.csv, 165 slots in 72 groups that open with the same settings and carry the same stated figures under different names, found among 1,194 demos of ten studios (https://slotaudit.com/guides/same-slot-different-name); volatility-label/results.csv, the volatility word on the rules screen of 21 counted slots beside what 100 of their standard spins gave back (https://slotaudit.com/guides/can-you-trust-slot-volatility); signs-before-a-bonus/results.csv, what the spins just before a bonus and after a big win did on 21 counted slots, beside any spin on the same slot: 14 of 231 comparisons fall outside the range of chance, where luck alone gives about 12 (https://slotaudit.com/guides/can-you-tell-when-a-slot-will-pay).",
+  "description": "Round-by-round results of online slots, counted by SlotAudit (https://slotaudit.com) in the studios' official demo versions: 22 studies, 1,777,000 paid rounds. Each study holds every paid round (mode, session, round, cost, return, free-spin steps), its analysis.json (the returns with their 95% ranges and the other figures of that file), a manifest of what was registered before counting with file digests, and reproduce.cjs, which rebuilds analysis.json from the rounds. For Wolf Gold and Wolf Gold 4 Pack, other-bonuses.csv lists every counted round that started a bonus other than free spins (a respin or a bonus wheel): descriptive counts, read from the game's messages afterwards. Demo credits, not money; a count of one sample, not proof of a game's true return and not a statement about any casino. The study pages with charts and plain answers are at https://slotaudit.com/studies; the method is at https://slotaudit.com/methodology. A second table, casinos/stated-rtp.csv, lists the RTP that licensed online casinos state on their own public game pages beside the studio's top figure (379 rows): stated by the casino, not measured; source https://slotaudit.com/casinos. A third, time-of-day/hours.csv, gives the standard spins of 15 of the studies by the clock hour in which they were played; source https://slotaudit.com/guides/do-slots-pay-more-at-night. Tables that belong to a guide on the site: same-slot/groups.csv, 165 slots in 72 groups that open with the same settings and carry the same stated figures under different names, found among 1,194 demos of ten studios (https://slotaudit.com/guides/same-slot-different-name); volatility-label/results.csv, the volatility word on the rules screen of 21 counted slots beside what 100 of their standard spins gave back (https://slotaudit.com/guides/can-you-trust-slot-volatility); signs-before-a-bonus/results.csv, what the spins just before a bonus and after a big win did on 21 counted slots, beside any spin on the same slot: 14 of 231 comparisons fall outside the range of chance, where luck alone gives about 12 (https://slotaudit.com/guides/can-you-tell-when-a-slot-will-pay); win-odds/stated.csv and win-odds/counted.csv, the odds Pragmatic Play itself states that a spin or a bought feature pays back more than it cost, for 532 slots and per RTP version (stated, not measured), and those odds beside the counts in this repository: 56 ways of playing on 21 slots, none of which differs by more than chance explains (https://slotaudit.com/guides/what-are-the-odds-of-winning-on-a-slot).",
   "version": "1.6.0",
   "created": "2026-12-23T00:00:00Z",
   "homepage": "https://slotaudit.com/studies",
@@ -688,6 +688,189 @@
         "primaryKey": [
           "comparison",
           "slot"
+        ]
+      }
+    },
+    {
+      "name": "odds-of-winning-stated",
+      "path": "win-odds/stated.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "Pragmatic Play's own odds that a spin or a bought feature pays back more than it cost (stated by the studio, not measured)",
+      "description": "One row per slot, way of playing and RTP version: 3,629 rows for 532 slots. Stated by the studio, not measured. Source: https://slotaudit.com/guides/what-are-the-odds-of-winning-on-a-slot. How it was made, and every column: DATA-DICTIONARY.md.",
+      "bytes": 168116,
+      "hash": "sha256:8b8903ae59598020caf8fc7ce97282869784383412ceb7434493beb4b77e5e52",
+      "sources": [
+        {
+          "title": "SlotAudit",
+          "path": "https://slotaudit.com/guides/what-are-the-odds-of-winning-on-a-slot"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "slot",
+            "type": "string",
+            "description": "the slot, as in its address https://slotaudit.com/games/<slot>",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "option",
+            "type": "string",
+            "description": "the way of playing, in the studio's words; Normal spin is a standard spin",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "price_in_bets",
+            "type": "number",
+            "description": "what one round costs, as a multiple of the normal bet; empty where the studio's line could not be matched for certain with a priced option of the slot",
+            "constraints": {
+              "minimum": 1
+            }
+          },
+          {
+            "name": "rtp_version",
+            "type": "number",
+            "description": "the RTP version the odds belong to, in percent",
+            "constraints": {
+              "required": true,
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "stated_one_in",
+            "type": "number",
+            "description": "one round in this many pays back more than it cost",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          }
+        ],
+        "primaryKey": [
+          "slot",
+          "option",
+          "rtp_version"
+        ]
+      }
+    },
+    {
+      "name": "odds-of-winning-counted",
+      "path": "win-odds/counted.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "Pragmatic Play's stated odds of winning beside the counted rounds of the studies",
+      "description": "One row per study and way of playing: 56 rows, 21 slots. Source: https://slotaudit.com/guides/what-are-the-odds-of-winning-on-a-slot. How it was made, and every column: DATA-DICTIONARY.md.",
+      "bytes": 6435,
+      "hash": "sha256:3c6fac5c6e63715b2709b271ee36fce554f3d1822b5d6053e7124a572a419b64",
+      "sources": [
+        {
+          "title": "SlotAudit",
+          "path": "https://slotaudit.com/guides/what-are-the-odds-of-winning-on-a-slot"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "slot",
+            "type": "string",
+            "description": "the slot, as in its address https://slotaudit.com/games/<slot>",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "study",
+            "type": "string",
+            "description": "the study, as in its address https://slotaudit.com/studies/<study>",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "mode",
+            "type": "string",
+            "description": "which way of playing, as in rounds.csv of the study",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "standard",
+                "ante",
+                "bonus_buy",
+                "super_bonus_buy",
+                "bonus_buy_raining_wilds",
+                "bonus_buy_sticky_wilds"
+              ]
+            }
+          },
+          {
+            "name": "rounds",
+            "type": "integer",
+            "description": "paid rounds counted",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "rounds_that_paid_something",
+            "type": "integer",
+            "description": "how many of them paid anything back, their bonus included",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "rounds_that_paid_more_than_they_cost",
+            "type": "integer",
+            "description": "how many of them paid back more than they cost",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "counted_one_in",
+            "type": "number",
+            "description": "rounds divided by the rounds that paid back more than they cost",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "stated_one_in",
+            "type": "number",
+            "description": "the studio's figure for the highest RTP version it names",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "chance_of_a_gap_this_large",
+            "type": "number",
+            "description": "the chance of a gap at least this large when the stated odds are right (two-sided binomial test; the normal curve where 200 or more such rounds are expected)",
+            "constraints": {
+              "required": true,
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        ],
+        "primaryKey": [
+          "study",
+          "mode"
         ]
       }
     },
