@@ -82,7 +82,7 @@ const studies = fs.readdirSync(path.join(root, 'studies')).sort().map(slug => {
       middle100 = quantile(out.sort((x, y) => x - y), 0.5);
     }
     return {
-      mode, label: modeName[mode] ?? mode, kind: isBuy ? 'buy' : 'spin', rounds: rows.length, sessions: new Set(rows.map(r => r.session)).size,
+      mode, label: modeName[mode] ?? mode, kind: isBuy ? 'buy' : 'spin', rounds: rows.length, paying: rows.filter(r => r.paid > 0).length, sessions: new Set(rows.map(r => r.session)).size,
       costCredits: rows[0].cost, stated: statedRtp(slug, manifest, mode),
       observedRtp: a.observedReturnPercent, ci95: a.returnPercentInterval95, middle100,
     };
@@ -98,11 +98,28 @@ const casinoHeader = hasCasinos ? casinoBytes.toString('utf8').split('\n', 1)[0]
 const casinoRows = hasCasinos ? casinoBytes.toString('utf8').trim().split('\n').length - 1 : 0;
 const casinoTypes = { read_on: 'date', studio_top_rtp: 'number', stated_rtp: 'number', difference_points: 'number', cost_per_100_credits: 'number', compared: 'boolean', below_top: 'boolean', stated_is_a_listed_version: 'boolean' };
 const fmt = n => n.toLocaleString('en-US');
+// time-of-day/hours.csv is the file of a guide on slotaudit.com, byte for byte. Its slots are matched to the studies here by
+// their totals (standard spins, spins that paid, return), so a study that changes without its hours stops the build.
+const hoursPath = path.join(root, 'time-of-day', 'hours.csv');
+const hoursGuide = `${site}/guides/do-slots-pay-more-at-night`;
+const hoursBytes = fs.existsSync(hoursPath) ? fs.readFileSync(hoursPath) : null;
+const hourSlots = Object.values((hoursBytes?.toString('utf8').trim().split('\n').slice(1) ?? []).reduce((slots, line) => {
+  const [slot, , spins, paid, back] = line.split(',');
+  const own = slots[slot] ??= { slot, hours: 0, spins: 0, paid: 0, returned: 0 };
+  own.hours += 1; own.spins += Number(spins); own.paid += Number(paid); own.returned += Number(spins) * Number(back);
+  return slots;
+}, {})).map(own => {
+  const same = studies.filter(s => s.modes.some(m => m.mode === 'standard' && m.rounds === own.spins && m.paying === own.paid && Math.abs(m.observedRtp - own.returned / own.spins) < 0.001));
+  if (same.length !== 1) throw new Error(`time-of-day/hours.csv: the hours of ${own.slot} add up to the standard spins of ${same.length} studies; take the file from the guide again`);
+  return { ...own, study: same[0] };
+});
+const hourSpins = hourSlots.reduce((sum, own) => sum + own.spins, 0);
 const collectionTitle = `SlotAudit data: ${studies.length} studies, ${fmt(total)} counted slot rounds from official studio demos`;
 const abstract = `Round-by-round results of online slots, counted by SlotAudit (${site}) in the studios' official demo versions: ${studies.length} studies, ${fmt(total)} paid rounds. ` +
   'Each study holds every paid round (mode, session, round, cost, return, free-spin steps), its analysis.json (the returns with their 95% ranges and the other figures of that file), a manifest of what was registered before counting with file digests, and reproduce.cjs, which rebuilds analysis.json from the rounds. ' +
   `Demo credits, not money; a count of one sample, not proof of a game's true return and not a statement about any casino. The study pages with charts and plain answers are at ${site}/studies; the method is at ${site}/methodology.` +
-  (hasCasinos ? ` A second table, casinos/stated-rtp.csv, lists the RTP that licensed online casinos state on their own public game pages beside the studio's top figure (${casinoRows.toLocaleString('en-US')} rows): stated by the casino, not measured; source ${site}/casinos.` : '');
+  (hasCasinos ? ` A second table, casinos/stated-rtp.csv, lists the RTP that licensed online casinos state on their own public game pages beside the studio's top figure (${casinoRows.toLocaleString('en-US')} rows): stated by the casino, not measured; source ${site}/casinos.` : '') +
+  (hoursBytes ? ` A third, time-of-day/hours.csv, gives the standard spins of ${hourSlots.length} of the studies by the clock hour in which they were played; source ${hoursGuide}.` : '');
 const keywords = ['slot machines', 'online slots', 'return to player', 'RTP', 'volatility', 'gambling research', 'bonus buy', 'ante bet', 'Pragmatic Play', 'open data', ...(hasCasinos ? ['online casinos', 'consumer information'] : []), 'online gambling', 'probability', 'heavy-tailed distribution'];
 
 // summary.csv
@@ -142,6 +159,19 @@ const datapackage = {
       bytes: casinoBytes.length, hash: `sha256:${crypto.createHash('sha256').update(casinoBytes).digest('hex')}`, sources: [{ title: 'SlotAudit: the RTP casinos state', path: `${site}/casinos` }],
       schema: { fields: casinoHeader.map(name => ({ name, type: casinoTypes[name] ?? 'string' })) },
     }] : []),
+    ...(hoursBytes ? [{
+      name: 'standard-spins-by-hour', path: 'time-of-day/hours.csv', profile: 'tabular-data-resource', format: 'csv', mediatype: 'text/csv', encoding: 'utf-8',
+      title: 'Standard spins by the clock hour in which they were played',
+      description: `One row per slot and clock hour (UTC+1): ${fmt(hourSpins)} standard spins of ${hourSlots.length} studies. Source: ${hoursGuide}. How it was made, and the study behind each slot: time-of-day/README.md.`,
+      bytes: hoursBytes.length, hash: `sha256:${crypto.createHash('sha256').update(hoursBytes).digest('hex')}`, sources: [{ title: 'SlotAudit: do slots pay more at night?', path: hoursGuide }],
+      schema: { fields: [
+        { name: 'slot', type: 'string', description: 'the slot, as in its address https://slotaudit.com/games/<slot>', constraints: { required: true } },
+        { name: 'hour_utc_plus_1', type: 'integer', description: "the clock hour in which the game's answer to the spin arrived, in UTC+1", constraints: { required: true, minimum: 0, maximum: 23 } },
+        { name: 'standard_spins', type: 'integer', description: 'paid standard spins played in that hour', constraints: { required: true, minimum: 1 } },
+        { name: 'spins_that_paid', type: 'integer', description: 'how many of them paid anything back, free spins included', constraints: { required: true, minimum: 0 } },
+        { name: 'returned_per_100_staked', type: 'number', description: 'what they paid back per 100 credits staked, free spins included', constraints: { required: true, minimum: 0 } },
+      ], primaryKey: ['slot', 'hour_utc_plus_1'] },
+    }] : []),
     ...studies.map(s => ({
       name: s.slug.replace(/[^a-z0-9._-]/g, '-'), path: `studies/${s.slug}/rounds.csv`, profile: 'tabular-data-resource', format: 'csv', mediatype: 'text/csv', encoding: 'utf-8',
       title: s.title, description: `${s.game} by ${s.studio}: ${fmt(s.rounds)} paid rounds in the official demo. Study page: ${s.url}`,
@@ -156,12 +186,13 @@ const studyList = studies.map(s => `<li><a href="${s.url}">${s.title}</a> (${fmt
 const zenodo = {
   upload_type: 'dataset', title: collectionTitle, version, language: 'eng', access_right: 'open', license: 'cc-by-4.0', imprint_publisher: 'SlotAudit',
   creators: [{ name: 'Karajanov, Matze', affiliation: 'SlotAudit', orcid }],
-  description: `<p>${abstract}</p><p>Studies in this version:</p><ul>${studyList}</ul>${hasCasinos ? `<p>The casino table (casinos/stated-rtp.csv, ${casinoRows.toLocaleString('en-US')} rows) holds figures stated by the casinos on their own public game pages, not measured; source <a href="${site}/casinos">${site}/casinos</a>.</p>` : ''}<p>Data files (rounds.csv, analysis.json, manifest.json, summary.csv${hasCasinos ? ', casinos/stated-rtp.csv' : ''}) under CC BY 4.0; scripts under MIT. Credit SlotAudit and link the study page you used${hasCasinos ? ', or https://slotaudit.com/casinos for the casino table' : ''}.</p>`,
+  description: `<p>${abstract}</p><p>Studies in this version:</p><ul>${studyList}</ul>${hasCasinos ? `<p>The casino table (casinos/stated-rtp.csv, ${casinoRows.toLocaleString('en-US')} rows) holds figures stated by the casinos on their own public game pages, not measured; source <a href="${site}/casinos">${site}/casinos</a>.</p>` : ''}<p>Data files (rounds.csv, analysis.json, manifest.json, summary.csv${hasCasinos ? ', casinos/stated-rtp.csv' : ''}${hoursBytes ? ', time-of-day/hours.csv' : ''}) under CC BY 4.0; scripts under MIT. Credit SlotAudit and link the study page you used${hasCasinos ? ', or https://slotaudit.com/casinos for the casino table' : ''}${hoursBytes ? `, or ${hoursGuide} for the clock hours` : ''}.</p>`,
   keywords,
   related_identifiers: [
     { identifier: `${site}/studies`, relation: 'isSupplementTo', scheme: 'url', resource_type: 'publication-report' },
     { identifier: `${site}/methodology`, relation: 'isDocumentedBy', scheme: 'url', resource_type: 'publication-other' },
     ...(hasCasinos ? [{ identifier: `${site}/casinos`, relation: 'isSupplementTo', scheme: 'url', resource_type: 'publication-report' }] : []),
+    ...(hoursBytes ? [{ identifier: hoursGuide, relation: 'isSupplementTo', scheme: 'url', resource_type: 'publication-article' }] : []),
     ...studies.map(s => ({ identifier: s.url, relation: 'isSupplementTo', scheme: 'url', resource_type: 'publication-report' })),
     { identifier: repository, relation: 'isSupplementTo', scheme: 'url', resource_type: 'dataset' },
     { identifier: `${site}/data`, relation: 'isSupplementTo', scheme: 'url', resource_type: 'dataset' },
@@ -220,6 +251,12 @@ const studyBullets = byGame.map(s => `- ${s.title} (${s.published}): ${s.url}`).
 const put = (text, pattern, value, where) => { const hits = text.match(new RegExp(pattern, 'g')) ?? []; if (hits.length !== 1) throw new Error(`${where}: ${hits.length} matches for ${pattern}`); return text.replace(pattern, () => value); };
 const modeLine = `- \`mode\`: ${orList(allModes.map(m => `\`${m}\``))}`;
 const putAll = (text, pattern, value, where) => { if (!pattern.test(text)) throw new Error(`${where}: no match for ${pattern}`); return text.replace(new RegExp(pattern, 'g'), () => value); };
+if (hoursBytes) {
+  const at = path.join(root, 'time-of-day', 'README.md'), where = 'time-of-day/README.md';
+  const rows = [...hourSlots].sort((a, b) => a.study.game.localeCompare(b.study.game)).map(own => `| \`${own.slot}\` | ${fmt(own.spins)} | ${own.hours} | [${own.study.game}](${own.study.url}) · [data](../studies/${own.study.slug}/) |`).join('\n');
+  const text = put(fs.readFileSync(at, 'utf8'), /\*\*[\d,]+ standard spins of \d+ studies\*\*/, `**${fmt(hourSpins)} standard spins of ${hourSlots.length} studies**`, where);
+  fs.writeFileSync(at, put(text, /(\| Slot in the file \|[^\n]*\n\|[-|]+\|\n)(?:\|[^\n]*\n)+/, `| Slot in the file | Standard spins | Hours with spins | Study |\n|---|---|---|---|\n${rows}\n`, where));
+}
 const countSentence = (text, where) => put(text, /\d+ studies, [\d,]+ paid rounds of [^,]+? slots,/, `${studies.length} studies, ${fmt(total)} paid rounds of ${slotsPhrase},`, where);
 const cardText = (text, where) => {
   let out = put(text, /Every paid round of [\w-]+ counts of online slots/, `Every paid round of ${word(studies.length)} counts of online slots`, where);

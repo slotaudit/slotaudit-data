@@ -1,6 +1,6 @@
 # Data dictionary
 
-Every file in this repository, what a row or field is, and its unit. Source of everything here: https://slotaudit.com (studies at /studies, casino figures at /casinos). Method: https://slotaudit.com/methodology
+Every file in this repository, what a row or field is, and its unit. Source of everything here: https://slotaudit.com (studies at /studies, casino figures at /casinos, clock hours at /guides/do-slots-pay-more-at-night). Method: https://slotaudit.com/methodology
 
 ## `studies/<study>/rounds.csv` (one row per paid round)
 
@@ -56,6 +56,10 @@ What was registered before counting and how to check the files: the game and its
 ## `casinos/stated-rtp.csv` (one row per figure a casino states)
 
 The RTP that licensed online casinos print on their own public game pages, beside the studio's top figure. **Stated by the casino, not measured.** Source: https://slotaudit.com/casinos. Every column is described in `casinos/README.md`.
+
+## `time-of-day/hours.csv` (one row per slot and clock hour)
+
+Standard spins by the clock hour (UTC+1) in which they were played, for the studies whose play times are on file: `slot`, `hour_utc_plus_1`, `standard_spins`, `spins_that_paid` and `returned_per_100_staked`. Source: https://slotaudit.com/guides/do-slots-pay-more-at-night. The method, every column and the study behind each slot are in `time-of-day/README.md`.
 
 ## Licences
 
