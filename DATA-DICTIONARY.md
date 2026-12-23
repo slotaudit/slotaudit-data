@@ -101,7 +101,7 @@ Two groups show two maximums, because the pages of their slots quote different p
 
 ## `volatility-label/results.csv` (one row per counted slot whose rules screen names its volatility)
 
-The word on a slot's own rules screen beside what its standard spins did: **18 counted slots, 1,000,000 standard spins**, all of Pragmatic Play and all in `studies/`. Source: https://slotaudit.com/guides/can-you-trust-slot-volatility
+The word on a slot's own rules screen beside what its standard spins did: **19 counted slots, 1,050,000 standard spins**, all of Pragmatic Play and all in `studies/`. Source: https://slotaudit.com/guides/can-you-trust-slot-volatility
 
 | Column | Type | Unit | Meaning |
 |---|---|---|---|
@@ -117,7 +117,7 @@ The word on a slot's own rules screen beside what its standard spins did: **18 c
 | `wins_of_100x`, `one_100x_win_in` | decimal | spins | spins that paid 100 times the bet or more, their bonus included, and one such win in how many spins |
 | `return_all_spins_percent` | decimal | percent of the stake | what all the spins together gave back |
 
-The method was written down before the figures were looked at, with `range` as the measure that decides. `spins_that_paid_percent` and `one_100x_win_in` were added after the first look, because the rules screen says of a high slot that it pays less often and has a higher chance of big wins in a short time. The Dog House – Dog or Alive and Wolf Gold print no word and are left out. The studio does not publish how it chooses the word, so nothing here says that a word is wrong.
+The method was written down before the figures were looked at, with `range` as the measure that decides. `spins_that_paid_percent` and `one_100x_win_in` were added after the first look, because the rules screen says of a high slot that it pays less often and has a higher chance of big wins in a short time. Wolf Gold was counted too and is left out, because no rules screen with a word was read for it. The studio does not publish how it chooses the word, so nothing here says that a word is wrong.
 
 ## Licences
 
