@@ -3,7 +3,7 @@ message: "If you use this data, please cite it as below and link the SlotAudit s
 type: dataset
 title: "SlotAudit data: 22 studies, 1,777,000 counted slot rounds from official studio demos"
 version: "1.6.0"
-date-released: 2026-12-23
+date-released: 2026-12-24
 doi: 10.5281/zenodo.25420147
 authors:
   - family-names: Karajanov
