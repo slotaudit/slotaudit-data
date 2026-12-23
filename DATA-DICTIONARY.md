@@ -161,7 +161,7 @@ The odds Pragmatic Play itself states that a spin or a bought feature pays back 
 |---|---|---|---|
 | `slot` | text | | the slot, as in its address `https://slotaudit.com/games/<slot>` |
 | `option` | text | | the way of playing, in the studio's words: `Normal spin` is a standard spin, the others are ante bets and bought features. Beware the Deep Megaways states a best and a worst case for its buys, Zeus vs Hades – Gods of War states its odds per side |
-| `price_in_bets` | decimal | × the normal bet | what one round costs; empty where the studio's line could not be matched for certain with a priced option of the slot |
+| `price_in_bets` | decimal | × the normal bet | what one round costs; empty where the studio's line could not be matched for certain with a priced option of the slot. A bet multiplier in the name of an option is the game's own unit, not the price: a normal spin is 10x on Big Bass Reel Repeat, so its 15x ante bet costs 1.5 bets, and 20x on Santa's Xmas Rush, so its 30x ante bet costs 1.5 bets too |
 | `rtp_version` | decimal | percent | the RTP version the odds belong to. Casinos also state versions that are not in the studio's list, so it is not complete |
 | `stated_one_in` | decimal | rounds | one round in this many pays back more than it cost |
 
