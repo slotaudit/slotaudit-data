@@ -104,7 +104,7 @@ def modes(slug: str) -> List[str]:
 def stated_rtp(slug: str) -> Dict[str, float]:
     """The RTP in percent the studio's demo states for each mode of the study.
 
-    Empty where the demo shows no RTP (The Dog House, The Dog House Megaways). Where the studio
+    Empty where the demo states no RTP per mode (The Dog House, for example). Where the studio
     gives a figure of its own, it is in summary.csv, with `stated_rtp_source` "studio" instead of
     "game"; a mode without one has both columns empty there.
     """

@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 4,
+  "state": "VERIFIED_LOCAL_PUBLICATION_STAGE",
+  "study": "bigger-bass-bonanza-20261221-matze-v1",
+  "gameSlug": "bigger-bass-bonanza",
+  "source": "official_provider_demo",
+  "currency": "USD",
+  "protocolSha256": "165b441456378b176588ab4499586985b641ac51fff023f6b10a507a40b1b293",
+  "sourceEvidenceSha256": "681a82b4b130cae72b6ce66cd177a3a7aefc5a726a829131b06cc826fe7a40c9",
+  "measurement": {
+    "providerGameId": "vs12bbb",
+    "rtp": {
+      "basis": "unavailable"
+    }
+  },
+  "cohorts": {
+    "baseStake": "0.120000",
+    "targets": {
+      "standard": 100000
+    },
+    "actualWagers": {
+      "standard": "0.12"
+    },
+    "sessionsPerMode": {
+      "standard": 110
+    },
+    "fixedOutlayCredits": "12.000000",
+    "baseFixedOutlayCredits": "12.000000"
+  },
+  "fields": [
+    "mode",
+    "session",
+    "round",
+    "debit_credits",
+    "return_credits",
+    "free_spin_steps"
+  ],
+  "roundsOutsideTheCount": {
+    "maximumWinMultiplier": 4000,
+    "openRounds": [
+      {
+        "mode": "standard",
+        "session": 101,
+        "afterRound": 123,
+        "kind": "cut",
+        "debitCredits": "0.120000",
+        "lowReturnCredits": "4.920000",
+        "highReturnCredits": "480.000000",
+        "freeSpinCounter": null,
+        "freeSpinsAwarded": null
+      }
+    ],
+    "settledNotAccepted": [],
+    "sessionsExcludedInFull": []
+  },
+  "files": {
+    "rounds.csv": {
+      "sha256": "32665f0a3916f2c39eb66ef8bf125c28d257a9448a1c2e17e6e2dd88a185c57b",
+      "bytes": 3591630
+    },
+    "analysis.json": {
+      "sha256": "ac943d3b8c29a0c4b0629334c9af00249f674d004eaa85c10e4a1669cc60af55",
+      "bytes": 3386
+    },
+    "reproduce.cjs": {
+      "sha256": "cc25130a5dc61a228ce015cb9439f515625039e12129df38d4e5fa27e7055a67",
+      "bytes": 29043
+    }
+  }
+}

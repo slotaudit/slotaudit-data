@@ -50,7 +50,7 @@ print(f"{len(rounds):,} paid rounds in {rounds['study'].nunique()} studies, read
 rounds.head()"""),
     md("""## Three figures per game
 
-- **Stated RTP**: what the game's demo states for that way of playing or, where the demo shows none, the studio's own figure (`stated_rtp_source` in `summary.csv` says which).
+- **Stated RTP**: what the game's demo states for that way of playing or, where the demo states none for it, the studio's own figure (`stated_rtp_source` in `summary.csv` says which).
 - **Whole sample**: what every counted spin of that mode paid back, cost divided into return.
 - **Middle 100-spin stretch**: cut the spins of one mode, in the order played, into runs of 100 and take the median return. Half of the real stretches did better, half did worse. This is the rule the study pages use."""),
     code("""def stretches(group, size=100):
@@ -75,7 +75,7 @@ for (study, mode), group in rounds.groupby(['study', 'mode'], sort=False):
     })
 table = pd.DataFrame(rows).sort_values('middle_100').reset_index(drop=True)
 table.drop(columns=['study']).style.format({'stated_rtp': '{:.2f}%', 'whole_sample': '{:.2f}%', 'middle_100': '{:.1f}%', 'stretches_ahead': '{:.0%}', 'spins': '{:,}'})"""),
-    code("""fig, ax = plt.subplots(figsize=(10, 7.5))
+    code("""fig, ax = plt.subplots(figsize=(10, 9))
 y = np.arange(len(table))
 ax.hlines(y, table['middle_100'], table['stated_rtp'], color='#2747F5', alpha=0.35, lw=2)
 ax.plot(table['stated_rtp'], y, '|', color='#10131F', ms=14, mew=2.5, label='stated RTP')
@@ -83,7 +83,7 @@ ax.plot(table['whole_sample'], y, 'o', mfc='white', mec='#5B6070', mew=1.5, ms=7
 ax.plot(table['middle_100'], y, 'o', color='#2747F5', ms=9, label='middle 100-spin stretch')
 ax.set_yticks(y, [f"{g} · {m.replace('_', ' ')}" for g, m in zip(table['game'], table['mode'])])
 ax.axvline(100, color='#10131F', lw=1)
-ax.set_xlim(40, 120)
+ax.set_xlim(30, 120)
 ax.set_xlabel('share of the stake paid back (%)')
 ax.grid(axis='x', color='#D5D7DD')
 ax.spines[['top', 'right', 'left']].set_visible(False)

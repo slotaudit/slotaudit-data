@@ -22,7 +22,7 @@ configs:
 
 # SlotAudit counted slot rounds
 
-Every paid round of thirteen counts of online slots, played in the studios' official demos by [SlotAudit](https://slotaudit.com/studies): **1,066,000 paid rounds** of thirteen Pragmatic Play slots, with the standard spin, the ante bet and the bonus buys where a game has them.
+Every paid round of seventeen counts of online slots, played in the studios' official demos by [SlotAudit](https://slotaudit.com/studies): **1,371,000 paid rounds** of seventeen Pragmatic Play slots, with the standard spin, the ante bet and the bonus buys where a game has them.
 
 **The source is slotaudit.com.** Each study page there has the charts, the plain answers and the limits of the sample. This copy holds the rounds so anyone can check the arithmetic. The method is at https://slotaudit.com/methodology; corrections are logged at https://slotaudit.com/corrections. The same files, with each study's manifest, its analysis.json (the returns and their 95% ranges) and reproduce.cjs, which rebuilds that file from the rounds, are at https://github.com/slotaudit/slotaudit-data.
 
@@ -30,8 +30,8 @@ Every paid round of thirteen counts of online slots, played in the studios' offi
 
 | Config | File | Rows | What a row is |
 |---|---|---|---|
-| `rounds` (default) | `rounds.csv` | 1,066,000 | one paid round |
-| `summary` | `summary.csv` | 36 | one study and mode: the stated RTP and who states it, what the sample paid back, its 95% range, the middle 100-spin stretch |
+| `rounds` (default) | `rounds.csv` | 1,371,000 | one paid round |
+| `summary` | `summary.csv` | 46 | one study and mode: the stated RTP and who states it, what the sample paid back, its 95% range, the middle 100-spin stretch |
 
 `rounds.csv` columns:
 
@@ -57,7 +57,10 @@ print(100 * by_mode.return_credits / by_mode.debit_credits)
 | Game | Paid rounds | Study page |
 |---|---|---|
 | Big Bass Bonanza | 50,000 | https://slotaudit.com/studies/big-bass-bonanza-50000-standard-spins |
+| Big Bass Splash | 51,000 | https://slotaudit.com/studies/big-bass-splash-50000-spins-1000-bonus-buys |
 | Big Bass Splash 1000 | 102,000 | https://slotaudit.com/studies/big-bass-splash-1000-standard-v-ante-v-two-bonus-buys |
+| Bigger Bass Bonanza | 100,000 | https://slotaudit.com/studies/bigger-bass-bonanza-100000-standard-spins |
+| Bigger Bass Splash | 102,000 | https://slotaudit.com/studies/bigger-bass-splash-standard-v-ante-v-two-bonus-buys |
 | Gates of Olympus | 101,000 | https://slotaudit.com/studies/gates-of-olympus-standard-v-ante-v-bonus-buy |
 | Gates of Olympus 1000 | 101,000 | https://slotaudit.com/studies/gates-of-olympus-1000-standard-v-ante |
 | Gates of Olympus Super Scatter | 102,000 | https://slotaudit.com/studies/gates-of-olympus-super-scatter-standard-v-ante-v-two-bonus-buys |
@@ -69,6 +72,7 @@ print(100 * by_mode.return_credits / by_mode.debit_credits)
 | The Dog House | 100,000 | https://slotaudit.com/studies/the-dog-house-100000-standard-spins |
 | The Dog House – Dog or Alive | 51,000 | https://slotaudit.com/studies/the-dog-house-dog-or-alive-50000-spins-1000-bonus-buys |
 | The Dog House Megaways | 52,000 | https://slotaudit.com/studies/the-dog-house-megaways-50000-spins-2000-bonus-buys |
+| Zeus vs Hades – Gods of War | 52,000 | https://slotaudit.com/studies/zeus-vs-hades-50000-hades-spins-v-two-bonus-buys |
 
 ## How it was counted
 
@@ -84,12 +88,12 @@ In the words of each study: every paid round played in the provider's official U
 
 Data under CC BY 4.0. Credit SlotAudit and link the study page you used:
 
-> Matze Karajanov, "SlotAudit data: 13 studies, 1,066,000 counted slot rounds from official studio demos", SlotAudit, 2026. https://slotaudit.com/studies. https://doi.org/10.5281/zenodo.25420147
+> Matze Karajanov, "SlotAudit data: 17 studies, 1,371,000 counted slot rounds from official studio demos", SlotAudit, 2026. https://slotaudit.com/studies. https://doi.org/10.5281/zenodo.25420147
 
 ```bibtex
 @misc{slotaudit_data_2026,
   author       = {Karajanov, Matze},
-  title        = {SlotAudit data: 13 studies, 1,066,000 counted slot rounds from official studio demos},
+  title        = {SlotAudit data: 17 studies, 1,371,000 counted slot rounds from official studio demos},
   publisher    = {SlotAudit},
   year         = {2026},
   howpublished = {\url{https://slotaudit.com/studies}},

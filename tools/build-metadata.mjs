@@ -26,13 +26,15 @@ const allModes = ['standard', 'ante', 'bonus_buy', 'super_bonus_buy', 'bonus_buy
 const modeName = { standard: 'standard spin', ante: 'ante bet', bonus_buy: 'bonus buy', super_bonus_buy: 'super bonus buy', bonus_buy_raining_wilds: 'Raining Wilds bonus buy', bonus_buy_sticky_wilds: 'Sticky Wilds bonus buy' };
 const orList = items => items.length > 1 ? `${items.slice(0, -1).join(', ')} or ${items.at(-1)}` : items.join('');
 
-// The demo of these games shows no RTP, so the figure is the studio's own, from its game page. The studio states one RTP for
-// the whole game: it stands in the standard row. A buy listed under none has no stated figure of its own, so its row is left
+// The demo of these games states no RTP per way of playing (The Dog House shows none; The Dog House Megaways and Bigger Bass
+// Bonanza name one figure without saying for which bet), so the figure is the studio's own, from its game page. The studio
+// states one RTP for the whole game: it stands in the standard row. A buy listed under none has no stated figure of its own, so its row is left
 // empty. A new study without a native RTP stops here until its studio figure and source are written in, so no row ever
 // carries a guessed RTP.
 const studioRtp = {
   'the-dog-house-100000-standard-spins': { standard: 96.51, source: 'https://www.pragmaticplay.com/en/games/the-dog-house-slot/', readOn: '2026-12-16' },
   'the-dog-house-megaways-50000-spins-2000-bonus-buys': { standard: 96.55, none: ['bonus_buy_raining_wilds', 'bonus_buy_sticky_wilds'], source: 'https://www.pragmaticplay.com/en/games/the-dog-house-megaways-slot/', readOn: '2026-12-16' },
+  'bigger-bass-bonanza-100000-standard-spins': { standard: 96.71, source: 'https://www.pragmaticplay.com/en/games/bigger-bass-bonanza/', readOn: '2026-12-23' },
 };
 const statedRtp = (slug, manifest, mode) => {
   const native = manifest.measurement.rtp.percentByMode?.[mode];
@@ -113,7 +115,7 @@ fs.writeFileSync(path.join(root, 'summary.csv'), summary.map(row => row.map(q).j
 const summaryColumns = {
   study: 'the study, as in its address https://slotaudit.com/studies/<study>', game: 'the slot', studio: 'its studio', published: 'the day the study was published', mode: orList(allModes),
   paid_rounds: 'paid rounds counted in the mode', sessions: 'playing sessions in the mode', cost_per_round_credits: 'what one round cost, in demo credits',
-  stated_rtp_percent: 'the RTP stated for the mode, in percent; empty where no figure is stated for that mode', stated_rtp_source: "who states it: game (the demo itself) or studio (the studio's own game page, where the demo shows no RTP); empty with the figure",
+  stated_rtp_percent: 'the RTP stated for the mode, in percent; empty where no figure is stated for that mode', stated_rtp_source: "who states it: game (the demo itself) or studio (the studio's own game page, where the demo states none for that mode); empty with the figure",
   observed_return_percent: 'what the sample paid back, in percent of what it staked', observed_return_ci95_low: 'lower end of its 95% range, in percent', observed_return_ci95_high: 'upper end of its 95% range, in percent',
   middle_100_spin_return_percent: 'median return of consecutive runs of 100 paid rounds, in percent; empty for bonus buys', study_page: 'the study page on slotaudit.com',
 };

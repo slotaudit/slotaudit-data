@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 4,
+  "state": "VERIFIED_LOCAL_PUBLICATION_STAGE",
+  "study": "bigger-bass-splash-20261220-matze-v1",
+  "gameSlug": "bigger-bass-splash",
+  "source": "official_provider_demo",
+  "currency": "USD",
+  "protocolSha256": "97e1f353c3ea03051fe3a8905b05914cde69ca380a696f77905505b5cb89b995",
+  "sourceEvidenceSha256": "00329d3d7f92d069b77c23f30c0a527cbfcdccb1f6c0381b41b2752ce8376aa6",
+  "measurement": {
+    "providerGameId": "vs12bgrbspl",
+    "rtp": {
+      "basis": "native_by_mode",
+      "percentByMode": {
+        "standard": "96.50",
+        "ante": "96.50",
+        "bonus_buy": "96.50",
+        "super_bonus_buy": "96.50"
+      },
+      "evidence": {
+        "kind": "native_rtp_disclosure",
+        "sha256": "ee0230c11beefc3ab515d4bdc245a6853bbc206b9aaf8deb0b9bf9a4e1865580"
+      }
+    }
+  },
+  "cohorts": {
+    "baseStake": "0.100000",
+    "targets": {
+      "standard": 50000,
+      "ante": 50000,
+      "bonus_buy": 1000,
+      "super_bonus_buy": 1000
+    },
+    "actualWagers": {
+      "standard": "0.10",
+      "ante": "0.15",
+      "bonus_buy": "10.00",
+      "super_bonus_buy": "35.00"
+    },
+    "sessionsPerMode": {
+      "standard": 54,
+      "ante": 55,
+      "bonus_buy": 52,
+      "super_bonus_buy": 52
+    },
+    "fixedOutlayCredits": "70.000000",
+    "baseFixedOutlayCredits": "15.000000"
+  },
+  "fields": [
+    "mode",
+    "session",
+    "round",
+    "debit_credits",
+    "return_credits",
+    "free_spin_steps"
+  ],
+  "roundsOutsideTheCount": {
+    "maximumWinMultiplier": 5001,
+    "openRounds": [
+      {
+        "mode": "bonus_buy",
+        "session": 40,
+        "afterRound": 3,
+        "kind": "cut",
+        "debitCredits": "10.000000",
+        "lowReturnCredits": "34.420000",
+        "highReturnCredits": "500.100000",
+        "freeSpinCounter": 17,
+        "freeSpinsAwarded": 20
+      },
+      {
+        "mode": "super_bonus_buy",
+        "session": 40,
+        "afterRound": 2,
+        "kind": "cut",
+        "debitCredits": "35.000000",
+        "lowReturnCredits": "31.220000",
+        "highReturnCredits": "500.100000",
+        "freeSpinCounter": 25,
+        "freeSpinsAwarded": 36
+      },
+      {
+        "mode": "bonus_buy",
+        "session": 42,
+        "afterRound": 6,
+        "kind": "cut",
+        "debitCredits": "10.000000",
+        "lowReturnCredits": "0.000000",
+        "highReturnCredits": "500.100000",
+        "freeSpinCounter": null,
+        "freeSpinsAwarded": null
+      },
+      {
+        "mode": "super_bonus_buy",
+        "session": 42,
+        "afterRound": 3,
+        "kind": "cut",
+        "debitCredits": "35.000000",
+        "lowReturnCredits": "30.460000",
+        "highReturnCredits": "500.100000",
+        "freeSpinCounter": 24,
+        "freeSpinsAwarded": 24
+      }
+    ],
+    "settledNotAccepted": [],
+    "sessionsExcludedInFull": []
+  },
+  "files": {
+    "rounds.csv": {
+      "sha256": "aaa5e1631d77443bceb8a0b32f5a0c623a74d5865e344740830efd62f0705a8d",
+      "bytes": 3453541
+    },
+    "analysis.json": {
+      "sha256": "ab6478957e396701e575bf027b57a413a46889f98d0ce07046a44393af4dac9b",
+      "bytes": 9704
+    },
+    "reproduce.cjs": {
+      "sha256": "cc25130a5dc61a228ce015cb9439f515625039e12129df38d4e5fa27e7055a67",
+      "bytes": 29043
+    }
+  }
+}

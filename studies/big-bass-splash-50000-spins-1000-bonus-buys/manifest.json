@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 4,
+  "state": "VERIFIED_LOCAL_PUBLICATION_STAGE",
+  "study": "big-bass-splash-20261221-matze-v1",
+  "gameSlug": "big-bass-splash",
+  "source": "official_provider_demo",
+  "currency": "USD",
+  "protocolSha256": "87af2824a13110110e324e1b486201eddb0d080a3de4a78597e0eb2d78fb2476",
+  "sourceEvidenceSha256": "928bc800c31c3c2635a326c4e8857cbf6a1976a8ac9435505dec4655aa5c68f1",
+  "measurement": {
+    "providerGameId": "vs10txbigbass",
+    "rtp": {
+      "basis": "native_by_mode",
+      "percentByMode": {
+        "standard": "96.71",
+        "bonus_buy": "96.71"
+      },
+      "evidence": {
+        "kind": "native_rtp_disclosure",
+        "sha256": "9af403b0c49176389bc3c9edafcfdf2a17580d267c5bf780956b3cd86fb672d0"
+      }
+    }
+  },
+  "cohorts": {
+    "baseStake": "0.100000",
+    "targets": {
+      "standard": 50000,
+      "bonus_buy": 1000
+    },
+    "actualWagers": {
+      "standard": "0.10",
+      "bonus_buy": "10.00"
+    },
+    "sessionsPerMode": {
+      "standard": 53,
+      "bonus_buy": 51
+    },
+    "fixedOutlayCredits": "10.000000",
+    "baseFixedOutlayCredits": "10.000000"
+  },
+  "fields": [
+    "mode",
+    "session",
+    "round",
+    "debit_credits",
+    "return_credits",
+    "free_spin_steps"
+  ],
+  "roundsOutsideTheCount": {
+    "maximumWinMultiplier": 5000,
+    "openRounds": [
+      {
+        "mode": "bonus_buy",
+        "session": 50,
+        "afterRound": 5,
+        "kind": "cut",
+        "debitCredits": "10.000000",
+        "lowReturnCredits": "13.920000",
+        "highReturnCredits": "500.000000",
+        "freeSpinCounter": null,
+        "freeSpinsAwarded": null
+      }
+    ],
+    "settledNotAccepted": [],
+    "sessionsExcludedInFull": []
+  },
+  "files": {
+    "rounds.csv": {
+      "sha256": "177137837321f449aa8330cdddafca567ece3f16711cbe945ee0f7131306ede4",
+      "bytes": 1823590
+    },
+    "analysis.json": {
+      "sha256": "926f4a8b8503cb5cd886fe28762a0cd752b4aa4f6f2a68586f76226f6b1130a0",
+      "bytes": 4952
+    },
+    "reproduce.cjs": {
+      "sha256": "cc25130a5dc61a228ce015cb9439f515625039e12129df38d4e5fa27e7055a67",
+      "bytes": 29043
+    }
+  }
+}

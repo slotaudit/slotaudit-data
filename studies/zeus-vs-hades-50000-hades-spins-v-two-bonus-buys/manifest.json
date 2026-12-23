@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 4,
+  "state": "VERIFIED_LOCAL_PUBLICATION_STAGE",
+  "study": "zeus-vs-hades-gods-of-war-20261221-matze-v1",
+  "gameSlug": "zeus-vs-hades-gods-of-war",
+  "source": "official_provider_demo",
+  "currency": "USD",
+  "protocolSha256": "1c2583680b361a39cf6df92cb8b5d339763c28e2ea58064bddfdf56d0504f955",
+  "sourceEvidenceSha256": "6d807166883c57c6f3ce342e01f0cf6c845497c1e87e1226d20accc0c88f2972",
+  "measurement": {
+    "providerGameId": "vs15godsofwar",
+    "rtp": {
+      "basis": "native_by_mode",
+      "percentByMode": {
+        "standard": "96.07",
+        "bonus_buy": "96.14",
+        "super_bonus_buy": "96.08"
+      },
+      "evidence": {
+        "kind": "native_rtp_disclosure",
+        "sha256": "07357b64c008f7d677ba6a539575ee76d9f79caaf7cfe9ca721848c31dd681c8"
+      }
+    }
+  },
+  "cohorts": {
+    "baseStake": "0.100000",
+    "targets": {
+      "standard": 50000,
+      "bonus_buy": 1000,
+      "super_bonus_buy": 1000
+    },
+    "actualWagers": {
+      "standard": "0.10",
+      "bonus_buy": "15.00",
+      "super_bonus_buy": "30.00"
+    },
+    "sessionsPerMode": {
+      "standard": 54,
+      "bonus_buy": 51,
+      "super_bonus_buy": 50
+    },
+    "fixedOutlayCredits": "30.000000",
+    "baseFixedOutlayCredits": "10.000000"
+  },
+  "fields": [
+    "mode",
+    "session",
+    "round",
+    "debit_credits",
+    "return_credits",
+    "free_spin_steps"
+  ],
+  "roundsOutsideTheCount": {
+    "maximumWinMultiplier": 15000,
+    "openRounds": [
+      {
+        "mode": "bonus_buy",
+        "session": 50,
+        "afterRound": 10,
+        "kind": "cut",
+        "debitCredits": "15.000000",
+        "lowReturnCredits": "0.000000",
+        "highReturnCredits": "1500.000000",
+        "freeSpinCounter": 5,
+        "freeSpinsAwarded": 10
+      }
+    ],
+    "settledNotAccepted": [],
+    "sessionsExcludedInFull": []
+  },
+  "files": {
+    "rounds.csv": {
+      "sha256": "36be23ab02099652b79f854f9a40027b639ade0929c034d675d25b0ed3a6d02c",
+      "bytes": 1866952
+    },
+    "analysis.json": {
+      "sha256": "fc727c585d6ccb6c21aff69ca13cd126fa3ae0e995b5d96af87aa7d62e31351e",
+      "bytes": 7038
+    },
+    "reproduce.cjs": {
+      "sha256": "cc25130a5dc61a228ce015cb9439f515625039e12129df38d4e5fa27e7055a67",
+      "bytes": 29043
+    }
+  }
+}
