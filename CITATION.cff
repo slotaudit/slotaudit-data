@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this data, please cite it as below and link the SlotAudit study page you used."
 type: dataset
-title: "SlotAudit data: 19 studies, 1,522,000 counted slot rounds from official studio demos"
+title: "SlotAudit data: 20 studies, 1,573,000 counted slot rounds from official studio demos"
 version: "1.6.0"
 date-released: 2026-12-23
 doi: 10.5281/zenodo.25420147
@@ -14,7 +14,7 @@ authors:
 license: CC-BY-4.0
 url: "https://slotaudit.com/studies"
 repository: "https://github.com/slotaudit/slotaudit-data"
-abstract: "Round-by-round results of online slots, counted by SlotAudit (https://slotaudit.com) in the studios' official demo versions: 19 studies, 1,522,000 paid rounds. Each study holds every paid round (mode, session, round, cost, return, free-spin steps), its analysis.json (the returns with their 95% ranges and the other figures of that file), a manifest of what was registered before counting with file digests, and reproduce.cjs, which rebuilds analysis.json from the rounds. Demo credits, not money; a count of one sample, not proof of a game's true return and not a statement about any casino. The study pages with charts and plain answers are at https://slotaudit.com/studies; the method is at https://slotaudit.com/methodology. A second table, casinos/stated-rtp.csv, lists the RTP that licensed online casinos state on their own public game pages beside the studio's top figure (379 rows): stated by the casino, not measured; source https://slotaudit.com/casinos. A third, time-of-day/hours.csv, gives the standard spins of 15 of the studies by the clock hour in which they were played; source https://slotaudit.com/guides/do-slots-pay-more-at-night."
+abstract: "Round-by-round results of online slots, counted by SlotAudit (https://slotaudit.com) in the studios' official demo versions: 20 studies, 1,573,000 paid rounds. Each study holds every paid round (mode, session, round, cost, return, free-spin steps), its analysis.json (the returns with their 95% ranges and the other figures of that file), a manifest of what was registered before counting with file digests, and reproduce.cjs, which rebuilds analysis.json from the rounds. For Wolf Gold and Wolf Gold 4 Pack, other-bonuses.csv lists every counted round that started a bonus other than free spins (a respin or a bonus wheel): descriptive counts, read from the game's messages afterwards. Demo credits, not money; a count of one sample, not proof of a game's true return and not a statement about any casino. The study pages with charts and plain answers are at https://slotaudit.com/studies; the method is at https://slotaudit.com/methodology. A second table, casinos/stated-rtp.csv, lists the RTP that licensed online casinos state on their own public game pages beside the studio's top figure (379 rows): stated by the casino, not measured; source https://slotaudit.com/casinos. A third, time-of-day/hours.csv, gives the standard spins of 15 of the studies by the clock hour in which they were played; source https://slotaudit.com/guides/do-slots-pay-more-at-night."
 keywords:
   - "slot machines"
   - "online slots"
@@ -216,6 +216,16 @@ references:
       name: SlotAudit
     date-published: 2026-12-23
     url: "https://slotaudit.com/studies/wolf-gold-100000-standard-spins"
+  - type: report
+    title: "Wolf Gold 4 Pack: 50,000 standard spins v 1,000 bought bonus wheels"
+    authors:
+      - family-names: Karajanov
+        given-names: Matze
+        orcid: "https://orcid.org/0009-0004-4790-4717"
+    publisher:
+      name: SlotAudit
+    date-published: 2026-12-23
+    url: "https://slotaudit.com/studies/wolf-gold-4-pack-50000-spins-1000-bonus-buys"
   - type: report
     title: "Zeus vs Hades – Gods of War: 50,000 Hades spins v two bonus buys"
     authors:

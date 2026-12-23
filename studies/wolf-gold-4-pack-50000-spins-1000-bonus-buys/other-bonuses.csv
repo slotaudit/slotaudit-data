@@ -1,0 +1,1538 @@
+mode,session,round,started_by,wheel_stop,bonus,lower_grids_opened_later,round_return_x_bet
+standard,1,150,scatters,Mini,,,10.2
+standard,1,200,scatters,Bonus,bonus,yes,73.2
+standard,1,231,scatters,Super bonus,super bonus,,45.8
+standard,1,535,moons,,super bonus,,75
+standard,1,556,moons,,super bonus,,66
+standard,1,732,scatters,Midi,,,25
+standard,1,914,moons,,bonus,no,18.4
+standard,2,110,moons,,bonus,no,38
+standard,2,203,moons,,bonus,no,26
+standard,2,469,moons,,bonus,yes,84
+standard,2,490,moons,,bonus,yes,64
+standard,2,981,moons,,bonus,yes,47
+standard,3,67,moons,,super bonus,,95
+standard,3,218,moons,,super bonus,,56
+standard,3,221,moons,,bonus,no,28
+standard,3,280,scatters,Bonus,bonus,no,19
+standard,3,289,moons,,super bonus,,69
+standard,3,306,moons,,bonus,no,19
+standard,3,457,scatters,Super bonus,super bonus,,68
+standard,3,695,moons,,bonus,no,16
+standard,3,778,scatters,Super bonus,super bonus,,74
+standard,3,885,scatters,Super bonus,super bonus,,55
+standard,3,945,scatters,Midi,,,25
+standard,4,26,moons,,bonus,no,19
+standard,4,101,scatters,Bonus,bonus,no,18
+standard,4,140,moons,,bonus,no,28.2
+standard,4,299,moons,,bonus,yes,36
+standard,4,309,scatters,Bonus,bonus,no,16
+standard,4,382,moons,,super bonus,,77
+standard,4,430,moons,,bonus,no,12
+standard,4,435,moons,,bonus,no,46
+standard,4,451,scatters,Super bonus,super bonus,,81.4
+standard,4,569,scatters,Minor,,,100
+standard,4,693,moons,,bonus,yes,36
+standard,4,796,scatters,Super bonus,super bonus,,51.4
+standard,4,797,moons,,bonus,no,43
+standard,6,15,moons,,bonus,no,40
+standard,6,79,scatters,Bonus,bonus,no,14
+standard,6,178,moons,,bonus,no,31
+standard,6,319,moons,,bonus,no,33.2
+standard,6,435,scatters,Super bonus,super bonus,,47.8
+standard,6,456,moons,,bonus,no,40
+standard,6,650,scatters,Super bonus,super bonus,,49.8
+standard,6,796,moons,,bonus,no,40.4
+standard,6,905,moons,,bonus,yes,36
+standard,6,927,scatters,Bonus,bonus,no,21
+standard,6,950,scatters,Mini,,,10.4
+standard,6,980,scatters,Bonus,bonus,no,16
+standard,8,450,scatters,Super bonus,super bonus,,92
+standard,8,503,moons,,bonus,no,22
+standard,8,916,moons,,bonus,no,30
+standard,9,99,scatters,Super bonus,super bonus,,28.4
+standard,9,210,scatters,Bonus,bonus,no,32
+standard,9,239,scatters,Mini,,,10.2
+standard,9,243,scatters,Super bonus,super bonus,,50
+standard,9,357,moons,,bonus,no,29
+standard,9,538,moons,,bonus,no,20
+standard,9,662,scatters,Bonus,bonus,no,16
+standard,9,672,scatters,Bonus,bonus,yes,68
+standard,9,696,moons,,super bonus,,55
+standard,9,719,scatters,Super bonus,super bonus,,29.2
+standard,9,860,scatters,Super bonus,super bonus,,50
+standard,10,56,scatters,Super bonus,super bonus,,30
+standard,10,77,moons,,bonus,no,32.2
+standard,11,65,moons,,bonus,yes,41
+standard,11,157,scatters,Bonus,bonus,no,36
+standard,11,196,moons,,bonus,no,17
+standard,11,227,scatters,Bonus,bonus,yes,83
+standard,11,272,moons,,bonus,no,22
+standard,11,450,moons,,super bonus,,36
+standard,11,509,scatters,Midi,,,25
+standard,11,559,scatters,Bonus,bonus,no,8
+standard,11,687,scatters,Mini,,,10.2
+standard,11,763,scatters,Super bonus,super bonus,,62
+standard,11,800,moons,,bonus,no,34
+standard,11,843,moons,,bonus,yes,81
+standard,12,17,scatters,Bonus,bonus,yes,50
+standard,12,141,scatters,Midi,,,25.2
+standard,12,169,moons,,bonus,no,12
+standard,12,220,moons,,super bonus,,55
+standard,13,80,moons,,bonus,no,10
+standard,13,195,moons,,bonus,no,51
+standard,13,225,moons,,bonus,no,23
+standard,13,243,scatters,Super bonus,super bonus,,40
+standard,13,330,moons,,super bonus,,51
+standard,13,613,moons,,bonus,no,26
+standard,13,656,scatters,Super bonus,super bonus,,39.2
+standard,13,692,moons,,bonus,no,12
+standard,13,703,moons,,super bonus,,53
+standard,14,23,moons,,bonus,no,18
+standard,15,1,scatters,Midi,,,25.2
+standard,15,26,moons,,bonus,no,16
+standard,15,59,moons,,super bonus,,43
+standard,15,80,moons,,bonus,yes,89
+standard,15,170,scatters,Bonus,bonus,yes,33
+standard,15,239,moons,,bonus,no,36
+standard,15,305,scatters,Minor,,,100.2
+standard,15,474,moons,,bonus,yes,44
+standard,15,568,moons,,super bonus,,73
+standard,15,580,moons,,bonus,no,27
+standard,15,589,scatters,Super bonus,super bonus,,25
+standard,15,741,scatters,Minor,,,100.2
+standard,15,757,scatters,Bonus,bonus,no,15
+standard,15,763,moons,,super bonus,,95
+standard,15,896,moons,,bonus,no,32
+standard,15,911,moons,,super bonus,,75
+standard,16,38,scatters,Bonus,bonus,yes,31.2
+standard,16,76,scatters,Midi,,,25
+standard,16,195,moons,,bonus,no,15
+standard,16,241,scatters,Bonus,bonus,no,13
+standard,16,377,moons,,super bonus,,58
+standard,16,436,scatters,Mini,,,10.8
+standard,16,437,moons,,bonus,no,17
+standard,16,465,moons,,bonus,yes,67
+standard,16,499,moons,,super bonus,,52
+standard,16,543,moons,,bonus,no,25
+standard,16,578,moons,,bonus,no,18
+standard,17,20,scatters,Bonus,bonus,no,23
+standard,18,34,scatters,Bonus,bonus,yes,60.2
+standard,18,110,moons,,bonus,no,20
+standard,18,112,scatters,Bonus,bonus,yes,38
+standard,19,198,moons,,bonus,yes,28
+standard,19,236,scatters,Super bonus,super bonus,,23
+standard,19,265,scatters,Super bonus,super bonus,,31
+standard,19,357,scatters,Midi,,,25.4
+standard,19,399,moons,,super bonus,,81
+standard,19,481,moons,,bonus,no,22
+standard,19,547,moons,,bonus,yes,64
+standard,19,628,moons,,bonus,no,29
+standard,19,633,scatters,Bonus,bonus,no,12
+standard,19,707,scatters,Midi,,,25
+standard,20,10,moons,,super bonus,,54
+standard,20,20,moons,,bonus,no,22
+standard,20,127,moons,,bonus,no,17
+standard,20,206,moons,,bonus,no,22
+standard,20,222,moons,,bonus,no,24
+standard,20,274,scatters,Super bonus,super bonus,,45
+standard,20,439,scatters,Midi,,,25
+standard,20,577,scatters,Bonus,bonus,yes,83.8
+standard,20,656,moons,,bonus,no,21
+standard,20,694,scatters,Bonus,bonus,no,6
+standard,20,827,scatters,Super bonus,super bonus,,42
+standard,20,1000,scatters,Major,,,500.8
+standard,21,32,moons,,bonus,no,35
+standard,21,393,scatters,Mini,,,10.2
+standard,21,715,scatters,Bonus,bonus,yes,49
+standard,21,800,scatters,Super bonus,super bonus,,34
+standard,22,43,scatters,Super bonus,super bonus,,36
+standard,22,166,moons,,bonus,no,16
+standard,22,286,moons,,bonus,no,39.4
+standard,22,375,scatters,Bonus,bonus,no,17.8
+standard,22,423,scatters,Bonus,bonus,no,18
+standard,22,882,moons,,super bonus,,56
+standard,22,929,scatters,Mini,,,10.4
+standard,22,978,moons,,bonus,no,28
+standard,23,42,moons,,super bonus,,74
+standard,23,84,scatters,Mini,,,11.2
+standard,23,170,moons,,bonus,yes,66
+standard,23,255,scatters,Bonus,bonus,yes,49.8
+standard,23,256,moons,,bonus,no,15
+standard,23,280,moons,,bonus,no,45
+standard,23,527,scatters,Super bonus,super bonus,,28.8
+standard,23,576,moons,,bonus,no,17
+standard,23,623,scatters,Midi,,,25.2
+standard,23,659,moons,,bonus,no,16
+standard,23,797,scatters,Bonus,bonus,yes,21
+standard,23,814,scatters,Super bonus,super bonus,,30.8
+standard,24,32,moons,,bonus,no,23
+standard,24,400,scatters,Super bonus,super bonus,,62
+standard,24,415,scatters,Mini,,,10
+standard,24,423,scatters,Super bonus,super bonus,,30.4
+standard,24,617,scatters,Bonus,bonus,yes,88
+standard,24,643,scatters,Bonus,bonus,yes,71
+standard,24,981,scatters,Bonus,bonus,no,16
+standard,25,5,moons,,bonus,no,15
+standard,25,56,moons,,super bonus,,38
+standard,25,151,scatters,Super bonus,super bonus,,46
+standard,25,184,moons,,bonus,no,15
+standard,25,228,scatters,Super bonus,super bonus,,40
+standard,25,415,moons,,bonus,no,19.2
+standard,25,503,moons,,bonus,yes,68
+standard,25,619,moons,,bonus,no,11
+standard,25,804,moons,,bonus,no,12
+standard,25,905,scatters,Super bonus,super bonus,,29
+standard,26,7,moons,,bonus,no,12
+standard,26,11,scatters,Bonus,bonus,no,41.2
+standard,26,49,scatters,Bonus,bonus,no,32
+standard,26,109,moons,,bonus,no,19.2
+standard,26,124,moons,,bonus,no,20
+standard,26,203,moons,,super bonus,,78
+standard,26,604,scatters,Bonus,bonus,yes,90
+standard,26,779,moons,,bonus,yes,44
+standard,26,786,moons,,super bonus,,55
+standard,26,885,scatters,Minor,,,100.4
+standard,26,954,scatters,Mini,,,10
+standard,26,966,scatters,Midi,,,25.2
+standard,27,54,scatters,Minor,,,100.8
+standard,27,231,moons,,super bonus,,42
+standard,27,406,scatters,Super bonus,super bonus,,39.2
+standard,27,619,scatters,Super bonus,super bonus,,29
+standard,27,740,moons,,bonus,no,40
+standard,28,22,moons,,bonus,no,46
+standard,28,51,moons,,bonus,yes,40
+standard,28,60,moons,,bonus,no,36
+standard,28,256,scatters,Bonus,bonus,no,12.2
+standard,28,296,moons,,bonus,no,21
+standard,28,407,scatters,Bonus,bonus,no,22
+standard,28,643,scatters,Mini,,,10
+standard,28,653,scatters,Super bonus,super bonus,,46
+standard,29,52,scatters,Bonus,bonus,no,22.2
+standard,29,132,moons,,bonus,no,18
+standard,29,231,scatters,Bonus,bonus,yes,60.4
+standard,29,317,moons,,bonus,no,22
+standard,29,403,scatters,Midi,,,26.2
+standard,29,449,moons,,bonus,no,21
+standard,29,502,scatters,Bonus,bonus,yes,48.4
+standard,29,588,scatters,Super bonus,super bonus,,53
+standard,29,644,scatters,Bonus,bonus,no,13
+standard,29,727,scatters,Bonus,bonus,no,25
+standard,29,760,moons,,bonus,no,34
+standard,29,779,scatters,Super bonus,super bonus,,60
+standard,29,879,moons,,bonus,no,18
+standard,30,63,moons,,bonus,no,23
+standard,30,87,scatters,Bonus,bonus,no,25
+standard,30,173,moons,,super bonus,,90
+standard,30,304,moons,,bonus,no,19
+standard,30,360,scatters,Bonus,bonus,no,22
+standard,30,618,scatters,Super bonus,super bonus,,45
+standard,30,731,moons,,bonus,yes,68
+standard,30,798,moons,,bonus,no,18
+standard,30,973,moons,,bonus,no,17
+standard,31,49,moons,,bonus,no,21
+standard,31,202,moons,,bonus,no,22
+standard,31,247,moons,,bonus,yes,112
+standard,31,293,moons,,super bonus,,30
+standard,31,331,scatters,Mini,,,10
+standard,31,454,moons,,bonus,no,15
+standard,31,456,scatters,Mini,,,10
+standard,31,715,scatters,Super bonus,super bonus,,33
+standard,31,721,moons,,bonus,no,16.8
+standard,31,924,moons,,bonus,no,18
+standard,31,956,scatters,Bonus,bonus,no,13
+standard,32,104,scatters,Minor,,,100.2
+standard,32,160,scatters,Mini,,,10.2
+standard,32,183,scatters,Super bonus,super bonus,,75
+standard,32,210,scatters,Super bonus,super bonus,,48
+standard,32,264,moons,,bonus,yes,82
+standard,32,325,scatters,Bonus,bonus,no,9
+standard,32,850,scatters,Bonus,bonus,yes,32
+standard,32,889,scatters,Bonus,bonus,yes,27
+standard,33,19,scatters,Super bonus,super bonus,,73.8
+standard,33,37,moons,,super bonus,,43
+standard,33,47,scatters,Mini,,,10
+standard,33,102,moons,,super bonus,,56
+standard,33,114,scatters,Mini,,,10
+standard,33,121,scatters,Midi,,,25
+standard,33,210,moons,,bonus,no,12
+standard,33,365,scatters,Super bonus,super bonus,,44.2
+standard,33,526,moons,,super bonus,,75
+standard,33,616,scatters,Major,,,500.2
+standard,33,666,scatters,Minor,,,100
+standard,33,792,scatters,Mini,,,10.2
+standard,33,822,moons,,bonus,yes,99
+standard,34,157,moons,,bonus,no,65.4
+standard,34,201,scatters,Super bonus,super bonus,,35.2
+standard,34,217,moons,,super bonus,,60
+standard,34,240,moons,,bonus,yes,79
+standard,34,249,moons,,bonus,no,19
+standard,34,313,scatters,Bonus,bonus,no,43.4
+standard,34,344,moons,,super bonus,,71
+standard,34,406,scatters,Bonus,bonus,no,18
+standard,34,421,moons,,bonus,no,24
+standard,34,488,moons,,super bonus,,85
+standard,34,615,scatters,Mini,,,10.2
+standard,34,918,scatters,Bonus,bonus,no,24
+standard,34,934,scatters,Super bonus,super bonus,,14.4
+standard,35,2,moons,,bonus,no,30
+standard,35,28,scatters,Bonus,bonus,no,23
+standard,35,74,scatters,Bonus,bonus,no,25
+standard,35,132,moons,,super bonus,,43
+standard,35,137,scatters,Bonus,bonus,yes,32.2
+standard,35,141,scatters,Super bonus,super bonus,,58
+standard,35,218,moons,,super bonus,,36
+standard,35,231,moons,,super bonus,,59
+standard,35,282,moons,,bonus,no,51
+standard,35,529,moons,,bonus,no,27
+standard,35,564,scatters,Mini,,,10
+standard,35,660,scatters,Mini,,,10.2
+standard,35,661,scatters,Minor,,,100
+standard,35,664,scatters,Mini,,,10.4
+standard,35,723,scatters,Midi,,,25
+standard,35,769,scatters,Bonus,bonus,yes,57
+standard,35,787,scatters,Super bonus,super bonus,,37
+standard,35,960,scatters,Bonus,bonus,no,24
+standard,36,62,moons,,super bonus,,76
+standard,36,142,scatters,Bonus,bonus,no,24
+standard,36,160,moons,,super bonus,,60
+standard,36,208,scatters,Super bonus,super bonus,,27
+standard,36,230,moons,,bonus,no,21
+standard,36,233,moons,,super bonus,,33
+standard,36,325,scatters,Mini,,,10.2
+standard,36,349,moons,,bonus,yes,42
+standard,36,351,scatters,Super bonus,super bonus,,26
+standard,36,380,scatters,Super bonus,super bonus,,82
+standard,36,406,moons,,bonus,no,11
+standard,36,512,moons,,bonus,no,18
+standard,36,571,scatters,Mini,,,10
+standard,36,664,moons,,super bonus,,42
+standard,36,784,moons,,bonus,no,35
+standard,36,881,scatters,Super bonus,super bonus,,42
+standard,37,27,scatters,Midi,,,26.2
+standard,37,67,moons,,bonus,no,12
+standard,37,84,scatters,Super bonus,super bonus,,25
+standard,37,90,moons,,bonus,no,16
+standard,37,98,moons,,super bonus,,57
+standard,37,143,moons,,bonus,no,32
+standard,37,202,scatters,Mini,,,10
+standard,37,232,scatters,Bonus,bonus,yes,54
+standard,37,494,moons,,bonus,no,19
+standard,37,591,moons,,super bonus,,78
+standard,37,919,moons,,bonus,no,12
+standard,38,44,scatters,Super bonus,super bonus,,89
+standard,38,195,moons,,bonus,yes,45
+standard,38,291,scatters,Bonus,bonus,yes,54
+standard,38,329,scatters,Super bonus,super bonus,,31
+standard,38,378,moons,,bonus,no,25
+standard,38,388,moons,,super bonus,,45
+standard,38,412,moons,,super bonus,,49
+standard,38,439,moons,,bonus,no,14
+standard,38,479,scatters,Mini,,,10
+standard,38,614,scatters,Midi,,,25
+standard,38,831,moons,,bonus,no,11
+standard,38,889,scatters,Mini,,,10
+standard,38,907,scatters,Minor,,,100
+standard,38,961,scatters,Super bonus,super bonus,,86
+standard,38,980,moons,,bonus,no,39
+standard,38,981,moons,,bonus,no,21
+standard,39,12,scatters,Bonus,bonus,no,17.2
+standard,39,25,scatters,Bonus,bonus,yes,93
+standard,39,49,moons,,bonus,yes,69
+standard,39,135,scatters,Minor,,,100
+standard,39,295,scatters,Bonus,bonus,yes,98
+standard,39,348,scatters,Super bonus,super bonus,,48
+standard,39,705,scatters,Mini,,,10.2
+standard,39,787,scatters,Midi,,,25
+standard,39,788,moons,,super bonus,,88
+standard,40,63,scatters,Super bonus,super bonus,,36
+standard,40,94,scatters,Midi,,,25
+standard,40,120,scatters,Midi,,,25
+standard,40,162,moons,,bonus,yes,34
+standard,40,167,scatters,Super bonus,super bonus,,37.2
+standard,40,373,scatters,Bonus,bonus,no,28
+standard,40,421,moons,,bonus,no,8
+standard,40,461,scatters,Mini,,,10
+standard,40,697,moons,,bonus,no,22
+standard,40,702,scatters,Minor,,,100
+standard,40,969,moons,,super bonus,,106
+standard,41,39,moons,,bonus,no,26
+standard,41,228,moons,,bonus,no,17
+standard,41,254,scatters,Bonus,bonus,yes,44
+standard,41,262,scatters,Mini,,,10.4
+standard,41,389,moons,,bonus,no,12
+standard,41,578,scatters,Mini,,,10
+standard,41,700,scatters,Super bonus,super bonus,,36
+standard,41,823,moons,,bonus,no,14
+standard,41,861,moons,,bonus,no,22
+standard,41,966,moons,,bonus,no,12
+standard,41,974,scatters,Midi,,,25
+standard,42,22,moons,,bonus,no,28.6
+standard,42,26,scatters,Super bonus,super bonus,,88
+standard,42,125,scatters,Super bonus,super bonus,,78
+standard,42,224,moons,,super bonus,,62
+standard,42,347,moons,,bonus,no,43
+standard,42,505,scatters,Bonus,bonus,yes,43
+standard,43,384,scatters,Bonus,bonus,no,37
+standard,43,547,moons,,bonus,no,32
+standard,43,573,moons,,bonus,no,37
+standard,43,576,scatters,Minor,,,100
+standard,43,659,moons,,bonus,no,29
+standard,43,714,scatters,Super bonus,super bonus,,60.2
+standard,43,750,scatters,Midi,,,25
+standard,43,802,scatters,Bonus,bonus,yes,50.2
+standard,43,984,scatters,Bonus,bonus,no,15
+standard,44,85,scatters,Super bonus,super bonus,,57.8
+standard,44,235,scatters,Bonus,bonus,no,28
+standard,44,246,scatters,Super bonus,super bonus,,41.4
+standard,44,251,scatters,Minor,,,100
+standard,44,516,scatters,Minor,,,100.4
+standard,44,636,scatters,Minor,,,100
+standard,44,803,scatters,Bonus,bonus,no,19
+standard,44,869,scatters,Bonus,bonus,no,18
+standard,45,29,scatters,Minor,,,100
+standard,45,143,scatters,Super bonus,super bonus,,78
+standard,45,230,moons,,bonus,no,17
+standard,45,247,scatters,Super bonus,super bonus,,36.4
+standard,45,315,moons,,bonus,no,33
+standard,45,354,scatters,Bonus,bonus,no,12
+standard,45,449,scatters,Super bonus,super bonus,,78
+standard,45,548,moons,,super bonus,,46
+standard,45,570,scatters,Minor,,,100.2
+standard,45,631,scatters,Bonus,bonus,no,27.2
+standard,45,732,moons,,bonus,no,25
+standard,45,806,scatters,Bonus,bonus,no,21
+standard,45,983,moons,,super bonus,,60.2
+standard,46,41,moons,,super bonus,,52
+standard,46,47,scatters,Minor,,,100
+standard,46,64,scatters,Super bonus,super bonus,,43
+standard,46,119,moons,,super bonus,,71
+standard,46,152,moons,,super bonus,,72
+standard,46,218,scatters,Super bonus,super bonus,,47
+standard,46,264,scatters,Super bonus,super bonus,,90
+standard,46,479,moons,,bonus,no,59
+standard,46,539,scatters,Midi,,,25.4
+standard,46,630,scatters,Super bonus,super bonus,,54
+standard,46,647,moons,,bonus,no,14
+standard,46,731,moons,,super bonus,,38.2
+standard,46,751,moons,,bonus,no,19
+standard,46,804,moons,,bonus,yes,110
+standard,46,816,scatters,Super bonus,super bonus,,53
+standard,46,902,scatters,Minor,,,100
+standard,47,20,scatters,Midi,,,25
+standard,47,47,scatters,Midi,,,25
+standard,47,128,scatters,Mini,,,10.4
+standard,47,263,scatters,Super bonus,super bonus,,55
+standard,47,268,scatters,Midi,,,25.4
+standard,47,425,moons,,bonus,no,27
+standard,47,509,scatters,Mini,,,10
+standard,47,555,scatters,Midi,,,25
+standard,47,640,moons,,bonus,no,22
+standard,47,769,scatters,Super bonus,super bonus,,47
+standard,47,805,moons,,bonus,no,29
+standard,47,847,moons,,bonus,no,27
+standard,47,870,moons,,super bonus,,37
+standard,48,38,scatters,Super bonus,super bonus,,54
+standard,48,172,moons,,super bonus,,125
+standard,48,198,moons,,super bonus,,43
+standard,48,217,scatters,Mini,,,12.2
+standard,48,346,moons,,bonus,no,26
+standard,48,470,scatters,Mini,,,10
+standard,48,521,scatters,Bonus,bonus,no,15
+standard,48,554,scatters,Super bonus,super bonus,,111.2
+standard,48,676,moons,,super bonus,,63
+standard,48,795,moons,,super bonus,,48
+standard,48,887,moons,,bonus,no,16
+standard,48,955,scatters,Bonus,bonus,yes,55
+standard,48,970,scatters,Super bonus,super bonus,,95
+standard,49,48,moons,,super bonus,,50
+standard,49,192,moons,,bonus,yes,77
+standard,49,328,moons,,super bonus,,40
+standard,49,375,scatters,Midi,,,25
+standard,49,443,moons,,bonus,no,23
+standard,49,516,scatters,Mini,,,10
+standard,49,674,scatters,Bonus,bonus,yes,37
+standard,49,786,scatters,Midi,,,25
+standard,49,803,scatters,Bonus,bonus,no,10.2
+standard,49,952,scatters,Super bonus,super bonus,,45
+standard,49,972,moons,,bonus,no,11
+standard,49,974,scatters,Bonus,bonus,yes,61
+standard,49,983,moons,,bonus,no,20
+standard,49,1000,scatters,Mini,,,10
+standard,50,4,moons,,bonus,no,24
+standard,50,70,moons,,super bonus,,37
+standard,50,101,moons,,super bonus,,59
+standard,50,156,scatters,Midi,,,25
+standard,50,226,moons,,bonus,no,10
+standard,50,371,scatters,Super bonus,super bonus,,39
+standard,50,459,scatters,Bonus,bonus,no,16.2
+standard,50,505,moons,,super bonus,,37.2
+standard,50,506,scatters,Midi,,,25.2
+standard,50,650,moons,,bonus,no,21
+standard,50,736,moons,,bonus,no,13
+standard,50,862,moons,,bonus,no,37
+standard,50,894,scatters,Bonus,bonus,yes,29
+standard,51,107,scatters,Bonus,bonus,no,13
+standard,51,116,scatters,Bonus,bonus,yes,48
+standard,51,269,moons,,bonus,no,34
+standard,51,556,moons,,bonus,no,36
+standard,51,752,scatters,Midi,,,25.2
+standard,51,927,moons,,bonus,yes,124
+standard,52,24,scatters,Bonus,bonus,no,34.2
+standard,52,673,scatters,Bonus,bonus,yes,41
+standard,52,763,moons,,bonus,no,24
+standard,52,766,scatters,Bonus,bonus,no,10
+standard,52,840,scatters,Bonus,bonus,yes,65
+standard,52,905,scatters,Mini,,,10.2
+standard,53,125,moons,,bonus,no,23
+standard,53,148,moons,,bonus,yes,47
+standard,53,328,moons,,bonus,no,33
+standard,53,473,scatters,Minor,,,100
+standard,53,483,scatters,Bonus,bonus,yes,48.2
+standard,53,559,moons,,bonus,no,20
+standard,53,920,moons,,super bonus,,106.2
+standard,53,926,moons,,super bonus,,49
+standard,53,950,moons,,bonus,no,30
+standard,54,163,scatters,Bonus,bonus,yes,27.2
+standard,54,185,moons,,bonus,no,34
+standard,54,298,moons,,bonus,no,22
+standard,54,325,moons,,bonus,no,15
+standard,54,385,moons,,bonus,yes,80
+standard,54,640,scatters,Super bonus,super bonus,,49.4
+standard,54,706,moons,,bonus,no,23
+standard,54,772,moons,,bonus,no,38
+standard,54,836,moons,,bonus,no,43
+standard,54,989,scatters,Midi,,,25
+standard,55,10,scatters,Bonus,bonus,no,12
+standard,55,137,moons,,bonus,no,17
+standard,55,153,scatters,Super bonus,super bonus,,38
+standard,55,188,moons,,bonus,no,17
+standard,55,213,scatters,Super bonus,super bonus,,49.8
+standard,55,267,moons,,super bonus,,67.4
+standard,55,307,scatters,Super bonus,super bonus,,50
+standard,55,378,scatters,Bonus,bonus,no,19
+standard,55,622,moons,,bonus,no,21
+standard,55,648,moons,,bonus,no,15
+standard,56,1,scatters,Super bonus,super bonus,,18.2
+standard,56,36,moons,,super bonus,,38
+standard,56,233,scatters,Bonus,bonus,no,29
+standard,56,277,scatters,Bonus,bonus,no,8
+standard,56,310,moons,,bonus,no,14
+standard,56,346,moons,,bonus,no,14
+standard,56,385,scatters,Midi,,,25
+standard,56,485,moons,,bonus,no,18
+standard,56,575,scatters,Bonus,bonus,no,22
+standard,56,596,scatters,Bonus,bonus,yes,80.6
+standard,56,674,scatters,Super bonus,super bonus,,45.2
+standard,56,956,scatters,Bonus,bonus,no,25
+standard,56,996,scatters,Super bonus,super bonus,,30.2
+standard,57,7,moons,,bonus,no,24
+standard,57,39,moons,,bonus,no,13
+standard,57,302,moons,,super bonus,,53
+standard,57,368,moons,,bonus,no,28.2
+standard,57,500,moons,,bonus,no,23
+standard,57,503,scatters,Midi,,,25
+standard,57,525,moons,,bonus,no,12
+standard,57,740,moons,,bonus,no,16
+standard,57,746,scatters,Minor,,,100
+standard,57,908,scatters,Bonus,bonus,no,25
+bonus_buy,1,1,bought,Major,,,500.2
+bonus_buy,1,2,bought,Minor,,,100
+bonus_buy,1,3,bought,Bonus,bonus,yes,38.2
+bonus_buy,1,4,bought,Bonus,bonus,no,15.2
+bonus_buy,1,5,bought,Minor,,,100
+bonus_buy,1,6,bought,Midi,,,25
+bonus_buy,1,7,bought,Bonus,bonus,yes,36.8
+bonus_buy,1,8,bought,Bonus,bonus,yes,31
+bonus_buy,1,9,bought,Bonus,bonus,yes,29
+bonus_buy,1,10,bought,Super bonus,super bonus,,40
+bonus_buy,1,11,bought,Bonus,bonus,no,21
+bonus_buy,1,12,bought,Bonus,bonus,yes,113
+bonus_buy,1,13,bought,Midi,,,25
+bonus_buy,1,14,bought,Super bonus,super bonus,,41
+bonus_buy,1,15,bought,Bonus,bonus,yes,22.4
+bonus_buy,1,16,bought,Minor,,,100
+bonus_buy,1,17,bought,Midi,,,25
+bonus_buy,1,18,bought,Midi,,,25
+bonus_buy,1,19,bought,Super bonus,super bonus,,40.2
+bonus_buy,1,20,bought,Midi,,,25
+bonus_buy,2,1,bought,Minor,,,100
+bonus_buy,2,2,bought,Minor,,,100
+bonus_buy,2,3,bought,Bonus,bonus,no,19.2
+bonus_buy,2,4,bought,Bonus,bonus,yes,41
+bonus_buy,2,5,bought,Bonus,bonus,yes,44
+bonus_buy,2,6,bought,Minor,,,100
+bonus_buy,2,7,bought,Minor,,,100
+bonus_buy,2,8,bought,Super bonus,super bonus,,16
+bonus_buy,2,9,bought,Minor,,,100
+bonus_buy,2,10,bought,Minor,,,100
+bonus_buy,2,11,bought,Bonus,bonus,no,10
+bonus_buy,2,12,bought,Major,,,501
+bonus_buy,2,13,bought,Bonus,bonus,yes,79.4
+bonus_buy,2,14,bought,Super bonus,super bonus,,58
+bonus_buy,2,15,bought,Bonus,bonus,no,14
+bonus_buy,2,16,bought,Bonus,bonus,no,8
+bonus_buy,2,17,bought,Minor,,,100
+bonus_buy,2,18,bought,Super bonus,super bonus,,72.2
+bonus_buy,2,19,bought,Major,,,500
+bonus_buy,2,20,bought,Bonus,bonus,no,28
+bonus_buy,3,1,bought,Super bonus,super bonus,,50.8
+bonus_buy,3,2,bought,Super bonus,super bonus,,27
+bonus_buy,3,3,bought,Bonus,bonus,no,28.4
+bonus_buy,3,4,bought,Super bonus,super bonus,,66
+bonus_buy,3,5,bought,Minor,,,100
+bonus_buy,3,6,bought,Bonus,bonus,yes,48
+bonus_buy,3,7,bought,Super bonus,super bonus,,41
+bonus_buy,3,8,bought,Super bonus,super bonus,,43.2
+bonus_buy,3,9,bought,Mini,,,10
+bonus_buy,3,10,bought,Mini,,,10
+bonus_buy,3,11,bought,Super bonus,super bonus,,70
+bonus_buy,3,12,bought,Minor,,,100
+bonus_buy,3,13,bought,Super bonus,super bonus,,46.2
+bonus_buy,3,14,bought,Bonus,bonus,no,39.8
+bonus_buy,3,15,bought,Super bonus,super bonus,,46
+bonus_buy,3,16,bought,Minor,,,100.4
+bonus_buy,3,17,bought,Mini,,,10
+bonus_buy,3,18,bought,Minor,,,100
+bonus_buy,3,19,bought,Minor,,,100.2
+bonus_buy,3,20,bought,Bonus,bonus,no,33
+bonus_buy,4,1,bought,Super bonus,super bonus,,35
+bonus_buy,4,2,bought,Minor,,,100.2
+bonus_buy,4,3,bought,Bonus,bonus,no,17
+bonus_buy,4,4,bought,Super bonus,super bonus,,45
+bonus_buy,4,5,bought,Bonus,bonus,no,47
+bonus_buy,4,6,bought,Minor,,,100.2
+bonus_buy,4,7,bought,Major,,,500
+bonus_buy,5,1,bought,Bonus,bonus,no,22.2
+bonus_buy,5,2,bought,Super bonus,super bonus,,39.2
+bonus_buy,5,3,bought,Minor,,,100
+bonus_buy,5,4,bought,Mini,,,10
+bonus_buy,5,5,bought,Super bonus,super bonus,,21
+bonus_buy,5,6,bought,Midi,,,25.4
+bonus_buy,5,7,bought,Minor,,,100
+bonus_buy,5,8,bought,Minor,,,100
+bonus_buy,5,9,bought,Bonus,bonus,no,30
+bonus_buy,5,10,bought,Minor,,,100
+bonus_buy,5,11,bought,Super bonus,super bonus,,28
+bonus_buy,5,12,bought,Super bonus,super bonus,,80
+bonus_buy,5,13,bought,Bonus,bonus,yes,38
+bonus_buy,6,1,bought,Minor,,,100
+bonus_buy,6,2,bought,Bonus,bonus,yes,57
+bonus_buy,6,3,bought,Minor,,,102
+bonus_buy,6,4,bought,Super bonus,super bonus,,52.2
+bonus_buy,6,5,bought,Bonus,bonus,no,22
+bonus_buy,6,6,bought,Bonus,bonus,no,32.6
+bonus_buy,6,7,bought,Bonus,bonus,no,18.8
+bonus_buy,6,8,bought,Super bonus,super bonus,,35
+bonus_buy,6,9,bought,Bonus,bonus,no,25
+bonus_buy,6,10,bought,Minor,,,100.2
+bonus_buy,6,11,bought,Minor,,,100.2
+bonus_buy,6,12,bought,Super bonus,super bonus,,59
+bonus_buy,6,13,bought,Super bonus,super bonus,,77
+bonus_buy,6,14,bought,Mini,,,10
+bonus_buy,6,15,bought,Minor,,,100
+bonus_buy,6,16,bought,Super bonus,super bonus,,85
+bonus_buy,6,17,bought,Minor,,,100
+bonus_buy,6,18,bought,Major,,,500
+bonus_buy,6,19,bought,Super bonus,super bonus,,66
+bonus_buy,6,20,bought,Minor,,,100
+bonus_buy,7,1,bought,Super bonus,super bonus,,44.2
+bonus_buy,7,2,bought,Bonus,bonus,no,32
+bonus_buy,7,3,bought,Super bonus,super bonus,,41
+bonus_buy,7,4,bought,Bonus,bonus,no,17
+bonus_buy,7,5,bought,Minor,,,100
+bonus_buy,7,6,bought,Minor,,,100.2
+bonus_buy,7,7,bought,Minor,,,100
+bonus_buy,7,8,bought,Super bonus,super bonus,,56
+bonus_buy,7,9,bought,Mini,,,10.2
+bonus_buy,7,10,bought,Bonus,bonus,yes,31
+bonus_buy,7,11,bought,Super bonus,super bonus,,31
+bonus_buy,7,12,bought,Super bonus,super bonus,,16
+bonus_buy,7,13,bought,Super bonus,super bonus,,46
+bonus_buy,7,14,bought,Minor,,,102
+bonus_buy,7,15,bought,Major,,,500.2
+bonus_buy,7,16,bought,Mini,,,10.2
+bonus_buy,7,17,bought,Super bonus,super bonus,,31
+bonus_buy,7,18,bought,Midi,,,25
+bonus_buy,7,19,bought,Minor,,,100.8
+bonus_buy,7,20,bought,Minor,,,100.2
+bonus_buy,8,1,bought,Minor,,,100
+bonus_buy,8,2,bought,Midi,,,25.2
+bonus_buy,8,3,bought,Bonus,bonus,no,8
+bonus_buy,8,4,bought,Minor,,,100
+bonus_buy,8,5,bought,Minor,,,100
+bonus_buy,8,6,bought,Midi,,,25
+bonus_buy,8,7,bought,Super bonus,super bonus,,45
+bonus_buy,8,8,bought,Bonus,bonus,no,13.6
+bonus_buy,8,9,bought,Super bonus,super bonus,,40
+bonus_buy,8,10,bought,Super bonus,super bonus,,52.4
+bonus_buy,8,11,bought,Minor,,,100
+bonus_buy,8,12,bought,Bonus,bonus,no,27.4
+bonus_buy,9,1,bought,Bonus,bonus,no,15
+bonus_buy,9,2,bought,Bonus,bonus,no,10
+bonus_buy,9,3,bought,Super bonus,super bonus,,18.2
+bonus_buy,9,4,bought,Super bonus,super bonus,,47.8
+bonus_buy,9,5,bought,Super bonus,super bonus,,30
+bonus_buy,9,6,bought,Super bonus,super bonus,,43
+bonus_buy,9,7,bought,Super bonus,super bonus,,31
+bonus_buy,9,8,bought,Super bonus,super bonus,,30.2
+bonus_buy,10,1,bought,Bonus,bonus,no,4.4
+bonus_buy,10,2,bought,Super bonus,super bonus,,24
+bonus_buy,10,3,bought,Bonus,bonus,no,10
+bonus_buy,10,4,bought,Super bonus,super bonus,,62
+bonus_buy,10,5,bought,Super bonus,super bonus,,40.8
+bonus_buy,10,6,bought,Bonus,bonus,no,34.8
+bonus_buy,11,1,bought,Minor,,,100
+bonus_buy,11,2,bought,Major,,,500.2
+bonus_buy,11,3,bought,Midi,,,25
+bonus_buy,11,4,bought,Super bonus,super bonus,,45
+bonus_buy,11,5,bought,Bonus,bonus,yes,35
+bonus_buy,11,6,bought,Super bonus,super bonus,,41
+bonus_buy,11,7,bought,Super bonus,super bonus,,41.2
+bonus_buy,11,8,bought,Bonus,bonus,yes,87
+bonus_buy,11,9,bought,Major,,,500
+bonus_buy,11,10,bought,Minor,,,100
+bonus_buy,11,11,bought,Midi,,,25
+bonus_buy,11,12,bought,Minor,,,100
+bonus_buy,11,13,bought,Minor,,,100
+bonus_buy,11,14,bought,Bonus,bonus,no,10.2
+bonus_buy,12,1,bought,Minor,,,100
+bonus_buy,12,2,bought,Minor,,,100.6
+bonus_buy,12,3,bought,Mini,,,10.4
+bonus_buy,13,1,bought,Midi,,,25
+bonus_buy,13,2,bought,Super bonus,super bonus,,71.6
+bonus_buy,13,3,bought,Bonus,bonus,no,7.2
+bonus_buy,13,4,bought,Minor,,,100
+bonus_buy,13,5,bought,Midi,,,25
+bonus_buy,13,6,bought,Super bonus,super bonus,,32.2
+bonus_buy,13,7,bought,Bonus,bonus,no,23.2
+bonus_buy,13,8,bought,Minor,,,100.2
+bonus_buy,13,9,bought,Super bonus,super bonus,,31
+bonus_buy,13,10,bought,Major,,,500.4
+bonus_buy,13,11,bought,Minor,,,100
+bonus_buy,13,12,bought,Bonus,bonus,no,16.2
+bonus_buy,13,13,bought,Bonus,bonus,no,14
+bonus_buy,13,14,bought,Bonus,bonus,no,12
+bonus_buy,13,15,bought,Major,,,500.4
+bonus_buy,13,16,bought,Mini,,,10
+bonus_buy,13,17,bought,Bonus,bonus,no,19
+bonus_buy,14,1,bought,Minor,,,100
+bonus_buy,14,2,bought,Super bonus,super bonus,,66
+bonus_buy,14,3,bought,Bonus,bonus,yes,66.2
+bonus_buy,14,4,bought,Mini,,,10
+bonus_buy,14,5,bought,Super bonus,super bonus,,59
+bonus_buy,14,6,bought,Mini,,,10
+bonus_buy,14,7,bought,Minor,,,100.2
+bonus_buy,14,8,bought,Bonus,bonus,no,27
+bonus_buy,14,9,bought,Super bonus,super bonus,,59
+bonus_buy,14,10,bought,Minor,,,100.6
+bonus_buy,14,11,bought,Minor,,,100.4
+bonus_buy,14,12,bought,Super bonus,super bonus,,34
+bonus_buy,14,13,bought,Midi,,,25.2
+bonus_buy,14,14,bought,Major,,,500.6
+bonus_buy,14,15,bought,Super bonus,super bonus,,32
+bonus_buy,14,16,bought,Super bonus,super bonus,,24.8
+bonus_buy,14,17,bought,Super bonus,super bonus,,72.6
+bonus_buy,14,18,bought,Super bonus,super bonus,,43.2
+bonus_buy,14,19,bought,Major,,,500
+bonus_buy,15,1,bought,Super bonus,super bonus,,21.4
+bonus_buy,16,1,bought,Super bonus,super bonus,,94.2
+bonus_buy,16,2,bought,Major,,,501
+bonus_buy,16,3,bought,Major,,,500
+bonus_buy,16,4,bought,Super bonus,super bonus,,24
+bonus_buy,16,5,bought,Mini,,,10.4
+bonus_buy,16,6,bought,Super bonus,super bonus,,79
+bonus_buy,16,7,bought,Minor,,,100
+bonus_buy,16,8,bought,Mini,,,10
+bonus_buy,16,9,bought,Minor,,,100
+bonus_buy,16,10,bought,Minor,,,100
+bonus_buy,16,11,bought,Minor,,,100.4
+bonus_buy,16,12,bought,Minor,,,100.8
+bonus_buy,16,13,bought,Super bonus,super bonus,,26
+bonus_buy,16,14,bought,Super bonus,super bonus,,49
+bonus_buy,16,15,bought,Bonus,bonus,no,21
+bonus_buy,16,16,bought,Bonus,bonus,no,31
+bonus_buy,16,17,bought,Minor,,,100
+bonus_buy,16,18,bought,Super bonus,super bonus,,78
+bonus_buy,16,19,bought,Bonus,bonus,no,21
+bonus_buy,16,20,bought,Minor,,,100
+bonus_buy,17,1,bought,Major,,,500
+bonus_buy,17,2,bought,Super bonus,super bonus,,33
+bonus_buy,17,3,bought,Minor,,,100
+bonus_buy,17,4,bought,Super bonus,super bonus,,47
+bonus_buy,17,5,bought,Minor,,,100
+bonus_buy,17,6,bought,Bonus,bonus,yes,64
+bonus_buy,17,7,bought,Super bonus,super bonus,,45.4
+bonus_buy,17,8,bought,Bonus,bonus,yes,71.2
+bonus_buy,17,9,bought,Super bonus,super bonus,,39.4
+bonus_buy,17,10,bought,Minor,,,100.8
+bonus_buy,17,11,bought,Super bonus,super bonus,,32
+bonus_buy,17,12,bought,Super bonus,super bonus,,66
+bonus_buy,17,13,bought,Super bonus,super bonus,,25
+bonus_buy,17,14,bought,Minor,,,100.2
+bonus_buy,17,15,bought,Super bonus,super bonus,,48.8
+bonus_buy,17,16,bought,Minor,,,100
+bonus_buy,17,17,bought,Bonus,bonus,no,12.2
+bonus_buy,17,18,bought,Mini,,,10
+bonus_buy,17,19,bought,Minor,,,100.8
+bonus_buy,17,20,bought,Minor,,,100
+bonus_buy,18,1,bought,Minor,,,100
+bonus_buy,18,2,bought,Bonus,bonus,no,11
+bonus_buy,18,3,bought,Minor,,,100
+bonus_buy,18,4,bought,Minor,,,100
+bonus_buy,18,5,bought,Major,,,500
+bonus_buy,18,6,bought,Super bonus,super bonus,,58.2
+bonus_buy,18,7,bought,Minor,,,102
+bonus_buy,18,8,bought,Midi,,,25.2
+bonus_buy,18,9,bought,Super bonus,super bonus,,75
+bonus_buy,18,10,bought,Midi,,,25
+bonus_buy,18,11,bought,Bonus,bonus,no,17
+bonus_buy,18,12,bought,Mini,,,12
+bonus_buy,18,13,bought,Bonus,bonus,no,35
+bonus_buy,18,14,bought,Mini,,,10.8
+bonus_buy,18,15,bought,Minor,,,100.4
+bonus_buy,18,16,bought,Super bonus,super bonus,,53
+bonus_buy,18,17,bought,Bonus,bonus,yes,62
+bonus_buy,18,18,bought,Minor,,,100
+bonus_buy,18,19,bought,Major,,,500
+bonus_buy,18,20,bought,Super bonus,super bonus,,34.4
+bonus_buy,19,1,bought,Minor,,,100
+bonus_buy,19,2,bought,Grand,,,5000
+bonus_buy,19,3,bought,Bonus,bonus,no,21
+bonus_buy,19,4,bought,Major,,,500
+bonus_buy,19,5,bought,Minor,,,100
+bonus_buy,19,6,bought,Super bonus,super bonus,,43
+bonus_buy,19,7,bought,Minor,,,100
+bonus_buy,19,8,bought,Minor,,,100.4
+bonus_buy,19,9,bought,Midi,,,25
+bonus_buy,19,10,bought,Major,,,500.4
+bonus_buy,19,11,bought,Midi,,,25
+bonus_buy,19,12,bought,Bonus,bonus,no,8.2
+bonus_buy,19,13,bought,Super bonus,super bonus,,41.2
+bonus_buy,19,14,bought,Minor,,,100.4
+bonus_buy,19,15,bought,Major,,,500.8
+bonus_buy,19,16,bought,Mini,,,10
+bonus_buy,19,17,bought,Bonus,bonus,no,8.4
+bonus_buy,19,18,bought,Bonus,bonus,no,20.4
+bonus_buy,19,19,bought,Super bonus,super bonus,,31.6
+bonus_buy,19,20,bought,Minor,,,100
+bonus_buy,20,1,bought,Super bonus,super bonus,,44
+bonus_buy,20,2,bought,Super bonus,super bonus,,58
+bonus_buy,20,3,bought,Minor,,,100
+bonus_buy,20,4,bought,Super bonus,super bonus,,67
+bonus_buy,20,5,bought,Mini,,,10
+bonus_buy,20,6,bought,Super bonus,super bonus,,53
+bonus_buy,20,7,bought,Bonus,bonus,yes,40.2
+bonus_buy,20,8,bought,Super bonus,super bonus,,76
+bonus_buy,20,9,bought,Bonus,bonus,no,19.2
+bonus_buy,20,10,bought,Minor,,,101
+bonus_buy,20,11,bought,Bonus,bonus,no,12.8
+bonus_buy,20,12,bought,Super bonus,super bonus,,37.6
+bonus_buy,20,13,bought,Bonus,bonus,no,7
+bonus_buy,20,14,bought,Super bonus,super bonus,,53
+bonus_buy,20,15,bought,Super bonus,super bonus,,71.8
+bonus_buy,20,16,bought,Midi,,,25
+bonus_buy,20,17,bought,Bonus,bonus,no,29.2
+bonus_buy,20,18,bought,Super bonus,super bonus,,27
+bonus_buy,20,19,bought,Bonus,bonus,no,40.4
+bonus_buy,20,20,bought,Minor,,,100.4
+bonus_buy,21,1,bought,Midi,,,25.2
+bonus_buy,21,2,bought,Minor,,,100.2
+bonus_buy,21,3,bought,Minor,,,100
+bonus_buy,21,4,bought,Mini,,,10.4
+bonus_buy,21,5,bought,Minor,,,100.2
+bonus_buy,21,6,bought,Minor,,,100
+bonus_buy,21,7,bought,Minor,,,100
+bonus_buy,21,8,bought,Super bonus,super bonus,,47
+bonus_buy,21,9,bought,Super bonus,super bonus,,83
+bonus_buy,21,10,bought,Major,,,500.8
+bonus_buy,21,11,bought,Super bonus,super bonus,,22
+bonus_buy,21,12,bought,Bonus,bonus,yes,30.8
+bonus_buy,21,13,bought,Minor,,,100.2
+bonus_buy,21,14,bought,Bonus,bonus,no,32
+bonus_buy,21,15,bought,Super bonus,super bonus,,60
+bonus_buy,21,16,bought,Bonus,bonus,yes,52
+bonus_buy,21,17,bought,Minor,,,100
+bonus_buy,21,18,bought,Bonus,bonus,no,22
+bonus_buy,21,19,bought,Bonus,bonus,yes,52
+bonus_buy,21,20,bought,Bonus,bonus,no,34
+bonus_buy,22,1,bought,Minor,,,100
+bonus_buy,22,2,bought,Mini,,,10
+bonus_buy,22,3,bought,Bonus,bonus,yes,40
+bonus_buy,22,4,bought,Bonus,bonus,yes,36.2
+bonus_buy,22,5,bought,Minor,,,100
+bonus_buy,22,6,bought,Super bonus,super bonus,,69.2
+bonus_buy,22,7,bought,Bonus,bonus,no,18
+bonus_buy,22,8,bought,Mini,,,10.2
+bonus_buy,22,9,bought,Bonus,bonus,yes,59.8
+bonus_buy,22,10,bought,Super bonus,super bonus,,63
+bonus_buy,22,11,bought,Minor,,,100
+bonus_buy,22,12,bought,Minor,,,100
+bonus_buy,22,13,bought,Minor,,,100.2
+bonus_buy,22,14,bought,Super bonus,super bonus,,169
+bonus_buy,22,15,bought,Minor,,,100
+bonus_buy,22,16,bought,Minor,,,100
+bonus_buy,22,17,bought,Super bonus,super bonus,,43
+bonus_buy,22,18,bought,Bonus,bonus,no,33.2
+bonus_buy,22,19,bought,Mini,,,10.2
+bonus_buy,22,20,bought,Super bonus,super bonus,,59
+bonus_buy,23,1,bought,Super bonus,super bonus,,35.2
+bonus_buy,23,2,bought,Minor,,,100
+bonus_buy,23,3,bought,Super bonus,super bonus,,20
+bonus_buy,23,4,bought,Mini,,,10.2
+bonus_buy,23,5,bought,Bonus,bonus,no,31.8
+bonus_buy,23,6,bought,Super bonus,super bonus,,47.2
+bonus_buy,23,7,bought,Mini,,,10
+bonus_buy,23,8,bought,Major,,,500
+bonus_buy,23,9,bought,Bonus,bonus,no,8
+bonus_buy,23,10,bought,Bonus,bonus,yes,63
+bonus_buy,23,11,bought,Midi,,,25
+bonus_buy,23,12,bought,Super bonus,super bonus,,43
+bonus_buy,23,13,bought,Major,,,500
+bonus_buy,23,14,bought,Super bonus,super bonus,,23
+bonus_buy,23,15,bought,Minor,,,100
+bonus_buy,23,16,bought,Super bonus,super bonus,,20
+bonus_buy,23,17,bought,Minor,,,100.8
+bonus_buy,23,18,bought,Super bonus,super bonus,,21
+bonus_buy,23,19,bought,Super bonus,super bonus,,39
+bonus_buy,23,20,bought,Bonus,bonus,no,26
+bonus_buy,24,1,bought,Super bonus,super bonus,,23
+bonus_buy,24,2,bought,Bonus,bonus,yes,67
+bonus_buy,24,3,bought,Minor,,,100.2
+bonus_buy,24,4,bought,Bonus,bonus,no,34.2
+bonus_buy,24,5,bought,Major,,,500
+bonus_buy,24,6,bought,Minor,,,100
+bonus_buy,24,7,bought,Bonus,bonus,no,20.4
+bonus_buy,24,8,bought,Major,,,500
+bonus_buy,24,9,bought,Bonus,bonus,no,31
+bonus_buy,24,10,bought,Bonus,bonus,no,18
+bonus_buy,24,11,bought,Bonus,bonus,no,15
+bonus_buy,24,12,bought,Bonus,bonus,no,24
+bonus_buy,24,13,bought,Midi,,,25
+bonus_buy,24,14,bought,Midi,,,25
+bonus_buy,24,15,bought,Midi,,,25
+bonus_buy,24,16,bought,Grand,,,5000
+bonus_buy,24,17,bought,Bonus,bonus,no,18
+bonus_buy,24,18,bought,Midi,,,25
+bonus_buy,24,19,bought,Super bonus,super bonus,,44
+bonus_buy,24,20,bought,Midi,,,25
+bonus_buy,25,1,bought,Super bonus,super bonus,,37.2
+bonus_buy,25,2,bought,Major,,,500
+bonus_buy,25,3,bought,Bonus,bonus,no,13
+bonus_buy,25,4,bought,Bonus,bonus,no,32
+bonus_buy,25,5,bought,Super bonus,super bonus,,37
+bonus_buy,25,6,bought,Minor,,,100.2
+bonus_buy,25,7,bought,Bonus,bonus,yes,75
+bonus_buy,25,8,bought,Major,,,500
+bonus_buy,25,9,bought,Bonus,bonus,no,21.4
+bonus_buy,25,10,bought,Major,,,500
+bonus_buy,25,11,bought,Bonus,bonus,no,9.2
+bonus_buy,25,12,bought,Bonus,bonus,no,15
+bonus_buy,25,13,bought,Super bonus,super bonus,,57.2
+bonus_buy,25,14,bought,Bonus,bonus,yes,77
+bonus_buy,25,15,bought,Super bonus,super bonus,,87
+bonus_buy,25,16,bought,Major,,,500
+bonus_buy,25,17,bought,Bonus,bonus,yes,56.2
+bonus_buy,25,18,bought,Super bonus,super bonus,,66
+bonus_buy,25,19,bought,Minor,,,100
+bonus_buy,25,20,bought,Super bonus,super bonus,,22
+bonus_buy,26,1,bought,Minor,,,100
+bonus_buy,26,2,bought,Bonus,bonus,no,29
+bonus_buy,26,3,bought,Super bonus,super bonus,,55.2
+bonus_buy,26,4,bought,Major,,,500
+bonus_buy,26,5,bought,Major,,,500
+bonus_buy,26,6,bought,Super bonus,super bonus,,27
+bonus_buy,26,7,bought,Super bonus,super bonus,,90
+bonus_buy,26,8,bought,Super bonus,super bonus,,57
+bonus_buy,26,9,bought,Minor,,,100.2
+bonus_buy,26,10,bought,Super bonus,super bonus,,47.2
+bonus_buy,26,11,bought,Bonus,bonus,no,12.2
+bonus_buy,26,12,bought,Bonus,bonus,yes,51
+bonus_buy,26,13,bought,Major,,,502.2
+bonus_buy,26,14,bought,Bonus,bonus,yes,41
+bonus_buy,26,15,bought,Super bonus,super bonus,,64
+bonus_buy,26,16,bought,Minor,,,100.8
+bonus_buy,26,17,bought,Mini,,,10
+bonus_buy,26,18,bought,Super bonus,super bonus,,42
+bonus_buy,26,19,bought,Super bonus,super bonus,,48
+bonus_buy,26,20,bought,Bonus,bonus,no,14
+bonus_buy,27,1,bought,Super bonus,super bonus,,16.8
+bonus_buy,27,2,bought,Minor,,,100
+bonus_buy,27,3,bought,Mini,,,10
+bonus_buy,27,4,bought,Bonus,bonus,yes,69
+bonus_buy,27,5,bought,Super bonus,super bonus,,42.2
+bonus_buy,27,6,bought,Bonus,bonus,no,19
+bonus_buy,27,7,bought,Minor,,,100
+bonus_buy,27,8,bought,Super bonus,super bonus,,66
+bonus_buy,27,9,bought,Minor,,,100.2
+bonus_buy,27,10,bought,Super bonus,super bonus,,61
+bonus_buy,27,11,bought,Super bonus,super bonus,,26
+bonus_buy,27,12,bought,Minor,,,100
+bonus_buy,27,13,bought,Midi,,,25
+bonus_buy,27,14,bought,Bonus,bonus,yes,106.2
+bonus_buy,27,15,bought,Super bonus,super bonus,,1067.2
+bonus_buy,27,16,bought,Minor,,,100.4
+bonus_buy,27,17,bought,Bonus,bonus,no,34
+bonus_buy,27,18,bought,Minor,,,100
+bonus_buy,27,19,bought,Minor,,,100
+bonus_buy,27,20,bought,Minor,,,100.2
+bonus_buy,28,1,bought,Super bonus,super bonus,,70.2
+bonus_buy,28,2,bought,Super bonus,super bonus,,30
+bonus_buy,28,3,bought,Minor,,,100.8
+bonus_buy,28,4,bought,Minor,,,100
+bonus_buy,28,5,bought,Super bonus,super bonus,,36
+bonus_buy,28,6,bought,Minor,,,100
+bonus_buy,28,7,bought,Minor,,,100
+bonus_buy,28,8,bought,Super bonus,super bonus,,20.2
+bonus_buy,28,9,bought,Mini,,,10.2
+bonus_buy,28,10,bought,Bonus,bonus,yes,45
+bonus_buy,28,11,bought,Bonus,bonus,no,18
+bonus_buy,28,12,bought,Super bonus,super bonus,,39
+bonus_buy,28,13,bought,Bonus,bonus,no,5034
+bonus_buy,28,14,bought,Minor,,,100.2
+bonus_buy,28,15,bought,Super bonus,super bonus,,32.2
+bonus_buy,28,16,bought,Super bonus,super bonus,,36
+bonus_buy,28,17,bought,Super bonus,super bonus,,68
+bonus_buy,28,18,bought,Minor,,,100.2
+bonus_buy,28,19,bought,Midi,,,25
+bonus_buy,28,20,bought,Super bonus,super bonus,,30
+bonus_buy,29,1,bought,Bonus,bonus,no,28
+bonus_buy,29,2,bought,Bonus,bonus,yes,48.8
+bonus_buy,29,3,bought,Major,,,500
+bonus_buy,29,4,bought,Mini,,,10
+bonus_buy,29,5,bought,Bonus,bonus,yes,37
+bonus_buy,29,6,bought,Minor,,,100
+bonus_buy,29,7,bought,Minor,,,100
+bonus_buy,29,8,bought,Super bonus,super bonus,,80.8
+bonus_buy,29,9,bought,Super bonus,super bonus,,69
+bonus_buy,29,10,bought,Minor,,,100
+bonus_buy,29,11,bought,Bonus,bonus,no,14
+bonus_buy,29,12,bought,Major,,,500.8
+bonus_buy,29,13,bought,Super bonus,super bonus,,72
+bonus_buy,29,14,bought,Super bonus,super bonus,,37
+bonus_buy,29,15,bought,Bonus,bonus,yes,64.4
+bonus_buy,29,16,bought,Super bonus,super bonus,,35
+bonus_buy,29,17,bought,Super bonus,super bonus,,67.2
+bonus_buy,29,18,bought,Super bonus,super bonus,,74
+bonus_buy,29,19,bought,Bonus,bonus,no,35
+bonus_buy,29,20,bought,Mini,,,10.6
+bonus_buy,30,1,bought,Minor,,,100
+bonus_buy,30,2,bought,Minor,,,100
+bonus_buy,30,3,bought,Bonus,bonus,no,26.2
+bonus_buy,30,4,bought,Bonus,bonus,yes,91.4
+bonus_buy,30,5,bought,Minor,,,100
+bonus_buy,30,6,bought,Bonus,bonus,yes,42.2
+bonus_buy,30,7,bought,Minor,,,100
+bonus_buy,30,8,bought,Super bonus,super bonus,,54
+bonus_buy,30,9,bought,Bonus,bonus,no,50.2
+bonus_buy,30,10,bought,Bonus,bonus,no,15
+bonus_buy,30,11,bought,Minor,,,100
+bonus_buy,30,12,bought,Super bonus,super bonus,,38
+bonus_buy,30,13,bought,Super bonus,super bonus,,40
+bonus_buy,30,14,bought,Bonus,bonus,no,59
+bonus_buy,30,15,bought,Minor,,,100.4
+bonus_buy,30,16,bought,Super bonus,super bonus,,39.8
+bonus_buy,30,17,bought,Super bonus,super bonus,,72
+bonus_buy,30,18,bought,Super bonus,super bonus,,53
+bonus_buy,30,19,bought,Minor,,,100
+bonus_buy,30,20,bought,Bonus,bonus,no,16.2
+bonus_buy,31,1,bought,Minor,,,100
+bonus_buy,31,2,bought,Super bonus,super bonus,,32
+bonus_buy,31,3,bought,Bonus,bonus,no,51
+bonus_buy,31,4,bought,Bonus,bonus,yes,35
+bonus_buy,31,5,bought,Mini,,,10.2
+bonus_buy,31,6,bought,Midi,,,25.2
+bonus_buy,31,7,bought,Bonus,bonus,no,20
+bonus_buy,31,8,bought,Major,,,500
+bonus_buy,31,9,bought,Minor,,,100.4
+bonus_buy,31,10,bought,Bonus,bonus,no,15
+bonus_buy,31,11,bought,Super bonus,super bonus,,34
+bonus_buy,31,12,bought,Super bonus,super bonus,,24.4
+bonus_buy,31,13,bought,Bonus,bonus,no,14
+bonus_buy,31,14,bought,Super bonus,super bonus,,24
+bonus_buy,31,15,bought,Major,,,502
+bonus_buy,31,16,bought,Super bonus,super bonus,,61
+bonus_buy,31,17,bought,Minor,,,100
+bonus_buy,31,18,bought,Mini,,,10
+bonus_buy,31,19,bought,Minor,,,100
+bonus_buy,31,20,bought,Super bonus,super bonus,,87.2
+bonus_buy,32,1,bought,Bonus,bonus,no,18.8
+bonus_buy,32,2,bought,Midi,,,25
+bonus_buy,32,3,bought,Super bonus,super bonus,,28.4
+bonus_buy,32,4,bought,Bonus,bonus,no,30.2
+bonus_buy,32,5,bought,Major,,,500.2
+bonus_buy,32,6,bought,Bonus,bonus,no,8.2
+bonus_buy,32,7,bought,Bonus,bonus,no,31
+bonus_buy,32,8,bought,Bonus,bonus,no,13
+bonus_buy,32,9,bought,Minor,,,100.8
+bonus_buy,32,10,bought,Minor,,,100.8
+bonus_buy,32,11,bought,Bonus,bonus,yes,59
+bonus_buy,32,12,bought,Super bonus,super bonus,,55
+bonus_buy,32,13,bought,Super bonus,super bonus,,44
+bonus_buy,32,14,bought,Super bonus,super bonus,,73
+bonus_buy,32,15,bought,Minor,,,101
+bonus_buy,32,16,bought,Minor,,,102
+bonus_buy,32,17,bought,Minor,,,100
+bonus_buy,32,18,bought,Bonus,bonus,no,8
+bonus_buy,32,19,bought,Bonus,bonus,yes,64.2
+bonus_buy,32,20,bought,Mini,,,10.2
+bonus_buy,33,1,bought,Minor,,,100
+bonus_buy,33,2,bought,Bonus,bonus,yes,47
+bonus_buy,33,3,bought,Mini,,,10
+bonus_buy,33,4,bought,Bonus,bonus,no,20
+bonus_buy,33,5,bought,Mini,,,10
+bonus_buy,33,6,bought,Super bonus,super bonus,,53
+bonus_buy,33,7,bought,Minor,,,100
+bonus_buy,33,8,bought,Bonus,bonus,no,15
+bonus_buy,33,9,bought,Bonus,bonus,yes,60
+bonus_buy,33,10,bought,Major,,,500.2
+bonus_buy,33,11,bought,Super bonus,super bonus,,26
+bonus_buy,33,12,bought,Minor,,,100
+bonus_buy,33,13,bought,Minor,,,100
+bonus_buy,33,14,bought,Mini,,,10
+bonus_buy,33,15,bought,Minor,,,100
+bonus_buy,33,16,bought,Bonus,bonus,no,8
+bonus_buy,33,17,bought,Bonus,bonus,no,27
+bonus_buy,33,18,bought,Super bonus,super bonus,,26.2
+bonus_buy,33,19,bought,Minor,,,100.6
+bonus_buy,33,20,bought,Super bonus,super bonus,,45
+bonus_buy,34,1,bought,Minor,,,100.2
+bonus_buy,34,2,bought,Super bonus,super bonus,,57
+bonus_buy,34,3,bought,Super bonus,super bonus,,87.6
+bonus_buy,34,4,bought,Bonus,bonus,yes,63
+bonus_buy,34,5,bought,Super bonus,super bonus,,46
+bonus_buy,34,6,bought,Super bonus,super bonus,,19
+bonus_buy,34,7,bought,Super bonus,super bonus,,39.8
+bonus_buy,34,8,bought,Minor,,,100.8
+bonus_buy,34,9,bought,Bonus,bonus,no,36
+bonus_buy,34,10,bought,Bonus,bonus,no,19
+bonus_buy,34,11,bought,Bonus,bonus,no,11.2
+bonus_buy,34,12,bought,Super bonus,super bonus,,94
+bonus_buy,34,13,bought,Minor,,,100.2
+bonus_buy,34,14,bought,Super bonus,super bonus,,49.2
+bonus_buy,34,15,bought,Bonus,bonus,no,28.2
+bonus_buy,34,16,bought,Major,,,500
+bonus_buy,34,17,bought,Super bonus,super bonus,,74
+bonus_buy,34,18,bought,Super bonus,super bonus,,34.2
+bonus_buy,34,19,bought,Minor,,,100.2
+bonus_buy,34,20,bought,Super bonus,super bonus,,21.4
+bonus_buy,35,1,bought,Minor,,,100
+bonus_buy,35,2,bought,Minor,,,100.6
+bonus_buy,35,3,bought,Super bonus,super bonus,,27
+bonus_buy,35,4,bought,Minor,,,100
+bonus_buy,35,5,bought,Mini,,,10
+bonus_buy,35,6,bought,Super bonus,super bonus,,36
+bonus_buy,35,7,bought,Minor,,,100
+bonus_buy,35,8,bought,Super bonus,super bonus,,69.2
+bonus_buy,35,9,bought,Mini,,,10.8
+bonus_buy,35,10,bought,Minor,,,100.2
+bonus_buy,35,11,bought,Minor,,,100
+bonus_buy,35,12,bought,Super bonus,super bonus,,41.6
+bonus_buy,35,13,bought,Super bonus,super bonus,,51
+bonus_buy,35,14,bought,Super bonus,super bonus,,40
+bonus_buy,35,15,bought,Super bonus,super bonus,,72
+bonus_buy,35,16,bought,Major,,,500
+bonus_buy,35,17,bought,Bonus,bonus,no,59
+bonus_buy,35,18,bought,Mini,,,10
+bonus_buy,35,19,bought,Super bonus,super bonus,,89
+bonus_buy,35,20,bought,Minor,,,100
+bonus_buy,36,1,bought,Minor,,,100.8
+bonus_buy,36,2,bought,Super bonus,super bonus,,49
+bonus_buy,36,3,bought,Super bonus,super bonus,,25
+bonus_buy,36,4,bought,Super bonus,super bonus,,80
+bonus_buy,36,5,bought,Minor,,,100
+bonus_buy,36,6,bought,Minor,,,100
+bonus_buy,36,7,bought,Minor,,,100
+bonus_buy,36,8,bought,Major,,,500
+bonus_buy,36,9,bought,Super bonus,super bonus,,28
+bonus_buy,36,10,bought,Super bonus,super bonus,,49.2
+bonus_buy,36,11,bought,Minor,,,100.8
+bonus_buy,36,12,bought,Minor,,,100
+bonus_buy,36,13,bought,Major,,,500
+bonus_buy,36,14,bought,Mini,,,10.2
+bonus_buy,36,15,bought,Minor,,,100
+bonus_buy,36,16,bought,Super bonus,super bonus,,69.2
+bonus_buy,36,17,bought,Bonus,bonus,no,9
+bonus_buy,36,18,bought,Minor,,,100
+bonus_buy,36,19,bought,Bonus,bonus,yes,70
+bonus_buy,36,20,bought,Minor,,,100.2
+bonus_buy,37,1,bought,Bonus,bonus,no,25
+bonus_buy,37,2,bought,Super bonus,super bonus,,40.4
+bonus_buy,37,3,bought,Super bonus,super bonus,,32
+bonus_buy,37,4,bought,Bonus,bonus,no,18
+bonus_buy,37,5,bought,Bonus,bonus,yes,90
+bonus_buy,37,6,bought,Bonus,bonus,no,25.2
+bonus_buy,37,7,bought,Minor,,,100
+bonus_buy,37,8,bought,Bonus,bonus,yes,54
+bonus_buy,37,9,bought,Super bonus,super bonus,,49
+bonus_buy,37,10,bought,Midi,,,25.6
+bonus_buy,37,11,bought,Minor,,,100.2
+bonus_buy,37,12,bought,Super bonus,super bonus,,61.8
+bonus_buy,37,13,bought,Super bonus,super bonus,,63.2
+bonus_buy,37,14,bought,Bonus,bonus,no,16
+bonus_buy,37,15,bought,Mini,,,10
+bonus_buy,37,16,bought,Minor,,,100.2
+bonus_buy,37,17,bought,Super bonus,super bonus,,34
+bonus_buy,37,18,bought,Bonus,bonus,no,25
+bonus_buy,37,19,bought,Super bonus,super bonus,,53
+bonus_buy,37,20,bought,Bonus,bonus,no,23.4
+bonus_buy,38,1,bought,Minor,,,100
+bonus_buy,38,2,bought,Super bonus,super bonus,,121.2
+bonus_buy,38,3,bought,Bonus,bonus,yes,49.2
+bonus_buy,38,4,bought,Minor,,,100.2
+bonus_buy,38,5,bought,Minor,,,100
+bonus_buy,38,6,bought,Bonus,bonus,no,8.2
+bonus_buy,38,7,bought,Mini,,,10
+bonus_buy,38,8,bought,Major,,,500
+bonus_buy,38,9,bought,Bonus,bonus,no,31
+bonus_buy,38,10,bought,Super bonus,super bonus,,38
+bonus_buy,38,11,bought,Super bonus,super bonus,,42.4
+bonus_buy,38,12,bought,Midi,,,25
+bonus_buy,38,13,bought,Minor,,,100
+bonus_buy,38,14,bought,Bonus,bonus,yes,57
+bonus_buy,38,15,bought,Minor,,,102
+bonus_buy,38,16,bought,Minor,,,100
+bonus_buy,38,17,bought,Bonus,bonus,yes,33
+bonus_buy,38,18,bought,Minor,,,100
+bonus_buy,38,19,bought,Minor,,,100.8
+bonus_buy,38,20,bought,Super bonus,super bonus,,43.2
+bonus_buy,39,1,bought,Bonus,bonus,no,13
+bonus_buy,39,2,bought,Bonus,bonus,no,18.2
+bonus_buy,39,3,bought,Minor,,,100.4
+bonus_buy,39,4,bought,Bonus,bonus,no,26
+bonus_buy,39,5,bought,Bonus,bonus,no,19
+bonus_buy,39,6,bought,Minor,,,100.6
+bonus_buy,39,7,bought,Super bonus,super bonus,,40
+bonus_buy,39,8,bought,Minor,,,100.4
+bonus_buy,39,9,bought,Minor,,,100
+bonus_buy,39,10,bought,Super bonus,super bonus,,48.2
+bonus_buy,39,11,bought,Minor,,,100.4
+bonus_buy,39,12,bought,Minor,,,100
+bonus_buy,39,13,bought,Super bonus,super bonus,,73.4
+bonus_buy,39,14,bought,Bonus,bonus,yes,64
+bonus_buy,39,15,bought,Mini,,,10
+bonus_buy,39,16,bought,Super bonus,super bonus,,89
+bonus_buy,39,17,bought,Bonus,bonus,no,29.8
+bonus_buy,39,18,bought,Super bonus,super bonus,,23
+bonus_buy,39,19,bought,Bonus,bonus,yes,41
+bonus_buy,39,20,bought,Super bonus,super bonus,,40.2
+bonus_buy,40,1,bought,Mini,,,10
+bonus_buy,40,2,bought,Super bonus,super bonus,,104
+bonus_buy,40,3,bought,Minor,,,100
+bonus_buy,40,4,bought,Super bonus,super bonus,,46
+bonus_buy,40,5,bought,Bonus,bonus,no,40
+bonus_buy,40,6,bought,Bonus,bonus,yes,23
+bonus_buy,40,7,bought,Super bonus,super bonus,,55
+bonus_buy,40,8,bought,Bonus,bonus,no,26
+bonus_buy,40,9,bought,Bonus,bonus,no,20.2
+bonus_buy,40,10,bought,Super bonus,super bonus,,53.2
+bonus_buy,40,11,bought,Super bonus,super bonus,,44
+bonus_buy,40,12,bought,Mini,,,10
+bonus_buy,40,13,bought,Midi,,,25
+bonus_buy,40,14,bought,Super bonus,super bonus,,42
+bonus_buy,40,15,bought,Super bonus,super bonus,,84.2
+bonus_buy,40,16,bought,Bonus,bonus,yes,43.4
+bonus_buy,40,17,bought,Bonus,bonus,yes,42.4
+bonus_buy,40,18,bought,Bonus,bonus,no,27.2
+bonus_buy,40,19,bought,Midi,,,25.8
+bonus_buy,40,20,bought,Bonus,bonus,yes,55
+bonus_buy,41,1,bought,Minor,,,100
+bonus_buy,41,2,bought,Midi,,,25
+bonus_buy,41,3,bought,Bonus,bonus,yes,80
+bonus_buy,41,4,bought,Minor,,,100.2
+bonus_buy,41,5,bought,Bonus,bonus,no,30.4
+bonus_buy,41,6,bought,Minor,,,100.6
+bonus_buy,41,7,bought,Super bonus,super bonus,,71
+bonus_buy,41,8,bought,Major,,,500
+bonus_buy,41,9,bought,Bonus,bonus,no,22
+bonus_buy,41,10,bought,Minor,,,100
+bonus_buy,41,11,bought,Super bonus,super bonus,,43.8
+bonus_buy,41,12,bought,Major,,,500
+bonus_buy,41,13,bought,Minor,,,100.4
+bonus_buy,41,14,bought,Major,,,500.2
+bonus_buy,41,15,bought,Super bonus,super bonus,,48
+bonus_buy,41,16,bought,Super bonus,super bonus,,47
+bonus_buy,41,17,bought,Super bonus,super bonus,,39.8
+bonus_buy,41,18,bought,Bonus,bonus,no,20
+bonus_buy,41,19,bought,Super bonus,super bonus,,78.2
+bonus_buy,41,20,bought,Major,,,500.2
+bonus_buy,42,1,bought,Minor,,,100.2
+bonus_buy,42,2,bought,Super bonus,super bonus,,50.4
+bonus_buy,42,3,bought,Bonus,bonus,yes,46
+bonus_buy,42,4,bought,Super bonus,super bonus,,61.8
+bonus_buy,42,5,bought,Minor,,,100
+bonus_buy,42,6,bought,Bonus,bonus,no,17
+bonus_buy,42,7,bought,Minor,,,100.4
+bonus_buy,42,8,bought,Midi,,,25
+bonus_buy,42,9,bought,Minor,,,100.4
+bonus_buy,42,10,bought,Super bonus,super bonus,,43.2
+bonus_buy,42,11,bought,Minor,,,100
+bonus_buy,42,12,bought,Super bonus,super bonus,,40
+bonus_buy,42,13,bought,Super bonus,super bonus,,34.2
+bonus_buy,42,14,bought,Major,,,500
+bonus_buy,42,15,bought,Bonus,bonus,no,10.2
+bonus_buy,42,16,bought,Super bonus,super bonus,,46.2
+bonus_buy,42,17,bought,Bonus,bonus,no,10
+bonus_buy,42,18,bought,Super bonus,super bonus,,76.2
+bonus_buy,42,19,bought,Minor,,,100
+bonus_buy,42,20,bought,Super bonus,super bonus,,105
+bonus_buy,43,1,bought,Minor,,,100
+bonus_buy,43,2,bought,Bonus,bonus,no,13.4
+bonus_buy,43,3,bought,Minor,,,100
+bonus_buy,43,4,bought,Bonus,bonus,no,29.8
+bonus_buy,43,5,bought,Super bonus,super bonus,,25
+bonus_buy,43,6,bought,Bonus,bonus,no,15.2
+bonus_buy,43,7,bought,Super bonus,super bonus,,27
+bonus_buy,43,8,bought,Bonus,bonus,yes,39
+bonus_buy,43,9,bought,Minor,,,100.2
+bonus_buy,43,10,bought,Midi,,,25.2
+bonus_buy,43,11,bought,Minor,,,100.2
+bonus_buy,43,12,bought,Super bonus,super bonus,,46
+bonus_buy,43,13,bought,Super bonus,super bonus,,20.4
+bonus_buy,43,14,bought,Super bonus,super bonus,,62
+bonus_buy,43,15,bought,Super bonus,super bonus,,72
+bonus_buy,43,16,bought,Bonus,bonus,yes,20
+bonus_buy,43,17,bought,Minor,,,100.4
+bonus_buy,43,18,bought,Super bonus,super bonus,,40
+bonus_buy,43,19,bought,Super bonus,super bonus,,60.2
+bonus_buy,43,20,bought,Bonus,bonus,yes,50.2
+bonus_buy,44,1,bought,Major,,,500
+bonus_buy,44,2,bought,Bonus,bonus,no,11
+bonus_buy,44,3,bought,Bonus,bonus,yes,33
+bonus_buy,44,4,bought,Bonus,bonus,no,13.4
+bonus_buy,44,5,bought,Super bonus,super bonus,,75.2
+bonus_buy,44,6,bought,Super bonus,super bonus,,68
+bonus_buy,44,7,bought,Bonus,bonus,no,33
+bonus_buy,44,8,bought,Super bonus,super bonus,,28
+bonus_buy,44,9,bought,Super bonus,super bonus,,77.8
+bonus_buy,44,10,bought,Bonus,bonus,no,11
+bonus_buy,44,11,bought,Major,,,500.2
+bonus_buy,44,12,bought,Bonus,bonus,yes,35.8
+bonus_buy,44,13,bought,Minor,,,100
+bonus_buy,44,14,bought,Midi,,,25
+bonus_buy,44,15,bought,Minor,,,100.2
+bonus_buy,44,16,bought,Midi,,,25
+bonus_buy,44,17,bought,Minor,,,100.8
+bonus_buy,44,18,bought,Mini,,,10.4
+bonus_buy,44,19,bought,Super bonus,super bonus,,67
+bonus_buy,44,20,bought,Minor,,,100.2
+bonus_buy,45,1,bought,Bonus,bonus,no,22.2
+bonus_buy,45,2,bought,Bonus,bonus,no,39
+bonus_buy,45,3,bought,Bonus,bonus,no,14.2
+bonus_buy,45,4,bought,Minor,,,100
+bonus_buy,45,5,bought,Bonus,bonus,no,14
+bonus_buy,45,6,bought,Super bonus,super bonus,,27.2
+bonus_buy,45,7,bought,Minor,,,100
+bonus_buy,45,8,bought,Bonus,bonus,no,18
+bonus_buy,45,9,bought,Bonus,bonus,yes,39
+bonus_buy,45,10,bought,Bonus,bonus,no,19
+bonus_buy,45,11,bought,Super bonus,super bonus,,98.2
+bonus_buy,45,12,bought,Super bonus,super bonus,,87
+bonus_buy,45,13,bought,Minor,,,100
+bonus_buy,45,14,bought,Minor,,,100.2
+bonus_buy,45,15,bought,Minor,,,100
+bonus_buy,45,16,bought,Midi,,,27
+bonus_buy,45,17,bought,Super bonus,super bonus,,41
+bonus_buy,45,18,bought,Bonus,bonus,no,21
+bonus_buy,45,19,bought,Bonus,bonus,no,19.4
+bonus_buy,45,20,bought,Super bonus,super bonus,,37.2
+bonus_buy,46,1,bought,Minor,,,100.2
+bonus_buy,46,2,bought,Minor,,,100.4
+bonus_buy,46,3,bought,Minor,,,100
+bonus_buy,46,4,bought,Minor,,,100
+bonus_buy,46,5,bought,Midi,,,25.6
+bonus_buy,46,6,bought,Super bonus,super bonus,,73
+bonus_buy,46,7,bought,Midi,,,25.2
+bonus_buy,46,8,bought,Minor,,,100.2
+bonus_buy,46,9,bought,Super bonus,super bonus,,89.8
+bonus_buy,46,10,bought,Minor,,,100.2
+bonus_buy,46,11,bought,Super bonus,super bonus,,55
+bonus_buy,46,12,bought,Mini,,,10
+bonus_buy,46,13,bought,Bonus,bonus,yes,101.2
+bonus_buy,46,14,bought,Super bonus,super bonus,,41.2
+bonus_buy,46,15,bought,Bonus,bonus,no,13.2
+bonus_buy,46,16,bought,Minor,,,100
+bonus_buy,46,17,bought,Minor,,,100
+bonus_buy,46,18,bought,Bonus,bonus,yes,86.4
+bonus_buy,46,19,bought,Super bonus,super bonus,,50
+bonus_buy,46,20,bought,Super bonus,super bonus,,65
+bonus_buy,47,1,bought,Minor,,,100
+bonus_buy,47,2,bought,Minor,,,100
+bonus_buy,47,3,bought,Bonus,bonus,no,14
+bonus_buy,47,4,bought,Super bonus,super bonus,,65
+bonus_buy,47,5,bought,Mini,,,10.8
+bonus_buy,47,6,bought,Bonus,bonus,no,21.2
+bonus_buy,47,7,bought,Bonus,bonus,no,21
+bonus_buy,47,8,bought,Bonus,bonus,no,16
+bonus_buy,47,9,bought,Bonus,bonus,no,19
+bonus_buy,47,10,bought,Super bonus,super bonus,,24
+bonus_buy,47,11,bought,Minor,,,100.2
+bonus_buy,47,12,bought,Super bonus,super bonus,,50
+bonus_buy,47,13,bought,Minor,,,100
+bonus_buy,47,14,bought,Super bonus,super bonus,,67.2
+bonus_buy,47,15,bought,Super bonus,super bonus,,17
+bonus_buy,47,16,bought,Super bonus,super bonus,,67
+bonus_buy,47,17,bought,Super bonus,super bonus,,43
+bonus_buy,47,18,bought,Super bonus,super bonus,,24
+bonus_buy,47,19,bought,Minor,,,100
+bonus_buy,47,20,bought,Super bonus,super bonus,,41
+bonus_buy,48,1,bought,Bonus,bonus,no,20
+bonus_buy,48,2,bought,Bonus,bonus,no,32
+bonus_buy,48,3,bought,Bonus,bonus,no,12.6
+bonus_buy,48,4,bought,Bonus,bonus,yes,48
+bonus_buy,48,5,bought,Minor,,,100.4
+bonus_buy,48,6,bought,Bonus,bonus,yes,35.4
+bonus_buy,48,7,bought,Mini,,,10.8
+bonus_buy,48,8,bought,Minor,,,100.2
+bonus_buy,48,9,bought,Super bonus,super bonus,,33
+bonus_buy,48,10,bought,Minor,,,100.2
+bonus_buy,48,11,bought,Minor,,,100
+bonus_buy,48,12,bought,Bonus,bonus,no,16.2
+bonus_buy,48,13,bought,Super bonus,super bonus,,109
+bonus_buy,48,14,bought,Super bonus,super bonus,,57
+bonus_buy,48,15,bought,Minor,,,100
+bonus_buy,48,16,bought,Super bonus,super bonus,,35.4
+bonus_buy,48,17,bought,Minor,,,100
+bonus_buy,48,18,bought,Major,,,500
+bonus_buy,48,19,bought,Minor,,,100
+bonus_buy,48,20,bought,Bonus,bonus,no,5
+bonus_buy,49,1,bought,Mini,,,10
+bonus_buy,49,2,bought,Super bonus,super bonus,,44
+bonus_buy,49,3,bought,Minor,,,100
+bonus_buy,49,4,bought,Minor,,,100
+bonus_buy,49,5,bought,Super bonus,super bonus,,56
+bonus_buy,49,6,bought,Minor,,,100
+bonus_buy,49,7,bought,Bonus,bonus,no,23.2
+bonus_buy,49,8,bought,Super bonus,super bonus,,37
+bonus_buy,49,9,bought,Bonus,bonus,no,21
+bonus_buy,49,10,bought,Minor,,,100.2
+bonus_buy,49,11,bought,Minor,,,100
+bonus_buy,49,12,bought,Super bonus,super bonus,,46
+bonus_buy,49,13,bought,Minor,,,100
+bonus_buy,49,14,bought,Midi,,,25.2
+bonus_buy,49,15,bought,Bonus,bonus,no,17
+bonus_buy,49,16,bought,Midi,,,25
+bonus_buy,49,17,bought,Super bonus,super bonus,,32.8
+bonus_buy,49,18,bought,Super bonus,super bonus,,34
+bonus_buy,49,19,bought,Super bonus,super bonus,,63.8
+bonus_buy,49,20,bought,Bonus,bonus,no,28.2
+bonus_buy,50,1,bought,Super bonus,super bonus,,37
+bonus_buy,50,2,bought,Bonus,bonus,no,15
+bonus_buy,50,3,bought,Minor,,,100.6
+bonus_buy,50,4,bought,Bonus,bonus,no,27
+bonus_buy,50,5,bought,Mini,,,10
+bonus_buy,50,6,bought,Minor,,,100
+bonus_buy,50,7,bought,Super bonus,super bonus,,41.2
+bonus_buy,50,8,bought,Super bonus,super bonus,,41
+bonus_buy,50,9,bought,Minor,,,100
+bonus_buy,50,10,bought,Bonus,bonus,no,15
+bonus_buy,50,11,bought,Midi,,,26
+bonus_buy,50,12,bought,Bonus,bonus,no,35.8
+bonus_buy,50,13,bought,Bonus,bonus,yes,68
+bonus_buy,50,14,bought,Mini,,,10.4
+bonus_buy,50,15,bought,Bonus,bonus,no,20
+bonus_buy,50,16,bought,Super bonus,super bonus,,57
+bonus_buy,50,17,bought,Super bonus,super bonus,,69
+bonus_buy,50,18,bought,Minor,,,100
+bonus_buy,50,19,bought,Bonus,bonus,no,26
+bonus_buy,50,20,bought,Grand,,,5000
+bonus_buy,51,1,bought,Minor,,,100
+bonus_buy,51,2,bought,Bonus,bonus,no,27
+bonus_buy,51,3,bought,Bonus,bonus,no,12.2
+bonus_buy,51,4,bought,Bonus,bonus,no,41
+bonus_buy,51,5,bought,Bonus,bonus,no,19
+bonus_buy,51,6,bought,Bonus,bonus,yes,50
+bonus_buy,51,7,bought,Super bonus,super bonus,,55
+bonus_buy,51,8,bought,Super bonus,super bonus,,38.8
+bonus_buy,51,9,bought,Mini,,,10.2
+bonus_buy,51,10,bought,Minor,,,100
+bonus_buy,51,11,bought,Minor,,,101
+bonus_buy,51,12,bought,Bonus,bonus,no,12
+bonus_buy,51,13,bought,Super bonus,super bonus,,38.2
+bonus_buy,51,14,bought,Minor,,,100
+bonus_buy,51,15,bought,Major,,,500
+bonus_buy,51,16,bought,Super bonus,super bonus,,82
+bonus_buy,51,17,bought,Midi,,,25
+bonus_buy,51,18,bought,Bonus,bonus,no,14
+bonus_buy,51,19,bought,Super bonus,super bonus,,87
+bonus_buy,51,20,bought,Bonus,bonus,no,26.2
+bonus_buy,52,1,bought,Bonus,bonus,no,33
+bonus_buy,52,2,bought,Bonus,bonus,no,15.2
+bonus_buy,52,3,bought,Super bonus,super bonus,,43
+bonus_buy,52,4,bought,Bonus,bonus,no,14
+bonus_buy,52,5,bought,Super bonus,super bonus,,55
+bonus_buy,52,6,bought,Bonus,bonus,no,12
+bonus_buy,52,7,bought,Bonus,bonus,no,25
+bonus_buy,52,8,bought,Super bonus,super bonus,,36.4
+bonus_buy,52,9,bought,Super bonus,super bonus,,63
+bonus_buy,52,10,bought,Super bonus,super bonus,,28
+bonus_buy,52,11,bought,Super bonus,super bonus,,32.4
+bonus_buy,52,12,bought,Minor,,,100
+bonus_buy,52,13,bought,Minor,,,100
+bonus_buy,52,14,bought,Super bonus,super bonus,,49
+bonus_buy,52,15,bought,Super bonus,super bonus,,42.2
+bonus_buy,52,16,bought,Bonus,bonus,yes,36.6
+bonus_buy,52,17,bought,Bonus,bonus,yes,84
+bonus_buy,52,18,bought,Minor,,,100.2
+bonus_buy,52,19,bought,Major,,,500
+bonus_buy,52,20,bought,Bonus,bonus,no,12
+bonus_buy,53,1,bought,Bonus,bonus,no,24
+bonus_buy,53,2,bought,Super bonus,super bonus,,54.2
+bonus_buy,53,3,bought,Mini,,,10
+bonus_buy,53,4,bought,Minor,,,100.2
+bonus_buy,53,5,bought,Bonus,bonus,no,15.8
+bonus_buy,53,6,bought,Bonus,bonus,yes,34
+bonus_buy,53,7,bought,Major,,,500
+bonus_buy,53,8,bought,Bonus,bonus,no,13.2
+bonus_buy,53,9,bought,Minor,,,100
+bonus_buy,53,10,bought,Super bonus,super bonus,,33
+bonus_buy,53,11,bought,Minor,,,100.4
+bonus_buy,53,12,bought,Bonus,bonus,no,10
+bonus_buy,53,13,bought,Super bonus,super bonus,,29
+bonus_buy,53,14,bought,Super bonus,super bonus,,27
+bonus_buy,53,15,bought,Midi,,,25.2
+bonus_buy,53,16,bought,Bonus,bonus,no,28.8
+bonus_buy,53,17,bought,Minor,,,100
+bonus_buy,53,18,bought,Bonus,bonus,no,18
+bonus_buy,53,19,bought,Minor,,,100.8
+bonus_buy,53,20,bought,Super bonus,super bonus,,23
+bonus_buy,54,1,bought,Super bonus,super bonus,,33
+bonus_buy,54,2,bought,Bonus,bonus,no,18
+bonus_buy,54,3,bought,Super bonus,super bonus,,34
+bonus_buy,54,4,bought,Super bonus,super bonus,,82
+bonus_buy,54,5,bought,Minor,,,100.2
+bonus_buy,54,6,bought,Minor,,,101
+bonus_buy,54,7,bought,Super bonus,super bonus,,15.8
+bonus_buy,54,8,bought,Grand,,,5000.4
+bonus_buy,54,9,bought,Bonus,bonus,yes,30
+bonus_buy,54,10,bought,Mini,,,10
+bonus_buy,54,11,bought,Minor,,,100.4
+bonus_buy,54,12,bought,Bonus,bonus,no,25
+bonus_buy,54,13,bought,Mini,,,11
+bonus_buy,54,14,bought,Bonus,bonus,no,20.4
+bonus_buy,54,15,bought,Super bonus,super bonus,,45.4
+bonus_buy,54,16,bought,Bonus,bonus,no,19
+bonus_buy,54,17,bought,Super bonus,super bonus,,41
+bonus_buy,54,18,bought,Bonus,bonus,no,17.2
+bonus_buy,54,19,bought,Minor,,,102.2
+bonus_buy,54,20,bought,Minor,,,100
+bonus_buy,55,1,bought,Bonus,bonus,no,20.8
+bonus_buy,55,2,bought,Super bonus,super bonus,,48.2
+bonus_buy,55,3,bought,Super bonus,super bonus,,53
+bonus_buy,55,4,bought,Bonus,bonus,yes,43
+bonus_buy,55,5,bought,Major,,,500
+bonus_buy,55,6,bought,Minor,,,100.4
+bonus_buy,55,7,bought,Mini,,,10
+bonus_buy,55,8,bought,Super bonus,super bonus,,34
+bonus_buy,55,9,bought,Bonus,bonus,no,29
+bonus_buy,55,10,bought,Bonus,bonus,yes,81.6
+bonus_buy,55,11,bought,Bonus,bonus,no,27.2
+bonus_buy,55,12,bought,Bonus,bonus,no,8.2
+bonus_buy,55,13,bought,Super bonus,super bonus,,38
+bonus_buy,55,14,bought,Minor,,,102
+bonus_buy,55,15,bought,Minor,,,100
+bonus_buy,55,16,bought,Bonus,bonus,no,7
+bonus_buy,55,17,bought,Grand,,,5001
+bonus_buy,55,18,bought,Minor,,,100
+bonus_buy,55,19,bought,Midi,,,25
+bonus_buy,55,20,bought,Minor,,,100

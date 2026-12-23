@@ -1,5 +1,6 @@
 import csv
 import json
+from collections import Counter
 from pathlib import Path
 
 import pytest
@@ -9,7 +10,7 @@ import slotaudit
 ROOT = Path(__file__).resolve().parents[2]
 
 # What the live study pages print for "the middle 100-spin stretch", read on slotaudit.com on 2026-12-19, for the two Dog House studies on 2026-12-20
-# for The Dog House Megaways, Starlight Princess and Big Bass Splash 1000 on 2026-12-21, and for the six studies of 2026-12-23 on that day.
+# for The Dog House Megaways, Starlight Princess and Big Bass Splash 1000 on 2026-12-21, and for the seven studies of 2026-12-23 on that day.
 PAGE_MIDDLE_100 = {
     ("big-bass-bonanza-50000-standard-spins", "standard"): 74,
     ("big-bass-splash-1000-standard-v-ante-v-two-bonus-buys", "standard"): 64,
@@ -37,6 +38,7 @@ PAGE_MIDDLE_100 = {
     ("the-dog-house-megaways-50000-spins-2000-bonus-buys", "standard"): 64,
     ("wild-west-gold-50000-spins-1000-bonus-buys", "standard"): 54,
     ("wolf-gold-100000-standard-spins", "standard"): 86,
+    ("wolf-gold-4-pack-50000-spins-1000-bonus-buys", "standard"): 78,
     ("zeus-vs-hades-50000-hades-spins-v-two-bonus-buys", "standard"): 37,
 }
 MEGAWAYS = "the-dog-house-megaways-50000-spins-2000-bonus-buys"
@@ -110,6 +112,30 @@ def test_open_rounds_without_a_maximum_win_have_no_upper_bound():
         low = 100 * (sum(r.paid for r in rounds) + float(figures["openLowReturnCredits"])) / (sum(r.cost for r in rounds) + float(figures["openDebitCredits"]))
         assert low == pytest.approx(figures["returnPercentOpenAtLow"], abs=1e-9)
     assert all(item["highReturnCredits"] is None for item in manifest["roundsOutsideTheCount"]["openRounds"])
+
+
+def other_bonuses(slug):
+    with (ROOT / "studies" / slug / "other-bonuses.csv").open(encoding="utf-8") as file:
+        return list(csv.DictReader(file))
+
+
+@pytest.mark.parametrize("slug", sorted(p.parent.name for p in (ROOT / "studies").glob("*/other-bonuses.csv")))
+def test_every_other_bonus_is_one_counted_round_with_that_return(slug):
+    rounds = {(r.mode, r.session, r.round): r for r in slotaudit.load_rounds(slug)}
+    bet = min(r.cost for r in rounds.values())
+    rows = other_bonuses(slug)
+    keys = [(row["mode"], int(row["session"]), int(row["round"])) for row in rows]
+    assert len(set(keys)) == len(rows) > 0
+    for key, row in zip(keys, rows):
+        assert float(row["round_return_x_bet"]) == pytest.approx(rounds[key].paid / bet, abs=1e-9)
+
+
+def test_the_wheels_and_respins_are_the_ones_on_the_study_pages():
+    pack = other_bonuses("wolf-gold-4-pack-50000-spins-1000-bonus-buys")
+    assert Counter(row["wheel_stop"] for row in pack if row["started_by"] == "bought") == {
+        "Super bonus": 304, "Bonus": 274, "Minor": 258, "Mini": 56, "Major": 55, "Midi": 48, "Grand": 5}
+    assert Counter(row["started_by"] for row in pack) == {"bought": 1000, "scatters": 276, "moons": 261}
+    assert Counter(row["started_by"] for row in other_bonuses("wolf-gold-100000-standard-spins")) == {"moons": 457, "during free spins": 14}
 
 
 @pytest.mark.parametrize("slug", sorted(p.name for p in (ROOT / "studies").iterdir() if p.is_dir()))

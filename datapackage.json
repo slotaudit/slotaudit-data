@@ -2,8 +2,8 @@
   "profile": "tabular-data-package",
   "name": "slotaudit-data",
   "id": "https://doi.org/10.5281/zenodo.25420147",
-  "title": "SlotAudit data: 19 studies, 1,522,000 counted slot rounds from official studio demos",
-  "description": "Round-by-round results of online slots, counted by SlotAudit (https://slotaudit.com) in the studios' official demo versions: 19 studies, 1,522,000 paid rounds. Each study holds every paid round (mode, session, round, cost, return, free-spin steps), its analysis.json (the returns with their 95% ranges and the other figures of that file), a manifest of what was registered before counting with file digests, and reproduce.cjs, which rebuilds analysis.json from the rounds. Demo credits, not money; a count of one sample, not proof of a game's true return and not a statement about any casino. The study pages with charts and plain answers are at https://slotaudit.com/studies; the method is at https://slotaudit.com/methodology. A second table, casinos/stated-rtp.csv, lists the RTP that licensed online casinos state on their own public game pages beside the studio's top figure (379 rows): stated by the casino, not measured; source https://slotaudit.com/casinos. A third, time-of-day/hours.csv, gives the standard spins of 15 of the studies by the clock hour in which they were played; source https://slotaudit.com/guides/do-slots-pay-more-at-night.",
+  "title": "SlotAudit data: 20 studies, 1,573,000 counted slot rounds from official studio demos",
+  "description": "Round-by-round results of online slots, counted by SlotAudit (https://slotaudit.com) in the studios' official demo versions: 20 studies, 1,573,000 paid rounds. Each study holds every paid round (mode, session, round, cost, return, free-spin steps), its analysis.json (the returns with their 95% ranges and the other figures of that file), a manifest of what was registered before counting with file digests, and reproduce.cjs, which rebuilds analysis.json from the rounds. For Wolf Gold and Wolf Gold 4 Pack, other-bonuses.csv lists every counted round that started a bonus other than free spins (a respin or a bonus wheel): descriptive counts, read from the game's messages afterwards. Demo credits, not money; a count of one sample, not proof of a game's true return and not a statement about any casino. The study pages with charts and plain answers are at https://slotaudit.com/studies; the method is at https://slotaudit.com/methodology. A second table, casinos/stated-rtp.csv, lists the RTP that licensed online casinos state on their own public game pages beside the studio's top figure (379 rows): stated by the casino, not measured; source https://slotaudit.com/casinos. A third, time-of-day/hours.csv, gives the standard spins of 15 of the studies by the clock hour in which they were played; source https://slotaudit.com/guides/do-slots-pay-more-at-night.",
   "version": "1.6.0",
   "created": "2026-12-23T00:00:00Z",
   "homepage": "https://slotaudit.com/studies",
@@ -1740,6 +1740,84 @@
       }
     },
     {
+      "name": "wolf-gold-4-pack-50000-spins-1000-bonus-buys",
+      "path": "studies/wolf-gold-4-pack-50000-spins-1000-bonus-buys/rounds.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "Wolf Gold 4 Pack: 50,000 standard spins v 1,000 bought bonus wheels",
+      "description": "Wolf Gold 4 Pack by Pragmatic Play: 51,000 paid rounds in the official demo. Study page: https://slotaudit.com/studies/wolf-gold-4-pack-50000-spins-1000-bonus-buys",
+      "bytes": 1824466,
+      "hash": "sha256:e5e2c82a2b28dd2f957e1a8e82af21d22e249992d27773e5675f2c621cfa41c9",
+      "sources": [
+        {
+          "title": "Wolf Gold 4 Pack: 50,000 standard spins v 1,000 bought bonus wheels",
+          "path": "https://slotaudit.com/studies/wolf-gold-4-pack-50000-spins-1000-bonus-buys"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "mode",
+            "type": "string",
+            "description": "which way of playing the round belongs to: standard, ante, bonus_buy, super_bonus_buy, bonus_buy_raining_wilds or bonus_buy_sticky_wilds",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "standard",
+                "ante",
+                "bonus_buy",
+                "super_bonus_buy",
+                "bonus_buy_raining_wilds",
+                "bonus_buy_sticky_wilds"
+              ]
+            }
+          },
+          {
+            "name": "session",
+            "type": "integer",
+            "description": "number of the playing session inside that mode; it starts again at 1 in every mode",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "round",
+            "type": "integer",
+            "description": "number of the paid round inside that session, in the order played; it starts again at 1 in every session",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "debit_credits",
+            "type": "number",
+            "description": "what the round cost, in demo credits",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "return_credits",
+            "type": "number",
+            "description": "what the round paid back, in demo credits, free spins included",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "free_spin_steps",
+            "type": "integer",
+            "description": "how many free spins the round contained; 0 means no free spins",
+            "constraints": {
+              "required": true
+            }
+          }
+        ]
+      }
+    },
+    {
       "name": "zeus-vs-hades-50000-hades-spins-v-two-bonus-buys",
       "path": "studies/zeus-vs-hades-50000-hades-spins-v-two-bonus-buys/rounds.csv",
       "profile": "tabular-data-resource",
@@ -1812,6 +1890,282 @@
             "description": "how many free spins the round contained; 0 means no free spins",
             "constraints": {
               "required": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "wolf-gold-100000-standard-spins-other-bonuses",
+      "path": "studies/wolf-gold-100000-standard-spins/other-bonuses.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "Wolf Gold: every round that started a bonus other than free spins",
+      "description": "471 of the 100,000 counted rounds, with what started the bonus, where the bonus wheel stopped if one turned, and what the round paid back. Descriptive: read from the game's messages after the count. Study page: https://slotaudit.com/studies/wolf-gold-100000-standard-spins",
+      "bytes": 19125,
+      "hash": "sha256:7850ede6efd7065214d1ba5d54cf9e0f7646af87360ef25186129f7cdcc70219",
+      "sources": [
+        {
+          "title": "Wolf Gold: 100,000 standard spins",
+          "path": "https://slotaudit.com/studies/wolf-gold-100000-standard-spins"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "mode",
+            "type": "string",
+            "description": "which way of playing the round belongs to, as in rounds.csv of the study",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "standard",
+                "ante",
+                "bonus_buy",
+                "super_bonus_buy",
+                "bonus_buy_raining_wilds",
+                "bonus_buy_sticky_wilds"
+              ]
+            }
+          },
+          {
+            "name": "session",
+            "type": "integer",
+            "description": "number of the playing session inside that mode, as in rounds.csv",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "round",
+            "type": "integer",
+            "description": "number of the paid round inside that session, as in rounds.csv",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "started_by",
+            "type": "string",
+            "description": "what started it: moons on the reels of a paid spin, three scatters that turned the bonus wheel, the bonus buy, or moons during free spins",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "moons",
+                "scatters",
+                "bought",
+                "during free spins"
+              ]
+            }
+          },
+          {
+            "name": "wheel_stop",
+            "type": "string",
+            "description": "where the bonus wheel stopped: Bonus, Super bonus or a prize (Mini 10, Midi 25, Minor 100, Major 500, Grand 5,000 times the bet); empty when no wheel turned",
+            "constraints": {
+              "enum": [
+                "Bonus",
+                "Super bonus",
+                "Mini",
+                "Midi",
+                "Minor",
+                "Major",
+                "Grand"
+              ]
+            }
+          },
+          {
+            "name": "bonus",
+            "type": "string",
+            "description": "the bonus that was played; empty when the wheel stopped on a prize",
+            "constraints": {
+              "enum": [
+                "money respin",
+                "bonus",
+                "super bonus"
+              ]
+            }
+          },
+          {
+            "name": "lower_grids_opened_later",
+            "type": "string",
+            "description": "for bonus only: whether a gold moon opened the lower grids on the way; empty in the other rows",
+            "constraints": {
+              "enum": [
+                "yes",
+                "no"
+              ]
+            }
+          },
+          {
+            "name": "round_return_x_bet",
+            "type": "number",
+            "description": "what the whole round paid back, line wins included, as a multiple of the bet",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          }
+        ],
+        "primaryKey": [
+          "mode",
+          "session",
+          "round"
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "mode",
+              "session",
+              "round"
+            ],
+            "reference": {
+              "resource": "wolf-gold-100000-standard-spins",
+              "fields": [
+                "mode",
+                "session",
+                "round"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "wolf-gold-4-pack-50000-spins-1000-bonus-buys-other-bonuses",
+      "path": "studies/wolf-gold-4-pack-50000-spins-1000-bonus-buys/other-bonuses.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "Wolf Gold 4 Pack: every round that started a bonus other than free spins",
+      "description": "1,537 of the 51,000 counted rounds, with what started the bonus, where the bonus wheel stopped if one turned, and what the round paid back. Descriptive: read from the game's messages after the count. Study page: https://slotaudit.com/studies/wolf-gold-4-pack-50000-spins-1000-bonus-buys",
+      "bytes": 63095,
+      "hash": "sha256:be1365dcc4bc28d674ead500d7637c0b7f4be75d63ba6e720e938010b019f9a7",
+      "sources": [
+        {
+          "title": "Wolf Gold 4 Pack: 50,000 standard spins v 1,000 bought bonus wheels",
+          "path": "https://slotaudit.com/studies/wolf-gold-4-pack-50000-spins-1000-bonus-buys"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "mode",
+            "type": "string",
+            "description": "which way of playing the round belongs to, as in rounds.csv of the study",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "standard",
+                "ante",
+                "bonus_buy",
+                "super_bonus_buy",
+                "bonus_buy_raining_wilds",
+                "bonus_buy_sticky_wilds"
+              ]
+            }
+          },
+          {
+            "name": "session",
+            "type": "integer",
+            "description": "number of the playing session inside that mode, as in rounds.csv",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "round",
+            "type": "integer",
+            "description": "number of the paid round inside that session, as in rounds.csv",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "started_by",
+            "type": "string",
+            "description": "what started it: moons on the reels of a paid spin, three scatters that turned the bonus wheel, the bonus buy, or moons during free spins",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "moons",
+                "scatters",
+                "bought",
+                "during free spins"
+              ]
+            }
+          },
+          {
+            "name": "wheel_stop",
+            "type": "string",
+            "description": "where the bonus wheel stopped: Bonus, Super bonus or a prize (Mini 10, Midi 25, Minor 100, Major 500, Grand 5,000 times the bet); empty when no wheel turned",
+            "constraints": {
+              "enum": [
+                "Bonus",
+                "Super bonus",
+                "Mini",
+                "Midi",
+                "Minor",
+                "Major",
+                "Grand"
+              ]
+            }
+          },
+          {
+            "name": "bonus",
+            "type": "string",
+            "description": "the bonus that was played; empty when the wheel stopped on a prize",
+            "constraints": {
+              "enum": [
+                "money respin",
+                "bonus",
+                "super bonus"
+              ]
+            }
+          },
+          {
+            "name": "lower_grids_opened_later",
+            "type": "string",
+            "description": "for bonus only: whether a gold moon opened the lower grids on the way; empty in the other rows",
+            "constraints": {
+              "enum": [
+                "yes",
+                "no"
+              ]
+            }
+          },
+          {
+            "name": "round_return_x_bet",
+            "type": "number",
+            "description": "what the whole round paid back, line wins included, as a multiple of the bet",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          }
+        ],
+        "primaryKey": [
+          "mode",
+          "session",
+          "round"
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "mode",
+              "session",
+              "round"
+            ],
+            "reference": {
+              "resource": "wolf-gold-4-pack-50000-spins-1000-bonus-buys",
+              "fields": [
+                "mode",
+                "session",
+                "round"
+              ]
             }
           }
         ]

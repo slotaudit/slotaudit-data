@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 4,
+  "state": "VERIFIED_LOCAL_PUBLICATION_STAGE",
+  "study": "wolf-gold-4-pack-20261221-matze-v1",
+  "gameSlug": "wolf-gold-4-pack",
+  "source": "official_provider_demo",
+  "currency": "USD",
+  "protocolSha256": "cf63378d93bffe1473777a52e4f49d60f6da4b19170b6a023a153e20d98b8291",
+  "sourceEvidenceSha256": "1d2c17031e0eb744703d89353046b11255c613dbf7c0a923a7863a7e0ed83aea",
+  "measurement": {
+    "providerGameId": "vs25quadwolf",
+    "rtp": {
+      "basis": "native_by_mode",
+      "percentByMode": {
+        "standard": "96.51",
+        "bonus_buy": "96.55"
+      },
+      "evidence": {
+        "kind": "native_rtp_disclosure",
+        "sha256": "0e9e4ca2e6de75bcd82c3393e8372db5a8d58106d050806efe1b56f01eec5f54"
+      }
+    }
+  },
+  "cohorts": {
+    "baseStake": "0.250000",
+    "targets": {
+      "standard": 50000,
+      "bonus_buy": 1000
+    },
+    "actualWagers": {
+      "standard": "0.25",
+      "bonus_buy": "25.00"
+    },
+    "sessionsPerMode": {
+      "standard": 57,
+      "bonus_buy": 55
+    },
+    "fixedOutlayCredits": "25.000000",
+    "baseFixedOutlayCredits": "25.000000"
+  },
+  "fields": [
+    "mode",
+    "session",
+    "round",
+    "debit_credits",
+    "return_credits",
+    "free_spin_steps"
+  ],
+  "roundsOutsideTheCount": {
+    "maximumWinMultiplier": 5100,
+    "openRounds": [
+      {
+        "mode": "bonus_buy",
+        "session": null,
+        "afterRound": 0,
+        "kind": "standstill",
+        "debitCredits": "25.000000",
+        "lowReturnCredits": "0.050000",
+        "highReturnCredits": "1275.000000",
+        "freeSpinCounter": null,
+        "freeSpinsAwarded": null
+      },
+      {
+        "mode": "standard",
+        "session": 6,
+        "afterRound": 991,
+        "kind": "cut",
+        "debitCredits": "0.250000",
+        "lowReturnCredits": "0.000000",
+        "highReturnCredits": "1275.000000",
+        "freeSpinCounter": null,
+        "freeSpinsAwarded": null
+      },
+      {
+        "mode": "bonus_buy",
+        "session": 8,
+        "afterRound": 12,
+        "kind": "cut",
+        "debitCredits": "25.000000",
+        "lowReturnCredits": "0.000000",
+        "highReturnCredits": "1275.000000",
+        "freeSpinCounter": null,
+        "freeSpinsAwarded": null
+      },
+      {
+        "mode": "standard",
+        "session": 10,
+        "afterRound": 83,
+        "kind": "cut",
+        "debitCredits": "0.250000",
+        "lowReturnCredits": "0.000000",
+        "highReturnCredits": "1275.000000",
+        "freeSpinCounter": null,
+        "freeSpinsAwarded": null
+      },
+      {
+        "mode": "bonus_buy",
+        "session": 10,
+        "afterRound": 6,
+        "kind": "cut",
+        "debitCredits": "25.000000",
+        "lowReturnCredits": "0.000000",
+        "highReturnCredits": "1275.000000",
+        "freeSpinCounter": null,
+        "freeSpinsAwarded": null
+      },
+      {
+        "mode": "standard",
+        "session": 12,
+        "afterRound": 288,
+        "kind": "cut",
+        "debitCredits": "0.250000",
+        "lowReturnCredits": "0.000000",
+        "highReturnCredits": "1275.000000",
+        "freeSpinCounter": null,
+        "freeSpinsAwarded": null
+      },
+      {
+        "mode": "bonus_buy",
+        "session": 12,
+        "afterRound": 3,
+        "kind": "cut",
+        "debitCredits": "25.000000",
+        "lowReturnCredits": "0.100000",
+        "highReturnCredits": "1275.000000",
+        "freeSpinCounter": null,
+        "freeSpinsAwarded": null
+      },
+      {
+        "mode": "bonus_buy",
+        "session": 14,
+        "afterRound": 19,
+        "kind": "cut",
+        "debitCredits": "25.000000",
+        "lowReturnCredits": "0.050000",
+        "highReturnCredits": "1275.000000",
+        "freeSpinCounter": null,
+        "freeSpinsAwarded": null
+      },
+      {
+        "mode": "bonus_buy",
+        "session": null,
+        "afterRound": 0,
+        "kind": "cut",
+        "debitCredits": "25.000000",
+        "lowReturnCredits": "0.050000",
+        "highReturnCredits": "1275.000000",
+        "freeSpinCounter": null,
+        "freeSpinsAwarded": null
+      },
+      {
+        "mode": "bonus_buy",
+        "session": null,
+        "afterRound": 0,
+        "kind": "cut",
+        "debitCredits": "25.000000",
+        "lowReturnCredits": "0.200000",
+        "highReturnCredits": "1275.000000",
+        "freeSpinCounter": null,
+        "freeSpinsAwarded": null
+      },
+      {
+        "mode": "standard",
+        "session": 16,
+        "afterRound": 613,
+        "kind": "unanswered",
+        "debitCredits": "0.250000",
+        "lowReturnCredits": "0.000000",
+        "highReturnCredits": "1275.000000",
+        "freeSpinCounter": null,
+        "freeSpinsAwarded": null
+      }
+    ],
+    "settledNotAccepted": [],
+    "sessionsExcludedInFull": [
+      {
+        "mode": "bonus_buy",
+        "settledRounds": 0,
+        "openRound": true
+      },
+      {
+        "mode": "bonus_buy",
+        "settledRounds": 0,
+        "openRound": true
+      }
+    ]
+  },
+  "files": {
+    "rounds.csv": {
+      "sha256": "e5e2c82a2b28dd2f957e1a8e82af21d22e249992d27773e5675f2c621cfa41c9",
+      "bytes": 1824466
+    },
+    "analysis.json": {
+      "sha256": "eed9089ac80062acc5d451677382cfa67fcbc1b506ae561a48a1715819de4a7b",
+      "bytes": 5312
+    },
+    "reproduce.cjs": {
+      "sha256": "cc25130a5dc61a228ce015cb9439f515625039e12129df38d4e5fa27e7055a67",
+      "bytes": 29043
+    }
+  }
+}

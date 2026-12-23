@@ -22,7 +22,7 @@ configs:
 
 # SlotAudit counted slot rounds
 
-Every paid round of nineteen counts of online slots, played in the studios' official demos by [SlotAudit](https://slotaudit.com/studies): **1,522,000 paid rounds** of nineteen Pragmatic Play slots, with the standard spin, the ante bet and the bonus buys where a game has them.
+Every paid round of twenty counts of online slots, played in the studios' official demos by [SlotAudit](https://slotaudit.com/studies): **1,573,000 paid rounds** of twenty Pragmatic Play slots, with the standard spin, the ante bet and the bonus buys where a game has them.
 
 **The source is slotaudit.com.** Each study page there has the charts, the plain answers and the limits of the sample. This copy holds the rounds so anyone can check the arithmetic. The method is at https://slotaudit.com/methodology; corrections are logged at https://slotaudit.com/corrections. The same files, with each study's manifest, its analysis.json (the returns and their 95% ranges) and reproduce.cjs, which rebuilds that file from the rounds, are at https://github.com/slotaudit/slotaudit-data.
 
@@ -30,8 +30,8 @@ Every paid round of nineteen counts of online slots, played in the studios' offi
 
 | Config | File | Rows | What a row is |
 |---|---|---|---|
-| `rounds` (default) | `rounds.csv` | 1,522,000 | one paid round |
-| `summary` | `summary.csv` | 49 | one study and mode: the stated RTP and who states it, what the sample paid back, its 95% range, the middle 100-spin stretch |
+| `rounds` (default) | `rounds.csv` | 1,573,000 | one paid round |
+| `summary` | `summary.csv` | 51 | one study and mode: the stated RTP and who states it, what the sample paid back, its 95% range, the middle 100-spin stretch |
 
 `rounds.csv` columns:
 
@@ -41,7 +41,7 @@ Every paid round of nineteen counts of online slots, played in the studios' offi
 - `round`: number of the paid round inside that session, in the order played; it starts again at 1 in every session
 - `debit_credits`: what the round cost, in demo credits
 - `return_credits`: what the round paid back, in demo credits, free spins included
-- `free_spin_steps`: how many free spins the round contained; 0 means no free spins
+- `free_spin_steps`: how many free spins the round contained; 0 means no free spins. Rounds with another bonus, a respin or a bonus wheel, are listed in `other-bonuses.csv` in the study folders on GitHub
 
 The return of a mode is the sum of `return_credits` divided by the sum of `debit_credits` over its rows.
 
@@ -74,6 +74,7 @@ print(100 * by_mode.return_credits / by_mode.debit_credits)
 | The Dog House Megaways | 52,000 | https://slotaudit.com/studies/the-dog-house-megaways-50000-spins-2000-bonus-buys |
 | Wild West Gold | 51,000 | https://slotaudit.com/studies/wild-west-gold-50000-spins-1000-bonus-buys |
 | Wolf Gold | 100,000 | https://slotaudit.com/studies/wolf-gold-100000-standard-spins |
+| Wolf Gold 4 Pack | 51,000 | https://slotaudit.com/studies/wolf-gold-4-pack-50000-spins-1000-bonus-buys |
 | Zeus vs Hades – Gods of War | 52,000 | https://slotaudit.com/studies/zeus-vs-hades-50000-hades-spins-v-two-bonus-buys |
 
 ## How it was counted
@@ -90,12 +91,12 @@ In the words of each study: every paid round played in the provider's official U
 
 Data under CC BY 4.0. Credit SlotAudit and link the study page you used:
 
-> Matze Karajanov, "SlotAudit data: 19 studies, 1,522,000 counted slot rounds from official studio demos", SlotAudit, 2026. https://slotaudit.com/studies. https://doi.org/10.5281/zenodo.25420147
+> Matze Karajanov, "SlotAudit data: 20 studies, 1,573,000 counted slot rounds from official studio demos", SlotAudit, 2026. https://slotaudit.com/studies. https://doi.org/10.5281/zenodo.25420147
 
 ```bibtex
 @misc{slotaudit_data_2026,
   author       = {Karajanov, Matze},
-  title        = {SlotAudit data: 19 studies, 1,522,000 counted slot rounds from official studio demos},
+  title        = {SlotAudit data: 20 studies, 1,573,000 counted slot rounds from official studio demos},
   publisher    = {SlotAudit},
   year         = {2026},
   howpublished = {\url{https://slotaudit.com/studies}},

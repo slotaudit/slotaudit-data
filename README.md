@@ -1,6 +1,6 @@
 # SlotAudit data: every counted slot round, open
 
-Round-by-round results of online slots, counted by [SlotAudit](https://slotaudit.com) in the studios' official demos: **19 studies, 1,522,000 paid rounds**. Each study states the game's RTP as the studio gives it and what the count returned, for standard spins, the ante bet and the bonus buy where the game has them.
+Round-by-round results of online slots, counted by [SlotAudit](https://slotaudit.com) in the studios' official demos: **20 studies, 1,573,000 paid rounds**. Each study states the game's RTP as the studio gives it and what the count returned, for standard spins, the ante bet and the bonus buy where the game has them.
 
 The source is **https://slotaudit.com**. Every study there has the charts, the answers in plain words and the limits of the sample. This repository holds the raw rounds so anyone can check the arithmetic, and the RTP that licensed online casinos state on their own public game pages (stated by the casino, not measured; https://slotaudit.com/casinos).
 
@@ -28,6 +28,7 @@ The source is **https://slotaudit.com**. Every study there has the charts, the a
 | The Dog House Megaways | Pragmatic Play | 52,000 | Put 100 spins on The Dog House Megaways at 1 a spin and you usually walk away with about 64 of your 100. | [study](https://slotaudit.com/studies/the-dog-house-megaways-50000-spins-2000-bonus-buys) · [data](studies/the-dog-house-megaways-50000-spins-2000-bonus-buys/) |
 | Wild West Gold | Pragmatic Play | 51,000 | Put 100 spins on Wild West Gold at 1 a spin and you usually walk away with about 54 of your 100. | [study](https://slotaudit.com/studies/wild-west-gold-50000-spins-1000-bonus-buys) · [data](studies/wild-west-gold-50000-spins-1000-bonus-buys/) |
 | Wolf Gold | Pragmatic Play | 100,000 | Put 100 spins on Wolf Gold at 1 a spin and you usually walk away with about 86 of your 100. | [study](https://slotaudit.com/studies/wolf-gold-100000-standard-spins) · [data](studies/wolf-gold-100000-standard-spins/) |
+| Wolf Gold 4 Pack | Pragmatic Play | 51,000 | Put 100 spins on Wolf Gold 4 Pack at 1 a spin and you usually walk away with about 78 of your 100. | [study](https://slotaudit.com/studies/wolf-gold-4-pack-50000-spins-1000-bonus-buys) · [data](studies/wolf-gold-4-pack-50000-spins-1000-bonus-buys/) |
 | Zeus vs Hades – Gods of War | Pragmatic Play | 52,000 | Put 100 spins on Zeus vs Hades – Gods of War at 1 a spin and you usually walk away with about 37 of your 100. | [study](https://slotaudit.com/studies/zeus-vs-hades-50000-hades-spins-v-two-bonus-buys) · [data](studies/zeus-vs-hades-50000-hades-spins-v-two-bonus-buys/) |
 
 All studies and what is being counted now: https://slotaudit.com/studies
@@ -172,6 +173,13 @@ All studies and what is being counted now: https://slotaudit.com/studies
 - [How often does Wolf Gold pay a big win, and how much does it matter?](studies/wolf-gold-100000-standard-spins/README.md) · [Wolf Gold on SlotAudit](https://slotaudit.com/studies/wolf-gold-100000-standard-spins)
 - [How long does a bankroll last on Wolf Gold?](studies/wolf-gold-100000-standard-spins/README.md) · [Wolf Gold on SlotAudit](https://slotaudit.com/studies/wolf-gold-100000-standard-spins)
 - [Is the Wolf Gold RTP real, and how much of a session is luck?](studies/wolf-gold-100000-standard-spins/README.md) · [Wolf Gold on SlotAudit](https://slotaudit.com/studies/wolf-gold-100000-standard-spins)
+- [What do 100 spins on Wolf Gold 4 Pack usually give back?](studies/wolf-gold-4-pack-50000-spins-1000-bonus-buys/README.md) · [Wolf Gold 4 Pack on SlotAudit](https://slotaudit.com/studies/wolf-gold-4-pack-50000-spins-1000-bonus-buys)
+- [How many spins does it take to hit the bonus on Wolf Gold 4 Pack?](studies/wolf-gold-4-pack-50000-spins-1000-bonus-buys/README.md) · [Wolf Gold 4 Pack on SlotAudit](https://slotaudit.com/studies/wolf-gold-4-pack-50000-spins-1000-bonus-buys)
+- [What are the real odds of the Wolf Gold 4 Pack bonus wheel?](studies/wolf-gold-4-pack-50000-spins-1000-bonus-buys/README.md) · [Wolf Gold 4 Pack on SlotAudit](https://slotaudit.com/studies/wolf-gold-4-pack-50000-spins-1000-bonus-buys)
+- [What does a Wolf Gold 4 Pack bonus buy usually pay?](studies/wolf-gold-4-pack-50000-spins-1000-bonus-buys/README.md) · [Wolf Gold 4 Pack on SlotAudit](https://slotaudit.com/studies/wolf-gold-4-pack-50000-spins-1000-bonus-buys)
+- [How often does Wolf Gold 4 Pack pay a big win, and how much does it matter?](studies/wolf-gold-4-pack-50000-spins-1000-bonus-buys/README.md) · [Wolf Gold 4 Pack on SlotAudit](https://slotaudit.com/studies/wolf-gold-4-pack-50000-spins-1000-bonus-buys)
+- [How long does a bankroll last on Wolf Gold 4 Pack?](studies/wolf-gold-4-pack-50000-spins-1000-bonus-buys/README.md) · [Wolf Gold 4 Pack on SlotAudit](https://slotaudit.com/studies/wolf-gold-4-pack-50000-spins-1000-bonus-buys)
+- [Is the Wolf Gold 4 Pack RTP real, and how much of a session is luck?](studies/wolf-gold-4-pack-50000-spins-1000-bonus-buys/README.md) · [Wolf Gold 4 Pack on SlotAudit](https://slotaudit.com/studies/wolf-gold-4-pack-50000-spins-1000-bonus-buys)
 - [What do 100 spins on Zeus vs Hades – Gods of War usually give back?](studies/zeus-vs-hades-50000-hades-spins-v-two-bonus-buys/README.md) · [Zeus vs Hades – Gods of War on SlotAudit](https://slotaudit.com/studies/zeus-vs-hades-50000-hades-spins-v-two-bonus-buys)
 - [How many spins does it take to hit free spins on Zeus vs Hades – Gods of War?](studies/zeus-vs-hades-50000-hades-spins-v-two-bonus-buys/README.md) · [Zeus vs Hades – Gods of War on SlotAudit](https://slotaudit.com/studies/zeus-vs-hades-50000-hades-spins-v-two-bonus-buys)
 - [What does a Zeus vs Hades – Gods of War bonus buy usually pay?](studies/zeus-vs-hades-50000-hades-spins-v-two-bonus-buys/README.md) · [Zeus vs Hades – Gods of War on SlotAudit](https://slotaudit.com/studies/zeus-vs-hades-50000-hades-spins-v-two-bonus-buys)
@@ -200,6 +208,7 @@ RTP (return to player) is the share of all stakes a game pays back over a very l
 - `DATA-DICTIONARY.md`: every file and column, with units and meanings.
 - `datapackage.json`: a Frictionless Data Package that describes every table, with its columns, size and SHA-256 digest.
 - `summary.csv`: one row per study and mode: the stated RTP and who states it (the game, or the studio where the demo states none for that way of playing), what the sample paid back, its 95% range and the middle 100-spin stretch, with the study page.
+- `other-bonuses.csv`, in the folders of [Wolf Gold](studies/wolf-gold-100000-standard-spins/) and [Wolf Gold 4 Pack](studies/wolf-gold-4-pack-50000-spins-1000-bonus-buys/): one row per counted round that started a bonus other than free spins (a respin or a bonus wheel), with what started it, where the wheel stopped and what the round paid back. Descriptive, read from the game's messages after the count; the columns are in the README of the folder.
 - `casinos/stated-rtp.csv`: the RTP licensed online casinos state on their own public game pages, beside the studio's top figure, one row per figure with the date and the casino page. Stated by the casino, not measured; source https://slotaudit.com/casinos. How to read it: `casinos/README.md`. Data brief 1 on these figures: https://doi.org/10.5281/zenodo.25420936.
 - `time-of-day/hours.csv`: standard spins by the clock hour in which they were played, one row per slot and hour: how many, how many paid anything and what came back per 100 staked. Source https://slotaudit.com/guides/do-slots-pay-more-at-night. Method, columns and the study behind each slot: `time-of-day/README.md`.
 - `notebooks/median-session-vs-stated-rtp.ipynb`: the usual 100 spins against the stated RTP; it runs as is on this folder.
@@ -228,4 +237,4 @@ Data files are under **CC BY 4.0**, scripts under **MIT** (see `LICENSE-DATA.md`
 
 Citing the whole collection:
 
-> Matze Karajanov, "SlotAudit data: 19 studies, 1,522,000 slot rounds", SlotAudit. https://slotaudit.com/studies. https://doi.org/10.5281/zenodo.25420147
+> Matze Karajanov, "SlotAudit data: 20 studies, 1,573,000 slot rounds", SlotAudit. https://slotaudit.com/studies. https://doi.org/10.5281/zenodo.25420147

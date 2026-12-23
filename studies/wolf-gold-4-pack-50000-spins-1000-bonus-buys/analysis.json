@@ -1,0 +1,154 @@
+{
+  "methodology": {
+    "draws": 5000,
+    "seed": 20261118,
+    "uncertainty": "95% percentile interval from whole-session resampling within each mode",
+    "replay": "Nonoverlapping session windows at fixed outlay, with observed net balances and drawdowns",
+    "scope": "The verified official demo configuration and the collected sessions. Resampling cannot represent rare events absent from the data."
+  },
+  "modes": {
+    "standard": {
+      "acceptedRounds": 50000,
+      "sessions": 57,
+      "actualDebitCredits": "0.250000",
+      "totalWagerCredits": "12500.000000",
+      "totalReturnCredits": "11192.200000",
+      "observedReturnPercent": 89.5376,
+      "returnPercentInterval95": [
+        84.19971843556438,
+        95.06263799166139
+      ],
+      "organicOrPurchasedFeatureStarts": 0,
+      "featureStartsPer100Rounds": 0,
+      "featureStartsPer100Credits": 0,
+      "featureStartsPer100CreditsInterval95": [
+        0,
+        0
+      ],
+      "averageStakeCreditsPerFeature": null,
+      "zeroReturnFraction": 0.61982,
+      "netLossFraction": 0.8836,
+      "costRecoveryFraction": 0.1164,
+      "payoutMultiplesOfDebit": {
+        "0.05": 0,
+        "0.5": 0,
+        "0.95": 2.4,
+        "0.99": 20
+      },
+      "payoutMultiplesOfBase": {
+        "0.05": 0,
+        "0.5": 0,
+        "0.95": 2.4,
+        "0.99": 20
+      },
+      "maxObservedBaseMultiplier": 500.8,
+      "largestRoundShareOfReturn": 0.011186361930630261,
+      "topOnePercentShareOfReturn": 0.5164042815532246,
+      "returnPercentWithoutLargestRound": 88.53777075541511,
+      "fixedOutlayReplay": {
+        "windowOutlayCredits": "25.000000",
+        "windows": 493,
+        "roundsPerWindow": 100,
+        "netCreditsP05": -17.6,
+        "netCreditsMedian": -5.8,
+        "netCreditsP95": 23.749999999999943,
+        "lossWindowFraction": 0.691683569979716,
+        "medianDrawdownCredits": 11.7
+      },
+      "fixedRoundReplay": {
+        "roundsPerWindow": 100,
+        "windows": 493,
+        "netCreditsP05": -17.6,
+        "netCreditsMedian": -5.8,
+        "netCreditsP95": 23.749999999999943,
+        "lossWindowFraction": 0.691683569979716,
+        "medianDrawdownCredits": 11.7
+      }
+    },
+    "bonus_buy": {
+      "acceptedRounds": 1000,
+      "sessions": 55,
+      "actualDebitCredits": "25.000000",
+      "totalWagerCredits": "25000.000000",
+      "totalReturnCredits": "27366.600000",
+      "observedReturnPercent": 109.4664,
+      "returnPercentInterval95": [
+        88.666325992523,
+        132.10938456474557
+      ],
+      "organicOrPurchasedFeatureStarts": 0,
+      "featureStartsPer100Rounds": 0,
+      "featureStartsPer100Credits": 0,
+      "featureStartsPer100CreditsInterval95": [
+        0,
+        0
+      ],
+      "averageStakeCreditsPerFeature": null,
+      "zeroReturnFraction": 0,
+      "netLossFraction": 0.672,
+      "costRecoveryFraction": 0.328,
+      "payoutMultiplesOfDebit": {
+        "0.05": 0.1,
+        "0.5": 0.472,
+        "0.95": 5,
+        "0.99": 5.01
+      },
+      "payoutMultiplesOfBase": {
+        "0.05": 10,
+        "0.5": 47.2,
+        "0.95": 500,
+        "0.99": 501
+      },
+      "maxObservedBaseMultiplier": 5034,
+      "largestRoundShareOfReturn": 0.04598671373133674,
+      "topOnePercentShareOfReturn": 0.29787953198424355,
+      "returnPercentWithoutLargestRound": 104.53693693693694,
+      "fixedOutlayReplay": {
+        "windowOutlayCredits": "25.000000",
+        "windows": 1000,
+        "roundsPerWindow": 1,
+        "netCreditsP05": -22.5,
+        "netCreditsMedian": -13.2,
+        "netCreditsP95": 100,
+        "lossWindowFraction": 0.672,
+        "medianDrawdownCredits": 13.2
+      },
+      "fixedRoundReplay": null
+    }
+  },
+  "roundsOutsideTheCount": {
+    "statement": "Every figure under \"modes\" counts the accepted rounds only. A round listed here was paid for and is on file, but it is not among them: an open round stopped before its result was final, a settled round was left out by its position and never by what it paid. Open rounds are not estimated. The return of a mode is given twice, with every open round at what it had returned when it stopped and at the maximum win of the title.",
+    "openRounds": 11,
+    "settledNotAccepted": 0,
+    "sessionsExcludedInFull": 2,
+    "maximumWinMultiplier": 5100,
+    "modes": {
+      "standard": {
+        "acceptedRounds": 50000,
+        "acceptedReturnPercent": 89.5376,
+        "openRounds": 4,
+        "openDebitCredits": "1.000000",
+        "openLowReturnCredits": "0.000000",
+        "openHighReturnCredits": "5100.000000",
+        "settledNotAcceptedRounds": 0,
+        "settledNotAcceptedReturnCredits": "0.000000",
+        "paidRoundsOnFile": 50004,
+        "returnPercentOpenAtLow": 89.5304375649948,
+        "returnPercentOpenAtHigh": 130.3271738260939
+      },
+      "bonus_buy": {
+        "acceptedRounds": 1000,
+        "acceptedReturnPercent": 109.4664,
+        "openRounds": 7,
+        "openDebitCredits": "175.000000",
+        "openLowReturnCredits": "0.450000",
+        "openHighReturnCredits": "8925.000000",
+        "settledNotAcceptedRounds": 0,
+        "settledNotAcceptedReturnCredits": "0.000000",
+        "paidRoundsOnFile": 1007,
+        "returnPercentOpenAtLow": 108.70724925521351,
+        "returnPercentOpenAtHigh": 144.15729890764646
+      }
+    }
+  }
+}

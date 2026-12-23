@@ -25,6 +25,7 @@ const quantile = (sorted, p) => { const at = (sorted.length - 1) * p, low = Math
 const allModes = ['standard', 'ante', 'bonus_buy', 'super_bonus_buy', 'bonus_buy_raining_wilds', 'bonus_buy_sticky_wilds'];
 const modeName = { standard: 'standard spin', ante: 'ante bet', bonus_buy: 'bonus buy', super_bonus_buy: 'super bonus buy', bonus_buy_raining_wilds: 'Raining Wilds bonus buy', bonus_buy_sticky_wilds: 'Sticky Wilds bonus buy' };
 const orList = items => items.length > 1 ? `${items.slice(0, -1).join(', ')} or ${items.at(-1)}` : items.join('');
+const andList = items => items.length > 1 ? `${items.slice(0, -1).join(', ')} and ${items.at(-1)}` : items.join('');
 
 // The demo of these games states no RTP per way of playing (The Dog House shows none; The Dog House Megaways, Bigger Bass
 // Bonanza, Wild West Gold and Wolf Gold name one figure without saying for which bet; Wolf Gold's is 96.00, its studio page
@@ -47,6 +48,18 @@ const statedRtp = (slug, manifest, mode) => {
   if (studio?.none?.includes(mode)) return { value: null, source: '' };
   throw new Error(`${slug}: the demo states no RTP for ${mode}; add the studio's figure and source to studioRtp`);
 };
+
+// studies/<study>/other-bonuses.csv: the rounds that started a bonus other than free spins, as published with the study page.
+const otherFields = [
+  { name: 'mode', type: 'string', description: 'which way of playing the round belongs to, as in rounds.csv of the study', constraints: { required: true, enum: allModes } },
+  { name: 'session', type: 'integer', description: 'number of the playing session inside that mode, as in rounds.csv', constraints: { required: true } },
+  { name: 'round', type: 'integer', description: 'number of the paid round inside that session, as in rounds.csv', constraints: { required: true } },
+  { name: 'started_by', type: 'string', description: 'what started it: moons on the reels of a paid spin, three scatters that turned the bonus wheel, the bonus buy, or moons during free spins', constraints: { required: true, enum: ['moons', 'scatters', 'bought', 'during free spins'] } },
+  { name: 'wheel_stop', type: 'string', description: 'where the bonus wheel stopped: Bonus, Super bonus or a prize (Mini 10, Midi 25, Minor 100, Major 500, Grand 5,000 times the bet); empty when no wheel turned', constraints: { enum: ['Bonus', 'Super bonus', 'Mini', 'Midi', 'Minor', 'Major', 'Grand'] } },
+  { name: 'bonus', type: 'string', description: 'the bonus that was played; empty when the wheel stopped on a prize', constraints: { enum: ['money respin', 'bonus', 'super bonus'] } },
+  { name: 'lower_grids_opened_later', type: 'string', description: 'for bonus only: whether a gold moon opened the lower grids on the way; empty in the other rows', constraints: { enum: ['yes', 'no'] } },
+  { name: 'round_return_x_bet', type: 'number', description: 'what the whole round paid back, line wins included, as a multiple of the bet', constraints: { required: true, minimum: 0 } },
+];
 
 const studies = fs.readdirSync(path.join(root, 'studies')).sort().map(slug => {
   const dir = path.join(root, 'studies', slug);
@@ -90,7 +103,15 @@ const studies = fs.readdirSync(path.join(root, 'studies')).sort().map(slug => {
       observedRtp: a.observedReturnPercent, ci95: a.returnPercentInterval95, middle100,
     };
   });
-  return { slug, title, game, studio, published, digest: manifest.sourceEvidenceSha256, url: `${site}/studies/${slug}`, rounds: lines.length - 1, bytes: csv.length, sha, modes, providerGameId: manifest.measurement.providerGameId };
+  let other = null;
+  if (fs.existsSync(path.join(dir, 'other-bonuses.csv'))) {
+    const bytes = fs.readFileSync(path.join(dir, 'other-bonuses.csv')), [head, ...rows] = bytes.toString('utf8').trim().split('\n');
+    if (head !== otherFields.map(field => field.name).join(',')) throw new Error(`${slug}/other-bonuses.csv: unexpected header ${head}`);
+    const paid = new Map(lines.slice(1).map(line => { const cells = line.split(','); return [['mode', 'session', 'round'].map(name => cells[col(name)]).join(), Number(cells[col('return_credits')])]; }));
+    for (const row of rows) { const cells = row.split(','), back = paid.get(cells.slice(0, 3).join()); if (back == null || Math.abs(back / base - Number(cells.at(-1))) > 1e-9) throw new Error(`${slug}/other-bonuses.csv: "${row}" is not a counted round with that return`); }
+    other = { rows: rows.length, bytes: bytes.length, sha: crypto.createHash('sha256').update(bytes).digest('hex') };
+  }
+  return { slug, title, game, studio, published, other, digest: manifest.sourceEvidenceSha256, url: `${site}/studies/${slug}`, rounds: lines.length - 1, bytes: csv.length, sha, modes, providerGameId: manifest.measurement.providerGameId };
 });
 
 const total = studies.reduce((sum, s) => sum + s.rounds, 0);
@@ -117,9 +138,14 @@ const hourSlots = Object.values((hoursBytes?.toString('utf8').trim().split('\n')
   return { ...own, study: same[0] };
 });
 const hourSpins = hourSlots.reduce((sum, own) => sum + own.spins, 0);
+// Played on another computer, so their clock times are not in the logs; every other study without hours came out after the guide.
+const hoursElsewhere = ['gates-of-olympus-1000-standard-v-ante', 'sugar-rush-1000-spins-v-two-bonus-buys'];
+const hoursLater = studies.filter(s => !hoursElsewhere.includes(s.slug) && !hourSlots.some(own => own.study === s)).map(s => s.game).sort((a, b) => a.localeCompare(b));
+const withOther = studies.filter(s => s.other);
 const collectionTitle = `SlotAudit data: ${studies.length} studies, ${fmt(total)} counted slot rounds from official studio demos`;
 const abstract = `Round-by-round results of online slots, counted by SlotAudit (${site}) in the studios' official demo versions: ${studies.length} studies, ${fmt(total)} paid rounds. ` +
   'Each study holds every paid round (mode, session, round, cost, return, free-spin steps), its analysis.json (the returns with their 95% ranges and the other figures of that file), a manifest of what was registered before counting with file digests, and reproduce.cjs, which rebuilds analysis.json from the rounds. ' +
+  (withOther.length ? `For ${andList(withOther.map(s => s.game))}, other-bonuses.csv lists every counted round that started a bonus other than free spins (a respin or a bonus wheel): descriptive counts, read from the game's messages afterwards. ` : '') +
   `Demo credits, not money; a count of one sample, not proof of a game's true return and not a statement about any casino. The study pages with charts and plain answers are at ${site}/studies; the method is at ${site}/methodology.` +
   (hasCasinos ? ` A second table, casinos/stated-rtp.csv, lists the RTP that licensed online casinos state on their own public game pages beside the studio's top figure (${casinoRows.toLocaleString('en-US')} rows): stated by the casino, not measured; source ${site}/casinos.` : '') +
   (hoursBytes ? ` A third, time-of-day/hours.csv, gives the standard spins of ${hourSlots.length} of the studies by the clock hour in which they were played; source ${hoursGuide}.` : '');
@@ -180,6 +206,13 @@ const datapackage = {
       title: s.title, description: `${s.game} by ${s.studio}: ${fmt(s.rounds)} paid rounds in the official demo. Study page: ${s.url}`,
       bytes: s.bytes, hash: `sha256:${s.sha}`, sources: [{ title: s.title, path: s.url }], schema: roundsSchema,
     })),
+    ...withOther.map(s => ({
+      name: `${s.slug}-other-bonuses`, path: `studies/${s.slug}/other-bonuses.csv`, profile: 'tabular-data-resource', format: 'csv', mediatype: 'text/csv', encoding: 'utf-8',
+      title: `${s.game}: every round that started a bonus other than free spins`,
+      description: `${fmt(s.other.rows)} of the ${fmt(s.rounds)} counted rounds, with what started the bonus, where the bonus wheel stopped if one turned, and what the round paid back. Descriptive: read from the game's messages after the count. Study page: ${s.url}`,
+      bytes: s.other.bytes, hash: `sha256:${s.other.sha}`, sources: [{ title: s.title, path: s.url }],
+      schema: { fields: otherFields, primaryKey: ['mode', 'session', 'round'], foreignKeys: [{ fields: ['mode', 'session', 'round'], reference: { resource: s.slug, fields: ['mode', 'session', 'round'] } }] },
+    })),
   ],
 };
 fs.writeFileSync(path.join(root, 'datapackage.json'), JSON.stringify(datapackage, null, 2) + '\n');
@@ -189,7 +222,7 @@ const studyList = studies.map(s => `<li><a href="${s.url}">${s.title}</a> (${fmt
 const zenodo = {
   upload_type: 'dataset', title: collectionTitle, version, language: 'eng', access_right: 'open', license: 'cc-by-4.0', imprint_publisher: 'SlotAudit',
   creators: [{ name: 'Karajanov, Matze', affiliation: 'SlotAudit', orcid }],
-  description: `<p>${abstract}</p><p>Studies in this version:</p><ul>${studyList}</ul>${hasCasinos ? `<p>The casino table (casinos/stated-rtp.csv, ${casinoRows.toLocaleString('en-US')} rows) holds figures stated by the casinos on their own public game pages, not measured; source <a href="${site}/casinos">${site}/casinos</a>.</p>` : ''}<p>Data files (rounds.csv, analysis.json, manifest.json, summary.csv${hasCasinos ? ', casinos/stated-rtp.csv' : ''}${hoursBytes ? ', time-of-day/hours.csv' : ''}) under CC BY 4.0; scripts under MIT. Credit SlotAudit and link the study page you used${hasCasinos ? ', or https://slotaudit.com/casinos for the casino table' : ''}${hoursBytes ? `, or ${hoursGuide} for the clock hours` : ''}.</p>`,
+  description: `<p>${abstract}</p><p>Studies in this version:</p><ul>${studyList}</ul>${hasCasinos ? `<p>The casino table (casinos/stated-rtp.csv, ${casinoRows.toLocaleString('en-US')} rows) holds figures stated by the casinos on their own public game pages, not measured; source <a href="${site}/casinos">${site}/casinos</a>.</p>` : ''}<p>Data files (rounds.csv, ${withOther.length ? 'other-bonuses.csv, ' : ''}analysis.json, manifest.json, summary.csv${hasCasinos ? ', casinos/stated-rtp.csv' : ''}${hoursBytes ? ', time-of-day/hours.csv' : ''}) under CC BY 4.0; scripts under MIT. Credit SlotAudit and link the study page you used${hasCasinos ? ', or https://slotaudit.com/casinos for the casino table' : ''}${hoursBytes ? `, or ${hoursGuide} for the clock hours` : ''}.</p>`,
   keywords,
   related_identifiers: [
     { identifier: `${site}/studies`, relation: 'isSupplementTo', scheme: 'url', resource_type: 'publication-report' },
@@ -257,7 +290,8 @@ const putAll = (text, pattern, value, where) => { if (!pattern.test(text)) throw
 if (hoursBytes) {
   const at = path.join(root, 'time-of-day', 'README.md'), where = 'time-of-day/README.md';
   const rows = [...hourSlots].sort((a, b) => a.study.game.localeCompare(b.study.game)).map(own => `| \`${own.slot}\` | ${fmt(own.spins)} | ${own.hours} | [${own.study.game}](${own.study.url}) · [data](../studies/${own.study.slug}/) |`).join('\n');
-  const text = put(fs.readFileSync(at, 'utf8'), /\*\*[\d,]+ standard spins of \d+ studies\*\*/, `**${fmt(hourSpins)} standard spins of ${hourSlots.length} studies**`, where);
+  let text = put(fs.readFileSync(at, 'utf8'), /\*\*[\d,]+ standard spins of \d+ studies\*\*/, `**${fmt(hourSpins)} standard spins of ${hourSlots.length} studies**`, where);
+  text = put(text, /Studies published after the guide are not in the file either[^\n]*/, `Studies published after the guide are not in the file either${hoursLater.length ? `: so far ${andList(hoursLater)}` : ''}.`, where);
   fs.writeFileSync(at, put(text, /(\| Slot in the file \|[^\n]*\n\|[-|]+\|\n)(?:\|[^\n]*\n)+/, `| Slot in the file | Standard spins | Hours with spins | Study |\n|---|---|---|---|\n${rows}\n`, where));
 }
 const countSentence = (text, where) => put(text, /\d+ studies, [\d,]+ paid rounds of [^,]+? slots,/, `${studies.length} studies, ${fmt(total)} paid rounds of ${slotsPhrase},`, where);

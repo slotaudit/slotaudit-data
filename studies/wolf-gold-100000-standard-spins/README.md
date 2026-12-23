@@ -43,7 +43,8 @@ Source and charts: https://slotaudit.com/studies/wolf-gold-100000-standard-spins
 | File | What it is |
 |---|---|
 | `rounds.csv` | one row per paid round, 100,000 rows |
-| `analysis.json` | the figures the study page shows, computed from `rounds.csv` |
+| `other-bonuses.csv` | one row per round that started a bonus other than free spins, 471 rows |
+| `analysis.json` | the figures the study page shows, computed from `rounds.csv`; what the page says about the other bonuses comes from `other-bonuses.csv` |
 | `manifest.json` | what was registered before counting and the file digests |
 | `reproduce.cjs` | recomputes `analysis.json` from `rounds.csv`; run `node reproduce.cjs` in this folder |
 
@@ -53,10 +54,21 @@ Columns of `rounds.csv`:
 - `session`: number of the playing session inside that mode
 - `round`: number of the paid round inside that session, in the order played; it starts again at 1 in every session
 - `debit_credits`: what the round cost, in demo credits
-- `return_credits`: what the round paid back, in demo credits, free spins included
-- `free_spin_steps`: how many free spins the round contained; 0 means no free spins
+- `return_credits`: what the round paid back, in demo credits, every bonus included
+- `free_spin_steps`: how many free spins the round contained; 0 means no free spins. Rounds with another bonus are in `other-bonuses.csv`
 
 Return to player (RTP) of a mode is the sum of `return_credits` divided by the sum of `debit_credits` over its rows.
+
+Columns of `other-bonuses.csv`, one row per round that started a bonus other than free spins:
+
+- `mode`, `session`, `round`: the round, as in `rounds.csv`
+- `started_by`: what started it: `moons` (moons on the reels of a paid spin) or `during free spins` (moons on one of the free spins of that round)
+- `wheel_stop`: empty in every row; this game has no bonus wheel
+- `bonus`: `money respin` in every row
+- `lower_grids_opened_later`: empty in every row; this game has no lower grids
+- `round_return_x_bet`: what the whole round paid back, as a multiple of the bet: `return_credits` divided by 0.25
+
+These counts are descriptive: they were read from the messages the game sent in every counted round, after the count. `reproduce.cjs` does not use this file, and its digest is in `datapackage.json`, not in `manifest.json`.
 
 ## How it was counted
 
@@ -66,7 +78,7 @@ Every paid round of Wolf Gold played in the provider's official USD demo was kep
 
 - One game, one configuration, one stake: the official USD demo of Wolf Gold at a 0.25-credit bet, its smallest on 25 lines. The demo names one return, 96.00%, without saying for which bet; Pragmatic Play prints 96.01% on its page. The game states no maximum win in its data, only the 1,000× Mega jackpot. A casino can run this game at a different stated return, and I did not measure real-money play.
 - All 100,000 rounds were collected on 23 December 2026, in 115 sessions. The plan was 100 sessions of 1,000 spins; the 15 extra ones finish the allocation of sessions that stopped early, as described below. Every paid round has a final result, and no round was left out.
-- The Money Respins were read from the messages the game sends, as the registration says. The published file of rounds has a column for free spins and none for the respin, so that count cannot be repeated from the file alone.
+- The Money Respins were read from the messages the game sends, as the registration says. The published file of rounds has a column for free spins and none for the respin, so every Money Respin stands in a file of its own among the downloads.
 - Wolf Gold can start a Money Respin on one of its free spins, and the recording software of the registration, build 2.0.374, could not read that. It stopped the session each time: 14 times, in sessions 13 (twice, at round 201 and at 133 of the fresh session), 23 (885), 31 (476), 44 (242), 49 (572), 54 (twice, 474 and 371), 57 (429), 61 (937), 63 (twice, 250 and 699), 81 (562) and 95 (750). The game states its free-spin total without the respin, so I add the two, and that sum is what reached the demo balance to the cent in all 14.
 - That reading is not in the registration. It was added in two registered deviations, both on 23 December before the count went on: the first for a respin on any free spin, the second for rounds in which the free spins were extended as well. Two later builds, 2.0.382 and 2.0.383, read such a session afterwards and never play. The rule does not look at what a round paid: every round up to and including the one that stopped the session counts, and the rest was played in a fresh session.
 - Session 88 stopped after 581 spins for another reason: the held space bar started no new round. Its 581 spins count and the other 419 were played in a fresh session.
@@ -82,7 +94,7 @@ Every paid round of Wolf Gold played in the provider's official USD demo was kep
 
 ## Use and cite
 
-Data (`rounds.csv`, `analysis.json`, `manifest.json`): CC BY 4.0. Script: MIT. Use it, also commercially, with this credit and a link to the study:
+Data (`rounds.csv`, `other-bonuses.csv`, `analysis.json`, `manifest.json`): CC BY 4.0. Script: MIT. Use it, also commercially, with this credit and a link to the study:
 
 > Matze Karajanov, "Wolf Gold: 100,000 standard spins", SlotAudit, 2026-12-23. https://slotaudit.com/studies/wolf-gold-100000-standard-spins
 
