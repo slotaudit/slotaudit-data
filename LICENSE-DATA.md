@@ -1,8 +1,8 @@
 # Data licence: Creative Commons Attribution 4.0 International (CC BY 4.0)
 
-Applies to every `rounds.csv`, `other-bonuses.csv`, `analysis.json` and `manifest.json` in this repository, to `summary.csv`, to `casinos/stated-rtp.csv` and to `time-of-day/hours.csv`.
+Applies to every `rounds.csv`, `other-bonuses.csv`, `analysis.json` and `manifest.json` in this repository, to `summary.csv`, to `casinos/stated-rtp.csv`, `time-of-day/hours.csv`, `same-slot/groups.csv` and `volatility-label/results.csv`.
 
-You may share and adapt the data for any purpose, also commercially, if you give credit to SlotAudit (Matze Karajanov), link to the study on https://slotaudit.com that the data belongs to (for the casino table: https://slotaudit.com/casinos, and say the figures are stated by the casinos, not measured; for the clock hours: https://slotaudit.com/guides/do-slots-pay-more-at-night), and say if you changed it.
+You may share and adapt the data for any purpose, also commercially, if you give credit to SlotAudit (Matze Karajanov), link to the study on https://slotaudit.com that the data belongs to (for the casino table: https://slotaudit.com/casinos, and say the figures are stated by the casinos, not measured; for the clock hours: https://slotaudit.com/guides/do-slots-pay-more-at-night; for the slots under another name: https://slotaudit.com/guides/same-slot-different-name; for the volatility word: https://slotaudit.com/guides/can-you-trust-slot-volatility), and say if you changed it.
 
 Full text: https://creativecommons.org/licenses/by/4.0/legalcode
 

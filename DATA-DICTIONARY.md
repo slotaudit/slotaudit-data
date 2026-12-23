@@ -1,6 +1,6 @@
 # Data dictionary
 
-Every file in this repository, what a row or field is, and its unit. Source of everything here: https://slotaudit.com (studies at /studies, casino figures at /casinos, clock hours at /guides/do-slots-pay-more-at-night). Method: https://slotaudit.com/methodology
+Every file in this repository, what a row or field is, and its unit. Source of everything here: https://slotaudit.com (studies at /studies, casino figures at /casinos, clock hours at /guides/do-slots-pay-more-at-night, slots under another name at /guides/same-slot-different-name, the volatility word at /guides/can-you-trust-slot-volatility). Method: https://slotaudit.com/methodology
 
 ## `studies/<study>/rounds.csv` (one row per paid round)
 
@@ -76,6 +76,48 @@ The RTP that licensed online casinos print on their own public game pages, besid
 ## `time-of-day/hours.csv` (one row per slot and clock hour)
 
 Standard spins by the clock hour (UTC+1) in which they were played, for the studies whose play times are on file: `slot`, `hour_utc_plus_1`, `standard_spins`, `spins_that_paid` and `returned_per_100_staked`. Source: https://slotaudit.com/guides/do-slots-pay-more-at-night. The method, every column and the study behind each slot are in `time-of-day/README.md`.
+
+## `same-slot/groups.csv` (one row per slot that has a counterpart under another name)
+
+Slots that open with the same settings and carry the same stated figures, under different names: **165 slots in 72 groups**, found among 1,194 demos of ten studios on 23 December 2026. Source: https://slotaudit.com/guides/same-slot-different-name
+
+| Column | Type | Unit | Meaning |
+|---|---|---|---|
+| `group` | integer | | number of the group: the rows with the same number belong together |
+| `studio` | text | | the studio of the slots; every group is within one studio |
+| `slot` | text | | the slot, as in its address `https://slotaudit.com/games/<slot>` |
+| `rtp` | decimal | percent | the RTP stated for the slot, as on that page; empty where the page gives a list of versions instead |
+| `max_win` | integer | × the bet | the maximum win stated for the slot, as on that page; empty where none is stated |
+| `volatility_word` | text | | the studio's word for its volatility: the one on the game's rules screen where that was read, else the one on that page; empty where there is none |
+| `same_stated_odds` | text | | `yes` where Pragmatic Play's own odds of winning agree within the group too: a normal spin or an ante bet within 1%, a bought feature within 3%. Empty where fewer than two of its slots are in the list of those odds, which is of Pragmatic Play only |
+
+How a group was found: before the first spin a demo receives a message with its settings, which hold what every symbol pays, the bets and buys and, at Pragmatic Play, the strips of symbols on the reels. Those messages are equal in every field that describes the game; session values, names, addresses, balances, dates and the symbols on the screen are left out, and a symbol may be called differently as long as one name stands for one name everywhere. A figure that is stated for both slots and differs ends the match: RTP, maximum win, hit rate, the price or RTP of a bought feature, odds.
+
+How to read it: the file says what is equal and no more. The studios do not say, on the pages read for it, that two of their games are one machine, and the draw itself happens on their server, where no demo shows it. What was counted on one slot is the result of that slot, never of another one in its group. A slot that is missing was not compared or did not match.
+
+Two pairs were counted on both sides in `studies/`, 101,000 rounds per slot: Gates of Olympus and Starlight Princess, and Gates of Olympus 1000 and Starlight Princess 1000. Twelve comparisons between them (how often a spin paid, how often free spins started, what 100 spins gave back, what a bonus buy gave back) show no difference beyond chance: the smallest p-value is 0.045, where the limit for twelve comparisons is 0.0042.
+
+Two groups show two maximums, because the pages of their slots quote different places: the studio's web page for Joker's Jewels Hot (5,000), a banner in its demo for Sweet Bonanza (21,100), and for Fire Strike and Sweet Bonanza Xmas the largest prize in the file that every Pragmatic Play demo loads (27,000 and 5,900). That file gives both slots of a group the same largest prize.
+
+## `volatility-label/results.csv` (one row per counted slot whose rules screen names its volatility)
+
+The word on a slot's own rules screen beside what its standard spins did: **18 counted slots, 1,000,000 standard spins**, all of Pragmatic Play and all in `studies/`. Source: https://slotaudit.com/guides/can-you-trust-slot-volatility
+
+| Column | Type | Unit | Meaning |
+|---|---|---|---|
+| `slot` | text | | the slot, as in its address `https://slotaudit.com/games/<slot>` |
+| `word_on_rules_screen` | text | | `low`, `medium` or `high`: the word on the rules screen of the official demo |
+| `standard_spins`, `stretches_of_100` | integer | | the standard spins counted, and the stretches of 100 they make in the order they were played |
+| `return_1_in_10_below`, `return_middle`, `return_1_in_10_above` | decimal | percent of the stake | 1 in 10 stretches gave back less than the first; the middle stretch gave back the second; 1 in 10 gave back more than the third |
+| `range` | decimal | percentage points | `return_1_in_10_above` minus `return_1_in_10_below`: how far 100 spins swing |
+| `range_low_95`, `range_high_95` | decimal | percentage points | the 95% range of `range`, from drawing the stretches of the slot again 2,000 times |
+| `stretches_back_under_half_percent`, `stretches_ahead_percent` | decimal | percent | share of the stretches that gave back less than half of the stake, and at least the stake |
+| `money_from_wins_100x_percent` | decimal | percent | share of all the money paid back that came from spins of 100 times the bet or more |
+| `spins_that_paid_percent` | decimal | percent | share of the spins that paid anything |
+| `wins_of_100x`, `one_100x_win_in` | decimal | spins | spins that paid 100 times the bet or more, their bonus included, and one such win in how many spins |
+| `return_all_spins_percent` | decimal | percent of the stake | what all the spins together gave back |
+
+The method was written down before the figures were looked at, with `range` as the measure that decides. `spins_that_paid_percent` and `one_100x_win_in` were added after the first look, because the rules screen says of a high slot that it pays less often and has a higher chance of big wins in a short time. The Dog House – Dog or Alive and Wolf Gold print no word and are left out. The studio does not publish how it chooses the word, so nothing here says that a word is wrong.
 
 ## Licences
 

@@ -3,7 +3,7 @@
   "name": "slotaudit-data",
   "id": "https://doi.org/10.5281/zenodo.25420147",
   "title": "SlotAudit data: 20 studies, 1,573,000 counted slot rounds from official studio demos",
-  "description": "Round-by-round results of online slots, counted by SlotAudit (https://slotaudit.com) in the studios' official demo versions: 20 studies, 1,573,000 paid rounds. Each study holds every paid round (mode, session, round, cost, return, free-spin steps), its analysis.json (the returns with their 95% ranges and the other figures of that file), a manifest of what was registered before counting with file digests, and reproduce.cjs, which rebuilds analysis.json from the rounds. For Wolf Gold and Wolf Gold 4 Pack, other-bonuses.csv lists every counted round that started a bonus other than free spins (a respin or a bonus wheel): descriptive counts, read from the game's messages afterwards. Demo credits, not money; a count of one sample, not proof of a game's true return and not a statement about any casino. The study pages with charts and plain answers are at https://slotaudit.com/studies; the method is at https://slotaudit.com/methodology. A second table, casinos/stated-rtp.csv, lists the RTP that licensed online casinos state on their own public game pages beside the studio's top figure (379 rows): stated by the casino, not measured; source https://slotaudit.com/casinos. A third, time-of-day/hours.csv, gives the standard spins of 15 of the studies by the clock hour in which they were played; source https://slotaudit.com/guides/do-slots-pay-more-at-night.",
+  "description": "Round-by-round results of online slots, counted by SlotAudit (https://slotaudit.com) in the studios' official demo versions: 20 studies, 1,573,000 paid rounds. Each study holds every paid round (mode, session, round, cost, return, free-spin steps), its analysis.json (the returns with their 95% ranges and the other figures of that file), a manifest of what was registered before counting with file digests, and reproduce.cjs, which rebuilds analysis.json from the rounds. For Wolf Gold and Wolf Gold 4 Pack, other-bonuses.csv lists every counted round that started a bonus other than free spins (a respin or a bonus wheel): descriptive counts, read from the game's messages afterwards. Demo credits, not money; a count of one sample, not proof of a game's true return and not a statement about any casino. The study pages with charts and plain answers are at https://slotaudit.com/studies; the method is at https://slotaudit.com/methodology. A second table, casinos/stated-rtp.csv, lists the RTP that licensed online casinos state on their own public game pages beside the studio's top figure (379 rows): stated by the casino, not measured; source https://slotaudit.com/casinos. A third, time-of-day/hours.csv, gives the standard spins of 15 of the studies by the clock hour in which they were played; source https://slotaudit.com/guides/do-slots-pay-more-at-night. A fourth, same-slot/groups.csv, lists 165 slots in 72 groups that open with the same settings and carry the same stated figures under different names; source https://slotaudit.com/guides/same-slot-different-name. A fifth, volatility-label/results.csv, puts the volatility word on the rules screen of 18 counted slots beside what 100 of their standard spins gave back; source https://slotaudit.com/guides/can-you-trust-slot-volatility.",
   "version": "1.6.0",
   "created": "2026-12-23T00:00:00Z",
   "homepage": "https://slotaudit.com/studies",
@@ -332,6 +332,266 @@
         "primaryKey": [
           "slot",
           "hour_utc_plus_1"
+        ]
+      }
+    },
+    {
+      "name": "same-slot-other-name",
+      "path": "same-slot/groups.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "Slots that open with the same settings and carry the same stated figures, under different names",
+      "description": "One row per slot: 165 slots in 72 groups. It says what is equal; a count of one slot is never the result of another. Source: https://slotaudit.com/guides/same-slot-different-name. How it was made, and every column: DATA-DICTIONARY.md.",
+      "bytes": 9388,
+      "hash": "sha256:0dc52b0fa499fd006da7896a84592d0ef28c06edc880f473d7d448eec84e1f16",
+      "sources": [
+        {
+          "title": "SlotAudit",
+          "path": "https://slotaudit.com/guides/same-slot-different-name"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "group",
+            "type": "integer",
+            "description": "number of the group: the rows with the same number belong together",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "studio",
+            "type": "string",
+            "description": "the studio of the slots; every group is within one studio",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "slot",
+            "type": "string",
+            "description": "the slot, as in its address https://slotaudit.com/games/<slot>",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "rtp",
+            "type": "number",
+            "description": "the RTP stated for the slot, in percent, as on its page; empty where the page gives a list of versions instead"
+          },
+          {
+            "name": "max_win",
+            "type": "integer",
+            "description": "the maximum win stated for the slot, as a multiple of the bet, as on its page; empty where none is stated"
+          },
+          {
+            "name": "volatility_word",
+            "type": "string",
+            "description": "the studio's word for its volatility: the one on the game's rules screen where that was read, else the one on its page; empty where there is none"
+          },
+          {
+            "name": "same_stated_odds",
+            "type": "string",
+            "description": "yes where Pragmatic Play's own odds of winning agree within the group too; empty where fewer than two of its slots are in the list of those odds",
+            "constraints": {
+              "enum": [
+                "yes"
+              ]
+            }
+          }
+        ],
+        "primaryKey": [
+          "slot"
+        ]
+      }
+    },
+    {
+      "name": "volatility-word-and-counts",
+      "path": "volatility-label/results.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "The volatility word on a slot's own rules screen beside what its counted standard spins did",
+      "description": "One row per slot: 18 slots, 1,000,000 standard spins of the studies in this package. Source: https://slotaudit.com/guides/can-you-trust-slot-volatility. How it was made, and every column: DATA-DICTIONARY.md.",
+      "bytes": 2466,
+      "hash": "sha256:fe8f26c2840715d49aad3615ec8e03d74b4f6b546463e9f7d878bc4d1789bfa1",
+      "sources": [
+        {
+          "title": "SlotAudit",
+          "path": "https://slotaudit.com/guides/can-you-trust-slot-volatility"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "slot",
+            "type": "string",
+            "description": "the slot, as in its address https://slotaudit.com/games/<slot>",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "word_on_rules_screen",
+            "type": "string",
+            "description": "the word on the rules screen of the official demo",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "low",
+                "medium",
+                "high"
+              ]
+            }
+          },
+          {
+            "name": "standard_spins",
+            "type": "integer",
+            "description": "paid standard spins counted",
+            "constraints": {
+              "required": true,
+              "minimum": 100
+            }
+          },
+          {
+            "name": "stretches_of_100",
+            "type": "integer",
+            "description": "stretches of 100 spins, cut in the order they were played",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "return_1_in_10_below",
+            "type": "number",
+            "description": "1 in 10 stretches gave back less than this, in percent of the stake",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "return_middle",
+            "type": "number",
+            "description": "what the middle stretch gave back, in percent of the stake",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "return_1_in_10_above",
+            "type": "number",
+            "description": "1 in 10 stretches gave back more than this, in percent of the stake",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "range",
+            "type": "number",
+            "description": "return_1_in_10_above minus return_1_in_10_below, in percentage points: how far 100 spins swing",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "range_low_95",
+            "type": "number",
+            "description": "lower end of the 95% range of range, in percentage points",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "range_high_95",
+            "type": "number",
+            "description": "upper end of the 95% range of range, in percentage points",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "stretches_back_under_half_percent",
+            "type": "number",
+            "description": "share of the stretches that gave back less than half of the stake, in percent",
+            "constraints": {
+              "required": true,
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "stretches_ahead_percent",
+            "type": "number",
+            "description": "share of the stretches that gave back at least the stake, in percent",
+            "constraints": {
+              "required": true,
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "money_from_wins_100x_percent",
+            "type": "number",
+            "description": "share of all the money paid back that came from spins of 100 times the bet or more, in percent",
+            "constraints": {
+              "required": true,
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "spins_that_paid_percent",
+            "type": "number",
+            "description": "share of the spins that paid anything, in percent",
+            "constraints": {
+              "required": true,
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "wins_of_100x",
+            "type": "number",
+            "description": "spins that paid 100 times the bet or more, their bonus included",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "one_100x_win_in",
+            "type": "number",
+            "description": "one such win in this many spins",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "return_all_spins_percent",
+            "type": "number",
+            "description": "what all the spins together gave back, in percent of the stake",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          }
+        ],
+        "primaryKey": [
+          "slot"
         ]
       }
     },

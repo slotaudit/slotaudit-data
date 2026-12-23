@@ -141,6 +141,72 @@ const hourSpins = hourSlots.reduce((sum, own) => sum + own.spins, 0);
 // Played on another computer, so their clock times are not in the logs; every other study without hours came out after the guide.
 const hoursElsewhere = ['gates-of-olympus-1000-standard-v-ante', 'sugar-rush-1000-spins-v-two-bonus-buys'];
 const hoursLater = studies.filter(s => !hoursElsewhere.includes(s.slug) && !hourSlots.some(own => own.study === s)).map(s => s.game).sort((a, b) => a.localeCompare(b));
+// The other tables that come from a guide on slotaudit.com, byte for byte as published there. What rests on the counted rounds is held
+// against the studies here, so a study that changes without its table stops the build.
+const cellsOf = line => [...line.matchAll(/(?:^|,)(?:"((?:[^"]|"")*)"|([^",]*))/g)].map(cell => (cell[1] ?? cell[2]).replaceAll('""', '"'));
+const guideTable = table => {
+  const at = path.join(root, table.path);
+  if (!fs.existsSync(at)) return null;
+  const bytes = fs.readFileSync(at), [head, ...lines] = bytes.toString('utf8').trim().split('\n'), names = table.fields.map(field => field.name);
+  if (head !== names.join(',')) throw new Error(`${table.path}: unexpected header ${head}`);
+  return { ...table, guide: `${site}/guides/${table.guide}`, bytes: bytes.length, sha: crypto.createHash('sha256').update(bytes).digest('hex'), rows: lines.map(line => Object.fromEntries(cellsOf(line).map((cell, i) => [names[i], cell]))) };
+};
+const slotField = { name: 'slot', type: 'string', description: 'the slot, as in its address https://slotaudit.com/games/<slot>', constraints: { required: true } };
+const figure = (name, description, constraints = { minimum: 0 }) => ({ name, type: 'number', description, constraints: { required: true, ...constraints } });
+const share = { minimum: 0, maximum: 100 };
+
+const sameSlot = guideTable({
+  name: 'same-slot-other-name', path: 'same-slot/groups.csv', guide: 'same-slot-different-name',
+  title: 'Slots that open with the same settings and carry the same stated figures, under different names',
+  about: rows => `One row per slot: ${rows.length} slots in ${new Set(rows.map(row => row.group)).size} groups. It says what is equal; a count of one slot is never the result of another.`,
+  fields: [
+    { name: 'group', type: 'integer', description: 'number of the group: the rows with the same number belong together', constraints: { required: true, minimum: 1 } },
+    { name: 'studio', type: 'string', description: 'the studio of the slots; every group is within one studio', constraints: { required: true } },
+    slotField,
+    { name: 'rtp', type: 'number', description: 'the RTP stated for the slot, in percent, as on its page; empty where the page gives a list of versions instead' },
+    { name: 'max_win', type: 'integer', description: 'the maximum win stated for the slot, as a multiple of the bet, as on its page; empty where none is stated' },
+    { name: 'volatility_word', type: 'string', description: "the studio's word for its volatility: the one on the game's rules screen where that was read, else the one on its page; empty where there is none" },
+    { name: 'same_stated_odds', type: 'string', description: "yes where Pragmatic Play's own odds of winning agree within the group too; empty where fewer than two of its slots are in the list of those odds", constraints: { enum: ['yes'] } },
+  ],
+  primaryKey: ['slot'],
+});
+const sameGroups = [...(sameSlot?.rows ?? []).reduce((groups, row) => groups.set(row.group, [...(groups.get(row.group) ?? []), row]), new Map()).values()];
+for (const group of sameGroups) {
+  const rtps = group.map(row => row.rtp).filter(Boolean).map(Number);
+  if (group.length < 2 || new Set(group.map(row => row.studio)).size > 1 || Math.max(...rtps) - Math.min(...rtps) > 0.0301) throw new Error(`same-slot/groups.csv: group ${group[0].group} is not two or more slots of one studio with one stated RTP`);
+}
+
+const volatilityWord = guideTable({
+  name: 'volatility-word-and-counts', path: 'volatility-label/results.csv', guide: 'can-you-trust-slot-volatility',
+  title: "The volatility word on a slot's own rules screen beside what its counted standard spins did",
+  about: rows => `One row per slot: ${rows.length} slots, ${fmt(rows.reduce((sum, row) => sum + Number(row.standard_spins), 0))} standard spins of the studies in this package.`,
+  fields: [
+    slotField,
+    { name: 'word_on_rules_screen', type: 'string', description: 'the word on the rules screen of the official demo', constraints: { required: true, enum: ['low', 'medium', 'high'] } },
+    { name: 'standard_spins', type: 'integer', description: 'paid standard spins counted', constraints: { required: true, minimum: 100 } },
+    { name: 'stretches_of_100', type: 'integer', description: 'stretches of 100 spins, cut in the order they were played', constraints: { required: true, minimum: 1 } },
+    figure('return_1_in_10_below', '1 in 10 stretches gave back less than this, in percent of the stake'),
+    figure('return_middle', 'what the middle stretch gave back, in percent of the stake'),
+    figure('return_1_in_10_above', '1 in 10 stretches gave back more than this, in percent of the stake'),
+    figure('range', 'return_1_in_10_above minus return_1_in_10_below, in percentage points: how far 100 spins swing'),
+    figure('range_low_95', 'lower end of the 95% range of range, in percentage points'),
+    figure('range_high_95', 'upper end of the 95% range of range, in percentage points'),
+    figure('stretches_back_under_half_percent', 'share of the stretches that gave back less than half of the stake, in percent', share),
+    figure('stretches_ahead_percent', 'share of the stretches that gave back at least the stake, in percent', share),
+    figure('money_from_wins_100x_percent', 'share of all the money paid back that came from spins of 100 times the bet or more, in percent', share),
+    figure('spins_that_paid_percent', 'share of the spins that paid anything, in percent', share),
+    figure('wins_of_100x', 'spins that paid 100 times the bet or more, their bonus included'),
+    figure('one_100x_win_in', 'one such win in this many spins'),
+    figure('return_all_spins_percent', 'what all the spins together gave back, in percent of the stake'),
+  ],
+  primaryKey: ['slot'],
+});
+for (const row of volatilityWord?.rows ?? []) {
+  const near = (counted, told) => Math.abs(counted - Number(told)) < 0.0051;
+  const same = studies.filter(s => s.modes.some(m => m.mode === 'standard' && m.rounds === Number(row.standard_spins) && near(m.observedRtp, row.return_all_spins_percent) && near(m.middle100, row.return_middle) && near(100 * m.paying / m.rounds, row.spins_that_paid_percent)));
+  if (same.length !== 1) throw new Error(`volatility-label/results.csv: the row of ${row.slot} fits the standard spins of ${same.length} studies; take the file from the guide again`);
+}
+const guideTables = [sameSlot, volatilityWord].filter(Boolean);
 const withOther = studies.filter(s => s.other);
 const collectionTitle = `SlotAudit data: ${studies.length} studies, ${fmt(total)} counted slot rounds from official studio demos`;
 const abstract = `Round-by-round results of online slots, counted by SlotAudit (${site}) in the studios' official demo versions: ${studies.length} studies, ${fmt(total)} paid rounds. ` +
@@ -148,7 +214,9 @@ const abstract = `Round-by-round results of online slots, counted by SlotAudit (
   (withOther.length ? `For ${andList(withOther.map(s => s.game))}, other-bonuses.csv lists every counted round that started a bonus other than free spins (a respin or a bonus wheel): descriptive counts, read from the game's messages afterwards. ` : '') +
   `Demo credits, not money; a count of one sample, not proof of a game's true return and not a statement about any casino. The study pages with charts and plain answers are at ${site}/studies; the method is at ${site}/methodology.` +
   (hasCasinos ? ` A second table, casinos/stated-rtp.csv, lists the RTP that licensed online casinos state on their own public game pages beside the studio's top figure (${casinoRows.toLocaleString('en-US')} rows): stated by the casino, not measured; source ${site}/casinos.` : '') +
-  (hoursBytes ? ` A third, time-of-day/hours.csv, gives the standard spins of ${hourSlots.length} of the studies by the clock hour in which they were played; source ${hoursGuide}.` : '');
+  (hoursBytes ? ` A third, time-of-day/hours.csv, gives the standard spins of ${hourSlots.length} of the studies by the clock hour in which they were played; source ${hoursGuide}.` : '') +
+  (sameSlot ? ` A fourth, same-slot/groups.csv, lists ${sameSlot.rows.length} slots in ${sameGroups.length} groups that open with the same settings and carry the same stated figures under different names; source ${sameSlot.guide}.` : '') +
+  (volatilityWord ? ` A fifth, volatility-label/results.csv, puts the volatility word on the rules screen of ${volatilityWord.rows.length} counted slots beside what 100 of their standard spins gave back; source ${volatilityWord.guide}.` : '');
 const keywords = ['slot machines', 'online slots', 'return to player', 'RTP', 'volatility', 'gambling research', 'bonus buy', 'ante bet', 'Pragmatic Play', 'open data', ...(hasCasinos ? ['online casinos', 'consumer information'] : []), 'online gambling', 'probability', 'heavy-tailed distribution'];
 
 // summary.csv
@@ -201,6 +269,11 @@ const datapackage = {
         { name: 'returned_per_100_staked', type: 'number', description: 'what they paid back per 100 credits staked, free spins included', constraints: { required: true, minimum: 0 } },
       ], primaryKey: ['slot', 'hour_utc_plus_1'] },
     }] : []),
+    ...guideTables.map(table => ({
+      name: table.name, path: table.path, profile: 'tabular-data-resource', format: 'csv', mediatype: 'text/csv', encoding: 'utf-8', title: table.title,
+      description: `${table.about(table.rows)} Source: ${table.guide}. How it was made, and every column: DATA-DICTIONARY.md.`,
+      bytes: table.bytes, hash: `sha256:${table.sha}`, sources: [{ title: 'SlotAudit', path: table.guide }], schema: { fields: table.fields, primaryKey: table.primaryKey },
+    })),
     ...studies.map(s => ({
       name: s.slug.replace(/[^a-z0-9._-]/g, '-'), path: `studies/${s.slug}/rounds.csv`, profile: 'tabular-data-resource', format: 'csv', mediatype: 'text/csv', encoding: 'utf-8',
       title: s.title, description: `${s.game} by ${s.studio}: ${fmt(s.rounds)} paid rounds in the official demo. Study page: ${s.url}`,
@@ -222,13 +295,13 @@ const studyList = studies.map(s => `<li><a href="${s.url}">${s.title}</a> (${fmt
 const zenodo = {
   upload_type: 'dataset', title: collectionTitle, version, language: 'eng', access_right: 'open', license: 'cc-by-4.0', imprint_publisher: 'SlotAudit',
   creators: [{ name: 'Karajanov, Matze', affiliation: 'SlotAudit', orcid }],
-  description: `<p>${abstract}</p><p>Studies in this version:</p><ul>${studyList}</ul>${hasCasinos ? `<p>The casino table (casinos/stated-rtp.csv, ${casinoRows.toLocaleString('en-US')} rows) holds figures stated by the casinos on their own public game pages, not measured; source <a href="${site}/casinos">${site}/casinos</a>.</p>` : ''}<p>Data files (rounds.csv, ${withOther.length ? 'other-bonuses.csv, ' : ''}analysis.json, manifest.json, summary.csv${hasCasinos ? ', casinos/stated-rtp.csv' : ''}${hoursBytes ? ', time-of-day/hours.csv' : ''}) under CC BY 4.0; scripts under MIT. Credit SlotAudit and link the study page you used${hasCasinos ? ', or https://slotaudit.com/casinos for the casino table' : ''}${hoursBytes ? `, or ${hoursGuide} for the clock hours` : ''}.</p>`,
+  description: `<p>${abstract}</p><p>Studies in this version:</p><ul>${studyList}</ul>${hasCasinos ? `<p>The casino table (casinos/stated-rtp.csv, ${casinoRows.toLocaleString('en-US')} rows) holds figures stated by the casinos on their own public game pages, not measured; source <a href="${site}/casinos">${site}/casinos</a>.</p>` : ''}<p>Data files (rounds.csv, ${withOther.length ? 'other-bonuses.csv, ' : ''}analysis.json, manifest.json, summary.csv${hasCasinos ? ', casinos/stated-rtp.csv' : ''}${hoursBytes ? ', time-of-day/hours.csv' : ''}${guideTables.map(table => `, ${table.path}`).join('')}) under CC BY 4.0; scripts under MIT. Credit SlotAudit and link the study page you used${hasCasinos ? ', or https://slotaudit.com/casinos for the casino table' : ''}${hoursBytes ? `, or ${hoursGuide} for the clock hours` : ''}${guideTables.length ? ', or for each other table the guide given above as its source' : ''}.</p>`,
   keywords,
   related_identifiers: [
     { identifier: `${site}/studies`, relation: 'isSupplementTo', scheme: 'url', resource_type: 'publication-report' },
     { identifier: `${site}/methodology`, relation: 'isDocumentedBy', scheme: 'url', resource_type: 'publication-other' },
     ...(hasCasinos ? [{ identifier: `${site}/casinos`, relation: 'isSupplementTo', scheme: 'url', resource_type: 'publication-report' }] : []),
-    ...(hoursBytes ? [{ identifier: hoursGuide, relation: 'isSupplementTo', scheme: 'url', resource_type: 'publication-article' }] : []),
+    ...[...new Set([...(hoursBytes ? [hoursGuide] : []), ...guideTables.map(table => table.guide)])].map(identifier => ({ identifier, relation: 'isSupplementTo', scheme: 'url', resource_type: 'publication-article' })),
     ...studies.map(s => ({ identifier: s.url, relation: 'isSupplementTo', scheme: 'url', resource_type: 'publication-report' })),
     { identifier: repository, relation: 'isSupplementTo', scheme: 'url', resource_type: 'dataset' },
     { identifier: `${site}/data`, relation: 'isSupplementTo', scheme: 'url', resource_type: 'dataset' },
@@ -294,6 +367,10 @@ if (hoursBytes) {
   text = put(text, /Studies published after the guide are not in the file either[^\n]*/, `Studies published after the guide are not in the file either${hoursLater.length ? `: so far ${andList(hoursLater)}` : ''}.`, where);
   fs.writeFileSync(at, put(text, /(\| Slot in the file \|[^\n]*\n\|[-|]+\|\n)(?:\|[^\n]*\n)+/, `| Slot in the file | Standard spins | Hours with spins | Study |\n|---|---|---|---|\n${rows}\n`, where));
 }
+// The counts the data dictionary gives with these tables.
+const dictionary = (pattern, value) => { const at = path.join(root, 'DATA-DICTIONARY.md'); fs.writeFileSync(at, put(fs.readFileSync(at, 'utf8'), pattern, value, 'DATA-DICTIONARY.md')); };
+if (sameSlot) dictionary(/\*\*\d+ slots in \d+ groups\*\*/, `**${sameSlot.rows.length} slots in ${sameGroups.length} groups**`);
+if (volatilityWord) dictionary(/\*\*\d+ counted slots, [\d,]+ standard spins\*\*/, `**${volatilityWord.rows.length} counted slots, ${fmt(volatilityWord.rows.reduce((sum, row) => sum + Number(row.standard_spins), 0))} standard spins**`);
 const countSentence = (text, where) => put(text, /\d+ studies, [\d,]+ paid rounds of [^,]+? slots,/, `${studies.length} studies, ${fmt(total)} paid rounds of ${slotsPhrase},`, where);
 const cardText = (text, where) => {
   let out = put(text, /Every paid round of [\w-]+ counts of online slots/, `Every paid round of ${word(studies.length)} counts of online slots`, where);
