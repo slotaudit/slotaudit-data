@@ -54,7 +54,7 @@ Columns of `rounds.csv`:
 - `round`: number of the paid round inside that session, in the order played; it starts again at 1 in every session
 - `debit_credits`: what the round cost, in demo credits
 - `return_credits`: what the round paid back, in demo credits, free spins included
-- `free_spin_steps`: how many free spins the round contained; 0 means no feature
+- `free_spin_steps`: how many free spins the round contained; 0 means no free spins
 
 Return to player (RTP) of a mode is the sum of `return_credits` divided by the sum of `debit_credits` over its rows.
 

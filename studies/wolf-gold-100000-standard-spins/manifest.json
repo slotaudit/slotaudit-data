@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 4,
+  "state": "VERIFIED_LOCAL_PUBLICATION_STAGE",
+  "study": "wolf-gold-slot-20261223-matze-v1",
+  "gameSlug": "wolf-gold-slot",
+  "source": "official_provider_demo",
+  "currency": "USD",
+  "protocolSha256": "c18262efa180097237826eb65281a5e3954067f65a4ac0f3119f13f4e83cbfab",
+  "sourceEvidenceSha256": "65160b06f93437866add0d997e096e838fd92ba3187f4db28a7f156031db2a6d",
+  "measurement": {
+    "providerGameId": "vs25wolfgold",
+    "rtp": {
+      "basis": "unavailable"
+    }
+  },
+  "cohorts": {
+    "baseStake": "0.250000",
+    "targets": {
+      "standard": 100000
+    },
+    "actualWagers": {
+      "standard": "0.25"
+    },
+    "sessionsPerMode": {
+      "standard": 115
+    },
+    "fixedOutlayCredits": "25.000000",
+    "baseFixedOutlayCredits": "25.000000"
+  },
+  "fields": [
+    "mode",
+    "session",
+    "round",
+    "debit_credits",
+    "return_credits",
+    "free_spin_steps"
+  ],
+  "roundsOutsideTheCount": {
+    "maximumWinMultiplier": null,
+    "openRounds": [],
+    "settledNotAccepted": [],
+    "sessionsExcludedInFull": []
+  },
+  "files": {
+    "rounds.csv": {
+      "sha256": "73044838248478988df7162b253daca82af5003b0c5b3596170aae6a1792cb6f",
+      "bytes": 3593262
+    },
+    "analysis.json": {
+      "sha256": "924612e29cca69da4552661ac4931da4275a18237a36da6329552d5d2768e0d8",
+      "bytes": 2858
+    },
+    "reproduce.cjs": {
+      "sha256": "cc25130a5dc61a228ce015cb9439f515625039e12129df38d4e5fa27e7055a67",
+      "bytes": 29043
+    }
+  }
+}

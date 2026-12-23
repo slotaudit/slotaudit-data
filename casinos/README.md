@@ -6,7 +6,7 @@ One row per RTP figure that a licensed online casino printed on its own public g
 
 ## What the rows add up to
 
-The totals count a page once where brands on one platform show the same page (`counted_once_with`), and licence holders per market, exactly as https://slotaudit.com/casinos counts them: at 78 casinos run by 58 licence holders a figure could be read; at 78 of them, run by 58 licence holders, 324 figures could be compared with the studio's top figure, and 238 were below it.
+The totals count a page once where brands on one platform show the same page (`counted_once_with`), and licence holders per market, exactly as https://slotaudit.com/casinos counts them: at 78 casinos run by 58 licence holders a figure could be read; at 78 of them, run by 58 licence holders, 325 figures could be compared with the studio's top figure, and 239 were below it.
 
 | Market | Regulator | Licence holders in the register | With figures read | Figures read | Figures compared | Below the studio's top | Country page |
 |---|---|---|---|---|---|---|---|
@@ -15,7 +15,7 @@ The totals count a page once where brands on one platform show the same page (`c
 | Denmark | Spillemyndigheden | 39 | 5 | 48 | 48 | 38 | https://slotaudit.com/casinos/denmark |
 | Ontario | iGaming Ontario | 47 | 2 | 12 | 11 | 4 | https://slotaudit.com/casinos/ontario |
 | United Kingdom | Gambling Commission | 137 | 10 | 46 | 43 | 31 | https://slotaudit.com/casinos/united-kingdom |
-| Germany | GGL | 36 | 6 | 42 | 36 | 36 | https://slotaudit.com/casinos/germany |
+| Germany | GGL | 36 | 6 | 42 | 37 | 37 | https://slotaudit.com/casinos/germany |
 | Spain | DGOJ | 61 | 7 | 60 | 50 | 40 | https://slotaudit.com/casinos/spain |
 | Italy | ADM | 46 | 2 | 6 | 6 | 4 | https://slotaudit.com/casinos/italy |
 | Romania | ONJN | 27 | 3 | 9 | 8 | 1 | https://slotaudit.com/casinos/romania |

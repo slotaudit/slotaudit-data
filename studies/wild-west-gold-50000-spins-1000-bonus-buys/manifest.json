@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 4,
+  "state": "VERIFIED_LOCAL_PUBLICATION_STAGE",
+  "study": "wild-west-gold-slot-20261221-matze-v1",
+  "gameSlug": "wild-west-gold-slot",
+  "source": "official_provider_demo",
+  "currency": "USD",
+  "protocolSha256": "c388df15173b94a7c68979c241d2b7033f4e495ec223710893dfd6e943c1f627",
+  "sourceEvidenceSha256": "2a2d070aab2669e3745c3934ed8830e5ad92eaf8d0cffc58715e47e493927023",
+  "measurement": {
+    "providerGameId": "vs40wildwest",
+    "rtp": {
+      "basis": "unavailable"
+    }
+  },
+  "cohorts": {
+    "baseStake": "0.200000",
+    "targets": {
+      "standard": 50000,
+      "bonus_buy": 1000
+    },
+    "actualWagers": {
+      "standard": "0.20",
+      "bonus_buy": "20.00"
+    },
+    "sessionsPerMode": {
+      "standard": 50,
+      "bonus_buy": 50
+    },
+    "fixedOutlayCredits": "20.000000",
+    "baseFixedOutlayCredits": "20.000000"
+  },
+  "fields": [
+    "mode",
+    "session",
+    "round",
+    "debit_credits",
+    "return_credits",
+    "free_spin_steps"
+  ],
+  "roundsOutsideTheCount": {
+    "maximumWinMultiplier": 10000,
+    "openRounds": [],
+    "settledNotAccepted": [],
+    "sessionsExcludedInFull": []
+  },
+  "files": {
+    "rounds.csv": {
+      "sha256": "50951898a17025256ac610499e1f64147c0740ee08679f0df34d3e227d044858",
+      "bytes": 1823454
+    },
+    "analysis.json": {
+      "sha256": "2b68617f112cd796ced8395e75a165598e1b125b5e4914b38ce5d32851a57cac",
+      "bytes": 4409
+    },
+    "reproduce.cjs": {
+      "sha256": "cc25130a5dc61a228ce015cb9439f515625039e12129df38d4e5fa27e7055a67",
+      "bytes": 29043
+    }
+  }
+}

@@ -1,6 +1,6 @@
 # SlotAudit data: every counted slot round, open
 
-Round-by-round results of online slots, counted by [SlotAudit](https://slotaudit.com) in the studios' official demos: **17 studies, 1,371,000 paid rounds**. Each study states the game's RTP as the studio gives it and what the count returned, for standard spins, the ante bet and the bonus buy where the game has them.
+Round-by-round results of online slots, counted by [SlotAudit](https://slotaudit.com) in the studios' official demos: **19 studies, 1,522,000 paid rounds**. Each study states the game's RTP as the studio gives it and what the count returned, for standard spins, the ante bet and the bonus buy where the game has them.
 
 The source is **https://slotaudit.com**. Every study there has the charts, the answers in plain words and the limits of the sample. This repository holds the raw rounds so anyone can check the arithmetic, and the RTP that licensed online casinos state on their own public game pages (stated by the casino, not measured; https://slotaudit.com/casinos).
 
@@ -26,6 +26,8 @@ The source is **https://slotaudit.com**. Every study there has the charts, the a
 | The Dog House | Pragmatic Play | 100,000 | Put 100 spins on The Dog House at 1 a spin and you usually walk away with about 55 of your 100. | [study](https://slotaudit.com/studies/the-dog-house-100000-standard-spins) · [data](studies/the-dog-house-100000-standard-spins/) |
 | The Dog House – Dog or Alive | Pragmatic Play | 51,000 | Put 100 spins on The Dog House – Dog or Alive at 1 a spin and you usually walk away with about 55 of your 100. | [study](https://slotaudit.com/studies/the-dog-house-dog-or-alive-50000-spins-1000-bonus-buys) · [data](studies/the-dog-house-dog-or-alive-50000-spins-1000-bonus-buys/) |
 | The Dog House Megaways | Pragmatic Play | 52,000 | Put 100 spins on The Dog House Megaways at 1 a spin and you usually walk away with about 64 of your 100. | [study](https://slotaudit.com/studies/the-dog-house-megaways-50000-spins-2000-bonus-buys) · [data](studies/the-dog-house-megaways-50000-spins-2000-bonus-buys/) |
+| Wild West Gold | Pragmatic Play | 51,000 | Put 100 spins on Wild West Gold at 1 a spin and you usually walk away with about 54 of your 100. | [study](https://slotaudit.com/studies/wild-west-gold-50000-spins-1000-bonus-buys) · [data](studies/wild-west-gold-50000-spins-1000-bonus-buys/) |
+| Wolf Gold | Pragmatic Play | 100,000 | Put 100 spins on Wolf Gold at 1 a spin and you usually walk away with about 86 of your 100. | [study](https://slotaudit.com/studies/wolf-gold-100000-standard-spins) · [data](studies/wolf-gold-100000-standard-spins/) |
 | Zeus vs Hades – Gods of War | Pragmatic Play | 52,000 | Put 100 spins on Zeus vs Hades – Gods of War at 1 a spin and you usually walk away with about 37 of your 100. | [study](https://slotaudit.com/studies/zeus-vs-hades-50000-hades-spins-v-two-bonus-buys) · [data](studies/zeus-vs-hades-50000-hades-spins-v-two-bonus-buys/) |
 
 All studies and what is being counted now: https://slotaudit.com/studies
@@ -158,6 +160,18 @@ All studies and what is being counted now: https://slotaudit.com/studies
 - [How often does The Dog House Megaways pay a big win, and how much does it matter?](studies/the-dog-house-megaways-50000-spins-2000-bonus-buys/README.md) · [The Dog House Megaways on SlotAudit](https://slotaudit.com/studies/the-dog-house-megaways-50000-spins-2000-bonus-buys)
 - [How long does a bankroll last on The Dog House Megaways?](studies/the-dog-house-megaways-50000-spins-2000-bonus-buys/README.md) · [The Dog House Megaways on SlotAudit](https://slotaudit.com/studies/the-dog-house-megaways-50000-spins-2000-bonus-buys)
 - [Is the RTP of The Dog House Megaways real, and how much of a session is luck?](studies/the-dog-house-megaways-50000-spins-2000-bonus-buys/README.md) · [The Dog House Megaways on SlotAudit](https://slotaudit.com/studies/the-dog-house-megaways-50000-spins-2000-bonus-buys)
+- [What do 100 spins on Wild West Gold usually give back?](studies/wild-west-gold-50000-spins-1000-bonus-buys/README.md) · [Wild West Gold on SlotAudit](https://slotaudit.com/studies/wild-west-gold-50000-spins-1000-bonus-buys)
+- [How many spins does it take to hit free spins on Wild West Gold?](studies/wild-west-gold-50000-spins-1000-bonus-buys/README.md) · [Wild West Gold on SlotAudit](https://slotaudit.com/studies/wild-west-gold-50000-spins-1000-bonus-buys)
+- [What does a Wild West Gold bonus buy usually pay?](studies/wild-west-gold-50000-spins-1000-bonus-buys/README.md) · [Wild West Gold on SlotAudit](https://slotaudit.com/studies/wild-west-gold-50000-spins-1000-bonus-buys)
+- [Is it better to buy the bonus or spin for it on Wild West Gold?](studies/wild-west-gold-50000-spins-1000-bonus-buys/README.md) · [Wild West Gold on SlotAudit](https://slotaudit.com/studies/wild-west-gold-50000-spins-1000-bonus-buys)
+- [How often does Wild West Gold pay a big win, and how much does it matter?](studies/wild-west-gold-50000-spins-1000-bonus-buys/README.md) · [Wild West Gold on SlotAudit](https://slotaudit.com/studies/wild-west-gold-50000-spins-1000-bonus-buys)
+- [How long does a bankroll last on Wild West Gold?](studies/wild-west-gold-50000-spins-1000-bonus-buys/README.md) · [Wild West Gold on SlotAudit](https://slotaudit.com/studies/wild-west-gold-50000-spins-1000-bonus-buys)
+- [Is the Wild West Gold RTP real, and how much of a session is luck?](studies/wild-west-gold-50000-spins-1000-bonus-buys/README.md) · [Wild West Gold on SlotAudit](https://slotaudit.com/studies/wild-west-gold-50000-spins-1000-bonus-buys)
+- [What do 100 spins on Wolf Gold usually give back?](studies/wolf-gold-100000-standard-spins/README.md) · [Wolf Gold on SlotAudit](https://slotaudit.com/studies/wolf-gold-100000-standard-spins)
+- [How many spins does it take to hit free spins on Wolf Gold?](studies/wolf-gold-100000-standard-spins/README.md) · [Wolf Gold on SlotAudit](https://slotaudit.com/studies/wolf-gold-100000-standard-spins)
+- [How often does Wolf Gold pay a big win, and how much does it matter?](studies/wolf-gold-100000-standard-spins/README.md) · [Wolf Gold on SlotAudit](https://slotaudit.com/studies/wolf-gold-100000-standard-spins)
+- [How long does a bankroll last on Wolf Gold?](studies/wolf-gold-100000-standard-spins/README.md) · [Wolf Gold on SlotAudit](https://slotaudit.com/studies/wolf-gold-100000-standard-spins)
+- [Is the Wolf Gold RTP real, and how much of a session is luck?](studies/wolf-gold-100000-standard-spins/README.md) · [Wolf Gold on SlotAudit](https://slotaudit.com/studies/wolf-gold-100000-standard-spins)
 - [What do 100 spins on Zeus vs Hades – Gods of War usually give back?](studies/zeus-vs-hades-50000-hades-spins-v-two-bonus-buys/README.md) · [Zeus vs Hades – Gods of War on SlotAudit](https://slotaudit.com/studies/zeus-vs-hades-50000-hades-spins-v-two-bonus-buys)
 - [How many spins does it take to hit free spins on Zeus vs Hades – Gods of War?](studies/zeus-vs-hades-50000-hades-spins-v-two-bonus-buys/README.md) · [Zeus vs Hades – Gods of War on SlotAudit](https://slotaudit.com/studies/zeus-vs-hades-50000-hades-spins-v-two-bonus-buys)
 - [What does a Zeus vs Hades – Gods of War bonus buy usually pay?](studies/zeus-vs-hades-50000-hades-spins-v-two-bonus-buys/README.md) · [Zeus vs Hades – Gods of War on SlotAudit](https://slotaudit.com/studies/zeus-vs-hades-50000-hades-spins-v-two-bonus-buys)
@@ -214,4 +228,4 @@ Data files are under **CC BY 4.0**, scripts under **MIT** (see `LICENSE-DATA.md`
 
 Citing the whole collection:
 
-> Matze Karajanov, "SlotAudit data: 17 studies, 1,371,000 slot rounds", SlotAudit. https://slotaudit.com/studies. https://doi.org/10.5281/zenodo.25420147
+> Matze Karajanov, "SlotAudit data: 19 studies, 1,522,000 slot rounds", SlotAudit. https://slotaudit.com/studies. https://doi.org/10.5281/zenodo.25420147

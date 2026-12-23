@@ -2,9 +2,9 @@
   "profile": "tabular-data-package",
   "name": "slotaudit-data",
   "id": "https://doi.org/10.5281/zenodo.25420147",
-  "title": "SlotAudit data: 17 studies, 1,371,000 counted slot rounds from official studio demos",
-  "description": "Round-by-round results of online slots, counted by SlotAudit (https://slotaudit.com) in the studios' official demo versions: 17 studies, 1,371,000 paid rounds. Each study holds every paid round (mode, session, round, cost, return, free-spin steps), its analysis.json (the returns with their 95% ranges and the other figures of that file), a manifest of what was registered before counting with file digests, and reproduce.cjs, which rebuilds analysis.json from the rounds. Demo credits, not money; a count of one sample, not proof of a game's true return and not a statement about any casino. The study pages with charts and plain answers are at https://slotaudit.com/studies; the method is at https://slotaudit.com/methodology. A second table, casinos/stated-rtp.csv, lists the RTP that licensed online casinos state on their own public game pages beside the studio's top figure (379 rows): stated by the casino, not measured; source https://slotaudit.com/casinos.",
-  "version": "1.5.0",
+  "title": "SlotAudit data: 19 studies, 1,522,000 counted slot rounds from official studio demos",
+  "description": "Round-by-round results of online slots, counted by SlotAudit (https://slotaudit.com) in the studios' official demo versions: 19 studies, 1,522,000 paid rounds. Each study holds every paid round (mode, session, round, cost, return, free-spin steps), its analysis.json (the returns with their 95% ranges and the other figures of that file), a manifest of what was registered before counting with file digests, and reproduce.cjs, which rebuilds analysis.json from the rounds. Demo credits, not money; a count of one sample, not proof of a game's true return and not a statement about any casino. The study pages with charts and plain answers are at https://slotaudit.com/studies; the method is at https://slotaudit.com/methodology. A second table, casinos/stated-rtp.csv, lists the RTP that licensed online casinos state on their own public game pages beside the studio's top figure (379 rows): stated by the casino, not measured; source https://slotaudit.com/casinos. A third, time-of-day/hours.csv, gives the standard spins of 15 of the studies by the clock hour in which they were played; source https://slotaudit.com/guides/do-slots-pay-more-at-night.",
+  "version": "1.6.0",
   "created": "2026-12-23T00:00:00Z",
   "homepage": "https://slotaudit.com/studies",
   "keywords": [
@@ -143,8 +143,8 @@
       "encoding": "utf-8",
       "title": "The RTP licensed casinos state on their own public game pages, beside the studio's top figure (stated by the casino, not measured)",
       "description": "One row per figure, read without an account, with the date and the casino page. Source: https://slotaudit.com/casinos. Licence holders are counted per market; rows with counted_once_with are left out of totals.",
-      "bytes": 188743,
-      "hash": "sha256:a4101715aa2b0ef44fb9e4ad29abd9ed294caaaa6728b4e7020816bd44b9ea1a",
+      "bytes": 188794,
+      "hash": "sha256:5a0d04e541f4c282d038481f30bc023fbf88d51023f2038dfb2b25a409c34147",
       "sources": [
         {
           "title": "SlotAudit: the RTP casinos state",
@@ -265,6 +265,77 @@
       }
     },
     {
+      "name": "standard-spins-by-hour",
+      "path": "time-of-day/hours.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "Standard spins by the clock hour in which they were played",
+      "description": "One row per slot and clock hour (UTC+1): 850,000 standard spins of 15 studies. Source: https://slotaudit.com/guides/do-slots-pay-more-at-night. How it was made, and the study behind each slot: time-of-day/README.md.",
+      "bytes": 8831,
+      "hash": "sha256:91945e2bbbc40ce263c9c5d4411115d59ca03e75d1f5014e0d30a391d17952b3",
+      "sources": [
+        {
+          "title": "SlotAudit: do slots pay more at night?",
+          "path": "https://slotaudit.com/guides/do-slots-pay-more-at-night"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "slot",
+            "type": "string",
+            "description": "the slot, as in its address https://slotaudit.com/games/<slot>",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "hour_utc_plus_1",
+            "type": "integer",
+            "description": "the clock hour in which the game's answer to the spin arrived, in UTC+1",
+            "constraints": {
+              "required": true,
+              "minimum": 0,
+              "maximum": 23
+            }
+          },
+          {
+            "name": "standard_spins",
+            "type": "integer",
+            "description": "paid standard spins played in that hour",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "spins_that_paid",
+            "type": "integer",
+            "description": "how many of them paid anything back, free spins included",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "returned_per_100_staked",
+            "type": "number",
+            "description": "what they paid back per 100 credits staked, free spins included",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          }
+        ],
+        "primaryKey": [
+          "slot",
+          "hour_utc_plus_1"
+        ]
+      }
+    },
+    {
       "name": "big-bass-bonanza-50000-standard-spins",
       "path": "studies/big-bass-bonanza-50000-standard-spins/rounds.csv",
       "profile": "tabular-data-resource",
@@ -334,7 +405,7 @@
           {
             "name": "free_spin_steps",
             "type": "integer",
-            "description": "how many free spins the round contained; 0 means no feature",
+            "description": "how many free spins the round contained; 0 means no free spins",
             "constraints": {
               "required": true
             }
@@ -412,7 +483,7 @@
           {
             "name": "free_spin_steps",
             "type": "integer",
-            "description": "how many free spins the round contained; 0 means no feature",
+            "description": "how many free spins the round contained; 0 means no free spins",
             "constraints": {
               "required": true
             }
@@ -490,7 +561,7 @@
           {
             "name": "free_spin_steps",
             "type": "integer",
-            "description": "how many free spins the round contained; 0 means no feature",
+            "description": "how many free spins the round contained; 0 means no free spins",
             "constraints": {
               "required": true
             }
@@ -568,7 +639,7 @@
           {
             "name": "free_spin_steps",
             "type": "integer",
-            "description": "how many free spins the round contained; 0 means no feature",
+            "description": "how many free spins the round contained; 0 means no free spins",
             "constraints": {
               "required": true
             }
@@ -646,7 +717,7 @@
           {
             "name": "free_spin_steps",
             "type": "integer",
-            "description": "how many free spins the round contained; 0 means no feature",
+            "description": "how many free spins the round contained; 0 means no free spins",
             "constraints": {
               "required": true
             }
@@ -724,7 +795,7 @@
           {
             "name": "free_spin_steps",
             "type": "integer",
-            "description": "how many free spins the round contained; 0 means no feature",
+            "description": "how many free spins the round contained; 0 means no free spins",
             "constraints": {
               "required": true
             }
@@ -802,7 +873,7 @@
           {
             "name": "free_spin_steps",
             "type": "integer",
-            "description": "how many free spins the round contained; 0 means no feature",
+            "description": "how many free spins the round contained; 0 means no free spins",
             "constraints": {
               "required": true
             }
@@ -880,7 +951,7 @@
           {
             "name": "free_spin_steps",
             "type": "integer",
-            "description": "how many free spins the round contained; 0 means no feature",
+            "description": "how many free spins the round contained; 0 means no free spins",
             "constraints": {
               "required": true
             }
@@ -958,7 +1029,7 @@
           {
             "name": "free_spin_steps",
             "type": "integer",
-            "description": "how many free spins the round contained; 0 means no feature",
+            "description": "how many free spins the round contained; 0 means no free spins",
             "constraints": {
               "required": true
             }
@@ -1036,7 +1107,7 @@
           {
             "name": "free_spin_steps",
             "type": "integer",
-            "description": "how many free spins the round contained; 0 means no feature",
+            "description": "how many free spins the round contained; 0 means no free spins",
             "constraints": {
               "required": true
             }
@@ -1114,7 +1185,7 @@
           {
             "name": "free_spin_steps",
             "type": "integer",
-            "description": "how many free spins the round contained; 0 means no feature",
+            "description": "how many free spins the round contained; 0 means no free spins",
             "constraints": {
               "required": true
             }
@@ -1192,7 +1263,7 @@
           {
             "name": "free_spin_steps",
             "type": "integer",
-            "description": "how many free spins the round contained; 0 means no feature",
+            "description": "how many free spins the round contained; 0 means no free spins",
             "constraints": {
               "required": true
             }
@@ -1270,7 +1341,7 @@
           {
             "name": "free_spin_steps",
             "type": "integer",
-            "description": "how many free spins the round contained; 0 means no feature",
+            "description": "how many free spins the round contained; 0 means no free spins",
             "constraints": {
               "required": true
             }
@@ -1348,7 +1419,7 @@
           {
             "name": "free_spin_steps",
             "type": "integer",
-            "description": "how many free spins the round contained; 0 means no feature",
+            "description": "how many free spins the round contained; 0 means no free spins",
             "constraints": {
               "required": true
             }
@@ -1426,7 +1497,7 @@
           {
             "name": "free_spin_steps",
             "type": "integer",
-            "description": "how many free spins the round contained; 0 means no feature",
+            "description": "how many free spins the round contained; 0 means no free spins",
             "constraints": {
               "required": true
             }
@@ -1504,7 +1575,163 @@
           {
             "name": "free_spin_steps",
             "type": "integer",
-            "description": "how many free spins the round contained; 0 means no feature",
+            "description": "how many free spins the round contained; 0 means no free spins",
+            "constraints": {
+              "required": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "wild-west-gold-50000-spins-1000-bonus-buys",
+      "path": "studies/wild-west-gold-50000-spins-1000-bonus-buys/rounds.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "Wild West Gold: 50,000 standard spins v 1,000 bonus buys",
+      "description": "Wild West Gold by Pragmatic Play: 51,000 paid rounds in the official demo. Study page: https://slotaudit.com/studies/wild-west-gold-50000-spins-1000-bonus-buys",
+      "bytes": 1823454,
+      "hash": "sha256:50951898a17025256ac610499e1f64147c0740ee08679f0df34d3e227d044858",
+      "sources": [
+        {
+          "title": "Wild West Gold: 50,000 standard spins v 1,000 bonus buys",
+          "path": "https://slotaudit.com/studies/wild-west-gold-50000-spins-1000-bonus-buys"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "mode",
+            "type": "string",
+            "description": "which way of playing the round belongs to: standard, ante, bonus_buy, super_bonus_buy, bonus_buy_raining_wilds or bonus_buy_sticky_wilds",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "standard",
+                "ante",
+                "bonus_buy",
+                "super_bonus_buy",
+                "bonus_buy_raining_wilds",
+                "bonus_buy_sticky_wilds"
+              ]
+            }
+          },
+          {
+            "name": "session",
+            "type": "integer",
+            "description": "number of the playing session inside that mode; it starts again at 1 in every mode",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "round",
+            "type": "integer",
+            "description": "number of the paid round inside that session, in the order played; it starts again at 1 in every session",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "debit_credits",
+            "type": "number",
+            "description": "what the round cost, in demo credits",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "return_credits",
+            "type": "number",
+            "description": "what the round paid back, in demo credits, free spins included",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "free_spin_steps",
+            "type": "integer",
+            "description": "how many free spins the round contained; 0 means no free spins",
+            "constraints": {
+              "required": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "wolf-gold-100000-standard-spins",
+      "path": "studies/wolf-gold-100000-standard-spins/rounds.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "Wolf Gold: 100,000 standard spins",
+      "description": "Wolf Gold by Pragmatic Play: 100,000 paid rounds in the official demo. Study page: https://slotaudit.com/studies/wolf-gold-100000-standard-spins",
+      "bytes": 3593262,
+      "hash": "sha256:73044838248478988df7162b253daca82af5003b0c5b3596170aae6a1792cb6f",
+      "sources": [
+        {
+          "title": "Wolf Gold: 100,000 standard spins",
+          "path": "https://slotaudit.com/studies/wolf-gold-100000-standard-spins"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "mode",
+            "type": "string",
+            "description": "which way of playing the round belongs to: standard, ante, bonus_buy, super_bonus_buy, bonus_buy_raining_wilds or bonus_buy_sticky_wilds",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "standard",
+                "ante",
+                "bonus_buy",
+                "super_bonus_buy",
+                "bonus_buy_raining_wilds",
+                "bonus_buy_sticky_wilds"
+              ]
+            }
+          },
+          {
+            "name": "session",
+            "type": "integer",
+            "description": "number of the playing session inside that mode; it starts again at 1 in every mode",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "round",
+            "type": "integer",
+            "description": "number of the paid round inside that session, in the order played; it starts again at 1 in every session",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "debit_credits",
+            "type": "number",
+            "description": "what the round cost, in demo credits",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "return_credits",
+            "type": "number",
+            "description": "what the round paid back, in demo credits, free spins included",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "free_spin_steps",
+            "type": "integer",
+            "description": "how many free spins the round contained; 0 means no free spins",
             "constraints": {
               "required": true
             }
@@ -1582,7 +1809,7 @@
           {
             "name": "free_spin_steps",
             "type": "integer",
-            "description": "how many free spins the round contained; 0 means no feature",
+            "description": "how many free spins the round contained; 0 means no free spins",
             "constraints": {
               "required": true
             }

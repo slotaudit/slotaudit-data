@@ -9,7 +9,7 @@ import slotaudit
 ROOT = Path(__file__).resolve().parents[2]
 
 # What the live study pages print for "the middle 100-spin stretch", read on slotaudit.com on 2026-12-19, for the two Dog House studies on 2026-12-20
-# for The Dog House Megaways, Starlight Princess and Big Bass Splash 1000 on 2026-12-21, and for the four studies of 2026-12-23 on that day.
+# for The Dog House Megaways, Starlight Princess and Big Bass Splash 1000 on 2026-12-21, and for the six studies of 2026-12-23 on that day.
 PAGE_MIDDLE_100 = {
     ("big-bass-bonanza-50000-standard-spins", "standard"): 74,
     ("big-bass-splash-1000-standard-v-ante-v-two-bonus-buys", "standard"): 64,
@@ -35,6 +35,8 @@ PAGE_MIDDLE_100 = {
     ("the-dog-house-100000-standard-spins", "standard"): 55,
     ("the-dog-house-dog-or-alive-50000-spins-1000-bonus-buys", "standard"): 55,
     ("the-dog-house-megaways-50000-spins-2000-bonus-buys", "standard"): 64,
+    ("wild-west-gold-50000-spins-1000-bonus-buys", "standard"): 54,
+    ("wolf-gold-100000-standard-spins", "standard"): 86,
     ("zeus-vs-hades-50000-hades-spins-v-two-bonus-buys", "standard"): 37,
 }
 MEGAWAYS = "the-dog-house-megaways-50000-spins-2000-bonus-buys"
@@ -70,18 +72,20 @@ def test_stated_rtp_is_the_manifest_figure():
     assert slotaudit.stated_rtp("big-bass-bonanza-50000-standard-spins") == {"standard": 96.71}
 
 
-@pytest.mark.parametrize("slug,figure", [("the-dog-house-100000-standard-spins", "96.51"), ("bigger-bass-bonanza-100000-standard-spins", "96.71")])
+@pytest.mark.parametrize("slug,figure", [("the-dog-house-100000-standard-spins", "96.51"), ("bigger-bass-bonanza-100000-standard-spins", "96.71"), ("wolf-gold-100000-standard-spins", "96.01")])
 def test_a_demo_without_an_rtp_per_mode_gives_none_and_the_summary_names_the_studio(slug, figure):
     assert slotaudit.stated_rtp(slug) == {}
     rows = [row for row in csv.DictReader((ROOT / "summary.csv").open(encoding="utf-8")) if row["study"] == slug]
     assert [(row["stated_rtp_percent"], row["stated_rtp_source"]) for row in rows] == [(figure, "studio")]
 
 
-def test_one_studio_figure_for_the_whole_game_stands_in_the_standard_row_only():
-    assert slotaudit.stated_rtp(MEGAWAYS) == {}
-    rows = [row for row in csv.DictReader((ROOT / "summary.csv").open(encoding="utf-8")) if row["study"] == MEGAWAYS]
-    assert [(row["mode"], row["stated_rtp_percent"], row["stated_rtp_source"]) for row in rows] == [
-        ("standard", "96.55", "studio"), ("bonus_buy_raining_wilds", "", ""), ("bonus_buy_sticky_wilds", "", "")]
+@pytest.mark.parametrize("slug,expected", [
+    (MEGAWAYS, [("standard", "96.55", "studio"), ("bonus_buy_raining_wilds", "", ""), ("bonus_buy_sticky_wilds", "", "")]),
+    ("wild-west-gold-50000-spins-1000-bonus-buys", [("standard", "96.51", "studio"), ("bonus_buy", "", "")])])
+def test_one_studio_figure_for_the_whole_game_stands_in_the_standard_row_only(slug, expected):
+    assert slotaudit.stated_rtp(slug) == {}
+    rows = [row for row in csv.DictReader((ROOT / "summary.csv").open(encoding="utf-8")) if row["study"] == slug]
+    assert [(row["mode"], row["stated_rtp_percent"], row["stated_rtp_source"]) for row in rows] == expected
 
 
 def test_two_buys_at_one_price_load_as_two_modes():

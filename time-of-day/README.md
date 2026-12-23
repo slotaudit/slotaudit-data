@@ -20,8 +20,8 @@ An hour in which a slot was not played has no row.
 
 The question came after the counts and was not part of what was registered for those studies. The method was written down on 23 December 2026, before any figure per hour was looked at.
 
-- **Which spins:** every standard spin of the studies published by that day whose raw play logs are kept on the counting PC. Ante spins and bonus buys stay out. The number of spins, the number that paid and the sum they returned must equal the study's `rounds.csv`; a study that differs is left out and named.
-- **Left out:** Gates of Olympus 1000 and Sugar Rush 1000, which were played wholly or partly on another computer.
+- **Which spins:** every standard spin of the studies that were out when the method was written and whose raw play logs are kept on the counting PC. Ante spins and bonus buys stay out. The number of spins, the number that paid and the sum they returned must equal the study's `rounds.csv`; a study that differs is left out and named.
+- **Left out:** Gates of Olympus 1000 and Sugar Rush 1000, which were played wholly or partly on another computer. Studies published after the guide are not in the file either; Wolf Gold and Wild West Gold are the first two.
 - **Which hour:** the moment the game's answer to the paid spin arrived. These spins were played from 16 to 23 December 2026.
 
 ## The test in the guide

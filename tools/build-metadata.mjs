@@ -26,8 +26,9 @@ const allModes = ['standard', 'ante', 'bonus_buy', 'super_bonus_buy', 'bonus_buy
 const modeName = { standard: 'standard spin', ante: 'ante bet', bonus_buy: 'bonus buy', super_bonus_buy: 'super bonus buy', bonus_buy_raining_wilds: 'Raining Wilds bonus buy', bonus_buy_sticky_wilds: 'Sticky Wilds bonus buy' };
 const orList = items => items.length > 1 ? `${items.slice(0, -1).join(', ')} or ${items.at(-1)}` : items.join('');
 
-// The demo of these games states no RTP per way of playing (The Dog House shows none; The Dog House Megaways and Bigger Bass
-// Bonanza name one figure without saying for which bet), so the figure is the studio's own, from its game page. The studio
+// The demo of these games states no RTP per way of playing (The Dog House shows none; The Dog House Megaways, Bigger Bass
+// Bonanza, Wild West Gold and Wolf Gold name one figure without saying for which bet; Wolf Gold's is 96.00, its studio page
+// prints 96.01), so the figure is the studio's own, from its game page. The studio
 // states one RTP for the whole game: it stands in the standard row. A buy listed under none has no stated figure of its own, so its row is left
 // empty. A new study without a native RTP stops here until its studio figure and source are written in, so no row ever
 // carries a guessed RTP.
@@ -35,6 +36,8 @@ const studioRtp = {
   'the-dog-house-100000-standard-spins': { standard: 96.51, source: 'https://www.pragmaticplay.com/en/games/the-dog-house-slot/', readOn: '2026-12-16' },
   'the-dog-house-megaways-50000-spins-2000-bonus-buys': { standard: 96.55, none: ['bonus_buy_raining_wilds', 'bonus_buy_sticky_wilds'], source: 'https://www.pragmaticplay.com/en/games/the-dog-house-megaways-slot/', readOn: '2026-12-16' },
   'bigger-bass-bonanza-100000-standard-spins': { standard: 96.71, source: 'https://www.pragmaticplay.com/en/games/bigger-bass-bonanza/', readOn: '2026-12-23' },
+  'wild-west-gold-50000-spins-1000-bonus-buys': { standard: 96.51, none: ['bonus_buy'], source: 'https://www.pragmaticplay.com/en/games/wild-west-gold-slot/', readOn: '2026-12-23' },
+  'wolf-gold-100000-standard-spins': { standard: 96.01, source: 'https://www.pragmaticplay.com/en/games/wolf-gold-slot/', readOn: '2026-12-23' },
 };
 const statedRtp = (slug, manifest, mode) => {
   const native = manifest.measurement.rtp.percentByMode?.[mode];
@@ -142,7 +145,7 @@ const roundsSchema = { fields: [
   { name: 'round', type: 'integer', description: 'number of the paid round inside that session, in the order played; it starts again at 1 in every session', constraints: { required: true } },
   { name: 'debit_credits', type: 'number', description: 'what the round cost, in demo credits', constraints: { required: true } },
   { name: 'return_credits', type: 'number', description: 'what the round paid back, in demo credits, free spins included', constraints: { required: true } },
-  { name: 'free_spin_steps', type: 'integer', description: 'how many free spins the round contained; 0 means no feature', constraints: { required: true } },
+  { name: 'free_spin_steps', type: 'integer', description: 'how many free spins the round contained; 0 means no free spins', constraints: { required: true } },
 ] };
 const datapackage = {
   profile: 'tabular-data-package', name: 'slotaudit-data', id: doi.concept ? `https://doi.org/${doi.concept}` : repository, title: collectionTitle, description: abstract, version, created: `${released}T00:00:00Z`,
