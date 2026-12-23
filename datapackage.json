@@ -3,7 +3,7 @@
   "name": "slotaudit-data",
   "id": "https://doi.org/10.5281/zenodo.25420147",
   "title": "SlotAudit data: 22 studies, 1,777,000 counted slot rounds from official studio demos",
-  "description": "Round-by-round results of online slots, counted by SlotAudit (https://slotaudit.com) in the studios' official demo versions: 22 studies, 1,777,000 paid rounds. Each study holds every paid round (mode, session, round, cost, return, free-spin steps), its analysis.json (the returns with their 95% ranges and the other figures of that file), a manifest of what was registered before counting with file digests, and reproduce.cjs, which rebuilds analysis.json from the rounds. For Wolf Gold and Wolf Gold 4 Pack, other-bonuses.csv lists every counted round that started a bonus other than free spins (a respin or a bonus wheel): descriptive counts, read from the game's messages afterwards. Demo credits, not money; a count of one sample, not proof of a game's true return and not a statement about any casino. The study pages with charts and plain answers are at https://slotaudit.com/studies; the method is at https://slotaudit.com/methodology. A second table, casinos/stated-rtp.csv, lists the RTP that licensed online casinos state on their own public game pages beside the studio's top figure (379 rows): stated by the casino, not measured; source https://slotaudit.com/casinos. A third, time-of-day/hours.csv, gives the standard spins of 15 of the studies by the clock hour in which they were played; source https://slotaudit.com/guides/do-slots-pay-more-at-night. Tables that belong to a guide on the site: same-slot/groups.csv, 165 slots in 72 groups that open with the same settings and carry the same stated figures under different names, found among 1,194 demos of ten studios (https://slotaudit.com/guides/same-slot-different-name); volatility-label/results.csv, the volatility word on the rules screen of 21 counted slots beside what 100 of their standard spins gave back (https://slotaudit.com/guides/can-you-trust-slot-volatility); signs-before-a-bonus/results.csv, what the spins just before a bonus and after a big win did on 21 counted slots, beside any spin on the same slot: 14 of 231 comparisons fall outside the range of chance, where luck alone gives about 12 (https://slotaudit.com/guides/can-you-tell-when-a-slot-will-pay); win-odds/stated.csv and win-odds/counted.csv, the odds Pragmatic Play itself states that a spin or a bought feature pays back more than it cost, for 532 slots and per RTP version (stated, not measured), and those odds beside the counts in this repository: 56 ways of playing on 21 slots, none of which differs by more than chance explains (https://slotaudit.com/guides/what-are-the-odds-of-winning-on-a-slot).",
+  "description": "Round-by-round results of online slots, counted by SlotAudit (https://slotaudit.com) in the studios' official demo versions: 22 studies, 1,777,000 paid rounds. Each study holds every paid round (mode, session, round, cost, return, free-spin steps), its analysis.json (the returns with their 95% ranges and the other figures of that file), a manifest of what was registered before counting with file digests, and reproduce.cjs, which rebuilds analysis.json from the rounds. For Wolf Gold and Wolf Gold 4 Pack, other-bonuses.csv lists every counted round that started a bonus other than free spins (a respin or a bonus wheel): descriptive counts, read from the game's messages afterwards. Demo credits, not money; a count of one sample, not proof of a game's true return and not a statement about any casino. The study pages with charts and plain answers are at https://slotaudit.com/studies; the method is at https://slotaudit.com/methodology. A second table, casinos/stated-rtp.csv, lists the RTP that licensed online casinos state on their own public game pages beside the studio's top figure (379 rows): stated by the casino, not measured; source https://slotaudit.com/casinos. A third, time-of-day/hours.csv, gives the standard spins of 15 of the studies by the clock hour in which they were played; source https://slotaudit.com/guides/do-slots-pay-more-at-night. Tables that belong to a guide on the site: same-slot/groups.csv, 165 slots in 72 groups that open with the same settings and carry the same stated figures under different names, found among 1,194 demos of ten studios (https://slotaudit.com/guides/same-slot-different-name); volatility-label/results.csv, the volatility word on the rules screen of 21 counted slots beside what 100 of their standard spins gave back (https://slotaudit.com/guides/can-you-trust-slot-volatility); signs-before-a-bonus/results.csv, what the spins just before a bonus and after a big win did on 21 counted slots, beside any spin on the same slot: 14 of 231 comparisons fall outside the range of chance, where luck alone gives about 12 (https://slotaudit.com/guides/can-you-tell-when-a-slot-will-pay); win-odds/stated.csv and win-odds/counted.csv, the odds Pragmatic Play itself states that a spin or a bought feature pays back more than it cost, for 532 slots and per RTP version (stated, not measured), and those odds beside the counts in this repository: 56 ways of playing on 21 slots, none of which differs by more than chance explains (https://slotaudit.com/guides/what-are-the-odds-of-winning-on-a-slot); when-to-stop/results.csv, what 2,434 evenings of 500 counted standard spins did on 22 slots: how many stood 10, 25, 50 or 100 bets ahead at some moment, how many ended ahead, and how many came back to even from 50 or 100 bets down (https://slotaudit.com/guides/when-to-stop-playing-a-slot).",
   "version": "1.6.0",
   "created": "2026-12-23T00:00:00Z",
   "homepage": "https://slotaudit.com/studies",
@@ -871,6 +871,179 @@
         "primaryKey": [
           "study",
           "mode"
+        ]
+      }
+    },
+    {
+      "name": "evenings-of-500-spins",
+      "path": "when-to-stop/results.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "Evenings of 500 counted standard spins: how far ahead they stood, how they ended and how many came back from a loss",
+      "description": "One row per slot: 22 slots, 2,434 evenings cut from the standard spins of the studies in this package, at one flat bet. Source: https://slotaudit.com/guides/when-to-stop-playing-a-slot. How it was made, and every column: DATA-DICTIONARY.md.",
+      "bytes": 2217,
+      "hash": "sha256:6d39a9293159e7dc080816f952c294a4c37a769c482427c0175df00b7f82dd65",
+      "sources": [
+        {
+          "title": "SlotAudit",
+          "path": "https://slotaudit.com/guides/when-to-stop-playing-a-slot"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "slot",
+            "type": "string",
+            "description": "the slot, as in its address https://slotaudit.com/games/<slot>",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "evenings_of_500_spins",
+            "type": "integer",
+            "description": "evenings: 500 standard spins in a row inside one session, cut from its first spin on",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "stood_10_bets_ahead_percent",
+            "type": "number",
+            "description": "share of the evenings that stood at least 10 bets ahead at some moment, in percent",
+            "constraints": {
+              "required": true,
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "stood_25_bets_ahead_percent",
+            "type": "number",
+            "description": "share of the evenings that stood at least 25 bets ahead at some moment, in percent",
+            "constraints": {
+              "required": true,
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "stood_50_bets_ahead_percent",
+            "type": "number",
+            "description": "share of the evenings that stood at least 50 bets ahead at some moment, in percent",
+            "constraints": {
+              "required": true,
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "stood_100_bets_ahead_percent",
+            "type": "number",
+            "description": "share of the evenings that stood at least 100 bets ahead at some moment, in percent",
+            "constraints": {
+              "required": true,
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "ended_ahead_percent",
+            "type": "number",
+            "description": "share of the evenings that ended above the start, in percent",
+            "constraints": {
+              "required": true,
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "highest_point_middle_bets",
+            "type": "number",
+            "description": "the middle of the evenings' highest points, in bets above the start; an evening that never got above the start counts as 0",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "evenings_up_50",
+            "type": "integer",
+            "description": "evenings that stood at least 50 bets ahead at some moment",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "of_those_ended_50_or_more_ahead",
+            "type": "integer",
+            "description": "how many of the evenings_up_50 ended at least 50 bets ahead",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "of_those_ended_a_little_ahead",
+            "type": "integer",
+            "description": "how many of the evenings_up_50 ended ahead by less than 50 bets",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "of_those_ended_at_or_below_start",
+            "type": "integer",
+            "description": "how many of the evenings_up_50 ended at the start or below it",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "evenings_down_50",
+            "type": "integer",
+            "description": "evenings that stood at least 50 bets below the start at some moment",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "of_those_50_down_back_to_even",
+            "type": "integer",
+            "description": "how many of the evenings_down_50 stood at the start or above it again later in the same evening",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "evenings_down_100",
+            "type": "integer",
+            "description": "evenings that stood at least 100 bets below the start at some moment",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "of_those_100_down_back_to_even",
+            "type": "integer",
+            "description": "how many of the evenings_down_100 stood at the start or above it again later in the same evening",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          }
+        ],
+        "primaryKey": [
+          "slot"
         ]
       }
     },

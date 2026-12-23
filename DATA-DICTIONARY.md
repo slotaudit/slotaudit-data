@@ -169,6 +169,26 @@ Those odds beside the rounds in `studies/`: **56 ways of playing on 21 slots**, 
 
 The script does not say what it calls winning, so two readings were held against the rounds. Read as "more than the price", no row differs by more than chance explains (limit: 0.05 divided by the number of rows). Read as "at least the price", 25 of the 56 rows of 23 December 2026 do. The Dog House Megaways has one stated line for its two bonus buys, so both of its rows stand beside that line. Zeus vs Hades – Gods of War has no row. Its rounds are all on the Hades side, so the lines to hold them against are the ones that end in `in Hades mode`.
 
+## `when-to-stop/results.csv` (one row per counted slot)
+
+The standard spins of `studies/`, cut into evenings of 500: **2,434 evenings on 22 slots**, 1,217,000 spins. Source: https://slotaudit.com/guides/when-to-stop-playing-a-slot
+
+| Column | Type | Unit | Meaning |
+|---|---|---|---|
+| `slot` | text | | the slot, as in its address `https://slotaudit.com/games/<slot>` |
+| `evenings_of_500_spins` | integer | | evenings cut from the standard spins of the slot |
+| `stood_10_bets_ahead_percent`, `stood_25_bets_ahead_percent`, `stood_50_bets_ahead_percent`, `stood_100_bets_ahead_percent` | decimal | percent | share of the evenings that stood at least that many bets ahead at some moment |
+| `ended_ahead_percent` | decimal | percent | share of the evenings that ended above the start |
+| `highest_point_middle_bets` | decimal | × the bet | the middle of the evenings' highest points, counted from the start; an evening that never got above the start counts as 0 |
+| `evenings_up_50` | integer | | evenings that stood at least 50 bets ahead at some moment |
+| `of_those_ended_50_or_more_ahead`, `of_those_ended_a_little_ahead`, `of_those_ended_at_or_below_start` | integer | | where those evenings ended: at least 50 bets ahead, ahead by less than 50, at the start or below it |
+| `evenings_down_50`, `evenings_down_100` | integer | | evenings that stood at least 50 or 100 bets below the start at some moment |
+| `of_those_50_down_back_to_even`, `of_those_100_down_back_to_even` | integer | | how many of those stood at the start or above it again later in the same evening |
+
+What an evening is: 500 standard spins in a row inside one recorded session, cut from its first spin on, without overlap. The rest of a session, shorter than that, is not used, and no evening is left out for what happened in it. The balance starts at 0 and is kept in bets, at one flat bet; what a spin pays holds its whole bonus. The questions were written down before the figures were looked at.
+
+How to read it: two slots with a hundred evenings each easily end up 10 points apart in a share by luck alone. How often an evening fell 100 bets behind does differ between slots by more than luck gives. None of it says what the next spin does: the guide holds the spins that came after 50 bets ahead and after 100 behind against what the same slots normally pay, and finds no difference. It also sets five ways to stop side by side; those figures are not in this file. All the slots are of one studio, played in its official demo, and raising the bet was not tested.
+
 ## Licences
 
 Data (the files above): CC BY 4.0, see `LICENSE` and `LICENSE-DATA.md`. Scripts (`reproduce.cjs`, `tools/`, `python/`, `notebooks/`): MIT, see `LICENSE-CODE.md`.

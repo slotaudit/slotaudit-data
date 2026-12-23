@@ -91,6 +91,21 @@ const signsOf = rows => {
   ]);
 };
 
+// One row of when-to-stop/results.csv, counted from the rounds: evenings of 500 standard spins in a row inside one session, cut from its first
+// spin on, with the balance in bets. The sums are whole micro-credits, so a balance of exactly 50 bets counts as 50.
+const eveningsOf = rows => {
+  const micro = value => Math.round(value * 1e6), bet = micro(rows[0].cost), evenings = [];
+  for (const own of Map.groupBy(rows, row => row.session).values()) for (let at = 0; at + 500 <= own.length; at += 500) {
+    let sum = 0;
+    evenings.push(own.slice(at, at + 500).map(row => (sum += micro(row.paid) - micro(row.cost)) / bet));
+  }
+  const count = test => evenings.filter(test).length, percent = test => 100 * count(test) / evenings.length;
+  const top = run => Math.max(0, ...run), up = run => top(run) >= 50;
+  const down = bets => count(run => run.some(x => x <= -bets)), back = bets => count(run => { const at = run.findIndex(x => x <= -bets); return at >= 0 && run.slice(at + 1).some(x => x >= 0); });
+  return [evenings.length, ...[10, 25, 50, 100].map(bets => percent(run => top(run) >= bets)), percent(run => run.at(-1) > 0), quantile(evenings.map(top).sort((a, b) => a - b), 0.5),
+    count(up), count(run => up(run) && run.at(-1) >= 50), count(run => up(run) && run.at(-1) > 0 && run.at(-1) < 50), count(run => up(run) && run.at(-1) <= 0), down(50), back(50), down(100), back(100)];
+};
+
 const studies = fs.readdirSync(path.join(root, 'studies')).sort().map(slug => {
   const dir = path.join(root, 'studies', slug);
   const readme = fs.readFileSync(path.join(dir, 'README.md'), 'utf8');
@@ -130,7 +145,7 @@ const studies = fs.readdirSync(path.join(root, 'studies')).sort().map(slug => {
     return {
       mode, label: modeName[mode] ?? mode, kind: isBuy ? 'buy' : 'spin', rounds: rows.length, paying: rows.filter(r => r.paid > 0).length, ahead: rows.filter(r => r.paid > r.cost + 1e-9).length, sessions: new Set(rows.map(r => r.session)).size,
       costCredits: rows[0].cost, stated: statedRtp(slug, manifest, mode),
-      observedRtp: a.observedReturnPercent, ci95: a.returnPercentInterval95, middle100, signs: mode === 'standard' ? signsOf(rows) : null,
+      observedRtp: a.observedReturnPercent, ci95: a.returnPercentInterval95, middle100, signs: mode === 'standard' ? signsOf(rows) : null, evenings: mode === 'standard' ? eveningsOf(rows) : null,
     };
   });
   let other = null;
@@ -296,12 +311,38 @@ for (const row of winCounted?.rows ?? []) {
   const own = studies.find(s => s.slug === row.study)?.modes.find(m => m.mode === row.mode), told = winStated?.rows.some(line => line.slot === row.slot && Number(line.stated_one_in) === Number(row.stated_one_in));
   if (own?.rounds !== Number(row.rounds) || own.paying !== Number(row.rounds_that_paid_something) || own.ahead !== Number(row.rounds_that_paid_more_than_they_cost) || Math.abs(own.rounds / own.ahead - Number(row.counted_one_in)) > 0.0051 || !told || Number(row.chance_of_a_gap_this_large) < 0.05 / winCounted.rows.length) throw new Error(`win-odds/counted.csv: the ${row.mode} row of ${row.study} does not fit its rounds or win-odds/stated.csv, or differs by more than chance; take the files from the guide again or reword what the tables say`);
 }
+const evening = (name, description) => ({ name, type: 'integer', description, constraints: { required: true, minimum: 0 } });
+const whenToStop = guideTable({
+  name: 'evenings-of-500-spins', path: 'when-to-stop/results.csv', guide: 'when-to-stop-playing-a-slot',
+  title: 'Evenings of 500 counted standard spins: how far ahead they stood, how they ended and how many came back from a loss',
+  about: rows => `One row per slot: ${rows.length} slots, ${fmt(rows.reduce((sum, row) => sum + Number(row.evenings_of_500_spins), 0))} evenings cut from the standard spins of the studies in this package, at one flat bet.`,
+  fields: [
+    slotField,
+    evening('evenings_of_500_spins', 'evenings: 500 standard spins in a row inside one session, cut from its first spin on'),
+    ...[10, 25, 50, 100].map(bets => figure(`stood_${bets}_bets_ahead_percent`, `share of the evenings that stood at least ${bets} bets ahead at some moment, in percent`, share)),
+    figure('ended_ahead_percent', 'share of the evenings that ended above the start, in percent', share),
+    figure('highest_point_middle_bets', "the middle of the evenings' highest points, in bets above the start; an evening that never got above the start counts as 0"),
+    evening('evenings_up_50', 'evenings that stood at least 50 bets ahead at some moment'),
+    evening('of_those_ended_50_or_more_ahead', 'how many of the evenings_up_50 ended at least 50 bets ahead'),
+    evening('of_those_ended_a_little_ahead', 'how many of the evenings_up_50 ended ahead by less than 50 bets'),
+    evening('of_those_ended_at_or_below_start', 'how many of the evenings_up_50 ended at the start or below it'),
+    ...[50, 100].flatMap(bets => [evening(`evenings_down_${bets}`, `evenings that stood at least ${bets} bets below the start at some moment`), evening(`of_those_${bets}_down_back_to_even`, `how many of the evenings_down_${bets} stood at the start or above it again later in the same evening`)]),
+  ],
+  primaryKey: ['slot'],
+});
+for (const row of whenToStop?.rows ?? []) {
+  const told = whenToStop.fields.slice(1).map(field => Number(row[field.name]));
+  const same = studies.filter(s => s.modes.some(m => m.evenings?.every((counted, i) => Math.abs(counted - told[i]) < 0.0051)));
+  if (same.length !== 1) throw new Error(`when-to-stop/results.csv: the row of ${row.slot} fits the standard spins of ${same.length} studies; take the file from the guide again`);
+}
+const evenings = (whenToStop?.rows ?? []).reduce((sum, row) => sum + Number(row.evenings_of_500_spins), 0);
 // What README.md, LICENSE-DATA.md and the abstract say about each guide; one whose files are not in this folder is left out.
 const guides = [
   { tables: [sameSlot], credit: 'for the slots under another name', says: () => `${sameSlot.rows.length} slots in ${sameGroups.length} groups that open with the same settings and carry the same stated figures under different names, found among 1,194 demos of ten studios` },
   { tables: [volatilityWord], credit: 'for the volatility word', says: () => `the volatility word on the rules screen of ${volatilityWord.rows.length} counted slots beside what 100 of their standard spins gave back` },
   { tables: [beforeBonus], credit: 'for the spins before a bonus', says: () => `what the spins just before a bonus and after a big win did on ${beforeSlots.size} counted slots, beside any spin on the same slot: ${besideChance.above + besideChance.below} of ${beforeBonus.rows.length} comparisons fall outside the range of chance, where luck alone gives about ${byLuck}` },
   { tables: [winStated, winCounted], credit: "for the odds of winning, with a word that the stated ones are Pragmatic Play's own and not measured", says: () => `the odds Pragmatic Play itself states that a spin or a bought feature pays back more than it cost, for ${new Set(winStated.rows.map(row => row.slot)).size} slots and per RTP version (stated, not measured), and those odds beside the counts in this repository: ${winCounted.rows.length} ways of playing on ${new Set(winCounted.rows.map(row => row.slot)).size} slots, none of which differs by more than chance explains` },
+  { tables: [whenToStop], credit: 'for the evenings of 500 spins', says: () => `what ${fmt(evenings)} evenings of 500 counted standard spins did on ${whenToStop.rows.length} slots: how many stood 10, 25, 50 or 100 bets ahead at some moment, how many ended ahead, and how many came back to even from 50 or 100 bets down` },
 ].filter(guide => guide.tables.every(Boolean)).map(guide => ({ ...guide, url: guide.tables[0].guide, files: guide.tables.map(table => table.path) }));
 const guideTables = guides.flatMap(guide => guide.tables);
 const withOther = studies.filter(s => s.other);
@@ -480,6 +521,7 @@ if (beforeBonus) {
 }
 if (winStated) rewrite('DATA-DICTIONARY.md', /\*\*[\d,]+ rows for \d+ slots\*\*/, `**${fmt(winStated.rows.length)} rows for ${new Set(winStated.rows.map(row => row.slot)).size} slots**`);
 if (winCounted) rewrite('DATA-DICTIONARY.md', /\*\*\d+ ways of playing on \d+ slots\*\*/, `**${winCounted.rows.length} ways of playing on ${new Set(winCounted.rows.map(row => row.slot)).size} slots**`);
+if (whenToStop) rewrite('DATA-DICTIONARY.md', /\*\*[\d,]+ evenings on \d+ slots\*\*, [\d,]+ spins/, `**${fmt(evenings)} evenings on ${whenToStop.rows.length} slots**, ${fmt(500 * evenings)} spins`);
 const countSentence = (text, where) => put(text, /\d+ studies, [\d,]+ paid rounds of [^,]+? slots,/, `${studies.length} studies, ${fmt(total)} paid rounds of ${slotsPhrase},`, where);
 const cardText = (text, where) => {
   let out = put(text, /Every paid round of [\w-]+ counts of online slots/, `Every paid round of ${word(studies.length)} counts of online slots`, where);
