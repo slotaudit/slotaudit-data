@@ -32,6 +32,20 @@ Only in the folders of games that have such a bonus. So far: the Money Respin of
 
 **These counts are descriptive.** The files were made after the counts, from the messages the game sent in every counted round. Where the wheel stopped was not registered beforehand. `reproduce.cjs` does not use these files, and their digests are in `datapackage.json`, not in `manifest.json`; `tools/build-metadata.mjs` stops when a row has no round in `rounds.csv` or another return than that round.
 
+## `studies/<study>/fishermen.csv` (one row per spin that fed a fisherman)
+
+Only in the folder of Big Bass Trophy Catch (4,533 rows). Three fishermen stand beside the reels of that game. Scatters on a spin can feed one of them, and a feeding sometimes starts his free spins.
+
+| Column | Type | Unit | Meaning |
+|---|---|---|---|
+| `mode`, `session`, `round` | text, integer, integer | | the round, with the same values as in `rounds.csv` of the study |
+| `fisherman_free_spins` | integer | free spins | which fisherman was fed, named by the free spins he gives: 10, 15 or 20 |
+| `earlier_feedings` | integer | | how often he had been fed before, counted since he last started the free spins or since the session began |
+| `fisherman_started_free_spins` | integer | | 1 when this feeding started his free spins, 0 when it did not |
+| `scatters_on_the_reels` | integer | | scatters on the reels of that spin, 2 or 3. Three start the free spins by themselves, so in the 15 rows with a 3 the spin did start free spins, but not his |
+
+The file was made after the count, from the messages the game sent in every counted round. The question behind it, whether a fuller fisherman starts the free spins sooner, was not part of the registration; how it would be tested was written down before the count was finished. `reproduce.cjs` does not use this file, and its digest is in `datapackage.json`, not in `manifest.json`; `tools/build-metadata.mjs` stops when a row does not fit `rounds.csv` or the feedings before it.
+
 ## `studies/<study>/analysis.json` (the figures `reproduce.cjs` rebuilds)
 
 `node reproduce.cjs` in a study folder checks the files against the digests in `manifest.json` and rebuilds this file from `rounds.csv`, byte for byte. Under `modes.<mode>`:

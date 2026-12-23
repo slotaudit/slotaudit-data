@@ -61,6 +61,15 @@ const otherFields = [
   { name: 'round_return_x_bet', type: 'number', description: 'what the whole round paid back, line wins included, as a multiple of the bet', constraints: { required: true, minimum: 0 } },
 ];
 
+// studies/<study>/fishermen.csv: the spins that fed one of the fishermen beside the reels, as published with the study page.
+const feedingFields = [
+  ...otherFields.slice(0, 3),
+  { name: 'fisherman_free_spins', type: 'integer', description: 'which fisherman was fed, named by the free spins he gives', constraints: { required: true, enum: [10, 15, 20] } },
+  { name: 'earlier_feedings', type: 'integer', description: 'how often he had been fed before, counted since he last started the free spins or since the session began', constraints: { required: true, minimum: 0 } },
+  { name: 'fisherman_started_free_spins', type: 'integer', description: '1 when this feeding started his free spins, 0 when it did not', constraints: { required: true, enum: [0, 1] } },
+  { name: 'scatters_on_the_reels', type: 'integer', description: 'scatters on the reels of that spin; three start the free spins by themselves, so on such a spin the start is not counted as his', constraints: { required: true, minimum: 2 } },
+];
+
 // The rows of signs-before-a-bonus/results.csv for one slot, counted from its standard spins: what the spins before a bonus (a round with free
 // spins) or after a win of 50 bets or more did, beside any spin. A spin counts once and a session is never joined to the next one. Before a
 // bonus the bonus rounds stay out, and a spin takes part only when that many spins follow it in its session. In whole micro-credits.
@@ -156,7 +165,20 @@ const studies = fs.readdirSync(path.join(root, 'studies')).sort().map(slug => {
     for (const row of rows) { const cells = row.split(','), back = paid.get(cells.slice(0, 3).join()); if (back == null || Math.abs(back / base - Number(cells.at(-1))) > 1e-9) throw new Error(`${slug}/other-bonuses.csv: "${row}" is not a counted round with that return`); }
     other = { rows: rows.length, bytes: bytes.length, sha: crypto.createHash('sha256').update(bytes).digest('hex') };
   }
-  return { slug, title, game, studio, published, other, digest: manifest.sourceEvidenceSha256, url: `${site}/studies/${slug}`, rounds: lines.length - 1, bytes: csv.length, sha, modes, providerGameId: manifest.measurement.providerGameId };
+  let feedings = null;
+  if (fs.existsSync(path.join(dir, 'fishermen.csv'))) {
+    const bytes = fs.readFileSync(path.join(dir, 'fishermen.csv')), [head, ...rows] = bytes.toString('utf8').trim().split('\n');
+    if (head !== feedingFields.map(field => field.name).join(',')) throw new Error(`${slug}/fishermen.csv: unexpected header ${head}`);
+    const freeSpins = new Map(lines.slice(1).map(line => { const cells = line.split(','); return [['mode', 'session', 'round'].map(name => cells[col(name)]).join(), Number(cells[col('free_spin_steps')])]; })), fed = new Map();
+    // Free spins on such a spin come from him or from three scatters, and his count starts again after his own start only.
+    for (const row of rows) {
+      const [mode, session, round, man, earlier, his, scatters] = row.split(','), steps = freeSpins.get([mode, session, round].join()), key = [mode, session, man].join(), three = Number(scatters) >= 3;
+      if (steps == null || (steps > 0) !== (his === '1' || three) || (his === '1' && three) || Number(earlier) !== (fed.get(key) ?? 0)) throw new Error(`${slug}/fishermen.csv: "${row}" does not fit rounds.csv or the feedings before it`);
+      fed.set(key, his === '1' ? 0 : Number(earlier) + 1);
+    }
+    feedings = { rows: rows.length, bytes: bytes.length, sha: crypto.createHash('sha256').update(bytes).digest('hex') };
+  }
+  return { slug, title, game, studio, published, other, feedings, digest: manifest.sourceEvidenceSha256, url: `${site}/studies/${slug}`, rounds: lines.length - 1, bytes: csv.length, sha, modes, providerGameId: manifest.measurement.providerGameId };
 });
 
 const total = studies.reduce((sum, s) => sum + s.rounds, 0);
@@ -345,11 +367,12 @@ const guides = [
   { tables: [whenToStop], credit: 'for the evenings of 500 spins', says: () => `what ${fmt(evenings)} evenings of 500 counted standard spins did on ${whenToStop.rows.length} slots: how many stood 10, 25, 50 or 100 bets ahead at some moment, how many ended ahead, and how many came back to even from 50 or 100 bets down` },
 ].filter(guide => guide.tables.every(Boolean)).map(guide => ({ ...guide, url: guide.tables[0].guide, files: guide.tables.map(table => table.path) }));
 const guideTables = guides.flatMap(guide => guide.tables);
-const withOther = studies.filter(s => s.other);
+const withOther = studies.filter(s => s.other), withFeedings = studies.filter(s => s.feedings);
 const collectionTitle = `SlotAudit data: ${studies.length} studies, ${fmt(total)} counted slot rounds from official studio demos`;
 const abstract = `Round-by-round results of online slots, counted by SlotAudit (${site}) in the studios' official demo versions: ${studies.length} studies, ${fmt(total)} paid rounds. ` +
   'Each study holds every paid round (mode, session, round, cost, return, free-spin steps), its analysis.json (the returns with their 95% ranges and the other figures of that file), a manifest of what was registered before counting with file digests, and reproduce.cjs, which rebuilds analysis.json from the rounds. ' +
   (withOther.length ? `For ${andList(withOther.map(s => s.game))}, other-bonuses.csv lists every counted round that started a bonus other than free spins (a respin or a bonus wheel): descriptive counts, read from the game's messages afterwards. ` : '') +
+  (withFeedings.length ? `For ${andList(withFeedings.map(s => s.game))}, fishermen.csv lists every counted spin that fed one of the fishermen beside the reels, read from the game's messages afterwards. ` : '') +
   `Demo credits, not money; a count of one sample, not proof of a game's true return and not a statement about any casino. The study pages with charts and plain answers are at ${site}/studies; the method is at ${site}/methodology.` +
   (hasCasinos ? ` A second table, casinos/stated-rtp.csv, lists the RTP that licensed online casinos state on their own public game pages beside the studio's top figure (${casinoRows.toLocaleString('en-US')} rows): stated by the casino, not measured; source ${site}/casinos.` : '') +
   (hoursBytes ? ` A third, time-of-day/hours.csv, gives the standard spins of ${hourSlots.length} of the studies by the clock hour in which they were played; source ${hoursGuide}.` : '') +
@@ -423,6 +446,13 @@ const datapackage = {
       bytes: s.other.bytes, hash: `sha256:${s.other.sha}`, sources: [{ title: s.title, path: s.url }],
       schema: { fields: otherFields, primaryKey: ['mode', 'session', 'round'], foreignKeys: [{ fields: ['mode', 'session', 'round'], reference: { resource: s.slug, fields: ['mode', 'session', 'round'] } }] },
     })),
+    ...withFeedings.map(s => ({
+      name: `${s.slug}-fishermen`, path: `studies/${s.slug}/fishermen.csv`, profile: 'tabular-data-resource', format: 'csv', mediatype: 'text/csv', encoding: 'utf-8',
+      title: `${s.game}: every spin that fed a fisherman`,
+      description: `${fmt(s.feedings.rows)} of the ${fmt(s.rounds)} counted rounds, with which fisherman was fed, how often he had been fed before and whether it started his free spins. Read from the game's messages after the count. Study page: ${s.url}`,
+      bytes: s.feedings.bytes, hash: `sha256:${s.feedings.sha}`, sources: [{ title: s.title, path: s.url }],
+      schema: { fields: feedingFields, primaryKey: ['mode', 'session', 'round'], foreignKeys: [{ fields: ['mode', 'session', 'round'], reference: { resource: s.slug, fields: ['mode', 'session', 'round'] } }] },
+    })),
   ],
 };
 fs.writeFileSync(path.join(root, 'datapackage.json'), JSON.stringify(datapackage, null, 2) + '\n');
@@ -432,7 +462,7 @@ const studyList = studies.map(s => `<li><a href="${s.url}">${s.title}</a> (${fmt
 const zenodo = {
   upload_type: 'dataset', title: collectionTitle, version, language: 'eng', access_right: 'open', license: 'cc-by-4.0', imprint_publisher: 'SlotAudit',
   creators: [{ name: 'Karajanov, Matze', affiliation: 'SlotAudit', orcid }],
-  description: `<p>${abstract}</p><p>Studies in this version:</p><ul>${studyList}</ul>${hasCasinos ? `<p>The casino table (casinos/stated-rtp.csv, ${casinoRows.toLocaleString('en-US')} rows) holds figures stated by the casinos on their own public game pages, not measured; source <a href="${site}/casinos">${site}/casinos</a>.</p>` : ''}<p>Data files (rounds.csv, ${withOther.length ? 'other-bonuses.csv, ' : ''}analysis.json, manifest.json, summary.csv${hasCasinos ? ', casinos/stated-rtp.csv' : ''}${hoursBytes ? ', time-of-day/hours.csv' : ''}${guideTables.map(table => `, ${table.path}`).join('')}) under CC BY 4.0; scripts under MIT. Credit SlotAudit and link the study page you used${hasCasinos ? ', or https://slotaudit.com/casinos for the casino table' : ''}${hoursBytes ? `, or ${hoursGuide} for the clock hours` : ''}${guideTables.length ? ', or for each other table the guide given above as its source' : ''}.</p>`,
+  description: `<p>${abstract}</p><p>Studies in this version:</p><ul>${studyList}</ul>${hasCasinos ? `<p>The casino table (casinos/stated-rtp.csv, ${casinoRows.toLocaleString('en-US')} rows) holds figures stated by the casinos on their own public game pages, not measured; source <a href="${site}/casinos">${site}/casinos</a>.</p>` : ''}<p>Data files (rounds.csv, ${withOther.length ? 'other-bonuses.csv, ' : ''}${withFeedings.length ? 'fishermen.csv, ' : ''}analysis.json, manifest.json, summary.csv${hasCasinos ? ', casinos/stated-rtp.csv' : ''}${hoursBytes ? ', time-of-day/hours.csv' : ''}${guideTables.map(table => `, ${table.path}`).join('')}) under CC BY 4.0; scripts under MIT. Credit SlotAudit and link the study page you used${hasCasinos ? ', or https://slotaudit.com/casinos for the casino table' : ''}${hoursBytes ? `, or ${hoursGuide} for the clock hours` : ''}${guideTables.length ? ', or for each other table the guide given above as its source' : ''}.</p>`,
   keywords,
   related_identifiers: [
     { identifier: `${site}/studies`, relation: 'isSupplementTo', scheme: 'url', resource_type: 'publication-report' },
@@ -511,7 +541,7 @@ const code = items => andList(items.map(item => `\`${item}\``)), hoursFile = hou
 rewrite('README.md', /(?<=- `casinos\/stated-rtp\.csv`[^\n]*\n)(?:- `[a-z-]+\/[a-z-]+\.csv`[^\n]*\n)*(?=- `notebooks\/)/,
   hoursFile.map(file => `- \`${file}\`: standard spins by the clock hour in which they were played, one row per slot and hour: how many, how many paid anything and what came back per 100 staked. Source ${hoursGuide}. Method, columns and the study behind each slot: \`time-of-day/README.md\`.\n`).join('') +
   guides.map(guide => `- ${code(guide.files)}: ${guide.says()}. Source ${guide.url}. Columns and how it was made: \`DATA-DICTIONARY.md\`.\n`).join(''));
-rewrite('LICENSE-DATA.md', /Applies to every `rounds\.csv`[^\n]*/, `Applies to every ${code(['rounds.csv', ...(withOther.length ? ['other-bonuses.csv'] : []), 'analysis.json', 'manifest.json'])} in this repository, to \`summary.csv\`, to ${code(['casinos/stated-rtp.csv', ...hoursFile, ...guides.flatMap(guide => guide.files)])}.`);
+rewrite('LICENSE-DATA.md', /Applies to every `rounds\.csv`[^\n]*/, `Applies to every ${code(['rounds.csv', ...(withOther.length ? ['other-bonuses.csv'] : []), ...(withFeedings.length ? ['fishermen.csv'] : []), 'analysis.json', 'manifest.json'])} in this repository, to \`summary.csv\`, to ${code(['casinos/stated-rtp.csv', ...hoursFile, ...guides.flatMap(guide => guide.files)])}.`);
 rewrite('LICENSE-DATA.md', /\(for the casino table: [^\n]*\)(?=, and say if you changed it)/, `(for the casino table: ${site}/casinos, and say the figures are stated by the casinos, not measured${hoursFile.map(() => `; for the clock hours: ${hoursGuide}`).join('')}${guides.map(guide => `; ${guide.credit}: ${guide.url}`).join('')})`);
 if (sameSlot) rewrite('DATA-DICTIONARY.md', /\*\*\d+ slots in \d+ groups\*\*/, `**${sameSlot.rows.length} slots in ${sameGroups.length} groups**`);
 if (volatilityWord) rewrite('DATA-DICTIONARY.md', /\*\*\d+ counted slots, [\d,]+ standard spins\*\*/, `**${volatilityWord.rows.length} counted slots, ${fmt(volatilityWord.rows.reduce((sum, row) => sum + Number(row.standard_spins), 0))} standard spins**`);

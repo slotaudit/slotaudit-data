@@ -73,7 +73,8 @@ Source and charts: https://slotaudit.com/studies/big-bass-trophy-catch-standard-
 | File | What it is |
 |---|---|
 | `rounds.csv` | one row per paid round, 102,000 rows |
-| `analysis.json` | the figures the study page shows, computed from `rounds.csv` |
+| `fishermen.csv` | one row per spin that fed a fisherman, 4,533 rows |
+| `analysis.json` | the figures the study page shows, computed from `rounds.csv`; what the page says about the fishermen comes from `fishermen.csv` |
 | `manifest.json` | what was registered before counting and the file digests |
 | `reproduce.cjs` | recomputes `analysis.json` from `rounds.csv`; run `node reproduce.cjs` in this folder |
 
@@ -87,6 +88,16 @@ Columns of `rounds.csv`:
 - `free_spin_steps`: how many free spins the round contained; 0 means no free spins
 
 Return to player (RTP) of a mode is the sum of `return_credits` divided by the sum of `debit_credits` over its rows.
+
+Columns of `fishermen.csv`, one row per spin that fed a fisherman:
+
+- `mode`, `session`, `round`: the round, as in `rounds.csv`
+- `fisherman_free_spins`: which fisherman was fed, named by the free spins he gives: 10, 15 or 20
+- `earlier_feedings`: how often he had been fed before, counted since he last started the free spins or since the session began
+- `fisherman_started_free_spins`: 1 when this feeding started his free spins, 0 when it did not
+- `scatters_on_the_reels`: scatters on the reels of that spin. Three start the free spins by themselves, so on such a spin the start is not counted as his
+
+The feedings were read from the messages the game sent in every counted round, after the count. `reproduce.cjs` does not use this file, and its digest is in `datapackage.json`, not in `manifest.json`.
 
 ## How it was counted
 
@@ -110,7 +121,7 @@ Every paid round of Big Bass Trophy Catch played in the provider's official USD 
 
 ## Use and cite
 
-Data (`rounds.csv`, `analysis.json`, `manifest.json`): CC BY 4.0. Script: MIT. Use it, also commercially, with this credit and a link to the study:
+Data (`rounds.csv`, `fishermen.csv`, `analysis.json`, `manifest.json`): CC BY 4.0. Script: MIT. Use it, also commercially, with this credit and a link to the study:
 
 > Matze Karajanov, "Big Bass Trophy Catch: 50,000 standard spins v 50,000 ante spins v two bonus buys", SlotAudit, 2026-12-23. https://slotaudit.com/studies/big-bass-trophy-catch-standard-v-ante-v-two-bonus-buys
 
