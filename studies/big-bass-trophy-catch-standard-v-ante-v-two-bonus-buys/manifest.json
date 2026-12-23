@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 4,
+  "state": "VERIFIED_LOCAL_PUBLICATION_STAGE",
+  "study": "big-bass-trophy-catch-20261223-matze-v1",
+  "gameSlug": "big-bass-trophy-catch",
+  "source": "official_provider_demo",
+  "currency": "USD",
+  "protocolSha256": "b1f19c3f279d6f78fe515189575a3f31658d73d3a9f0d1cd4c3823eeef4b24a4",
+  "sourceEvidenceSha256": "9a188f42e9614f7ab4c4c6bd1543dbb092e7d85308190c2edcb6c7bc77ad565b",
+  "measurement": {
+    "providerGameId": "vs10bbtrphfshn",
+    "rtp": {
+      "basis": "native_by_mode",
+      "percentByMode": {
+        "standard": "96.50",
+        "ante": "96.50",
+        "bonus_buy": "96.50",
+        "super_bonus_buy": "96.50"
+      },
+      "evidence": {
+        "kind": "native_rtp_disclosure",
+        "sha256": "38cb0348e6920d9f261986d5ae27519ce5171b5ae7233608ea7e9c4e2695b552"
+      }
+    }
+  },
+  "cohorts": {
+    "baseStake": "0.100000",
+    "targets": {
+      "standard": 50000,
+      "ante": 50000,
+      "bonus_buy": 1000,
+      "super_bonus_buy": 1000
+    },
+    "actualWagers": {
+      "standard": "0.10",
+      "ante": "0.15",
+      "bonus_buy": "10.00",
+      "super_bonus_buy": "30.00"
+    },
+    "sessionsPerMode": {
+      "standard": 50,
+      "ante": 50,
+      "bonus_buy": 50,
+      "super_bonus_buy": 50
+    },
+    "fixedOutlayCredits": "30.000000",
+    "baseFixedOutlayCredits": "15.000000"
+  },
+  "fields": [
+    "mode",
+    "session",
+    "round",
+    "debit_credits",
+    "return_credits",
+    "free_spin_steps"
+  ],
+  "roundsOutsideTheCount": {
+    "maximumWinMultiplier": 5001,
+    "openRounds": [],
+    "settledNotAccepted": [],
+    "sessionsExcludedInFull": []
+  },
+  "files": {
+    "rounds.csv": {
+      "sha256": "da3cc3d465d87cf2518d9b5d2261a80d370e90eb4eae89b319edb97a03c8b8dd",
+      "bytes": 3454671
+    },
+    "analysis.json": {
+      "sha256": "d68b1bfe639febc5b69779de3c3a1c26eb2c4440e53526bb765f7d6ae08338cb",
+      "bytes": 8659
+    },
+    "reproduce.cjs": {
+      "sha256": "cc25130a5dc61a228ce015cb9439f515625039e12129df38d4e5fa27e7055a67",
+      "bytes": 29043
+    }
+  }
+}

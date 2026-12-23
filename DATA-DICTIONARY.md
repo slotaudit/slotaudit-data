@@ -101,7 +101,7 @@ Two groups show two maximums, because the pages of their slots quote different p
 
 ## `volatility-label/results.csv` (one row per counted slot whose rules screen names its volatility)
 
-The word on a slot's own rules screen beside what its standard spins did: **19 counted slots, 1,050,000 standard spins**, all of Pragmatic Play and all in `studies/`. Source: https://slotaudit.com/guides/can-you-trust-slot-volatility
+The word on a slot's own rules screen beside what its standard spins did: **21 counted slots, 1,150,000 standard spins**, all of Pragmatic Play and all in `studies/`. Source: https://slotaudit.com/guides/can-you-trust-slot-volatility
 
 | Column | Type | Unit | Meaning |
 |---|---|---|---|
@@ -118,6 +118,26 @@ The word on a slot's own rules screen beside what its standard spins did: **19 c
 | `return_all_spins_percent` | decimal | percent of the stake | what all the spins together gave back |
 
 The method was written down before the figures were looked at, with `range` as the measure that decides. `spins_that_paid_percent` and `one_100x_win_in` were added after the first look, because the rules screen says of a high slot that it pays less often and has a higher chance of big wins in a short time. Wolf Gold was counted too and is left out, because no rules screen with a word was read for it. The studio does not publish how it chooses the word, so nothing here says that a word is wrong.
+
+## `signs-before-a-bonus/results.csv` (one row per slot and comparison)
+
+What the standard spins of a slot did just before a bonus and after a big win, beside any of its spins: **231 comparisons on 21 counted slots**, all of Pragmatic Play and all in `studies/`. Source: https://slotaudit.com/guides/can-you-tell-when-a-slot-will-pay
+
+| Column | Type | Unit | Meaning |
+|---|---|---|---|
+| `comparison` | text | | which spins were looked at and what was asked of them: eleven per slot, named below |
+| `slot` | text | | the slot, as in its address `https://slotaudit.com/games/<slot>` |
+| `spins_looked_at` | integer | | the spins in those places; a spin counts once, also when two bonuses follow it |
+| `spins_that_did_it` | integer | | how many of them did what the comparison asks |
+| `share_percent` | decimal | percent | `spins_that_did_it` out of `spins_looked_at` |
+| `any_spin_percent` | decimal | percent | the same share over any spin of that slot |
+| `difference_low_95`, `difference_high_95` | decimal | percentage points | the 95% range of `share_percent` minus `any_spin_percent` |
+
+The eleven comparisons: the 10, 25 and 50 spins before a bonus, how many paid something and how many paid 5 times the bet or more (six); the 10, 25 and 50 spins before a bonus that paid 100 times the bet or more, how many paid something (three); the 100 spins after a win of 50 times the bet or more, how many paid something and how many started a bonus (two).
+
+How it was counted: a bonus is a round with free spins (`free_spin_steps` above 0); a feature without free spins, such as the money respin of Wolf Gold, does not make a round a bonus here. A session is never joined to the next one. Before a bonus, the bonus rounds themselves stay out on both sides, and a spin takes part only when that many spins follow it in its session. After a big win every standard spin takes part. The method was written down before the figures were looked at. It is an extra look at the rounds and was not part of the registration of any count.
+
+How to read it: luck alone puts about 12 of the 231 rows outside their range; 14 are, 7 above and 7 below. The rows of one slot overlap, since the 10 spins before a bonus are also among the 25 and the 50. The slots are not thrown on one heap: the guide adds up the differences per slot. Wolf Gold 4 Pack is not in the file, because it has no free spins. Two scatters on the screen are not in the published rounds, so they are not tested.
 
 ## Licences
 

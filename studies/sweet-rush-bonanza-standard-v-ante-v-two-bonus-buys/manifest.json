@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 4,
+  "state": "VERIFIED_LOCAL_PUBLICATION_STAGE",
+  "study": "sweet-rush-bonanza-20261223-matze-v1",
+  "gameSlug": "sweet-rush-bonanza",
+  "source": "official_provider_demo",
+  "currency": "USD",
+  "protocolSha256": "6d9625ffbf07d7e71c0579848343db5ceb391fcf5428b30fd1363230e9c4c2b7",
+  "sourceEvidenceSha256": "58f47de21b0be9b65125731954b8ad1a18418c2491d5175109b8efcab73937e3",
+  "measurement": {
+    "providerGameId": "vs20swrbon",
+    "rtp": {
+      "basis": "native_by_mode",
+      "percentByMode": {
+        "standard": "96.50",
+        "ante": "96.50",
+        "bonus_buy": "96.50",
+        "super_bonus_buy": "96.50"
+      },
+      "evidence": {
+        "kind": "native_rtp_disclosure",
+        "sha256": "63e15fbbf078b236310b9cd72bc54e99666800549d0bb33a8fee10d3ffbe294d"
+      }
+    }
+  },
+  "cohorts": {
+    "baseStake": "0.200000",
+    "targets": {
+      "standard": 50000,
+      "ante": 50000,
+      "bonus_buy": 1000,
+      "super_bonus_buy": 1000
+    },
+    "actualWagers": {
+      "standard": "0.20",
+      "ante": "0.60",
+      "bonus_buy": "20.00",
+      "super_bonus_buy": "100.00"
+    },
+    "sessionsPerMode": {
+      "standard": 50,
+      "ante": 51,
+      "bonus_buy": 52,
+      "super_bonus_buy": 52
+    },
+    "fixedOutlayCredits": "100.000000",
+    "baseFixedOutlayCredits": "60.000000"
+  },
+  "fields": [
+    "mode",
+    "session",
+    "round",
+    "debit_credits",
+    "return_credits",
+    "free_spin_steps"
+  ],
+  "roundsOutsideTheCount": {
+    "maximumWinMultiplier": 5001,
+    "openRounds": [],
+    "settledNotAccepted": [],
+    "sessionsExcludedInFull": []
+  },
+  "files": {
+    "rounds.csv": {
+      "sha256": "e9bcc5830eb4f09d1e9d2f322261262d436d523844713ef8c3f784d24e7d57b4",
+      "bytes": 3456976
+    },
+    "analysis.json": {
+      "sha256": "47aab7a681a7da01eb0d140ad328549198d885f75189a713044ba7dd035c9cd3",
+      "bytes": 8607
+    },
+    "reproduce.cjs": {
+      "sha256": "cc25130a5dc61a228ce015cb9439f515625039e12129df38d4e5fa27e7055a67",
+      "bytes": 29043
+    }
+  }
+}

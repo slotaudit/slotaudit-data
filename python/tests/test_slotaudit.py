@@ -10,12 +10,14 @@ import slotaudit
 ROOT = Path(__file__).resolve().parents[2]
 
 # What the live study pages print for "the middle 100-spin stretch", read on slotaudit.com on 2026-12-19, for the two Dog House studies on 2026-12-20
-# for The Dog House Megaways, Starlight Princess and Big Bass Splash 1000 on 2026-12-21, and for the seven studies of 2026-12-23 on that day.
+# for The Dog House Megaways, Starlight Princess and Big Bass Splash 1000 on 2026-12-21, and for the nine studies of 2026-12-23 on that day.
 PAGE_MIDDLE_100 = {
     ("big-bass-bonanza-50000-standard-spins", "standard"): 74,
     ("big-bass-splash-1000-standard-v-ante-v-two-bonus-buys", "standard"): 64,
     ("big-bass-splash-1000-standard-v-ante-v-two-bonus-buys", "ante"): 70,
     ("big-bass-splash-50000-spins-1000-bonus-buys", "standard"): 58,
+    ("big-bass-trophy-catch-standard-v-ante-v-two-bonus-buys", "standard"): 60,
+    ("big-bass-trophy-catch-standard-v-ante-v-two-bonus-buys", "ante"): 64,
     ("bigger-bass-bonanza-100000-standard-spins", "standard"): 61,
     ("bigger-bass-splash-standard-v-ante-v-two-bonus-buys", "standard"): 58,
     ("bigger-bass-splash-standard-v-ante-v-two-bonus-buys", "ante"): 64,
@@ -33,6 +35,8 @@ PAGE_MIDDLE_100 = {
     ("sugar-rush-50000-spins-1000-bonus-buys", "standard"): 66,
     ("sweet-bonanza-1000-standard-v-ante-v-two-bonus-buys", "standard"): 79,
     ("sweet-bonanza-1000-standard-v-ante-v-two-bonus-buys", "ante"): 69,
+    ("sweet-rush-bonanza-standard-v-ante-v-two-bonus-buys", "standard"): 70,
+    ("sweet-rush-bonanza-standard-v-ante-v-two-bonus-buys", "ante"): 80,
     ("the-dog-house-100000-standard-spins", "standard"): 55,
     ("the-dog-house-dog-or-alive-50000-spins-1000-bonus-buys", "standard"): 55,
     ("the-dog-house-megaways-50000-spins-2000-bonus-buys", "standard"): 64,

@@ -61,6 +61,36 @@ const otherFields = [
   { name: 'round_return_x_bet', type: 'number', description: 'what the whole round paid back, line wins included, as a multiple of the bet', constraints: { required: true, minimum: 0 } },
 ];
 
+// The rows of signs-before-a-bonus/results.csv for one slot, counted from its standard spins: what the spins before a bonus (a round with free
+// spins) or after a win of 50 bets or more did, beside any spin. A spin counts once and a session is never joined to the next one. Before a
+// bonus the bonus rounds stay out, and a spin takes part only when that many spins follow it in its session. In whole micro-credits.
+const signsOf = rows => {
+  const sessions = [...Map.groupBy(rows, row => row.session).values()], micro = value => Math.round(value * 1e6);
+  const bonus = row => row.free > 0, paid = row => row.paid > 0, atLeast = bets => row => micro(row.paid) >= bets * micro(row.cost), bigBonus = row => bonus(row) && atLeast(100)(row);
+  const beside = (mark, step, places, did) => {
+    const near = [0, 0], any = [0, 0];
+    for (const own of sessions) {
+      const looked = new Set();
+      own.forEach((row, at) => { if (mark(row)) for (let k = 1; k <= places; k += 1) looked.add(at + step * k); });
+      own.forEach((row, at) => {
+        if (step < 0 && (bonus(row) || at + places >= own.length)) return;
+        for (const cell of looked.has(at) ? [near, any] : [any]) { cell[0] += 1; cell[1] += did(row); }
+      });
+    }
+    const [n, hits] = near, rate = any[1] / any[0], gap = hits / n - rate, half = 1.96 * Math.sqrt(rate * (1 - rate) / n);
+    return [n, hits, ...[hits / n, rate, gap - half, gap + half].map(value => 100 * value)];
+  };
+  return Object.fromEntries([
+    ...[10, 25, 50].flatMap(places => [
+      [`${places} spins before a bonus: paid something`, beside(bonus, -1, places, paid)],
+      [`${places} spins before a bonus: paid 5x or more`, beside(bonus, -1, places, atLeast(5))],
+      [`${places} spins before a bonus of 100x or more: paid something`, beside(bigBonus, -1, places, paid)],
+    ]),
+    ['100 spins after a win of 50x or more: paid something', beside(atLeast(50), 1, 100, paid)],
+    ['100 spins after a win of 50x or more: started a bonus', beside(atLeast(50), 1, 100, bonus)],
+  ]);
+};
+
 const studies = fs.readdirSync(path.join(root, 'studies')).sort().map(slug => {
   const dir = path.join(root, 'studies', slug);
   const readme = fs.readFileSync(path.join(dir, 'README.md'), 'utf8');
@@ -80,7 +110,7 @@ const studies = fs.readdirSync(path.join(root, 'studies')).sort().map(slug => {
     const cells = line.split(',');
     const mode = cells[col('mode')];
     if (!byMode.has(mode)) byMode.set(mode, []);
-    byMode.get(mode).push({ cost: Number(cells[col('debit_credits')]), paid: Number(cells[col('return_credits')]), session: cells[col('session')] });
+    byMode.get(mode).push({ cost: Number(cells[col('debit_credits')]), paid: Number(cells[col('return_credits')]), free: Number(cells[col('free_spin_steps')]), session: cells[col('session')] });
   }
   const base = Number(manifest.cohorts.baseStake);
   const modes = [...byMode].map(([mode, rows]) => {
@@ -100,7 +130,7 @@ const studies = fs.readdirSync(path.join(root, 'studies')).sort().map(slug => {
     return {
       mode, label: modeName[mode] ?? mode, kind: isBuy ? 'buy' : 'spin', rounds: rows.length, paying: rows.filter(r => r.paid > 0).length, sessions: new Set(rows.map(r => r.session)).size,
       costCredits: rows[0].cost, stated: statedRtp(slug, manifest, mode),
-      observedRtp: a.observedReturnPercent, ci95: a.returnPercentInterval95, middle100,
+      observedRtp: a.observedReturnPercent, ci95: a.returnPercentInterval95, middle100, signs: mode === 'standard' ? signsOf(rows) : null,
     };
   });
   let other = null;
@@ -206,10 +236,36 @@ for (const row of volatilityWord?.rows ?? []) {
   const same = studies.filter(s => s.modes.some(m => m.mode === 'standard' && m.rounds === Number(row.standard_spins) && near(m.observedRtp, row.return_all_spins_percent) && near(m.middle100, row.return_middle) && near(100 * m.paying / m.rounds, row.spins_that_paid_percent)));
   if (same.length !== 1) throw new Error(`volatility-label/results.csv: the row of ${row.slot} fits the standard spins of ${same.length} studies; take the file from the guide again`);
 }
+
+const beforeBonus = guideTable({
+  name: 'spins-before-a-bonus', path: 'signs-before-a-bonus/results.csv', guide: 'can-you-tell-when-a-slot-will-pay',
+  title: 'What the spins before a bonus and after a big win did, beside any spin on the same slot',
+  about: rows => `One row per slot and comparison: ${rows.length} rows, ${new Set(rows.map(row => row.slot)).size} slots, counted from the standard spins of the studies in this package.`,
+  fields: [
+    { name: 'comparison', type: 'string', description: 'which spins were looked at and what was asked of them; x is times the bet, and a bonus is a round with free spins', constraints: { required: true } },
+    slotField,
+    { name: 'spins_looked_at', type: 'integer', description: 'the spins in those places; a spin counts once, also when two bonuses follow it', constraints: { required: true, minimum: 1 } },
+    { name: 'spins_that_did_it', type: 'integer', description: 'how many of them did what the comparison asks', constraints: { required: true, minimum: 0 } },
+    figure('share_percent', 'spins_that_did_it out of spins_looked_at, in percent', share),
+    figure('any_spin_percent', 'the same share over any spin of that slot, in percent', share),
+    figure('difference_low_95', 'lower end of the 95% range of share_percent minus any_spin_percent, in percentage points', {}),
+    figure('difference_high_95', 'upper end of that range, in percentage points', {}),
+  ],
+  primaryKey: ['comparison', 'slot'],
+});
+const besideChance = { above: 0, below: 0 }, beforeSlots = Map.groupBy(beforeBonus?.rows ?? [], row => row.slot);
+for (const [slot, rows] of beforeSlots) {
+  const told = row => beforeBonus.fields.slice(2).map(field => Number(row[field.name]));
+  const same = studies.filter(s => s.modes.some(m => m.signs && rows.length === Object.keys(m.signs).length && rows.every(row => m.signs[row.comparison]?.every((counted, i) => Math.abs(counted - told(row)[i]) < 0.000051))));
+  if (same.length !== 1) throw new Error(`signs-before-a-bonus/results.csv: the rows of ${slot} fit the standard spins of ${same.length} studies; take the file from the guide again`);
+  for (const row of rows) { besideChance.above += Number(row.difference_low_95) > 0; besideChance.below += Number(row.difference_high_95) < 0; }
+}
+const byLuck = Math.round(0.05 * (beforeBonus?.rows.length ?? 0));
 // What README.md, LICENSE-DATA.md and the abstract say about each guide; one whose files are not in this folder is left out.
 const guides = [
   { tables: [sameSlot], credit: 'for the slots under another name', says: () => `${sameSlot.rows.length} slots in ${sameGroups.length} groups that open with the same settings and carry the same stated figures under different names, found among 1,194 demos of ten studios` },
   { tables: [volatilityWord], credit: 'for the volatility word', says: () => `the volatility word on the rules screen of ${volatilityWord.rows.length} counted slots beside what 100 of their standard spins gave back` },
+  { tables: [beforeBonus], credit: 'for the spins before a bonus', says: () => `what the spins just before a bonus and after a big win did on ${beforeSlots.size} counted slots, beside any spin on the same slot: ${besideChance.above + besideChance.below} of ${beforeBonus.rows.length} comparisons fall outside the range of chance, where luck alone gives about ${byLuck}` },
 ].filter(guide => guide.tables.every(Boolean)).map(guide => ({ ...guide, url: guide.tables[0].guide, files: guide.tables.map(table => table.path) }));
 const guideTables = guides.flatMap(guide => guide.tables);
 const withOther = studies.filter(s => s.other);
@@ -382,6 +438,10 @@ rewrite('LICENSE-DATA.md', /Applies to every `rounds\.csv`[^\n]*/, `Applies to e
 rewrite('LICENSE-DATA.md', /\(for the casino table: [^\n]*\)(?=, and say if you changed it)/, `(for the casino table: ${site}/casinos, and say the figures are stated by the casinos, not measured${hoursFile.map(() => `; for the clock hours: ${hoursGuide}`).join('')}${guides.map(guide => `; ${guide.credit}: ${guide.url}`).join('')})`);
 if (sameSlot) rewrite('DATA-DICTIONARY.md', /\*\*\d+ slots in \d+ groups\*\*/, `**${sameSlot.rows.length} slots in ${sameGroups.length} groups**`);
 if (volatilityWord) rewrite('DATA-DICTIONARY.md', /\*\*\d+ counted slots, [\d,]+ standard spins\*\*/, `**${volatilityWord.rows.length} counted slots, ${fmt(volatilityWord.rows.reduce((sum, row) => sum + Number(row.standard_spins), 0))} standard spins**`);
+if (beforeBonus) {
+  rewrite('DATA-DICTIONARY.md', /\*\*\d+ comparisons on \d+ counted slots\*\*/, `**${beforeBonus.rows.length} comparisons on ${beforeSlots.size} counted slots**`);
+  rewrite('DATA-DICTIONARY.md', /luck alone puts about \d+ of the \d+ rows outside their range; \d+ are, \d+ above and \d+ below\./, `luck alone puts about ${byLuck} of the ${beforeBonus.rows.length} rows outside their range; ${besideChance.above + besideChance.below} are, ${besideChance.above} above and ${besideChance.below} below.`);
+}
 const countSentence = (text, where) => put(text, /\d+ studies, [\d,]+ paid rounds of [^,]+? slots,/, `${studies.length} studies, ${fmt(total)} paid rounds of ${slotsPhrase},`, where);
 const cardText = (text, where) => {
   let out = put(text, /Every paid round of [\w-]+ counts of online slots/, `Every paid round of ${word(studies.length)} counts of online slots`, where);
