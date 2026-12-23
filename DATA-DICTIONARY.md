@@ -1,6 +1,6 @@
 # Data dictionary
 
-Every file in this repository, what a row or field is, and its unit. Source of everything here: https://slotaudit.com (studies at /studies, casino figures at /casinos, clock hours at /guides/do-slots-pay-more-at-night, slots under another name at /guides/same-slot-different-name, the volatility word at /guides/can-you-trust-slot-volatility). Method: https://slotaudit.com/methodology
+Every file in this repository, what a row or field is, and its unit. Source of everything here: https://slotaudit.com (studies at /studies, casino figures at /casinos, each other table at the guide named in its section). Method: https://slotaudit.com/methodology
 
 ## `studies/<study>/rounds.csv` (one row per paid round)
 
