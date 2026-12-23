@@ -26,6 +26,12 @@ The middle wait between free-spin features was 77 spins on the standard bet and 
 
 Source and charts: https://slotaudit.com/studies/big-bass-trophy-catch-standard-v-ante-v-two-bonus-buys
 
+### Does a full fisherman mean the free spins are close on Big Bass Trophy Catch?
+
+No, I found no sign of it. A fisherman was fed 4,533 times in 100,000 spins, and 623 times that started the free spins, about 1 in 7. Fed 10 times or more since his last bonus he started them 16.3% of the time, fed at most 2 times 13.5%, and chance alone makes a gap like that.
+
+Source and charts: https://slotaudit.com/studies/big-bass-trophy-catch-standard-v-ante-v-two-bonus-buys
+
 ### What does a Big Bass Trophy Catch bonus buy usually pay?
 
 The middle bonus buy paid back 55.7× the bet on a price of 100×, which is 56% of its cost. 32% of 1,000 buys paid the price back or more, 1 in 4 paid under 27×, and the largest paid 1,415.2×.
@@ -107,6 +113,7 @@ Every paid round of Big Bass Trophy Catch played in the provider's official USD 
 
 - One game, one configuration, one stake: the official USD demo of Big Bass Trophy Catch at a 0.10-credit bet, 0.15 with the ante bet on, the bonus buy at 100× the bet (10 credits) and the super bonus buy at 300× (30 credits). The game itself declared 96.50% for all four; every "stated" on this page is that declaration. A casino can run this game at a different stated return, and I did not measure real-money play.
 - All 102,000 rounds were collected on 23 December 2026, in 200 sessions: 50 of each way to play, with 1,000 spins or 20 buys in each. No session stopped early, no round was left out and none stayed unfinished.
+- The question about the fishermen was not part of the registration. I wrote down how I would test it before the count was finished and before I read its rounds for this. I had opened four sessions earlier, only to learn what the game's messages look like, and they stay in. The file with the paid rounds has no column for a feeding, so every feeding is in a file of its own.
 - The registration did not name the equal outlay at which standard and ante are laid side by side. I used the block my method gives when an ante spin costs half as much again: 15 credits, 150 standard spins or 100 ante spins. It touches the budget replay only, not one return, range or feature count.
 - The recording software was build 2.0.373 from the first round to the last.
 - The software that presses the button ran the game faster than normal speed from the first spin; this was part of the registration. Results come from the provider server, and every round was matched against the demo balance before and after it.
