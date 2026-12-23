@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "slotaudit"
-version = "0.1.1"
+version = "0.1.2"
 description = "Load the open round files of SlotAudit's slot studies and replay them as player sessions."
 readme = "README.md"
 requires-python = ">=3.9"

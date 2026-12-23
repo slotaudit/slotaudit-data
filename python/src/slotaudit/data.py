@@ -66,9 +66,10 @@ def studies() -> List[Dict[str, object]]:
     package = json.loads(_read("datapackage.json"))
     out = []
     for resource in package["resources"]:
-        if not resource["path"].startswith("studies/"):
+        folder, _, slug_and_file = resource["path"].partition("/")
+        slug, _, file = slug_and_file.partition("/")
+        if (folder, file) != ("studies", "rounds.csv"):
             continue
-        slug = resource["path"].split("/")[1]
         out.append({"slug": slug, "title": resource["title"], "page": study_page(slug), "path": resource["path"], "bytes": resource.get("bytes")})
     return out
 

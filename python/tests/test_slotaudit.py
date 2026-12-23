@@ -48,9 +48,11 @@ def test_reads_this_checkout():
     assert Path(slotaudit.data_location()) == ROOT
 
 
-def test_every_study_is_listed():
-    slugs = {study["slug"] for study in slotaudit.studies()}
-    assert slugs == {p.name for p in (ROOT / "studies").iterdir() if p.is_dir()}
+def test_every_study_is_listed_once():
+    # A study folder can hold a second table (other-bonuses.csv); only rounds.csv makes it a study.
+    studies = slotaudit.studies()
+    assert sorted(study["slug"] for study in studies) == sorted(p.name for p in (ROOT / "studies").iterdir() if p.is_dir())
+    assert all(study["path"] == f"studies/{study['slug']}/rounds.csv" for study in studies)
 
 
 @pytest.mark.parametrize("slug,mode", sorted(PAGE_MIDDLE_100))
