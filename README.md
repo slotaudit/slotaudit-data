@@ -253,6 +253,7 @@ RTP (return to player) is the share of all stakes a game pays back over a very l
 - `trial-rounds/trials.csv`: the trial rounds played to test the software before 16 of the 23 counts were registered, with what they cost and paid back: 137,387 rounds, none of them in a study. Source https://slotaudit.com/methodology. Columns and how it was made: `DATA-DICTIONARY.md`.
 - `notebooks/median-session-vs-stated-rtp.ipynb`: the usual 100 spins against the stated RTP; it runs as is on this folder.
 - `notebooks/why-10000-spins-are-still-noisy.ipynb`: why an average over 10,000 heavy-tailed rounds is still unstable; opens in Colab (https://colab.research.google.com/github/slotaudit/slotaudit-data/blob/main/notebooks/why-10000-spins-are-still-noisy.ipynb).
+- `notebooks/bought-bonuses-and-the-ones-from-spins.ipynb`: on two slots none of the bonuses that ordinary spins brought paid less than 10 times the bet, and some of the bought ones did; opens in Colab (https://colab.research.google.com/github/slotaudit/slotaudit-data/blob/main/notebooks/bought-bonuses-and-the-ones-from-spins.ipynb).
 - `python/`: a small Python loader, `pip install ./python`, then `slotaudit.load_rounds(...)`.
 - `tools/`: the scripts that write the files above (`node tools/build-metadata.mjs`) and the mirror folders (`node tools/build-mirrors.mjs`).
 
