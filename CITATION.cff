@@ -39,6 +39,16 @@ identifiers:
     value: 10.5281/zenodo.25590685
     description: "This version (1.7.0)"
 references:
+  - type: article
+    title: "1,878,000 counted rounds of 23 online slot games: an open, round-by-round data set from the studio's official demos"
+    authors:
+      - family-names: Karajanov
+        given-names: Matze
+        orcid: "https://orcid.org/0009-0004-4790-4717"
+    status: preprint
+    doi: 10.5281/zenodo.25591067
+    date-published: 2026-12-24
+    url: "https://doi.org/10.5281/zenodo.25591067"
   - type: report
     title: "Big Bass Bonanza: what 50,000 standard spins paid back"
     authors:

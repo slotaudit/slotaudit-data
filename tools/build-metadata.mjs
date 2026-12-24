@@ -571,6 +571,10 @@ const datapackage = {
 };
 fs.writeFileSync(path.join(root, 'datapackage.json'), JSON.stringify(datapackage, null, 2) + '\n');
 
+// The data paper, a preprint at Zenodo (all-versions DOI): how the rounds were counted and checked, and what they cannot show.
+// It describes version 1.7.0 and stays that way; the citation of the data is the data's own DOI.
+const paper = { doi: '10.5281/zenodo.25591067', published: '2026-12-24', title: "1,878,000 counted rounds of 23 online slot games: an open, round-by-round data set from the studio's official demos" };
+
 // .zenodo.json (read by Zenodo's GitHub integration; it takes precedence over CITATION.cff there)
 const studyList = studies.map(s => `<li><a href="${s.url}">${s.title}</a> (${fmt(s.rounds)} rounds)</li>`).join('');
 const zenodo = {
@@ -581,6 +585,7 @@ const zenodo = {
   related_identifiers: [
     { identifier: `${site}/studies`, relation: 'isSupplementTo', scheme: 'url', resource_type: 'publication-report' },
     { identifier: `${site}/methodology`, relation: 'isDocumentedBy', scheme: 'url', resource_type: 'publication-other' },
+    { identifier: paper.doi, relation: 'isDocumentedBy', scheme: 'doi', resource_type: 'publication-preprint' },
     ...(hasCasinos ? [{ identifier: `${site}/casinos`, relation: 'isSupplementTo', scheme: 'url', resource_type: 'publication-report' }] : []),
     ...[...new Set([...(hoursBytes ? [hoursGuide] : []), ...guideTables.map(table => table.guide)])].filter(url => url !== `${site}/methodology`).map(identifier => ({ identifier, relation: 'isSupplementTo', scheme: 'url', resource_type: 'publication-article' })),
     ...studies.map(s => ({ identifier: s.url, relation: 'isSupplementTo', scheme: 'url', resource_type: 'publication-report' })),
@@ -616,6 +621,16 @@ const cff = [
   ...keywords.map(k => `  - ${y(k)}`),
   ...(doi.concept || versionDoi ? ['identifiers:', ...(doi.concept ? ['  - type: doi', `    value: ${doi.concept}`, `    description: ${y('Concept DOI: all versions')}`] : []), ...(versionDoi ? ['  - type: doi', `    value: ${versionDoi}`, `    description: ${y(`This version (${version})`)}`] : [])] : []),
   'references:',
+  '  - type: article',
+  `    title: ${y(paper.title)}`,
+  '    authors:',
+  '      - family-names: Karajanov',
+  '        given-names: Matze',
+  `        orcid: ${y(`https://orcid.org/${orcid}`)}`,
+  '    status: preprint',
+  `    doi: ${paper.doi}`,
+  `    date-published: ${paper.published}`,
+  `    url: ${y(`https://doi.org/${paper.doi}`)}`,
   ...studies.flatMap(s => [
     '  - type: report',
     `    title: ${y(s.title)}`,
