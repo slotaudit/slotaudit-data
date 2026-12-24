@@ -1,8 +1,8 @@
 """Load the rounds of a SlotAudit study and replay them as player sessions.
 
 The data are the open round files of https://slotaudit.com/studies (CC BY 4.0):
-every paid round of a count in a studio's official demo. Credit SlotAudit and
-link the study page you used.
+every counted round of a study, played in the studio's official demo. Credit
+SlotAudit and link the study page you used.
 
     >>> import slotaudit
     >>> rounds = slotaudit.load_rounds("big-bass-bonanza-50000-standard-spins", mode="standard")
