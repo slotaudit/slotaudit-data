@@ -32,6 +32,24 @@ The middle bonus buy paid back 59.5× the bet on a price of 100×, which is 60% 
 
 Source and charts: https://slotaudit.com/studies/sweet-bonanza-standard-v-ante-v-bonus-buy
 
+### How often does Sweet Bonanza stop one scatter short of the bonus?
+
+About once in 50 spins. In 50,000 standard spins I saw 1,002 that ended on three scatters where four start the bonus. That is 9 for each of the 106 bonuses that did come.
+
+Source and charts: https://slotaudit.com/studies/sweet-bonanza-standard-v-ante-v-bonus-buy
+
+### Can you win on Sweet Bonanza without the bonus?
+
+Sometimes. In 400 of 499 stretches of 100 standard spins no bonus came, and 25 of those ended ahead. Ordinary spins alone gave back 75 of every 100 staked.
+
+Source and charts: https://slotaudit.com/studies/sweet-bonanza-standard-v-ante-v-bonus-buy
+
+### Can a bonus on Sweet Bonanza that starts badly still pay?
+
+Sometimes. Of 1,000 bonuses bought at 100× the bet, 347 stood below a tenth of that price halfway. 54 of those still earned the price back, which is 16 in 100. Over all of them it was 33 in 100.
+
+Source and charts: https://slotaudit.com/studies/sweet-bonanza-standard-v-ante-v-bonus-buy
+
 ### Is it better to buy the bonus or spin for it on Sweet Bonanza?
 
 The feature was worth about the same however it started: the middle one paid 70× the bet when it landed on a standard spin, 59× on an ante spin and 60× when bought for 100×. Per 100 bets staked, standard spins started 0.21 features, ante spins 0.34 and the bonus buy 1.00.

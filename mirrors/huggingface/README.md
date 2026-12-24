@@ -86,6 +86,7 @@ In the words of each study: every paid round played in the provider's official U
 
 ## Limits
 
+- Known issue: in eight super bonus buys that reached the top prize, `free_spin_steps` is one too high: one on Big Bass Splash 1000 (session/round 43/15) and seven on Sweet Rush Bonanza (session/round 3/11, 5/9, 9/5, 10/8, 40/9, 48/19 and 51/18). What those rounds cost and paid is right. Source: https://slotaudit.com/corrections
 - Demo credits, not money. Demo play uses the same game client as real play, but a casino may run a lower RTP version of the same slot than the demo. What licensed casinos state on their own pages is at https://slotaudit.com/casinos.
 - One count per game is one sample. In a volatile slot a handful of rounds carry much of the return, so a sample of 50,000 spins can land well above or below the stated RTP. It is not proof of a game's true return and not a statement about any casino.
 - Nothing here says a slot is due, hot or cold.

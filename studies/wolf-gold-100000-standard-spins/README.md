@@ -20,6 +20,18 @@ The middle wait between free-spin features was 133 spins. 1 in 10 waits ran past
 
 Source and charts: https://slotaudit.com/studies/wolf-gold-100000-standard-spins
 
+### How often does Wolf Gold stop one scatter short of the bonus?
+
+About once in 13 spins. In 100,000 standard spins I saw 7,822 that ended on two scatters where three start the bonus. That is 15 for each of the 537 bonuses that did come.
+
+Source and charts: https://slotaudit.com/studies/wolf-gold-100000-standard-spins
+
+### Can you win on Wolf Gold without the bonus?
+
+Sometimes. In 573 of 986 stretches of 100 standard spins no bonus came, and 167 of those ended ahead. Ordinary spins alone gave back 81 of every 100 staked.
+
+Source and charts: https://slotaudit.com/studies/wolf-gold-100000-standard-spins
+
 ### How often does Wolf Gold pay a big win, and how much does it matter?
 
 Rounds that paid 100× their cost or more were 1 in 2,128 spins and carried 7% of everything the slot returned. 58% of spins paid nothing at all.

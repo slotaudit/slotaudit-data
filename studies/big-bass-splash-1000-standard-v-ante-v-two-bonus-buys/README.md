@@ -44,6 +44,30 @@ Over 1,000 buys of each, the 100× bonus buy returned 96.16% of what it cost and
 
 Source and charts: https://slotaudit.com/studies/big-bass-splash-1000-standard-v-ante-v-two-bonus-buys
 
+### How often does Big Bass Splash 1000 stop one scatter short of the bonus?
+
+About once in 18 spins. In 50,000 standard spins I saw 2,797 that ended on two scatters where three start the bonus. That is 6 for each of the 451 bonuses that did come.
+
+Source and charts: https://slotaudit.com/studies/big-bass-splash-1000-standard-v-ante-v-two-bonus-buys
+
+### Can you win on Big Bass Splash 1000 without the bonus?
+
+Hardly ever. In 192 of 500 stretches of 100 standard spins no bonus came, and 7 of those ended ahead. Ordinary spins alone gave back 38 of every 100 staked.
+
+Source and charts: https://slotaudit.com/studies/big-bass-splash-1000-standard-v-ante-v-two-bonus-buys
+
+### Which free spin pays most often on Big Bass Splash 1000?
+
+The middle ones, by a little. In 1,470 bonuses the third to eighth free spin paid something 33 times in 100, the first two and the last two of the first ten 26 times.
+
+Source and charts: https://slotaudit.com/studies/big-bass-splash-1000-standard-v-ante-v-two-bonus-buys
+
+### Can a bonus on Big Bass Splash 1000 that starts badly still pay?
+
+Sometimes. Of 1,000 bonuses bought at 100× the bet, 290 stood below a tenth of that price halfway. 43 of those still earned the price back, which is 15 in 100. Over all of them it was 26 in 100.
+
+Source and charts: https://slotaudit.com/studies/big-bass-splash-1000-standard-v-ante-v-two-bonus-buys
+
 ### Is it better to buy the bonus or spin for it on Big Bass Splash 1000?
 
 The middle feature paid 40× the bet when it landed on a standard spin, 44× on an ante spin, 51× from a 100× bonus buy and 59× from a 450× super bonus buy. Per 100 bets staked, standard spins started 0.90 features, ante spins 1.02, the bonus buy 1.00 and the super bonus buy 0.22.

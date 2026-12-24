@@ -44,6 +44,30 @@ Over 1,000 buys of each, the 100× bonus buy returned 104.45% of what it cost an
 
 Source and charts: https://slotaudit.com/studies/gates-of-olympus-super-scatter-standard-v-ante-v-two-bonus-buys
 
+### How often does Gates of Olympus Super Scatter stop one scatter short of the bonus?
+
+About once in 42 spins. In 50,000 standard spins I saw 1,179 that ended on three scatters where four start the bonus. That is 12 for each of the 95 bonuses that did come.
+
+Source and charts: https://slotaudit.com/studies/gates-of-olympus-super-scatter-standard-v-ante-v-two-bonus-buys
+
+### Are all spins on Gates of Olympus Super Scatter the same?
+
+No. The game keeps several sets of reels and takes one of them for each spin. I saw 3 in 50,000 standard spins. The set it used most came on 65 of every 100 spins and gave back 43 for every 100 staked. The others together gave back 158.
+
+Source and charts: https://slotaudit.com/studies/gates-of-olympus-super-scatter-standard-v-ante-v-two-bonus-buys
+
+### Can you win on Gates of Olympus Super Scatter without the bonus?
+
+Sometimes. In 412 of 500 stretches of 100 standard spins no bonus came, and 49 of those ended ahead. Ordinary spins alone gave back 63 of every 100 staked.
+
+Source and charts: https://slotaudit.com/studies/gates-of-olympus-super-scatter-standard-v-ante-v-two-bonus-buys
+
+### Can a bonus on Gates of Olympus Super Scatter that starts badly still pay?
+
+Sometimes. Of 1,000 bonuses bought at 100× the bet, 367 stood below a tenth of that price halfway. 50 of those still earned the price back, which is 14 in 100. Over all of them it was 34 in 100.
+
+Source and charts: https://slotaudit.com/studies/gates-of-olympus-super-scatter-standard-v-ante-v-two-bonus-buys
+
 ### Is it better to buy the bonus or spin for it on Gates of Olympus Super Scatter?
 
 The middle feature paid 67× the bet when it landed on a standard spin, 68× on an ante spin, 61× from a 100× bonus buy and 268× from a 500× super bonus buy. Per 100 bets staked, standard spins started 0.19 features, ante spins 0.42, the bonus buy 1.00 and the super bonus buy 0.20.

@@ -26,6 +26,24 @@ The middle bonus buy paid back 45.4× the bet on a price of 100×, which is 45% 
 
 Source and charts: https://slotaudit.com/studies/wild-west-gold-50000-spins-1000-bonus-buys
 
+### How often does Wild West Gold stop one scatter short of the bonus?
+
+About once in 13 spins. In 50,000 standard spins I saw 3,926 that ended on two scatters where three start the bonus. That is 14 for each of the 287 bonuses that did come.
+
+Source and charts: https://slotaudit.com/studies/wild-west-gold-50000-spins-1000-bonus-buys
+
+### Can you win on Wild West Gold without the bonus?
+
+Hardly ever. In 277 of 500 stretches of 100 standard spins no bonus came, and 3 of those ended ahead. Ordinary spins alone gave back 46 of every 100 staked.
+
+Source and charts: https://slotaudit.com/studies/wild-west-gold-50000-spins-1000-bonus-buys
+
+### Can a bonus on Wild West Gold that starts badly still pay?
+
+Sometimes. Of 1,000 bonuses bought at 100× the bet, 827 stood below a tenth of that price halfway. 184 of those still earned the price back, which is 22 in 100. Over all of them it was 28 in 100.
+
+Source and charts: https://slotaudit.com/studies/wild-west-gold-50000-spins-1000-bonus-buys
+
 ### Is it better to buy the bonus or spin for it on Wild West Gold?
 
 The middle feature paid 34× the bet when it landed on a standard spin and 45× when bought for 100×. Per 100 bets staked, standard spins started 0.57 features and the bonus buy 1.00.

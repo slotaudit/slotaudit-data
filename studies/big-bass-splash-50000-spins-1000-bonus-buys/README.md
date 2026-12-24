@@ -26,6 +26,42 @@ The middle bonus buy paid back 36.2× the bet on a price of 100×, which is 36% 
 
 Source and charts: https://slotaudit.com/studies/big-bass-splash-50000-spins-1000-bonus-buys
 
+### How often does Big Bass Splash stop one scatter short of the bonus?
+
+About once in 18 spins. In 50,000 standard spins I saw 2,754 that ended on two scatters where three start the bonus. That is 6 for each of the 429 bonuses that did come.
+
+Source and charts: https://slotaudit.com/studies/big-bass-splash-50000-spins-1000-bonus-buys
+
+### Are all spins on Big Bass Splash the same?
+
+No. The game keeps several sets of reels and takes one of them for each spin. I saw 11 in 50,000 standard spins. The set it used most came on 38 of every 100 spins and gave back 41 for every 100 staked. The others together gave back 133.
+
+Source and charts: https://slotaudit.com/studies/big-bass-splash-50000-spins-1000-bonus-buys
+
+### Can you win on Big Bass Splash without the bonus?
+
+Hardly ever. In 209 of 497 stretches of 100 standard spins no bonus came, and 6 of those ended ahead. Ordinary spins alone gave back 35 of every 100 staked.
+
+Source and charts: https://slotaudit.com/studies/big-bass-splash-50000-spins-1000-bonus-buys
+
+### Which free spin pays most often on Big Bass Splash?
+
+The middle ones, by a little. In 429 bonuses the third to eighth free spin paid something 33 times in 100, the first two and the last two of the first ten 26 times.
+
+Source and charts: https://slotaudit.com/studies/big-bass-splash-50000-spins-1000-bonus-buys
+
+### Can a bonus on Big Bass Splash that starts badly still pay?
+
+Sometimes. Of 1,000 bonuses bought at 100× the bet, 371 stood below a tenth of that price halfway. 20 of those still earned the price back, which is 5 in 100. Over all of them it was 19 in 100.
+
+Source and charts: https://slotaudit.com/studies/big-bass-splash-50000-spins-1000-bonus-buys
+
+### Can a bought bonus pay less than one you spin for on Big Bass Splash?
+
+Yes. Not one of the 429 bonuses that standard spins brought paid under 10× the bet. Of 1,000 bought ones 107 did, and the smallest gave 2× back on a price of 100×.
+
+Source and charts: https://slotaudit.com/studies/big-bass-splash-50000-spins-1000-bonus-buys
+
 ### Is it better to buy the bonus or spin for it on Big Bass Splash?
 
 The feature was worth about the same however it started: the middle one paid 39× the bet when it landed on a standard spin and 36× when bought for 100×. Per 100 bets staked, standard spins started 0.86 features and the bonus buy 1.00.

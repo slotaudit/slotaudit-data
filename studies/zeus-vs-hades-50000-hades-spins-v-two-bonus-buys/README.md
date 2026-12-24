@@ -38,6 +38,30 @@ Over 1,000 buys of each, the 150× bonus buy returned 105.87% of what it cost an
 
 Source and charts: https://slotaudit.com/studies/zeus-vs-hades-50000-hades-spins-v-two-bonus-buys
 
+### How often does Zeus vs Hades – Gods of War stop one scatter short of the bonus?
+
+About once in 32 spins. In 50,000 standard spins I saw 1,554 that ended on two scatters where three start the bonus. That is 13 for each of the 121 bonuses that did come.
+
+Source and charts: https://slotaudit.com/studies/zeus-vs-hades-50000-hades-spins-v-two-bonus-buys
+
+### Are all spins on Zeus vs Hades – Gods of War the same?
+
+No. The game keeps several sets of reels and takes one of them for each spin. I saw 6 in 50,000 standard spins. The set it used most came on 38 of every 100 spins and gave back 0 for every 100 staked. The others together gave back 164.
+
+Source and charts: https://slotaudit.com/studies/zeus-vs-hades-50000-hades-spins-v-two-bonus-buys
+
+### Can you win on Zeus vs Hades – Gods of War without the bonus?
+
+Sometimes. In 389 of 496 stretches of 100 standard spins no bonus came, and 46 of those ended ahead. Ordinary spins alone gave back 64 of every 100 staked.
+
+Source and charts: https://slotaudit.com/studies/zeus-vs-hades-50000-hades-spins-v-two-bonus-buys
+
+### Can a bonus on Zeus vs Hades – Gods of War that starts badly still pay?
+
+Sometimes. Of 1,000 bonuses bought at 150× the bet, 822 stood below a tenth of that price halfway. 92 of those still earned the price back, which is 11 in 100. Over all of them it was 19 in 100.
+
+Source and charts: https://slotaudit.com/studies/zeus-vs-hades-50000-hades-spins-v-two-bonus-buys
+
 ### Is it better to buy the bonus or spin for it on Zeus vs Hades – Gods of War?
 
 The middle feature paid 21× the bet when it landed on a standard spin, 17× from a 150× bonus buy and 67× from a 300× super bonus buy. Per 100 bets staked, standard spins started 0.24 features, the bonus buy 0.67 and the super bonus buy 0.33.

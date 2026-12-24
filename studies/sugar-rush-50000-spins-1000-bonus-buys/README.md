@@ -26,6 +26,24 @@ The middle bonus buy paid back 28.6× the bet on a price of 100×, which is 29% 
 
 Source and charts: https://slotaudit.com/studies/sugar-rush-50000-spins-1000-bonus-buys
 
+### How often does Sugar Rush stop one scatter short of the bonus?
+
+About once in 27 spins. In 50,000 standard spins I saw 1,843 that ended on two scatters where three start the bonus. That is 11 for each of the 162 bonuses that did come.
+
+Source and charts: https://slotaudit.com/studies/sugar-rush-50000-spins-1000-bonus-buys
+
+### Can you win on Sugar Rush without the bonus?
+
+Sometimes. In 356 of 497 stretches of 100 standard spins no bonus came, and 45 of those ended ahead. Ordinary spins alone gave back 68 of every 100 staked.
+
+Source and charts: https://slotaudit.com/studies/sugar-rush-50000-spins-1000-bonus-buys
+
+### Can a bonus on Sugar Rush that starts badly still pay?
+
+Sometimes. Of 1,000 bonuses bought at 100× the bet, 766 stood below a tenth of that price halfway. 178 of those still earned the price back, which is 23 in 100. Over all of them it was 32 in 100.
+
+Source and charts: https://slotaudit.com/studies/sugar-rush-50000-spins-1000-bonus-buys
+
 ### Is it better to buy the bonus or spin for it on Sugar Rush?
 
 The middle feature paid 42× the bet when it landed on a standard spin and 29× when bought for 100×. Per 100 bets staked, standard spins started 0.32 features and the bonus buy 1.00.

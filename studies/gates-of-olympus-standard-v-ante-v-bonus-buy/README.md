@@ -32,6 +32,30 @@ The middle bonus buy paid back 54.8× the bet on a price of 100×, which is 55% 
 
 Source and charts: https://slotaudit.com/studies/gates-of-olympus-standard-v-ante-v-bonus-buy
 
+### How often does Gates of Olympus stop one scatter short of the bonus?
+
+About once in 46 spins. In 50,000 standard spins I saw 1,076 that ended on three scatters where four start the bonus. That is 9 for each of the 121 bonuses that did come.
+
+Source and charts: https://slotaudit.com/studies/gates-of-olympus-standard-v-ante-v-bonus-buy
+
+### Are all spins on Gates of Olympus the same?
+
+No. The game keeps several sets of reels and takes one of them for each spin. I saw 3 in 50,000 standard spins. The set it used most came on 59 of every 100 spins and gave back 47 for every 100 staked. The others together gave back 169.
+
+Source and charts: https://slotaudit.com/studies/gates-of-olympus-standard-v-ante-v-bonus-buy
+
+### Can you win on Gates of Olympus without the bonus?
+
+Sometimes. In 392 of 498 stretches of 100 standard spins no bonus came, and 70 of those ended ahead. Ordinary spins alone gave back 73 of every 100 staked.
+
+Source and charts: https://slotaudit.com/studies/gates-of-olympus-standard-v-ante-v-bonus-buy
+
+### Can a bonus on Gates of Olympus that starts badly still pay?
+
+Sometimes. Of 1,000 bonuses bought at 100× the bet, 385 stood below a tenth of that price halfway. 36 of those still earned the price back, which is 9 in 100. Over all of them it was 28 in 100.
+
+Source and charts: https://slotaudit.com/studies/gates-of-olympus-standard-v-ante-v-bonus-buy
+
 ### Is it better to buy the bonus or spin for it on Gates of Olympus?
 
 The feature was worth about the same however it started: the middle one paid 48× the bet when it landed on a standard spin, 52× on an ante spin and 55× when bought for 100×. Per 100 bets staked, standard spins started 0.24 features, ante spins 0.40 and the bonus buy 1.00.

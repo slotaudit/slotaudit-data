@@ -32,6 +32,12 @@ The middle bonus buy paid back 53.7× the bet on a price of 100×, which is 54% 
 
 Source and charts: https://slotaudit.com/studies/gates-of-olympus-1000-standard-v-ante
 
+### Can you win on Gates of Olympus 1000 without the bonus?
+
+Sometimes. In 391 of 496 stretches of 100 standard spins no bonus came, and 69 of those ended ahead. Ordinary spins alone gave back 74 of every 100 staked.
+
+Source and charts: https://slotaudit.com/studies/gates-of-olympus-1000-standard-v-ante
+
 ### Is it better to buy the bonus or spin for it on Gates of Olympus 1000?
 
 The feature was worth about the same however it started: the middle one paid 61× the bet when it landed on a standard spin, 59× on an ante spin and 54× when bought for 100×. Per 100 bets staked, standard spins started 0.23 features, ante spins 0.43 and the bonus buy 1.00.

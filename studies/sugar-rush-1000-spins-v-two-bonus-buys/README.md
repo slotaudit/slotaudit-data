@@ -38,6 +38,12 @@ Over 1,000 buys of each, the 100× bonus buy returned 102.34% of what it cost an
 
 Source and charts: https://slotaudit.com/studies/sugar-rush-1000-spins-v-two-bonus-buys
 
+### Can you win on Sugar Rush 1000 without the bonus?
+
+Sometimes. In 359 of 491 stretches of 100 standard spins no bonus came, and 37 of those ended ahead. Ordinary spins alone gave back 68 of every 100 staked.
+
+Source and charts: https://slotaudit.com/studies/sugar-rush-1000-spins-v-two-bonus-buys
+
 ### Is it better to buy the bonus or spin for it on Sugar Rush 1000?
 
 The middle feature paid 34× the bet when it landed on a standard spin, 30× from a 100× bonus buy and 207× from a 500× super bonus buy. Per 100 bets staked, standard spins started 0.32 features, the bonus buy 1.00 and the super bonus buy 0.20.

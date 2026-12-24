@@ -3,8 +3,8 @@
   "name": "slotaudit-data",
   "id": "https://doi.org/10.5281/zenodo.25420147",
   "title": "SlotAudit data: 23 studies, 1,878,000 counted slot rounds from official studio demos",
-  "description": "Round-by-round results of online slots, counted by SlotAudit (https://slotaudit.com) in the studios' official demo versions: 23 studies, 1,878,000 paid rounds. Each study holds every counted round (mode, session, round, cost, return, free-spin steps), its analysis.json (the returns with their 95% ranges and the other figures of that file), a manifest of what was registered before counting with file digests, and reproduce.cjs, which rebuilds analysis.json from the rounds. For Wolf Gold and Wolf Gold 4 Pack, other-bonuses.csv lists every counted round that started a bonus other than free spins (a respin or a bonus wheel): descriptive counts, read from the game's messages afterwards. For Big Bass Trophy Catch, fishermen.csv lists every counted spin that fed one of the fishermen beside the reels, read from the game's messages afterwards. Demo credits, not money; a count of one sample, not proof of a game's true return and not a statement about any casino. The study pages with charts and plain answers are at https://slotaudit.com/studies; the method is at https://slotaudit.com/methodology. A second table, casinos/stated-rtp.csv, lists the RTP that licensed online casinos state on their own public game pages beside the studio's top figure (379 rows): stated by the casino, not measured; source https://slotaudit.com/casinos. A third, time-of-day/hours.csv, gives the standard spins of 15 of the studies by the clock hour in which they were played; source https://slotaudit.com/guides/do-slots-pay-more-at-night. Tables that belong to a page on the site: same-slot/groups.csv, 165 slots in 72 groups that open with the same settings and carry the same stated figures under different names, found among 1,194 demos of ten studios (https://slotaudit.com/guides/same-slot-different-name); volatility-label/results.csv, the volatility word on the rules screen of 22 counted slots beside what 100 of their standard spins gave back (https://slotaudit.com/guides/can-you-trust-slot-volatility); signs-before-a-bonus/results.csv, what the spins just before a bonus and after a big win did on 22 counted slots, beside any spin on the same slot: 14 of 242 comparisons fall outside the range of chance, where luck alone gives about 12 (https://slotaudit.com/guides/can-you-tell-when-a-slot-will-pay); after-a-bonus/results.csv, what the spins after a bonus did on 22 counted slots, and on the 11 of them that were counted with the ante bet too, beside all spins on the same slot: added up over the slots, none of the 14 comparisons differs by more than chance explains (https://slotaudit.com/guides/should-you-stop-after-a-bonus); win-odds/stated.csv and win-odds/counted.csv, the odds Pragmatic Play itself states that a spin or a bought feature pays back more than it cost, for 532 slots and per RTP version (stated, not measured), and those odds beside the counts in this repository: 62 ways of playing on 23 slots, none of which differs by more than chance explains (https://slotaudit.com/guides/what-are-the-odds-of-winning-on-a-slot); when-to-stop/results.csv, what 2,533 evenings of 500 counted standard spins did on 23 slots: how many stood 10, 25, 50 or 100 bets ahead at some moment, how many ended ahead, and how many came back to even from 50 or 100 bets down (https://slotaudit.com/guides/when-to-stop-playing-a-slot); trial-rounds/trials.csv, the trial rounds played to test the software before 16 of the 23 counts were registered, with what they cost and paid back: 137,387 rounds, none of them in a study (https://slotaudit.com/methodology).",
-  "version": "1.7.0",
+  "description": "Round-by-round results of online slots, counted by SlotAudit (https://slotaudit.com) in the studios' official demo versions: 23 studies, 1,878,000 paid rounds. Each study holds every counted round (mode, session, round, cost, return, free-spin steps), its analysis.json (the returns with their 95% ranges and the other figures of that file), a manifest of what was registered before counting with file digests, and reproduce.cjs, which rebuilds analysis.json from the rounds. For Wolf Gold and Wolf Gold 4 Pack, other-bonuses.csv lists every counted round that started a bonus other than free spins (a respin or a bonus wheel): descriptive counts, read from the game's messages afterwards. For Big Bass Trophy Catch, fishermen.csv lists every counted spin that fed one of the fishermen beside the reels, read from the game's messages afterwards. Demo credits, not money; a count of one sample, not proof of a game's true return and not a statement about any casino. The study pages with charts and plain answers are at https://slotaudit.com/studies; the method is at https://slotaudit.com/methodology. A second table, casinos/stated-rtp.csv, lists the RTP that licensed online casinos state on their own public game pages beside the studio's top figure (379 rows): stated by the casino, not measured; source https://slotaudit.com/casinos. A third, time-of-day/hours.csv, gives the standard spins of 15 of the studies by the clock hour in which they were played; source https://slotaudit.com/guides/do-slots-pay-more-at-night. Tables that belong to a page on the site: same-slot/groups.csv, 165 slots in 72 groups that open with the same settings and carry the same stated figures under different names, found among 1,194 demos of ten studios (https://slotaudit.com/guides/same-slot-different-name); volatility-label/results.csv, the volatility word on the rules screen of 22 counted slots beside what 100 of their standard spins gave back (https://slotaudit.com/guides/can-you-trust-slot-volatility); signs-before-a-bonus/results.csv, what the spins just before a bonus and after a big win did on 22 counted slots, beside any spin on the same slot: 14 of 242 comparisons fall outside the range of chance, where luck alone gives about 12 (https://slotaudit.com/guides/can-you-tell-when-a-slot-will-pay); after-a-bonus/results.csv, what the spins after a bonus did on 22 counted slots, and on the 11 of them that were counted with the ante bet too, beside all spins on the same slot: added up over the slots, none of the 14 comparisons differs by more than chance explains (https://slotaudit.com/guides/should-you-stop-after-a-bonus); win-odds/stated.csv and win-odds/counted.csv, the odds Pragmatic Play itself states that a spin or a bought feature pays back more than it cost, for 532 slots and per RTP version (stated, not measured), and those odds beside the counts in this repository: 62 ways of playing on 23 slots, none of which differs by more than chance explains (https://slotaudit.com/guides/what-are-the-odds-of-winning-on-a-slot); when-to-stop/results.csv, what 2,533 evenings of 500 counted standard spins did on 23 slots: how many stood 10, 25, 50 or 100 bets ahead at some moment, how many ended ahead, and how many came back to even from 50 or 100 bets down (https://slotaudit.com/guides/when-to-stop-playing-a-slot); trial-rounds/trials.csv, the trial rounds played to test the software before 16 of the 23 counts were registered, with what they cost and paid back: 137,387 rounds, none of them in a study (https://slotaudit.com/methodology); two-scatters/slots.csv, two-scatters/reels.csv and two-scatters/spins/*.csv.gz, where the scatters stood on 1,150,000 counted standard spins of 20 slots, one line per spin: 59,799 ended one scatter short of the bonus and 5,781 brought it, and in the spins after one that ended short the bonus came no more often than chance explains (https://slotaudit.com/guides/why-do-you-keep-getting-two-scatters); reel-sets/sets.csv and reel-sets/tests.csv, how often each set of reels came on 650,000 counted standard spins of 12 slots, by what went before the spin, with 48 tests, none of which found that the choice of the set depends on it (https://slotaudit.com/guides/are-all-spins-on-a-slot-the-same); max-win-reached/rounds.csv, the twelve bought bonuses that were paid the top prize of their game, with the free spins that were left and what the reels showed when it stopped (https://slotaudit.com/guides/what-happens-when-you-hit-the-max-win); bad-start/bonuses.csv.gz, what 24,000 bought bonuses on 16 slots stood at after every free spin (https://slotaudit.com/guides/can-a-bad-bonus-still-pay); free-spins-by-place/bonuses.csv.gz, what 15,325 bonuses on 8 slots stood at after every free spin, the ones from spins and the bought ones, and when the fisherman collected: on Big Bass Bonanza the seventh free spin paid something in 64 of 100 bonuses, the first six in 21 to 24 (https://slotaudit.com/guides/are-all-free-spins-in-a-bonus-the-same).",
+  "version": "1.8.0",
   "created": "2026-12-24T00:00:00Z",
   "homepage": "https://slotaudit.com/studies",
   "keywords": [
@@ -1254,6 +1254,2160 @@
       }
     },
     {
+      "name": "two-scatters-by-slot",
+      "path": "two-scatters/slots.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "Standard spins that ended one scatter short of the bonus, beside the bonuses, per slot",
+      "description": "One row per slot: 20 slots, 1,150,000 standard spins of the studies in this package. Source: https://slotaudit.com/guides/why-do-you-keep-getting-two-scatters. How it was made, and every column: DATA-DICTIONARY.md.",
+      "bytes": 1251,
+      "hash": "sha256:f8221bc2db27e5d5ec14f1d963566397c815167f878271a61268b146f6f19721",
+      "sources": [
+        {
+          "title": "SlotAudit",
+          "path": "https://slotaudit.com/guides/why-do-you-keep-getting-two-scatters"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "slot",
+            "type": "string",
+            "description": "the slot, as in its address https://slotaudit.com/games/<slot>",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "scatters_needed",
+            "type": "integer",
+            "description": "how many scatters start the free spins, by the game's rules",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "spins",
+            "type": "integer",
+            "description": "standard spins read",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "bonuses",
+            "type": "integer",
+            "description": "how many of them started free spins",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "spins_one_short",
+            "type": "integer",
+            "description": "spins whose last screen held exactly one scatter fewer than needed and that started no free spins",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "one_short_per_bonus",
+            "type": "number",
+            "description": "spins_one_short for every bonus",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "spins_that_opened_one_short",
+            "type": "integer",
+            "description": "spins whose first screen held exactly one scatter fewer than needed",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "of_those_still_a_bonus",
+            "type": "integer",
+            "description": "how many of the spins_that_opened_one_short started the free spins after all",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "one_short_if_reels_were_separate",
+            "type": "integer",
+            "description": "how many spins would have opened one short if every reel held a scatter as often as it did in the count, each without regard to the others",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          }
+        ],
+        "primaryKey": [
+          "slot"
+        ]
+      }
+    },
+    {
+      "name": "two-scatters-by-set-of-reels",
+      "path": "two-scatters/reels.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "The same spins by the set of reels they used, with how often each reel held a scatter",
+      "description": "One row per slot and set of reels: 79 rows. Source: https://slotaudit.com/guides/why-do-you-keep-getting-two-scatters. How it was made, and every column: DATA-DICTIONARY.md.",
+      "bytes": 6278,
+      "hash": "sha256:2caa446f8652907c584c83f4501139c8f1ebbce06388d781a73b5ad65f7ffaaf",
+      "sources": [
+        {
+          "title": "SlotAudit",
+          "path": "https://slotaudit.com/guides/why-do-you-keep-getting-two-scatters"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "slot",
+            "type": "string",
+            "description": "the slot, as in its address https://slotaudit.com/games/<slot>",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "set_of_reels",
+            "type": "string",
+            "description": "the set of reels, by the number the game gives it in its message with the spin; - for a game that names none",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "spins",
+            "type": "integer",
+            "description": "standard spins on that set",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "spins_that_opened_one_short",
+            "type": "integer",
+            "description": "spins whose first screen held exactly one scatter fewer than needed",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "spins_that_opened_with_enough",
+            "type": "integer",
+            "description": "spins whose first screen held the scatters needed, or more",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "spins_that_paid",
+            "type": "integer",
+            "description": "spins that paid anything back, free spins included",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "returned_percent",
+            "type": "number",
+            "description": "what those spins paid back, in percent of what they cost, free spins included",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "reel_1_scatter_percent",
+            "type": "number",
+            "description": "share of those spins with a scatter on reel 1 on the first screen, in percent",
+            "constraints": {
+              "required": true,
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "reel_2_scatter_percent",
+            "type": "number",
+            "description": "share of those spins with a scatter on reel 2 on the first screen, in percent",
+            "constraints": {
+              "required": true,
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "reel_3_scatter_percent",
+            "type": "number",
+            "description": "share of those spins with a scatter on reel 3 on the first screen, in percent",
+            "constraints": {
+              "required": true,
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "reel_4_scatter_percent",
+            "type": "number",
+            "description": "share of those spins with a scatter on reel 4 on the first screen, in percent",
+            "constraints": {
+              "required": true,
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "reel_5_scatter_percent",
+            "type": "number",
+            "description": "share of those spins with a scatter on reel 5 on the first screen, in percent",
+            "constraints": {
+              "required": true,
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "reel_6_scatter_percent",
+            "type": "number",
+            "description": "share of those spins with a scatter on reel 6 on the first screen, in percent; empty for a game with fewer reels",
+            "constraints": {
+              "required": false,
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "reel_7_scatter_percent",
+            "type": "number",
+            "description": "share of those spins with a scatter on reel 7 on the first screen, in percent; empty for a game with fewer reels",
+            "constraints": {
+              "required": false,
+              "minimum": 0,
+              "maximum": 100
+            }
+          }
+        ],
+        "primaryKey": [
+          "slot",
+          "set_of_reels"
+        ]
+      }
+    },
+    {
+      "name": "reel-sets-by-what-went-before",
+      "path": "reel-sets/sets.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "How often each set of reels came, by what went before the spin",
+      "description": "One row per slot and set of reels: 71 rows for 12 slots. Source: https://slotaudit.com/guides/are-all-spins-on-a-slot-the-same. How it was made, and every column: DATA-DICTIONARY.md.",
+      "bytes": 3850,
+      "hash": "sha256:e87549533ccd42daab6fa28bd28beee6349046094f515ea56255412a41025a09",
+      "sources": [
+        {
+          "title": "SlotAudit",
+          "path": "https://slotaudit.com/guides/are-all-spins-on-a-slot-the-same"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "slot",
+            "type": "string",
+            "description": "the slot, as in its address https://slotaudit.com/games/<slot>",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "set_of_reels",
+            "type": "string",
+            "description": "the set of reels, by the number the game gives it; other for the sets used on fewer than 1,000 spins, put together",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "spins",
+            "type": "integer",
+            "description": "standard spins on that set",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "after_a_spin_that_paid",
+            "type": "integer",
+            "description": "how many of them came right after a spin that paid something",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "after_a_spin_that_paid_nothing",
+            "type": "integer",
+            "description": "how many of them came right after a spin that paid nothing",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "while_ahead",
+            "type": "integer",
+            "description": "how many of them came while the session so far had paid back more than it had cost",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "while_not_ahead",
+            "type": "integer",
+            "description": "how many of them came while the session so far had not paid back more than it had cost",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "in_the_first_100",
+            "type": "integer",
+            "description": "how many of them were among the first 100 spins of their session",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          }
+        ],
+        "primaryKey": [
+          "slot",
+          "set_of_reels"
+        ]
+      }
+    },
+    {
+      "name": "reel-sets-tests",
+      "path": "reel-sets/tests.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "Does the set of reels of a spin depend on what went before it? The tests",
+      "description": "One row per slot and question: 48 chi-square tests on 12 slots. Source: https://slotaudit.com/guides/are-all-spins-on-a-slot-the-same. How it was made, and every column: DATA-DICTIONARY.md.",
+      "bytes": 3761,
+      "hash": "sha256:158c4ef30547bb634536054906eaae36e00ac8873df6c99420897a63cf7096d2",
+      "sources": [
+        {
+          "title": "SlotAudit",
+          "path": "https://slotaudit.com/guides/are-all-spins-on-a-slot-the-same"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "slot",
+            "type": "string",
+            "description": "the slot, as in its address https://slotaudit.com/games/<slot>",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "question",
+            "type": "string",
+            "description": "what the set of reels was held against",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "set of the spin before",
+                "spin before paid something",
+                "session ahead so far",
+                "first 100 spins of the session"
+              ]
+            }
+          },
+          {
+            "name": "spins",
+            "type": "integer",
+            "description": "spins in the test",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "sets_compared",
+            "type": "integer",
+            "description": "sets of reels left after the small ones were put together",
+            "constraints": {
+              "required": true,
+              "minimum": 2
+            }
+          },
+          {
+            "name": "chi_square",
+            "type": "number",
+            "description": "the outcome of the chi-square test",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "degrees_of_freedom",
+            "type": "integer",
+            "description": "its degrees of freedom",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "p_value",
+            "type": "number",
+            "description": "how often chance alone gives an outcome this large or larger",
+            "constraints": {
+              "required": true,
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          {
+            "name": "smallest_expected_count",
+            "type": "number",
+            "description": "the smallest expected count in the table of the test",
+            "constraints": {
+              "required": true,
+              "minimum": 5
+            }
+          }
+        ],
+        "primaryKey": [
+          "slot",
+          "question"
+        ]
+      }
+    },
+    {
+      "name": "rounds-that-reached-the-top-prize",
+      "path": "max-win-reached/rounds.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "The counted rounds that were paid the top prize of their game, and what the reels showed when it stopped",
+      "description": "One row per round: 12 rounds on 3 slots, all of them bought bonuses in the free demo. Source: https://slotaudit.com/guides/what-happens-when-you-hit-the-max-win. How it was made, and every column: DATA-DICTIONARY.md.",
+      "bytes": 938,
+      "hash": "sha256:8518f8914dddd4586bd0d70ced52a1d18078632eec1e89d4cddf70cc48fd8b03",
+      "sources": [
+        {
+          "title": "SlotAudit",
+          "path": "https://slotaudit.com/guides/what-happens-when-you-hit-the-max-win"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "slot",
+            "type": "string",
+            "description": "the slot, as in its address https://slotaudit.com/games/<slot>",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "mode",
+            "type": "string",
+            "description": "the way of playing, as in the column mode of rounds.csv of the study",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "session",
+            "type": "integer",
+            "description": "number of the playing session, as in rounds.csv of the study",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "round",
+            "type": "integer",
+            "description": "number of the round in its session, as in rounds.csv of the study",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "price_x_bet",
+            "type": "number",
+            "description": "what the bonus cost, as a multiple of the bet",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "free_spins_awarded",
+            "type": "integer",
+            "description": "free spins the bonus had in all, those won on the way included",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "free_spins_played",
+            "type": "integer",
+            "description": "how many of them were played",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "before_the_last_spin_x_bet",
+            "type": "number",
+            "description": "what the bonus stood at before the last free spin that was played, as a multiple of the bet",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "shown_x_bet",
+            "type": "number",
+            "description": "the total without the limit when the game stopped, as the game's own message gave it, as a multiple of the bet",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "paid_x_bet",
+            "type": "number",
+            "description": "what was paid: the top prize of the game, as a multiple of the bet",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          }
+        ],
+        "primaryKey": [
+          "slot",
+          "mode",
+          "session",
+          "round"
+        ]
+      }
+    },
+    {
+      "name": "bought-bonuses-spin-by-spin",
+      "path": "bad-start/bonuses.csv.gz",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "compression": "gz",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "What every bought bonus stood at after each free spin",
+      "description": "One row per bought bonus: 24,000 on 16 slots. Source: https://slotaudit.com/guides/can-a-bad-bonus-still-pay. How it was made, and every column: DATA-DICTIONARY.md.",
+      "bytes": 433460,
+      "hash": "sha256:826fb946b821f21b78578acb042f909f0e5c561e8bd17ba22269eaff7b137f3a",
+      "sources": [
+        {
+          "title": "SlotAudit",
+          "path": "https://slotaudit.com/guides/can-a-bad-bonus-still-pay"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "slot",
+            "type": "string",
+            "description": "the slot, as in its address https://slotaudit.com/games/<slot>",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "way_of_buying",
+            "type": "string",
+            "description": "the way of playing, as in the column mode of rounds.csv of the study",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "session",
+            "type": "integer",
+            "description": "number of the playing session, as in rounds.csv of the study",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "round",
+            "type": "integer",
+            "description": "number of the round in its session, as in rounds.csv of the study",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "price_x_bet",
+            "type": "number",
+            "description": "what the bonus cost, as a multiple of the bet",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "free_spins_at_start",
+            "type": "integer",
+            "description": "free spins the bonus began with",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "total_x_bet_after_each_free_spin",
+            "type": "string",
+            "description": "numbers with a space between them, as multiples of the bet: what the bonus stood at after the spin that opens it, and then after every free spin",
+            "constraints": {
+              "required": true
+            }
+          }
+        ],
+        "primaryKey": [
+          "slot",
+          "way_of_buying",
+          "session",
+          "round"
+        ]
+      }
+    },
+    {
+      "name": "bonuses-spin-by-spin",
+      "path": "free-spins-by-place/bonuses.csv.gz",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "compression": "gz",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "What every bonus on eight slots stood at after each free spin, and when the fisherman collected",
+      "description": "One row per bonus, the ones from spins and the bought ones: 15,325 on 8 slots. Source: https://slotaudit.com/guides/are-all-free-spins-in-a-bonus-the-same. How it was made, and every column: DATA-DICTIONARY.md.",
+      "bytes": 320066,
+      "hash": "sha256:c60a14144c3a00cbe7199f5e8df7230b23183036c3cc50135900e2ae70ec94a0",
+      "sources": [
+        {
+          "title": "SlotAudit",
+          "path": "https://slotaudit.com/guides/are-all-free-spins-in-a-bonus-the-same"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "slot",
+            "type": "string",
+            "description": "the slot, as in its address https://slotaudit.com/games/<slot>",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "way_of_playing",
+            "type": "string",
+            "description": "the way of playing, as in the column mode of rounds.csv of the study",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "session",
+            "type": "integer",
+            "description": "number of the playing session, as in rounds.csv of the study",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "round",
+            "type": "integer",
+            "description": "number of the round in its session, as in rounds.csv of the study",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "free_spins_at_start",
+            "type": "integer",
+            "description": "free spins the bonus began with",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "total_x_bet_after_each_free_spin",
+            "type": "string",
+            "description": "numbers with a space between them, as multiples of the standard bet: what the bonus stood at after the spin that opens it, and then after every free spin",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "fisherman_collected",
+            "type": "string",
+            "description": "a 1 or a 0 for every free spin, with a space between them: 1 when the fisherman paid out the fish on the reels in that free spin",
+            "constraints": {
+              "required": true
+            }
+          }
+        ],
+        "primaryKey": [
+          "slot",
+          "way_of_playing",
+          "session",
+          "round"
+        ]
+      }
+    },
+    {
+      "name": "two-scatters-big-bass-bonanza",
+      "path": "two-scatters/spins/big-bass-bonanza.csv.gz",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "compression": "gz",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "Big Bass Bonanza: where the scatters stood, spin by spin",
+      "description": "50,000 standard spins, one line each, in the order of the standard rounds in studies/big-bass-bonanza-50000-standard-spins/rounds.csv. Source: https://slotaudit.com/guides/why-do-you-keep-getting-two-scatters. Every column: DATA-DICTIONARY.md.",
+      "bytes": 40789,
+      "hash": "sha256:f8241fcdb2426ebb1fe39edabfdc1fcfdbd17ff83e042919d83a083e9c6bb4fb",
+      "sources": [
+        {
+          "title": "SlotAudit",
+          "path": "https://slotaudit.com/guides/why-do-you-keep-getting-two-scatters"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "session",
+            "type": "integer",
+            "description": "number of the playing session, as in rounds.csv of the study",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "scatters_per_reel",
+            "type": "string",
+            "description": "one digit per reel, from left to right: how many scatters it held on the first screen of the spin; read it as text, or the zeros in front are lost",
+            "constraints": {
+              "required": true,
+              "pattern": "[0-9]{5,7}"
+            }
+          },
+          {
+            "name": "scatters_at_the_end",
+            "type": "integer",
+            "description": "scatters on the last screen of the spin, before any free spins began",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "free_spins_started",
+            "type": "integer",
+            "description": "1 when the spin started free spins, otherwise 0",
+            "constraints": {
+              "required": true,
+              "enum": [
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "name": "set_of_reels",
+            "type": "string",
+            "description": "the set of reels the game named for this spin; - when it names none",
+            "constraints": {
+              "required": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "two-scatters-sugar-rush",
+      "path": "two-scatters/spins/sugar-rush.csv.gz",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "compression": "gz",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "Sugar Rush: where the scatters stood, spin by spin",
+      "description": "50,000 standard spins, one line each, in the order of the standard rounds in studies/sugar-rush-50000-spins-1000-bonus-buys/rounds.csv. Source: https://slotaudit.com/guides/why-do-you-keep-getting-two-scatters. Every column: DATA-DICTIONARY.md.",
+      "bytes": 31892,
+      "hash": "sha256:98b4307cfd8679092e4f10fc02f35a8b94f065c7b23a3dfa92091dc2682f1803",
+      "sources": [
+        {
+          "title": "SlotAudit",
+          "path": "https://slotaudit.com/guides/why-do-you-keep-getting-two-scatters"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "session",
+            "type": "integer",
+            "description": "number of the playing session, as in rounds.csv of the study",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "scatters_per_reel",
+            "type": "string",
+            "description": "one digit per reel, from left to right: how many scatters it held on the first screen of the spin; read it as text, or the zeros in front are lost",
+            "constraints": {
+              "required": true,
+              "pattern": "[0-9]{5,7}"
+            }
+          },
+          {
+            "name": "scatters_at_the_end",
+            "type": "integer",
+            "description": "scatters on the last screen of the spin, before any free spins began",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "free_spins_started",
+            "type": "integer",
+            "description": "1 when the spin started free spins, otherwise 0",
+            "constraints": {
+              "required": true,
+              "enum": [
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "name": "set_of_reels",
+            "type": "string",
+            "description": "the set of reels the game named for this spin; - when it names none",
+            "constraints": {
+              "required": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "two-scatters-gates-of-olympus",
+      "path": "two-scatters/spins/gates-of-olympus.csv.gz",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "compression": "gz",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "Gates of Olympus: where the scatters stood, spin by spin",
+      "description": "50,000 standard spins, one line each, in the order of the standard rounds in studies/gates-of-olympus-standard-v-ante-v-bonus-buy/rounds.csv. Source: https://slotaudit.com/guides/why-do-you-keep-getting-two-scatters. Every column: DATA-DICTIONARY.md.",
+      "bytes": 61726,
+      "hash": "sha256:b068b0e06360eb34aee37e26e4e1b42a661fc346614c37dd59000552711c677a",
+      "sources": [
+        {
+          "title": "SlotAudit",
+          "path": "https://slotaudit.com/guides/why-do-you-keep-getting-two-scatters"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "session",
+            "type": "integer",
+            "description": "number of the playing session, as in rounds.csv of the study",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "scatters_per_reel",
+            "type": "string",
+            "description": "one digit per reel, from left to right: how many scatters it held on the first screen of the spin; read it as text, or the zeros in front are lost",
+            "constraints": {
+              "required": true,
+              "pattern": "[0-9]{5,7}"
+            }
+          },
+          {
+            "name": "scatters_at_the_end",
+            "type": "integer",
+            "description": "scatters on the last screen of the spin, before any free spins began",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "free_spins_started",
+            "type": "integer",
+            "description": "1 when the spin started free spins, otherwise 0",
+            "constraints": {
+              "required": true,
+              "enum": [
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "name": "set_of_reels",
+            "type": "string",
+            "description": "the set of reels the game named for this spin; - when it names none",
+            "constraints": {
+              "required": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "two-scatters-sweet-bonanza-1000",
+      "path": "two-scatters/spins/sweet-bonanza-1000.csv.gz",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "compression": "gz",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "Sweet Bonanza 1000: where the scatters stood, spin by spin",
+      "description": "50,000 standard spins, one line each, in the order of the standard rounds in studies/sweet-bonanza-1000-standard-v-ante-v-two-bonus-buys/rounds.csv. Source: https://slotaudit.com/guides/why-do-you-keep-getting-two-scatters. Every column: DATA-DICTIONARY.md.",
+      "bytes": 45819,
+      "hash": "sha256:12b537c1075d9486eaa3fa51a92eec01eac2f6d84b0d202b1a8c171d48938e35",
+      "sources": [
+        {
+          "title": "SlotAudit",
+          "path": "https://slotaudit.com/guides/why-do-you-keep-getting-two-scatters"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "session",
+            "type": "integer",
+            "description": "number of the playing session, as in rounds.csv of the study",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "scatters_per_reel",
+            "type": "string",
+            "description": "one digit per reel, from left to right: how many scatters it held on the first screen of the spin; read it as text, or the zeros in front are lost",
+            "constraints": {
+              "required": true,
+              "pattern": "[0-9]{5,7}"
+            }
+          },
+          {
+            "name": "scatters_at_the_end",
+            "type": "integer",
+            "description": "scatters on the last screen of the spin, before any free spins began",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "free_spins_started",
+            "type": "integer",
+            "description": "1 when the spin started free spins, otherwise 0",
+            "constraints": {
+              "required": true,
+              "enum": [
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "name": "set_of_reels",
+            "type": "string",
+            "description": "the set of reels the game named for this spin; - when it names none",
+            "constraints": {
+              "required": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "two-scatters-starlight-princess-1000",
+      "path": "two-scatters/spins/starlight-princess-1000.csv.gz",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "compression": "gz",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "Starlight Princess 1000: where the scatters stood, spin by spin",
+      "description": "50,000 standard spins, one line each, in the order of the standard rounds in studies/starlight-princess-1000-standard-v-ante-v-bonus-buy/rounds.csv. Source: https://slotaudit.com/guides/why-do-you-keep-getting-two-scatters. Every column: DATA-DICTIONARY.md.",
+      "bytes": 61655,
+      "hash": "sha256:1d14d9811acae7382aef05a4b3c10f519b7011684396e2ea31a13d9d8450db3a",
+      "sources": [
+        {
+          "title": "SlotAudit",
+          "path": "https://slotaudit.com/guides/why-do-you-keep-getting-two-scatters"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "session",
+            "type": "integer",
+            "description": "number of the playing session, as in rounds.csv of the study",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "scatters_per_reel",
+            "type": "string",
+            "description": "one digit per reel, from left to right: how many scatters it held on the first screen of the spin; read it as text, or the zeros in front are lost",
+            "constraints": {
+              "required": true,
+              "pattern": "[0-9]{5,7}"
+            }
+          },
+          {
+            "name": "scatters_at_the_end",
+            "type": "integer",
+            "description": "scatters on the last screen of the spin, before any free spins began",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "free_spins_started",
+            "type": "integer",
+            "description": "1 when the spin started free spins, otherwise 0",
+            "constraints": {
+              "required": true,
+              "enum": [
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "name": "set_of_reels",
+            "type": "string",
+            "description": "the set of reels the game named for this spin; - when it names none",
+            "constraints": {
+              "required": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "two-scatters-gates-of-olympus-super-scatter",
+      "path": "two-scatters/spins/gates-of-olympus-super-scatter.csv.gz",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "compression": "gz",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "Gates of Olympus Super Scatter: where the scatters stood, spin by spin",
+      "description": "50,000 standard spins, one line each, in the order of the standard rounds in studies/gates-of-olympus-super-scatter-standard-v-ante-v-two-bonus-buys/rounds.csv. Source: https://slotaudit.com/guides/why-do-you-keep-getting-two-scatters. Every column: DATA-DICTIONARY.md.",
+      "bytes": 61422,
+      "hash": "sha256:0fab96eb0b9f52e5ca3cba4df8ccb2391714bac7d4918f4a895cd952095b7f61",
+      "sources": [
+        {
+          "title": "SlotAudit",
+          "path": "https://slotaudit.com/guides/why-do-you-keep-getting-two-scatters"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "session",
+            "type": "integer",
+            "description": "number of the playing session, as in rounds.csv of the study",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "scatters_per_reel",
+            "type": "string",
+            "description": "one digit per reel, from left to right: how many scatters it held on the first screen of the spin; read it as text, or the zeros in front are lost",
+            "constraints": {
+              "required": true,
+              "pattern": "[0-9]{5,7}"
+            }
+          },
+          {
+            "name": "scatters_at_the_end",
+            "type": "integer",
+            "description": "scatters on the last screen of the spin, before any free spins began",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "free_spins_started",
+            "type": "integer",
+            "description": "1 when the spin started free spins, otherwise 0",
+            "constraints": {
+              "required": true,
+              "enum": [
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "name": "set_of_reels",
+            "type": "string",
+            "description": "the set of reels the game named for this spin; - when it names none",
+            "constraints": {
+              "required": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "two-scatters-the-dog-house-slot",
+      "path": "two-scatters/spins/the-dog-house-slot.csv.gz",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "compression": "gz",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "The Dog House: where the scatters stood, spin by spin",
+      "description": "100,000 standard spins, one line each, in the order of the standard rounds in studies/the-dog-house-100000-standard-spins/rounds.csv. Source: https://slotaudit.com/guides/why-do-you-keep-getting-two-scatters. Every column: DATA-DICTIONARY.md.",
+      "bytes": 63997,
+      "hash": "sha256:aa9942719feeedc8abb235f03de93145ac413a930b476c512949cf7bae71454f",
+      "sources": [
+        {
+          "title": "SlotAudit",
+          "path": "https://slotaudit.com/guides/why-do-you-keep-getting-two-scatters"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "session",
+            "type": "integer",
+            "description": "number of the playing session, as in rounds.csv of the study",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "scatters_per_reel",
+            "type": "string",
+            "description": "one digit per reel, from left to right: how many scatters it held on the first screen of the spin; read it as text, or the zeros in front are lost",
+            "constraints": {
+              "required": true,
+              "pattern": "[0-9]{5,7}"
+            }
+          },
+          {
+            "name": "scatters_at_the_end",
+            "type": "integer",
+            "description": "scatters on the last screen of the spin, before any free spins began",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "free_spins_started",
+            "type": "integer",
+            "description": "1 when the spin started free spins, otherwise 0",
+            "constraints": {
+              "required": true,
+              "enum": [
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "name": "set_of_reels",
+            "type": "string",
+            "description": "the set of reels the game named for this spin; - when it names none",
+            "constraints": {
+              "required": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "two-scatters-the-dog-house-dog-or-alive",
+      "path": "two-scatters/spins/the-dog-house-dog-or-alive.csv.gz",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "compression": "gz",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "The Dog House – Dog or Alive: where the scatters stood, spin by spin",
+      "description": "50,000 standard spins, one line each, in the order of the standard rounds in studies/the-dog-house-dog-or-alive-50000-spins-1000-bonus-buys/rounds.csv. Source: https://slotaudit.com/guides/why-do-you-keep-getting-two-scatters. Every column: DATA-DICTIONARY.md.",
+      "bytes": 47277,
+      "hash": "sha256:b935e8c34e35b5b58b3f7259d003cbd038bc6b11c1a4ead1b26fb90eddc33e46",
+      "sources": [
+        {
+          "title": "SlotAudit",
+          "path": "https://slotaudit.com/guides/why-do-you-keep-getting-two-scatters"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "session",
+            "type": "integer",
+            "description": "number of the playing session, as in rounds.csv of the study",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "scatters_per_reel",
+            "type": "string",
+            "description": "one digit per reel, from left to right: how many scatters it held on the first screen of the spin; read it as text, or the zeros in front are lost",
+            "constraints": {
+              "required": true,
+              "pattern": "[0-9]{5,7}"
+            }
+          },
+          {
+            "name": "scatters_at_the_end",
+            "type": "integer",
+            "description": "scatters on the last screen of the spin, before any free spins began",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "free_spins_started",
+            "type": "integer",
+            "description": "1 when the spin started free spins, otherwise 0",
+            "constraints": {
+              "required": true,
+              "enum": [
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "name": "set_of_reels",
+            "type": "string",
+            "description": "the set of reels the game named for this spin; - when it names none",
+            "constraints": {
+              "required": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "two-scatters-the-dog-house-megaways-slot",
+      "path": "two-scatters/spins/the-dog-house-megaways-slot.csv.gz",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "compression": "gz",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "The Dog House Megaways: where the scatters stood, spin by spin",
+      "description": "50,000 standard spins, one line each, in the order of the standard rounds in studies/the-dog-house-megaways-50000-spins-2000-bonus-buys/rounds.csv. Source: https://slotaudit.com/guides/why-do-you-keep-getting-two-scatters. Every column: DATA-DICTIONARY.md.",
+      "bytes": 48027,
+      "hash": "sha256:efd5d2c3b8197dab1e5af4a5d7ac6efe5204a535bafead15ae31ada4f9898724",
+      "sources": [
+        {
+          "title": "SlotAudit",
+          "path": "https://slotaudit.com/guides/why-do-you-keep-getting-two-scatters"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "session",
+            "type": "integer",
+            "description": "number of the playing session, as in rounds.csv of the study",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "scatters_per_reel",
+            "type": "string",
+            "description": "one digit per reel, from left to right: how many scatters it held on the first screen of the spin; read it as text, or the zeros in front are lost",
+            "constraints": {
+              "required": true,
+              "pattern": "[0-9]{5,7}"
+            }
+          },
+          {
+            "name": "scatters_at_the_end",
+            "type": "integer",
+            "description": "scatters on the last screen of the spin, before any free spins began",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "free_spins_started",
+            "type": "integer",
+            "description": "1 when the spin started free spins, otherwise 0",
+            "constraints": {
+              "required": true,
+              "enum": [
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "name": "set_of_reels",
+            "type": "string",
+            "description": "the set of reels the game named for this spin; - when it names none",
+            "constraints": {
+              "required": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "two-scatters-starlight-princess",
+      "path": "two-scatters/spins/starlight-princess.csv.gz",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "compression": "gz",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "Starlight Princess: where the scatters stood, spin by spin",
+      "description": "50,000 standard spins, one line each, in the order of the standard rounds in studies/starlight-princess-standard-v-ante-v-bonus-buy/rounds.csv. Source: https://slotaudit.com/guides/why-do-you-keep-getting-two-scatters. Every column: DATA-DICTIONARY.md.",
+      "bytes": 61566,
+      "hash": "sha256:567add00be71ff0d362f25745510df127972e5a65c79a2c0478d60f8fc7dc9e0",
+      "sources": [
+        {
+          "title": "SlotAudit",
+          "path": "https://slotaudit.com/guides/why-do-you-keep-getting-two-scatters"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "session",
+            "type": "integer",
+            "description": "number of the playing session, as in rounds.csv of the study",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "scatters_per_reel",
+            "type": "string",
+            "description": "one digit per reel, from left to right: how many scatters it held on the first screen of the spin; read it as text, or the zeros in front are lost",
+            "constraints": {
+              "required": true,
+              "pattern": "[0-9]{5,7}"
+            }
+          },
+          {
+            "name": "scatters_at_the_end",
+            "type": "integer",
+            "description": "scatters on the last screen of the spin, before any free spins began",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "free_spins_started",
+            "type": "integer",
+            "description": "1 when the spin started free spins, otherwise 0",
+            "constraints": {
+              "required": true,
+              "enum": [
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "name": "set_of_reels",
+            "type": "string",
+            "description": "the set of reels the game named for this spin; - when it names none",
+            "constraints": {
+              "required": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "two-scatters-big-bass-splash-1000",
+      "path": "two-scatters/spins/big-bass-splash-1000.csv.gz",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "compression": "gz",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "Big Bass Splash 1000: where the scatters stood, spin by spin",
+      "description": "50,000 standard spins, one line each, in the order of the standard rounds in studies/big-bass-splash-1000-standard-v-ante-v-two-bonus-buys/rounds.csv. Source: https://slotaudit.com/guides/why-do-you-keep-getting-two-scatters. Every column: DATA-DICTIONARY.md.",
+      "bytes": 30683,
+      "hash": "sha256:04db841d197b4d7e7f02719ffbeff84029594b080f370b569669c3498bfca976",
+      "sources": [
+        {
+          "title": "SlotAudit",
+          "path": "https://slotaudit.com/guides/why-do-you-keep-getting-two-scatters"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "session",
+            "type": "integer",
+            "description": "number of the playing session, as in rounds.csv of the study",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "scatters_per_reel",
+            "type": "string",
+            "description": "one digit per reel, from left to right: how many scatters it held on the first screen of the spin; read it as text, or the zeros in front are lost",
+            "constraints": {
+              "required": true,
+              "pattern": "[0-9]{5,7}"
+            }
+          },
+          {
+            "name": "scatters_at_the_end",
+            "type": "integer",
+            "description": "scatters on the last screen of the spin, before any free spins began",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "free_spins_started",
+            "type": "integer",
+            "description": "1 when the spin started free spins, otherwise 0",
+            "constraints": {
+              "required": true,
+              "enum": [
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "name": "set_of_reels",
+            "type": "string",
+            "description": "the set of reels the game named for this spin; - when it names none",
+            "constraints": {
+              "required": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "two-scatters-big-bass-splash",
+      "path": "two-scatters/spins/big-bass-splash.csv.gz",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "compression": "gz",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "Big Bass Splash: where the scatters stood, spin by spin",
+      "description": "50,000 standard spins, one line each, in the order of the standard rounds in studies/big-bass-splash-50000-spins-1000-bonus-buys/rounds.csv. Source: https://slotaudit.com/guides/why-do-you-keep-getting-two-scatters. Every column: DATA-DICTIONARY.md.",
+      "bytes": 61885,
+      "hash": "sha256:50fd76a0214e46a1e609d7c30464ce9643b7cbfce7912de4a20dbbc4b03c3311",
+      "sources": [
+        {
+          "title": "SlotAudit",
+          "path": "https://slotaudit.com/guides/why-do-you-keep-getting-two-scatters"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "session",
+            "type": "integer",
+            "description": "number of the playing session, as in rounds.csv of the study",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "scatters_per_reel",
+            "type": "string",
+            "description": "one digit per reel, from left to right: how many scatters it held on the first screen of the spin; read it as text, or the zeros in front are lost",
+            "constraints": {
+              "required": true,
+              "pattern": "[0-9]{5,7}"
+            }
+          },
+          {
+            "name": "scatters_at_the_end",
+            "type": "integer",
+            "description": "scatters on the last screen of the spin, before any free spins began",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "free_spins_started",
+            "type": "integer",
+            "description": "1 when the spin started free spins, otherwise 0",
+            "constraints": {
+              "required": true,
+              "enum": [
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "name": "set_of_reels",
+            "type": "string",
+            "description": "the set of reels the game named for this spin; - when it names none",
+            "constraints": {
+              "required": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "two-scatters-zeus-vs-hades-gods-of-war",
+      "path": "two-scatters/spins/zeus-vs-hades-gods-of-war.csv.gz",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "compression": "gz",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "Zeus vs Hades – Gods of War: where the scatters stood, spin by spin",
+      "description": "50,000 standard spins, one line each, in the order of the standard rounds in studies/zeus-vs-hades-50000-hades-spins-v-two-bonus-buys/rounds.csv. Source: https://slotaudit.com/guides/why-do-you-keep-getting-two-scatters. Every column: DATA-DICTIONARY.md.",
+      "bytes": 44142,
+      "hash": "sha256:d22c93979b9cc455fd4f35f88b005f1e046aa2ebc89bfab2adabd68cdfa16c03",
+      "sources": [
+        {
+          "title": "SlotAudit",
+          "path": "https://slotaudit.com/guides/why-do-you-keep-getting-two-scatters"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "session",
+            "type": "integer",
+            "description": "number of the playing session, as in rounds.csv of the study",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "scatters_per_reel",
+            "type": "string",
+            "description": "one digit per reel, from left to right: how many scatters it held on the first screen of the spin; read it as text, or the zeros in front are lost",
+            "constraints": {
+              "required": true,
+              "pattern": "[0-9]{5,7}"
+            }
+          },
+          {
+            "name": "scatters_at_the_end",
+            "type": "integer",
+            "description": "scatters on the last screen of the spin, before any free spins began",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "free_spins_started",
+            "type": "integer",
+            "description": "1 when the spin started free spins, otherwise 0",
+            "constraints": {
+              "required": true,
+              "enum": [
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "name": "set_of_reels",
+            "type": "string",
+            "description": "the set of reels the game named for this spin; - when it names none",
+            "constraints": {
+              "required": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "two-scatters-bigger-bass-bonanza",
+      "path": "two-scatters/spins/bigger-bass-bonanza.csv.gz",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "compression": "gz",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "Bigger Bass Bonanza: where the scatters stood, spin by spin",
+      "description": "100,000 standard spins, one line each, in the order of the standard rounds in studies/bigger-bass-bonanza-100000-standard-spins/rounds.csv. Source: https://slotaudit.com/guides/why-do-you-keep-getting-two-scatters. Every column: DATA-DICTIONARY.md.",
+      "bytes": 87029,
+      "hash": "sha256:563ffe0d5d90d8c5d6f24d40bfea8c0ca796f0ca705184413c7fb1e2aad6e932",
+      "sources": [
+        {
+          "title": "SlotAudit",
+          "path": "https://slotaudit.com/guides/why-do-you-keep-getting-two-scatters"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "session",
+            "type": "integer",
+            "description": "number of the playing session, as in rounds.csv of the study",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "scatters_per_reel",
+            "type": "string",
+            "description": "one digit per reel, from left to right: how many scatters it held on the first screen of the spin; read it as text, or the zeros in front are lost",
+            "constraints": {
+              "required": true,
+              "pattern": "[0-9]{5,7}"
+            }
+          },
+          {
+            "name": "scatters_at_the_end",
+            "type": "integer",
+            "description": "scatters on the last screen of the spin, before any free spins began",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "free_spins_started",
+            "type": "integer",
+            "description": "1 when the spin started free spins, otherwise 0",
+            "constraints": {
+              "required": true,
+              "enum": [
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "name": "set_of_reels",
+            "type": "string",
+            "description": "the set of reels the game named for this spin; - when it names none",
+            "constraints": {
+              "required": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "two-scatters-bigger-bass-splash",
+      "path": "two-scatters/spins/bigger-bass-splash.csv.gz",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "compression": "gz",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "Bigger Bass Splash: where the scatters stood, spin by spin",
+      "description": "50,000 standard spins, one line each, in the order of the standard rounds in studies/bigger-bass-splash-standard-v-ante-v-two-bonus-buys/rounds.csv. Source: https://slotaudit.com/guides/why-do-you-keep-getting-two-scatters. Every column: DATA-DICTIONARY.md.",
+      "bytes": 61363,
+      "hash": "sha256:7d4a572702419e4a62c2070f68ab401de146aa0b285796346603414990a07606",
+      "sources": [
+        {
+          "title": "SlotAudit",
+          "path": "https://slotaudit.com/guides/why-do-you-keep-getting-two-scatters"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "session",
+            "type": "integer",
+            "description": "number of the playing session, as in rounds.csv of the study",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "scatters_per_reel",
+            "type": "string",
+            "description": "one digit per reel, from left to right: how many scatters it held on the first screen of the spin; read it as text, or the zeros in front are lost",
+            "constraints": {
+              "required": true,
+              "pattern": "[0-9]{5,7}"
+            }
+          },
+          {
+            "name": "scatters_at_the_end",
+            "type": "integer",
+            "description": "scatters on the last screen of the spin, before any free spins began",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "free_spins_started",
+            "type": "integer",
+            "description": "1 when the spin started free spins, otherwise 0",
+            "constraints": {
+              "required": true,
+              "enum": [
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "name": "set_of_reels",
+            "type": "string",
+            "description": "the set of reels the game named for this spin; - when it names none",
+            "constraints": {
+              "required": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "two-scatters-wolf-gold-slot",
+      "path": "two-scatters/spins/wolf-gold-slot.csv.gz",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "compression": "gz",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "Wolf Gold: where the scatters stood, spin by spin",
+      "description": "100,000 standard spins, one line each, in the order of the standard rounds in studies/wolf-gold-100000-standard-spins/rounds.csv. Source: https://slotaudit.com/guides/why-do-you-keep-getting-two-scatters. Every column: DATA-DICTIONARY.md.",
+      "bytes": 64474,
+      "hash": "sha256:4bdfb35f753cf9a2b374f1ee2a913f16623462f48f914c751f4ade5d1dba924a",
+      "sources": [
+        {
+          "title": "SlotAudit",
+          "path": "https://slotaudit.com/guides/why-do-you-keep-getting-two-scatters"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "session",
+            "type": "integer",
+            "description": "number of the playing session, as in rounds.csv of the study",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "scatters_per_reel",
+            "type": "string",
+            "description": "one digit per reel, from left to right: how many scatters it held on the first screen of the spin; read it as text, or the zeros in front are lost",
+            "constraints": {
+              "required": true,
+              "pattern": "[0-9]{5,7}"
+            }
+          },
+          {
+            "name": "scatters_at_the_end",
+            "type": "integer",
+            "description": "scatters on the last screen of the spin, before any free spins began",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "free_spins_started",
+            "type": "integer",
+            "description": "1 when the spin started free spins, otherwise 0",
+            "constraints": {
+              "required": true,
+              "enum": [
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "name": "set_of_reels",
+            "type": "string",
+            "description": "the set of reels the game named for this spin; - when it names none",
+            "constraints": {
+              "required": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "two-scatters-wild-west-gold-slot",
+      "path": "two-scatters/spins/wild-west-gold-slot.csv.gz",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "compression": "gz",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "Wild West Gold: where the scatters stood, spin by spin",
+      "description": "50,000 standard spins, one line each, in the order of the standard rounds in studies/wild-west-gold-50000-spins-1000-bonus-buys/rounds.csv. Source: https://slotaudit.com/guides/why-do-you-keep-getting-two-scatters. Every column: DATA-DICTIONARY.md.",
+      "bytes": 32243,
+      "hash": "sha256:6e0bcac38c032d9ef0418c3c728c6411eab2f243edf2e5c043fa0d376d8f3dc0",
+      "sources": [
+        {
+          "title": "SlotAudit",
+          "path": "https://slotaudit.com/guides/why-do-you-keep-getting-two-scatters"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "session",
+            "type": "integer",
+            "description": "number of the playing session, as in rounds.csv of the study",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "scatters_per_reel",
+            "type": "string",
+            "description": "one digit per reel, from left to right: how many scatters it held on the first screen of the spin; read it as text, or the zeros in front are lost",
+            "constraints": {
+              "required": true,
+              "pattern": "[0-9]{5,7}"
+            }
+          },
+          {
+            "name": "scatters_at_the_end",
+            "type": "integer",
+            "description": "scatters on the last screen of the spin, before any free spins began",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "free_spins_started",
+            "type": "integer",
+            "description": "1 when the spin started free spins, otherwise 0",
+            "constraints": {
+              "required": true,
+              "enum": [
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "name": "set_of_reels",
+            "type": "string",
+            "description": "the set of reels the game named for this spin; - when it names none",
+            "constraints": {
+              "required": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "two-scatters-big-bass-trophy-catch",
+      "path": "two-scatters/spins/big-bass-trophy-catch.csv.gz",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "compression": "gz",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "Big Bass Trophy Catch: where the scatters stood, spin by spin",
+      "description": "50,000 standard spins, one line each, in the order of the standard rounds in studies/big-bass-trophy-catch-standard-v-ante-v-two-bonus-buys/rounds.csv. Source: https://slotaudit.com/guides/why-do-you-keep-getting-two-scatters. Every column: DATA-DICTIONARY.md.",
+      "bytes": 27745,
+      "hash": "sha256:f003e2c1cc91ab29b41bf17259d2eedbdfbf6ebc24dd0aa1ed77d488f3998488",
+      "sources": [
+        {
+          "title": "SlotAudit",
+          "path": "https://slotaudit.com/guides/why-do-you-keep-getting-two-scatters"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "session",
+            "type": "integer",
+            "description": "number of the playing session, as in rounds.csv of the study",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "scatters_per_reel",
+            "type": "string",
+            "description": "one digit per reel, from left to right: how many scatters it held on the first screen of the spin; read it as text, or the zeros in front are lost",
+            "constraints": {
+              "required": true,
+              "pattern": "[0-9]{5,7}"
+            }
+          },
+          {
+            "name": "scatters_at_the_end",
+            "type": "integer",
+            "description": "scatters on the last screen of the spin, before any free spins began",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "free_spins_started",
+            "type": "integer",
+            "description": "1 when the spin started free spins, otherwise 0",
+            "constraints": {
+              "required": true,
+              "enum": [
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "name": "set_of_reels",
+            "type": "string",
+            "description": "the set of reels the game named for this spin; - when it names none",
+            "constraints": {
+              "required": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "two-scatters-sweet-rush-bonanza",
+      "path": "two-scatters/spins/sweet-rush-bonanza.csv.gz",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "compression": "gz",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "Sweet Rush Bonanza: where the scatters stood, spin by spin",
+      "description": "50,000 standard spins, one line each, in the order of the standard rounds in studies/sweet-rush-bonanza-standard-v-ante-v-two-bonus-buys/rounds.csv. Source: https://slotaudit.com/guides/why-do-you-keep-getting-two-scatters. Every column: DATA-DICTIONARY.md.",
+      "bytes": 86566,
+      "hash": "sha256:5da629d073ed43ce7e45a0bf014c47dead4b7220f71da9a51399259b513fca60",
+      "sources": [
+        {
+          "title": "SlotAudit",
+          "path": "https://slotaudit.com/guides/why-do-you-keep-getting-two-scatters"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "session",
+            "type": "integer",
+            "description": "number of the playing session, as in rounds.csv of the study",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "scatters_per_reel",
+            "type": "string",
+            "description": "one digit per reel, from left to right: how many scatters it held on the first screen of the spin; read it as text, or the zeros in front are lost",
+            "constraints": {
+              "required": true,
+              "pattern": "[0-9]{5,7}"
+            }
+          },
+          {
+            "name": "scatters_at_the_end",
+            "type": "integer",
+            "description": "scatters on the last screen of the spin, before any free spins began",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "free_spins_started",
+            "type": "integer",
+            "description": "1 when the spin started free spins, otherwise 0",
+            "constraints": {
+              "required": true,
+              "enum": [
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "name": "set_of_reels",
+            "type": "string",
+            "description": "the set of reels the game named for this spin; - when it names none",
+            "constraints": {
+              "required": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "two-scatters-sweet-bonanza-slot",
+      "path": "two-scatters/spins/sweet-bonanza-slot.csv.gz",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "compression": "gz",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "Sweet Bonanza: where the scatters stood, spin by spin",
+      "description": "50,000 standard spins, one line each, in the order of the standard rounds in studies/sweet-bonanza-standard-v-ante-v-bonus-buy/rounds.csv. Source: https://slotaudit.com/guides/why-do-you-keep-getting-two-scatters. Every column: DATA-DICTIONARY.md.",
+      "bytes": 45510,
+      "hash": "sha256:f75e37252a97a47b58c75a423600b1a864db9d2f1ed23b6ab4ed84bd45a37b15",
+      "sources": [
+        {
+          "title": "SlotAudit",
+          "path": "https://slotaudit.com/guides/why-do-you-keep-getting-two-scatters"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "session",
+            "type": "integer",
+            "description": "number of the playing session, as in rounds.csv of the study",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "scatters_per_reel",
+            "type": "string",
+            "description": "one digit per reel, from left to right: how many scatters it held on the first screen of the spin; read it as text, or the zeros in front are lost",
+            "constraints": {
+              "required": true,
+              "pattern": "[0-9]{5,7}"
+            }
+          },
+          {
+            "name": "scatters_at_the_end",
+            "type": "integer",
+            "description": "scatters on the last screen of the spin, before any free spins began",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "free_spins_started",
+            "type": "integer",
+            "description": "1 when the spin started free spins, otherwise 0",
+            "constraints": {
+              "required": true,
+              "enum": [
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "name": "set_of_reels",
+            "type": "string",
+            "description": "the set of reels the game named for this spin; - when it names none",
+            "constraints": {
+              "required": true
+            }
+          }
+        ]
+      }
+    },
+    {
       "name": "big-bass-bonanza-50000-standard-spins",
       "path": "studies/big-bass-bonanza-50000-standard-spins/rounds.csv",
       "profile": "tabular-data-resource",
@@ -1339,7 +3493,7 @@
       "mediatype": "text/csv",
       "encoding": "utf-8",
       "title": "Big Bass Splash 1000: 50,000 standard spins v 50,000 ante spins v two bonus buys",
-      "description": "Big Bass Splash 1000 by Pragmatic Play: 102,000 paid rounds in the official demo. Study page: https://slotaudit.com/studies/big-bass-splash-1000-standard-v-ante-v-two-bonus-buys",
+      "description": "Big Bass Splash 1000 by Pragmatic Play: 102,000 paid rounds in the official demo. Study page: https://slotaudit.com/studies/big-bass-splash-1000-standard-v-ante-v-two-bonus-buys. Known issue: free_spin_steps is one too high in super_bonus_buy, session/round 43/15",
       "bytes": 3455459,
       "hash": "sha256:16b0d6c1831a06d6cf8c9edd599219de2a43d9819f61d65e1ce17715fa08614a",
       "sources": [
@@ -2431,7 +4585,7 @@
       "mediatype": "text/csv",
       "encoding": "utf-8",
       "title": "Sweet Rush Bonanza: 50,000 standard spins v 50,000 ante spins v two bonus buys",
-      "description": "Sweet Rush Bonanza by Pragmatic Play: 102,000 paid rounds in the official demo. Study page: https://slotaudit.com/studies/sweet-rush-bonanza-standard-v-ante-v-two-bonus-buys",
+      "description": "Sweet Rush Bonanza by Pragmatic Play: 102,000 paid rounds in the official demo. Study page: https://slotaudit.com/studies/sweet-rush-bonanza-standard-v-ante-v-two-bonus-buys. Known issue: free_spin_steps is one too high in super_bonus_buy, session/round 3/11, 5/9, 9/5, 10/8, 40/9, 48/19 and 51/18",
       "bytes": 3456976,
       "hash": "sha256:e9bcc5830eb4f09d1e9d2f322261262d436d523844713ef8c3f784d24e7d57b4",
       "sources": [

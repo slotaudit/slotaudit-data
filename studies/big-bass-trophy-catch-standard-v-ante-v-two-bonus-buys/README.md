@@ -50,6 +50,30 @@ Over 1,000 buys of each, the 100× bonus buy returned 95.64% of what it cost and
 
 Source and charts: https://slotaudit.com/studies/big-bass-trophy-catch-standard-v-ante-v-two-bonus-buys
 
+### How often does Big Bass Trophy Catch stop one scatter short of the bonus?
+
+About once in 25 spins. In 50,000 standard spins I saw 1,964 that ended on two scatters where three start the bonus. That is 4 for each of the 456 bonuses that did come.
+
+Source and charts: https://slotaudit.com/studies/big-bass-trophy-catch-standard-v-ante-v-two-bonus-buys
+
+### Can you win on Big Bass Trophy Catch without the bonus?
+
+Hardly ever. In 207 of 500 stretches of 100 standard spins no bonus came, and 4 of those ended ahead. Ordinary spins alone gave back 35 of every 100 staked.
+
+Source and charts: https://slotaudit.com/studies/big-bass-trophy-catch-standard-v-ante-v-two-bonus-buys
+
+### Which free spin pays most often on Big Bass Trophy Catch?
+
+The middle ones, by a little. In 1,282 bonuses the third to eighth free spin paid something 37 times in 100, the first two and the last two of the first ten 30 times.
+
+Source and charts: https://slotaudit.com/studies/big-bass-trophy-catch-standard-v-ante-v-two-bonus-buys
+
+### Can a bonus on Big Bass Trophy Catch that starts badly still pay?
+
+Sometimes. Of 1,000 bonuses bought at 100× the bet, 323 stood below a tenth of that price halfway. 75 of those still earned the price back, which is 23 in 100. Over all of them it was 32 in 100.
+
+Source and charts: https://slotaudit.com/studies/big-bass-trophy-catch-standard-v-ante-v-two-bonus-buys
+
 ### Is it better to buy the bonus or spin for it on Big Bass Trophy Catch?
 
 The middle feature paid 38× the bet when it landed on a standard spin, 37× on an ante spin, 56× from a 100× bonus buy and 175× from a 300× super bonus buy. Per 100 bets staked, standard spins started 0.91 features, ante spins 1.10, the bonus buy 1.00 and the super bonus buy 0.33.

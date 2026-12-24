@@ -20,6 +20,30 @@ The middle wait between free-spin features was 86 spins. 1 in 10 waits ran past 
 
 Source and charts: https://slotaudit.com/studies/bigger-bass-bonanza-100000-standard-spins
 
+### How often does Bigger Bass Bonanza stop one scatter short of the bonus?
+
+About once in 10 spins. In 100,000 standard spins I saw 9,839 that ended on two scatters where three start the bonus. That is 12 for each of the 830 bonuses that did come.
+
+Source and charts: https://slotaudit.com/studies/bigger-bass-bonanza-100000-standard-spins
+
+### Are all spins on Bigger Bass Bonanza the same?
+
+No. The game keeps several sets of reels and takes one of them for each spin. I saw 3 in 100,000 standard spins. The set it used most came on 92 of every 100 spins and gave back 102 for every 100 staked. The others together gave back 0.
+
+Source and charts: https://slotaudit.com/studies/bigger-bass-bonanza-100000-standard-spins
+
+### Can you win on Bigger Bass Bonanza without the bonus?
+
+Hardly ever. In 433 of 990 stretches of 100 standard spins no bonus came, and 5 of those ended ahead. Ordinary spins alone gave back 32 of every 100 staked.
+
+Source and charts: https://slotaudit.com/studies/bigger-bass-bonanza-100000-standard-spins
+
+### Which free spin pays most often on Bigger Bass Bonanza?
+
+The seventh. It paid something in 43 of 100 bonuses, and the first six free spins in 30 to 36 of 100. I read 830 bonuses free spin by free spin.
+
+Source and charts: https://slotaudit.com/studies/bigger-bass-bonanza-100000-standard-spins
+
 ### How often does Bigger Bass Bonanza pay a big win, and how much does it matter?
 
 Rounds that paid 100× their cost or more were 1 in 581 spins and carried 35% of everything the slot returned. 88% of spins paid nothing at all.

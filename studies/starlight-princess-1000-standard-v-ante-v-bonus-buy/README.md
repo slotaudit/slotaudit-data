@@ -32,6 +32,30 @@ The middle bonus buy paid back 51.6× the bet on a price of 100×, which is 52% 
 
 Source and charts: https://slotaudit.com/studies/starlight-princess-1000-standard-v-ante-v-bonus-buy
 
+### How often does Starlight Princess 1000 stop one scatter short of the bonus?
+
+About once in 46 spins. In 50,000 standard spins I saw 1,081 that ended on three scatters where four start the bonus. That is 10 for each of the 112 bonuses that did come.
+
+Source and charts: https://slotaudit.com/studies/starlight-princess-1000-standard-v-ante-v-bonus-buy
+
+### Are all spins on Starlight Princess 1000 the same?
+
+No. The game keeps several sets of reels and takes one of them for each spin. I saw 3 in 50,000 standard spins. The set it used most came on 61 of every 100 spins and gave back 42 for every 100 staked. The others together gave back 202.
+
+Source and charts: https://slotaudit.com/studies/starlight-princess-1000-standard-v-ante-v-bonus-buy
+
+### Can you win on Starlight Princess 1000 without the bonus?
+
+Sometimes. In 398 of 500 stretches of 100 standard spins no bonus came, and 74 of those ended ahead. Ordinary spins alone gave back 81 of every 100 staked.
+
+Source and charts: https://slotaudit.com/studies/starlight-princess-1000-standard-v-ante-v-bonus-buy
+
+### Can a bonus on Starlight Princess 1000 that starts badly still pay?
+
+Sometimes. Of 1,000 bonuses bought at 100× the bet, 414 stood below a tenth of that price halfway. 48 of those still earned the price back, which is 12 in 100. Over all of them it was 27 in 100.
+
+Source and charts: https://slotaudit.com/studies/starlight-princess-1000-standard-v-ante-v-bonus-buy
+
 ### Is it better to buy the bonus or spin for it on Starlight Princess 1000?
 
 The feature was worth about the same however it started: the middle one paid 60× the bet when it landed on a standard spin, 60× on an ante spin and 52× when bought for 100×. Per 100 bets staked, standard spins started 0.22 features, ante spins 0.37 and the bonus buy 1.00.

@@ -38,6 +38,30 @@ Both cost 100× the bet. Over 1,000 buys of each, the Raining Wilds bonus buy re
 
 Source and charts: https://slotaudit.com/studies/the-dog-house-megaways-50000-spins-2000-bonus-buys
 
+### How often does The Dog House Megaways stop one scatter short of the bonus?
+
+About once in 55 spins. In 50,000 standard spins I saw 913 that ended on two scatters where three start the bonus. That is 8 for each of the 121 bonuses that did come.
+
+Source and charts: https://slotaudit.com/studies/the-dog-house-megaways-50000-spins-2000-bonus-buys
+
+### Are all spins on The Dog House Megaways the same?
+
+No. The game keeps several sets of reels and takes one of them for each spin. I saw 8 in 50,000 standard spins. The set it used most came on 27 of every 100 spins and gave back 86 for every 100 staked. The others together gave back 106.
+
+Source and charts: https://slotaudit.com/studies/the-dog-house-megaways-50000-spins-2000-bonus-buys
+
+### Can you win on The Dog House Megaways without the bonus?
+
+Sometimes. In 397 of 499 stretches of 100 standard spins no bonus came, and 75 of those ended ahead. Ordinary spins alone gave back 74 of every 100 staked.
+
+Source and charts: https://slotaudit.com/studies/the-dog-house-megaways-50000-spins-2000-bonus-buys
+
+### Can a bonus on The Dog House Megaways that starts badly still pay?
+
+Sometimes. Of 1,000 bonuses bought at 100× the bet, 425 stood below a tenth of that price halfway. 38 of those still earned the price back, which is 9 in 100. Over all of them it was 26 in 100.
+
+Source and charts: https://slotaudit.com/studies/the-dog-house-megaways-50000-spins-2000-bonus-buys
+
 ### Is it better to buy the bonus or spin for it on The Dog House Megaways?
 
 The feature was worth about the same however it started: the middle one paid 40× the bet when it landed on a standard spin, 43× from a 100× Raining Wilds bonus buy and 46× from a 100× Sticky Wilds bonus buy. Per 100 bets staked, standard spins started 0.24 features, the Raining Wilds bonus buy 1.00 and the Sticky Wilds bonus buy 1.00.

@@ -26,6 +26,30 @@ The middle bonus buy paid back 25.2× the bet on a price of 100×, which is 25% 
 
 Source and charts: https://slotaudit.com/studies/the-dog-house-dog-or-alive-50000-spins-1000-bonus-buys
 
+### How often does The Dog House – Dog or Alive stop one scatter short of the bonus?
+
+About once in 21 spins. In 50,000 standard spins I saw 2,433 that ended on two scatters where three start the bonus. That is 9 for each of the 258 bonuses that did come.
+
+Source and charts: https://slotaudit.com/studies/the-dog-house-dog-or-alive-50000-spins-1000-bonus-buys
+
+### Are all spins on The Dog House – Dog or Alive the same?
+
+No. The game keeps several sets of reels and takes one of them for each spin. I saw 6 in 50,000 standard spins. The set it used most came on 25 of every 100 spins and gave back 66 for every 100 staked. The others together gave back 104.
+
+Source and charts: https://slotaudit.com/studies/the-dog-house-dog-or-alive-50000-spins-1000-bonus-buys
+
+### Can you win on The Dog House – Dog or Alive without the bonus?
+
+Hardly ever. In 291 of 500 stretches of 100 standard spins no bonus came, and 11 of those ended ahead. Ordinary spins alone gave back 45 of every 100 staked.
+
+Source and charts: https://slotaudit.com/studies/the-dog-house-dog-or-alive-50000-spins-1000-bonus-buys
+
+### Can a bonus on The Dog House – Dog or Alive that starts badly still pay?
+
+Sometimes. Of 1,000 bonuses bought at 100× the bet, 807 stood below a tenth of that price halfway. 179 of those still earned the price back, which is 22 in 100. Over all of them it was 28 in 100.
+
+Source and charts: https://slotaudit.com/studies/the-dog-house-dog-or-alive-50000-spins-1000-bonus-buys
+
 ### Is it better to buy the bonus or spin for it on The Dog House – Dog or Alive?
 
 The middle feature paid 34× the bet when it landed on a standard spin and 25× when bought for 100×. Per 100 bets staked, standard spins started 0.52 features and the bonus buy 1.00.

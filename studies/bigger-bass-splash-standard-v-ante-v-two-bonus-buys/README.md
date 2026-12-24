@@ -44,6 +44,42 @@ Over 1,000 buys of each, the 100× bonus buy returned 97.33% of what it cost and
 
 Source and charts: https://slotaudit.com/studies/bigger-bass-splash-standard-v-ante-v-two-bonus-buys
 
+### How often does Bigger Bass Splash stop one scatter short of the bonus?
+
+About once in 20 spins. In 50,000 standard spins I saw 2,455 that ended on two scatters where three start the bonus. That is 6 for each of the 390 bonuses that did come.
+
+Source and charts: https://slotaudit.com/studies/bigger-bass-splash-standard-v-ante-v-two-bonus-buys
+
+### Are all spins on Bigger Bass Splash the same?
+
+No. The game keeps several sets of reels and takes one of them for each spin. I saw 11 in 50,000 standard spins. The set it used most came on 37 of every 100 spins and gave back 22 for every 100 staked. The others together gave back 122.
+
+Source and charts: https://slotaudit.com/studies/bigger-bass-splash-standard-v-ante-v-two-bonus-buys
+
+### Can you win on Bigger Bass Splash without the bonus?
+
+Hardly ever. In 214 of 496 stretches of 100 standard spins no bonus came, and 1 of those ended ahead. Ordinary spins alone gave back 34 of every 100 staked.
+
+Source and charts: https://slotaudit.com/studies/bigger-bass-splash-standard-v-ante-v-two-bonus-buys
+
+### Which free spin pays most often on Bigger Bass Splash?
+
+The middle ones, by a little. In 1,197 bonuses the third to eighth free spin paid something 33 times in 100, the first two and the last two of the first ten 29 times.
+
+Source and charts: https://slotaudit.com/studies/bigger-bass-splash-standard-v-ante-v-two-bonus-buys
+
+### Can a bonus on Bigger Bass Splash that starts badly still pay?
+
+Sometimes. Of 1,000 bonuses bought at 100× the bet, 295 stood below a tenth of that price halfway. 24 of those still earned the price back, which is 8 in 100. Over all of them it was 23 in 100.
+
+Source and charts: https://slotaudit.com/studies/bigger-bass-splash-standard-v-ante-v-two-bonus-buys
+
+### Can a bought bonus pay less than one you spin for on Bigger Bass Splash?
+
+Yes. Not one of the 390 bonuses that standard spins brought paid under 10.1× the bet. Of 1,000 bought ones 84 did, and the smallest gave 4× back on a price of 100×.
+
+Source and charts: https://slotaudit.com/studies/bigger-bass-splash-standard-v-ante-v-two-bonus-buys
+
 ### Is it better to buy the bonus or spin for it on Bigger Bass Splash?
 
 The middle feature paid 44× the bet when it landed on a standard spin, 39× on an ante spin, 43× from a 100× bonus buy and 125× from a 350× super bonus buy. Per 100 bets staked, standard spins started 0.78 features, ante spins 1.08, the bonus buy 1.00 and the super bonus buy 0.29.

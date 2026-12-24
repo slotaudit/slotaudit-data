@@ -20,6 +20,18 @@ The middle wait between free-spin features was 135 spins. 1 in 10 waits ran past
 
 Source and charts: https://slotaudit.com/studies/the-dog-house-100000-standard-spins
 
+### How often does The Dog House stop one scatter short of the bonus?
+
+About once in 13 spins. In 100,000 standard spins I saw 7,764 that ended on two scatters where three start the bonus. That is 14 for each of the 538 bonuses that did come.
+
+Source and charts: https://slotaudit.com/studies/the-dog-house-100000-standard-spins
+
+### Can you win on The Dog House without the bonus?
+
+Hardly ever. In 585 of 1,000 stretches of 100 standard spins no bonus came, and 24 of those ended ahead. Ordinary spins alone gave back 46 of every 100 staked.
+
+Source and charts: https://slotaudit.com/studies/the-dog-house-100000-standard-spins
+
 ### How often does The Dog House pay a big win, and how much does it matter?
 
 Rounds that paid 100× their cost or more were 1 in 606 spins and carried 42% of everything the slot returned. 72% of spins paid nothing at all.
