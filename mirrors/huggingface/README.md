@@ -22,9 +22,9 @@ configs:
 
 # SlotAudit counted slot rounds
 
-Every counted round of 23 slot studies, played in the studios' official demos by [SlotAudit](https://slotaudit.com/studies): **1,878,000 paid rounds** of 23 Pragmatic Play slots, with the standard spin, the ante bet and the bonus buys where a game has them.
+[SlotAudit](https://slotaudit.com) counts slot rounds in the studios' free demos and publishes every counted round as open data: 23 studies, **1,878,000 paid rounds** of 23 Pragmatic Play slots, with the standard spin, the ante bet and the bonus buys where a game has them. Run by Matze Karajanov. No casino or studio pays for a number.
 
-**The source is slotaudit.com.** Each study page there has the charts, the plain answers and the limits of the sample. This copy holds the rounds so anyone can check the arithmetic. The method is at https://slotaudit.com/methodology; corrections are logged at https://slotaudit.com/corrections. The same files, with each study's manifest, its analysis.json (the returns and their 95% ranges) and reproduce.cjs, which rebuilds that file from the rounds, are at https://github.com/slotaudit/slotaudit-data; there the rounds are CSV files, one per study.
+**The source is [slotaudit.com](https://slotaudit.com).** Each [study page](https://slotaudit.com/studies) there has the charts, the plain answers and the limits of the sample. This copy holds the rounds so anyone can check the arithmetic. The method is at https://slotaudit.com/methodology; corrections are logged at https://slotaudit.com/corrections. The same files, with each study's manifest, its analysis.json (the returns and their 95% ranges) and reproduce.cjs, which rebuilds that file from the rounds, are at https://github.com/slotaudit/slotaudit-data; there the rounds are CSV files, one per study.
 
 ## What is in it
 

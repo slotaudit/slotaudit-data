@@ -1014,8 +1014,7 @@ const countSentence = (text, where) => put(text, /\d+ studies, [\d,]+ paid round
 const outside = key => fmt(studies.reduce((sum, study) => sum + study.outside[key], 0));
 const outsideLine = ` Not among the rows: ${outside('unseen')} paid rounds whose end was never seen and ${outside('late')} that finished after their session had reached its registered number of spins. The study pages name them.`;
 const cardText = (text, where) => {
-  let out = put(text, /Every counted round of [\w-]+ slot studies/, `Every counted round of ${word(studies.length)} slot studies`, where);
-  out = put(out, /\*\*[\d,]+ paid rounds\*\* of [^,]+? slots,/, `**${fmt(total)} paid rounds** of ${slotsPhrase},`, where);
+  let out = put(text, /(?<=publishes every counted round as open data: )[\w-]+ studies, \*\*[\d,]+ paid rounds\*\* of [^,]+? slots,/, `${word(studies.length)} studies, **${fmt(total)} paid rounds** of ${slotsPhrase},`, where);
   out = put(out, /(\| Game \| Paid rounds \| Study page \|\n\|---\|---\|---\|\n)(?:\|[^\n]*\n)+/, `| Game | Paid rounds | Study page |\n|---|---|---|\n${studyTable}\n`, where);
   out = put(out, /(?<=every paid round played [^\n]*? before and after it\.)(?: Not among the rows: [^\n]*? The study pages name them\.)?(?= Each study's `manifest\.json`)/, outsideLine, where);
   out = put(out, /(?<=## Limits\n\n)(?:- Known issue: [^\n]*\n)?/, `- ${knownIssue}\n`, where);

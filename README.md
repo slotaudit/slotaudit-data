@@ -1,6 +1,6 @@
 # SlotAudit data: every counted slot round, open
 
-Round-by-round results of online slots, counted by [SlotAudit](https://slotaudit.com) in the studios' official demos: **23 studies, 1,878,000 paid rounds**. Each study states the game's RTP as the studio gives it and what the count returned, for standard spins, the ante bet and the bonus buy where the game has them.
+[SlotAudit](https://slotaudit.com) counts slot rounds in the studios' free demos and publishes every counted round as open data: **23 studies, 1,878,000 paid rounds**. Run by Matze Karajanov. No casino or studio pays for a number. Each study states the game's RTP as the studio gives it and what the count returned, for standard spins, the ante bet and the bonus buy where the game has them.
 
 The source is **https://slotaudit.com**. Every study there has the charts, the answers in plain words and the limits of the sample. This repository holds the raw rounds so anyone can check the arithmetic, and the RTP that licensed online casinos state on their own public game pages (stated by the casino, not measured; https://slotaudit.com/casinos).
 
