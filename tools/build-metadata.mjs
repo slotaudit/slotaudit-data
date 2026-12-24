@@ -253,6 +253,10 @@ for (const group of sameGroups) {
   const rtps = group.map(row => row.rtp).filter(Boolean).map(Number);
   if (group.length < 2 || new Set(group.map(row => row.studio)).size > 1 || Math.max(...rtps) - Math.min(...rtps) > 0.0301) throw new Error(`same-slot/groups.csv: group ${group[0].group} is not two or more slots of one studio with one stated RTP`);
 }
+// Which groups show two maximums, and why, is written by hand: the sentence must count as many as the file holds.
+const twoMaximums = sameGroups.filter(group => new Set(group.map(row => row.max_win).filter(Boolean)).size > 1);
+const saidMaximums = [/\nNo group shows two maximums/, /\nOne group shows two maximums/, /\nTwo groups show two maximums/][twoMaximums.length];
+if (sameSlot && !saidMaximums?.test(fs.readFileSync(path.join(root, 'DATA-DICTIONARY.md'), 'utf8'))) throw new Error(`DATA-DICTIONARY.md: its sentence on two maximums does not fit same-slot/groups.csv, where they stand in ${twoMaximums.length} groups (${twoMaximums.map(group => group.map(row => row.slot).join(' and ')).join('; ')})`);
 
 const volatilityWord = guideTable({
   name: 'volatility-word-and-counts', path: 'volatility-label/results.csv', guide: 'can-you-trust-slot-volatility',
