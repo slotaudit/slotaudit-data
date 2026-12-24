@@ -95,7 +95,8 @@ Every paid round of Zeus vs Hades – Gods of War played in the provider's offic
 - One round was open at such a moment and is not among the 52,000: a 150× buy (session 50, after round 10) at free spin 5 of 10, which had paid 0.00 by then. With it at that figure the 150× buys returned 105.76%; with it at the 1,500.00-credit maximum 115.75%. The spins and the 300× buy have no unfinished round.
 - The recording software was build 2.0.374 from the first round to the last.
 - The software that presses the button ran the game faster than normal speed from the first spin; this was part of the registration. Results come from the provider server, and every round was matched against the demo balance before and after it.
-- Targets, stakes and the analysis were fixed before collection started, and every count ran to its registered target. With 95% ranges, one in twenty misses its true value by chance. The ranges are built by resampling my own sessions, so they cannot hold a big round that did not land.
+- Targets, stakes and the analysis were fixed before collection started, and every count ran to its registered target. A 95% range should miss its true value one time in twenty. Tested on my own rounds it is nearer one in ten, and a miss nearly always sits too low. The ranges are built by resampling my own sessions, so they cannot hold a big round that did not land.
+- Before I registered this count I played a trial of 1,000 standard spins, 100 bonus buys and 100 super bonus buys on 21 December 2026, to test whether my software reads this game correctly. In demo credits, the standard spins cost 100.00 and paid back 170.47, the bonus buys cost 1,500.00 and paid back 1,017.14 and the super bonus buys cost 3,000.00 and paid back 2,383.23. Rounds on which the software stopped are not in these sums. I could see what the trial paid before the count began. None of its rounds are in any figure on this page.
 
 ## What this is not
 

@@ -80,8 +80,9 @@ Every paid round of Wild West Gold played in the provider's official USD demo wa
 - All 51,000 rounds were collected on 23 December 2026, in 100 planned sessions: 50 of 1,000 spins and 50 of 20 bonus buys. Every session ran to its end. No session was restarted, no round was left open and none was left out.
 - The recording software was build 2.0.374 from the first round to the last.
 - The software that presses the button ran the game faster than normal speed from the first spin; this was part of the registration. Results come from the provider server, and every round was matched against the demo balance before and after it.
-- Targets, stakes and the analysis were fixed before collection started, and every count ran to its registered target. With 95% ranges, one in twenty misses its true value by chance. The ranges are built by resampling my own sessions, so they cannot hold a big round that did not land.
+- Targets, stakes and the analysis were fixed before collection started, and every count ran to its registered target. A 95% range should miss its true value one time in twenty. Tested on my own rounds it is nearer one in ten, and a miss nearly always sits too low. The ranges are built by resampling my own sessions, so they cannot hold a big round that did not land.
 - The largest round here paid 1,676.8× on a game that goes to 10,000×. Whatever part of the stated return sits above that is missing from this count.
+- Before I registered this count I played a trial of 1,000 standard spins and 100 bonus buys on 21 December 2026, to test whether my software reads this game correctly. In demo credits, the standard spins cost 200.00 and paid back 140.45 and the bonus buys cost 2,000.00 and paid back 2,260.77. Rounds on which the software stopped are not in these sums. I could see what the trial paid before the count began. None of its rounds are in any figure on this page.
 
 ## What this is not
 

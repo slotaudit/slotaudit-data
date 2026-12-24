@@ -52,7 +52,7 @@ print(f"{len(rounds):,} paid rounds in {rounds['study'].nunique()} studies, read
 rounds.head()"""),
     md("""## Three figures per game
 
-- **Stated RTP**: what the game's demo states for that way of playing or, where the demo states none for it, the studio's own figure (`stated_rtp_source` in `summary.csv` says which).
+- **Stated RTP**: what the game's demo states for that way of playing or, where the demo states none for it, the studio's own figure (`stated_rtp_source` in `summary.csv` says which); "not stated" where neither gives one for that bet.
 - **Whole sample**: what every counted spin of that mode paid back, cost divided into return.
 - **Middle 100-spin stretch**: cut the spins of one mode, in the order played, into runs of 100 and take the median return. Half of the real stretches did better, half did worse. This is the rule the study pages use."""),
     code("""def stretches(group, size=100):
@@ -76,7 +76,7 @@ for (study, mode), group in rounds.groupby(['study', 'mode'], sort=False):
         'study_page': base['study_page'],
     })
 table = pd.DataFrame(rows).sort_values('middle_100').reset_index(drop=True)
-table.drop(columns=['study']).style.format({'stated_rtp': '{:.2f}%', 'whole_sample': '{:.2f}%', 'middle_100': '{:.1f}%', 'stretches_ahead': '{:.0%}', 'spins': '{:,}'})"""),
+table.drop(columns=['study']).style.format({'stated_rtp': '{:.2f}%', 'whole_sample': '{:.2f}%', 'middle_100': '{:.1f}%', 'stretches_ahead': '{:.0%}', 'spins': '{:,}'}, na_rep='not stated')"""),
     code("""fig, ax = plt.subplots(figsize=(10, 9))
 y = np.arange(len(table))
 ax.hlines(y, table['middle_100'], table['stated_rtp'], color='#2747F5', alpha=0.35, lw=2)

@@ -82,9 +82,10 @@ Every paid round of Big Bass Splash played in the provider's official USD demo w
 - One round was open at such a moment and is not among the 51,000: a bonus buy (session 50, after round 5) that had paid 13.92 credits, 139.2× the bet, when it stopped. With it at that figure the buys returned 98.86%; with it at the 500.00-credit maximum 103.71%. The standard bet has no unfinished round.
 - The recording software was build 2.0.374 from the first round to the last.
 - The software that presses the button ran the game faster than normal speed from the first spin; this was part of the registration. Results come from the provider server, and every round was matched against the demo balance before and after it.
-- Targets, stakes and the analysis were fixed before collection started, and every count ran to its registered target. With 95% ranges, one in twenty misses its true value by chance. The ranges are built by resampling my own sessions, so they cannot hold a big round that did not land.
+- Targets, stakes and the analysis were fixed before collection started, and every count ran to its registered target. A 95% range should miss its true value one time in twenty. Tested on my own rounds it is nearer one in ten, and a miss nearly always sits too low. The ranges are built by resampling my own sessions, so they cannot hold a big round that did not land.
 - Before the free spins the game can hand out extras, up to five of them. I counted every feature together and did not split them by extras.
 - Big Bass Splash 1000 and Bigger Bass Splash are different games. Nothing counted on them is in these figures.
+- Before I registered this count I played a trial of 7,000 standard spins and 580 bonus buys between 19 and 21 December 2026, to test whether my software reads this game correctly. In demo credits, the standard spins cost 700.00 and paid back 619.17 and the bonus buys cost 5,800.00 and paid back 6,348.43. Rounds on which the software stopped are not in these sums. I could see what the trial paid before the count began. None of its rounds are in any figure on this page.
 
 ## What this is not
 

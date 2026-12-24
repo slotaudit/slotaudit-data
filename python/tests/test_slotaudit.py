@@ -44,11 +44,14 @@ PAGE_MIDDLE_100 = {
     ("wolf-gold-100000-standard-spins", "standard"): 86,
     ("wolf-gold-4-pack-50000-spins-1000-bonus-buys", "standard"): 78,
     ("zeus-vs-hades-50000-hades-spins-v-two-bonus-buys", "standard"): 37,
+    ("sweet-bonanza-standard-v-ante-v-bonus-buy", "standard"): 78,
+    ("sweet-bonanza-standard-v-ante-v-bonus-buy", "ante"): 65,
 }
 MEGAWAYS = "the-dog-house-megaways-50000-spins-2000-bonus-buys"
 # The RTP the studio's own game page prints for the whole game, for the studies whose demo states none per mode.
 STUDIO_FIGURE = {
     "bigger-bass-bonanza-100000-standard-spins": "96.71",
+    "sweet-bonanza-standard-v-ante-v-bonus-buy": "96.48",
     "the-dog-house-100000-standard-spins": "96.51",
     MEGAWAYS: "96.55",
     "wild-west-gold-50000-spins-1000-bonus-buys": "96.51",

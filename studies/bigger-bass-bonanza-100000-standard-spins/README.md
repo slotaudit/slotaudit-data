@@ -71,8 +71,9 @@ Every paid round of Bigger Bass Bonanza played in the provider's official USD de
 - Four more sessions stopped early on 21 December, which makes ten. In sessions 4 and 72, after 747 and 441 spins, holding the space bar down started no new spin. Sessions 7 and 9, after 885 and 711 spins, ended because the studio's server refused a request at 00:34 UTC: the registered rule then stops all sending for at least 30 minutes, and a session that has waited two minutes ends with the spins it has. No spin was open in any of the four, every spin they had finished is kept, and the rest was played in fresh sessions.
 - The recording software was build 2.0.374 from the first round to the last.
 - The software that presses the button ran the game faster than normal speed from the first spin; this was part of the registration. Results come from the provider server, and every round was matched against the demo balance before and after it.
-- Targets, stakes and the analysis were fixed before collection started, and every count ran to its registered target. With 95% ranges, one in twenty misses its true value by chance. The ranges are built by resampling my own sessions, so they cannot hold a big round that did not land.
+- Targets, stakes and the analysis were fixed before collection started, and every count ran to its registered target. A 95% range should miss its true value one time in twenty. Tested on my own rounds it is nearer one in ten, and a miss nearly always sits too low. The ranges are built by resampling my own sessions, so they cannot hold a big round that did not land.
 - Big Bass Bonanza and Bigger Bass Splash are different games. Nothing counted on them is in these figures.
+- Before I registered this count I played a trial of 5,000 standard spins on 19 and 20 December 2026, to test whether my software reads this game correctly. It cost 600.00 in demo credits and paid back 564.18. I could see what the trial paid before the count began. None of its rounds are in any figure on this page.
 
 ## What this is not
 

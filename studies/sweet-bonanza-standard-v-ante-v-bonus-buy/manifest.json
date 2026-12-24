@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 4,
+  "state": "VERIFIED_LOCAL_PUBLICATION_STAGE",
+  "study": "sweet-bonanza-slot-20261223-matze-v1",
+  "gameSlug": "sweet-bonanza-slot",
+  "source": "official_provider_demo",
+  "currency": "USD",
+  "protocolSha256": "0017a68f25ae418a55262335a60b53039b2f75bbe4f629b5cd85fa37153362f3",
+  "sourceEvidenceSha256": "a18878553023c9f2d70f409649595beb74b169e8b0fb32be760bdd45b8db886c",
+  "measurement": {
+    "providerGameId": "vs20fruitsw",
+    "rtp": {
+      "basis": "unavailable"
+    }
+  },
+  "cohorts": {
+    "baseStake": "0.200000",
+    "targets": {
+      "standard": 50000,
+      "ante": 50000,
+      "bonus_buy": 1000
+    },
+    "actualWagers": {
+      "standard": "0.20",
+      "ante": "0.25",
+      "bonus_buy": "20.00"
+    },
+    "sessionsPerMode": {
+      "standard": 51,
+      "ante": 50,
+      "bonus_buy": 50
+    },
+    "fixedOutlayCredits": "20.000000",
+    "baseFixedOutlayCredits": "20.000000"
+  },
+  "fields": [
+    "mode",
+    "session",
+    "round",
+    "debit_credits",
+    "return_credits",
+    "free_spin_steps"
+  ],
+  "roundsOutsideTheCount": {
+    "maximumWinMultiplier": null,
+    "openRounds": [],
+    "settledNotAccepted": [],
+    "sessionsExcludedInFull": []
+  },
+  "files": {
+    "rounds.csv": {
+      "sha256": "06a4470da6cc3c7513d96260d48eb7221774feb526db21e856399b65cb5c5b37",
+      "bytes": 3409701
+    },
+    "analysis.json": {
+      "sha256": "ed05233e2cd5c559b44691601aa6fe45fe1f4ba1392a02e034e219350516ac56",
+      "bytes": 6641
+    },
+    "reproduce.cjs": {
+      "sha256": "cc25130a5dc61a228ce015cb9439f515625039e12129df38d4e5fa27e7055a67",
+      "bytes": 29043
+    }
+  }
+}

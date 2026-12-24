@@ -6,7 +6,7 @@ group,studio,slot,rtp,max_win,volatility_word,same_stated_odds
 2,Pragmatic Play,big-bass-xmas-extreme,96.07,10000,low,yes
 3,Pragmatic Play,big-bass-boxing-bonus-round,96.5,5000,medium,yes
 3,Pragmatic Play,big-bass-double-down-deluxe,96.5,5000,medium,yes
-3,Pragmatic Play,big-bass-halloween-3,96.5,5000,,yes
+3,Pragmatic Play,big-bass-halloween-3,96.5,5000,medium,yes
 4,Pragmatic Play,big-bass-christmas-bash,96.71,5000,high,yes
 4,Pragmatic Play,dragon-gold-88,96.71,5000,low,yes
 4,Pragmatic Play,floating-dragon-year-of-the-snake,96.71,5000,low,yes
@@ -17,7 +17,7 @@ group,studio,slot,rtp,max_win,volatility_word,same_stated_odds
 6,Pragmatic Play,big-bass-splash,96.71,5000,medium,yes
 7,Pragmatic Play,big-bass-hold-spinner,96.07,10000,medium,yes
 7,Pragmatic Play,floating-dragon-dragon-boat-festival,96.07,10000,medium,yes
-8,Pragmatic Play,big-bass-hold-spinner-megaways,96.7,20000,,yes
+8,Pragmatic Play,big-bass-hold-spinner-megaways,96.7,20000,high,yes
 8,Pragmatic Play,floating-dragon-megaways,96.7,20000,high,yes
 9,Pragmatic Play,bigger-bass-blizzard-christmas-catch,96.08,4000,medium,yes
 9,Pragmatic Play,club-tropicana,96.08,4000,medium,yes
@@ -31,7 +31,7 @@ group,studio,slot,rtp,max_win,volatility_word,same_stated_odds
 13,Pragmatic Play,dragon-kingdom-slot,96.47,,,
 13,Pragmatic Play,journey-to-the-west-slot,96.47,,,
 14,Pragmatic Play,fire-strike-slot,96.5,27000,low,yes
-14,Pragmatic Play,jokers-jewels-hot,96.5,5000,low,yes
+14,Pragmatic Play,jokers-jewels-hot,96.5,27000,low,yes
 15,Pragmatic Play,forge-of-olympus,96.25,5000,high,yes
 15,Pragmatic Play,santas-great-gifts,96.25,5000,high,yes
 16,Pragmatic Play,fortune-of-giza,96.51,6750,medium,yes
@@ -52,7 +52,7 @@ group,studio,slot,rtp,max_win,volatility_word,same_stated_odds
 23,Pragmatic Play,jokers-jewels-slot,96.5,1040,low,
 23,Pragmatic Play,super-7s-slot,96.5,,low,
 24,Pragmatic Play,mahjong-wins-super-scatter,96.5,100000,low,yes
-24,Pragmatic Play,olympus-wins,96.5,100000,,yes
+24,Pragmatic Play,olympus-wins,96.5,100000,low,yes
 25,Pragmatic Play,mochimon,96.5,5000,high,yes
 25,Pragmatic Play,sugar-rush,96.5,5000,high,yes
 25,Pragmatic Play,sugar-rush-xmas,96.5,5000,high,yes

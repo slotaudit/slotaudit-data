@@ -83,8 +83,9 @@ Every paid round of Wolf Gold played in the provider's official USD demo was kep
 - That reading is not in the registration. It was added in two registered deviations, both on 23 December before the count went on: the first for a respin on any free spin, the second for rounds in which the free spins were extended as well. Two later builds, 2.0.382 and 2.0.383, read such a session afterwards and never play. The rule does not look at what a round paid: every round up to and including the one that stopped the session counts, and the rest was played in a fresh session.
 - Session 101 stopped after 581 spins for another reason: the held space bar started no new round. Its 581 spins count and the other 419 were played in session 102.
 - The software that presses the button ran the game faster than normal speed from the first spin; this was part of the registration. Results come from the provider server, and every round was matched against the demo balance before and after it.
-- Targets, stakes and the analysis were fixed before collection started, and every count ran to its registered target. With 95% ranges, one in twenty misses its true value by chance. The ranges are built by resampling my own sessions, so they cannot hold a big round that did not land.
+- Targets, stakes and the analysis were fixed before collection started, and every count ran to its registered target. A 95% range should miss its true value one time in twenty. Tested on my own rounds it is nearer one in ten, and a miss nearly always sits too low. The ranges are built by resampling my own sessions, so they cannot hold a big round that did not land.
 - Wolf Gold 4 Pack is a different game. Nothing counted on it is in these figures.
+- Before I registered this count I played a trial of 24,902 standard spins on 19 and 20 December 2026, to test whether my software reads this game correctly. It cost 6,225.50 in demo credits and paid back 5,463.40. Rounds on which the software stopped are not in these sums. I could see what the trial paid before the count began. None of its rounds are in any figure on this page.
 
 ## What this is not
 

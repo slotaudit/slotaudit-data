@@ -2,9 +2,9 @@
   "profile": "tabular-data-package",
   "name": "slotaudit-data",
   "id": "https://doi.org/10.5281/zenodo.25420147",
-  "title": "SlotAudit data: 22 studies, 1,777,000 counted slot rounds from official studio demos",
-  "description": "Round-by-round results of online slots, counted by SlotAudit (https://slotaudit.com) in the studios' official demo versions: 22 studies, 1,777,000 paid rounds. Each study holds every counted round (mode, session, round, cost, return, free-spin steps), its analysis.json (the returns with their 95% ranges and the other figures of that file), a manifest of what was registered before counting with file digests, and reproduce.cjs, which rebuilds analysis.json from the rounds. For Wolf Gold and Wolf Gold 4 Pack, other-bonuses.csv lists every counted round that started a bonus other than free spins (a respin or a bonus wheel): descriptive counts, read from the game's messages afterwards. For Big Bass Trophy Catch, fishermen.csv lists every counted spin that fed one of the fishermen beside the reels, read from the game's messages afterwards. Demo credits, not money; a count of one sample, not proof of a game's true return and not a statement about any casino. The study pages with charts and plain answers are at https://slotaudit.com/studies; the method is at https://slotaudit.com/methodology. A second table, casinos/stated-rtp.csv, lists the RTP that licensed online casinos state on their own public game pages beside the studio's top figure (379 rows): stated by the casino, not measured; source https://slotaudit.com/casinos. A third, time-of-day/hours.csv, gives the standard spins of 15 of the studies by the clock hour in which they were played; source https://slotaudit.com/guides/do-slots-pay-more-at-night. Tables that belong to a guide on the site: same-slot/groups.csv, 165 slots in 72 groups that open with the same settings and carry the same stated figures under different names, found among 1,194 demos of ten studios (https://slotaudit.com/guides/same-slot-different-name); volatility-label/results.csv, the volatility word on the rules screen of 21 counted slots beside what 100 of their standard spins gave back (https://slotaudit.com/guides/can-you-trust-slot-volatility); signs-before-a-bonus/results.csv, what the spins just before a bonus and after a big win did on 21 counted slots, beside any spin on the same slot: 14 of 231 comparisons fall outside the range of chance, where luck alone gives about 12 (https://slotaudit.com/guides/can-you-tell-when-a-slot-will-pay); win-odds/stated.csv and win-odds/counted.csv, the odds Pragmatic Play itself states that a spin or a bought feature pays back more than it cost, for 532 slots and per RTP version (stated, not measured), and those odds beside the counts in this repository: 56 ways of playing on 21 slots, none of which differs by more than chance explains (https://slotaudit.com/guides/what-are-the-odds-of-winning-on-a-slot); when-to-stop/results.csv, what 2,434 evenings of 500 counted standard spins did on 22 slots: how many stood 10, 25, 50 or 100 bets ahead at some moment, how many ended ahead, and how many came back to even from 50 or 100 bets down (https://slotaudit.com/guides/when-to-stop-playing-a-slot).",
-  "version": "1.6.0",
+  "title": "SlotAudit data: 23 studies, 1,878,000 counted slot rounds from official studio demos",
+  "description": "Round-by-round results of online slots, counted by SlotAudit (https://slotaudit.com) in the studios' official demo versions: 23 studies, 1,878,000 paid rounds. Each study holds every counted round (mode, session, round, cost, return, free-spin steps), its analysis.json (the returns with their 95% ranges and the other figures of that file), a manifest of what was registered before counting with file digests, and reproduce.cjs, which rebuilds analysis.json from the rounds. For Wolf Gold and Wolf Gold 4 Pack, other-bonuses.csv lists every counted round that started a bonus other than free spins (a respin or a bonus wheel): descriptive counts, read from the game's messages afterwards. For Big Bass Trophy Catch, fishermen.csv lists every counted spin that fed one of the fishermen beside the reels, read from the game's messages afterwards. Demo credits, not money; a count of one sample, not proof of a game's true return and not a statement about any casino. The study pages with charts and plain answers are at https://slotaudit.com/studies; the method is at https://slotaudit.com/methodology. A second table, casinos/stated-rtp.csv, lists the RTP that licensed online casinos state on their own public game pages beside the studio's top figure (379 rows): stated by the casino, not measured; source https://slotaudit.com/casinos. A third, time-of-day/hours.csv, gives the standard spins of 15 of the studies by the clock hour in which they were played; source https://slotaudit.com/guides/do-slots-pay-more-at-night. Tables that belong to a page on the site: same-slot/groups.csv, 165 slots in 72 groups that open with the same settings and carry the same stated figures under different names, found among 1,194 demos of ten studios (https://slotaudit.com/guides/same-slot-different-name); volatility-label/results.csv, the volatility word on the rules screen of 22 counted slots beside what 100 of their standard spins gave back (https://slotaudit.com/guides/can-you-trust-slot-volatility); signs-before-a-bonus/results.csv, what the spins just before a bonus and after a big win did on 22 counted slots, beside any spin on the same slot: 14 of 242 comparisons fall outside the range of chance, where luck alone gives about 12 (https://slotaudit.com/guides/can-you-tell-when-a-slot-will-pay); after-a-bonus/results.csv, what the spins after a bonus did on 22 counted slots, and on the 11 of them that were counted with the ante bet too, beside all spins on the same slot: added up over the slots, none of the 14 comparisons differs by more than chance explains (https://slotaudit.com/guides/should-you-stop-after-a-bonus); win-odds/stated.csv and win-odds/counted.csv, the odds Pragmatic Play itself states that a spin or a bought feature pays back more than it cost, for 532 slots and per RTP version (stated, not measured), and those odds beside the counts in this repository: 62 ways of playing on 23 slots, none of which differs by more than chance explains (https://slotaudit.com/guides/what-are-the-odds-of-winning-on-a-slot); when-to-stop/results.csv, what 2,533 evenings of 500 counted standard spins did on 23 slots: how many stood 10, 25, 50 or 100 bets ahead at some moment, how many ended ahead, and how many came back to even from 50 or 100 bets down (https://slotaudit.com/guides/when-to-stop-playing-a-slot); trial-rounds/trials.csv, the trial rounds played to test the software before 16 of the 23 counts were registered, with what they cost and paid back: 137,387 rounds, none of them in a study (https://slotaudit.com/methodology).",
+  "version": "1.7.0",
   "created": "2026-12-24T00:00:00Z",
   "homepage": "https://slotaudit.com/studies",
   "keywords": [
@@ -143,8 +143,8 @@
       "encoding": "utf-8",
       "title": "The RTP licensed casinos state on their own public game pages, beside the studio's top figure (stated by the casino, not measured)",
       "description": "One row per figure, read without an account, with the date and the casino page. Source: https://slotaudit.com/casinos. Licence holders are counted per market; rows with counted_once_with are left out of totals.",
-      "bytes": 188140,
-      "hash": "sha256:acfe6e42787e983f0938e66c81ec51995063bb6bda0297edaf33654df8e2cb0a",
+      "bytes": 188139,
+      "hash": "sha256:6c36d8b389703c4758234f3a0badcdce50b953944fa7822f53224c1c6bbedb07",
       "sources": [
         {
           "title": "SlotAudit: the RTP casinos state",
@@ -344,8 +344,8 @@
       "encoding": "utf-8",
       "title": "Slots that open with the same settings and carry the same stated figures, under different names",
       "description": "One row per slot: 165 slots in 72 groups. It says what is equal; a count of one slot is never the result of another. Source: https://slotaudit.com/guides/same-slot-different-name. How it was made, and every column: DATA-DICTIONARY.md.",
-      "bytes": 9388,
-      "hash": "sha256:0dc52b0fa499fd006da7896a84592d0ef28c06edc880f473d7d448eec84e1f16",
+      "bytes": 9402,
+      "hash": "sha256:ee7058c87aed6384759ac3ffbf4e8eb6e0015442bf25a71e3be6f6e681062d05",
       "sources": [
         {
           "title": "SlotAudit",
@@ -418,9 +418,9 @@
       "mediatype": "text/csv",
       "encoding": "utf-8",
       "title": "The volatility word on a slot's own rules screen beside what its counted standard spins did",
-      "description": "One row per slot: 21 slots, 1,150,000 standard spins of the studies in this package. Source: https://slotaudit.com/guides/can-you-trust-slot-volatility. How it was made, and every column: DATA-DICTIONARY.md.",
-      "bytes": 2832,
-      "hash": "sha256:3a8f315a3a37271cfe720343e4c282fe29298c5f03950b2ea1756f31f8c6a214",
+      "description": "One row per slot: 22 slots, 1,200,000 standard spins of the studies in this package. Source: https://slotaudit.com/guides/can-you-trust-slot-volatility. How it was made, and every column: DATA-DICTIONARY.md.",
+      "bytes": 2946,
+      "hash": "sha256:bb6a0c816c8103b84177db228500cdd6e2706cf267b17b69441556f7be1a16a3",
       "sources": [
         {
           "title": "SlotAudit",
@@ -603,9 +603,9 @@
       "mediatype": "text/csv",
       "encoding": "utf-8",
       "title": "What the spins before a bonus and after a big win did, beside any spin on the same slot",
-      "description": "One row per slot and comparison: 231 rows, 21 slots, counted from the standard spins of the studies in this package. Source: https://slotaudit.com/guides/can-you-tell-when-a-slot-will-pay. How it was made, and every column: DATA-DICTIONARY.md.",
-      "bytes": 24810,
-      "hash": "sha256:aa8aca758483746c4f9f01bf653a6eb76449aa8a25b3135d201e67052599d141",
+      "description": "One row per slot and comparison: 242 rows, 22 slots, counted from the standard spins of the studies in this package. Source: https://slotaudit.com/guides/can-you-tell-when-a-slot-will-pay. How it was made, and every column: DATA-DICTIONARY.md.",
+      "bytes": 25967,
+      "hash": "sha256:f33a3e8ef19bd05a56c43b39244ef4fd2e78eb9bea06d3a635bf9290f903c295",
       "sources": [
         {
           "title": "SlotAudit",
@@ -692,6 +692,99 @@
       }
     },
     {
+      "name": "spins-after-a-bonus",
+      "path": "after-a-bonus/results.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "What the spins after a bonus did, beside all spins on the same slot",
+      "description": "One row per way of spinning, comparison and slot: 462 rows, 22 slots, counted from the standard and ante spins of the studies in this package. Source: https://slotaudit.com/guides/should-you-stop-after-a-bonus. How it was made, and every column: DATA-DICTIONARY.md.",
+      "bytes": 45665,
+      "hash": "sha256:421e0491a7cd6bc7d95feda46a8d5ce4b4aa51765f0f6681158fe8a939a1fa21",
+      "sources": [
+        {
+          "title": "SlotAudit",
+          "path": "https://slotaudit.com/guides/should-you-stop-after-a-bonus"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "mode",
+            "type": "string",
+            "description": "which way of spinning, as in rounds.csv of the study",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "standard",
+                "ante"
+              ]
+            }
+          },
+          {
+            "name": "comparison",
+            "type": "string",
+            "description": "which spins were looked at and what was asked of them; x is times what a spin costs, and a bonus is a round with free spins",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "slot",
+            "type": "string",
+            "description": "the slot, as in its address https://slotaudit.com/games/<slot>",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "looked_at",
+            "type": "integer",
+            "description": "the spins in those places, each counted once; in the last comparison the runs of 100 spins",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "did_it",
+            "type": "integer",
+            "description": "how many of them did what the comparison asks",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "share_percent",
+            "type": "number",
+            "description": "did_it out of looked_at, in percent",
+            "constraints": {
+              "required": true,
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "any_time_percent",
+            "type": "number",
+            "description": "the same share over all spins of that slot in that way of spinning, in percent; in the last comparison over every run of 100 spins inside a session",
+            "constraints": {
+              "required": true,
+              "minimum": 0,
+              "maximum": 100
+            }
+          }
+        ],
+        "primaryKey": [
+          "mode",
+          "comparison",
+          "slot"
+        ]
+      }
+    },
+    {
       "name": "odds-of-winning-stated",
       "path": "win-odds/stated.csv",
       "profile": "tabular-data-resource",
@@ -700,8 +793,8 @@
       "encoding": "utf-8",
       "title": "Pragmatic Play's own odds that a spin or a bought feature pays back more than it cost (stated by the studio, not measured)",
       "description": "One row per slot, way of playing and RTP version: 3,629 rows for 532 slots. Stated by the studio, not measured. Source: https://slotaudit.com/guides/what-are-the-odds-of-winning-on-a-slot. How it was made, and every column: DATA-DICTIONARY.md.",
-      "bytes": 168116,
-      "hash": "sha256:8b8903ae59598020caf8fc7ce97282869784383412ceb7434493beb4b77e5e52",
+      "bytes": 168122,
+      "hash": "sha256:8d196fcabdbfa8e3c38b660b2dfb67edcc452fc79c44d7374f65ec5972ce2a58",
       "sources": [
         {
           "title": "SlotAudit",
@@ -769,9 +862,9 @@
       "mediatype": "text/csv",
       "encoding": "utf-8",
       "title": "Pragmatic Play's stated odds of winning beside the counted rounds of the studies",
-      "description": "One row per study and way of playing: 56 rows, 21 slots. Source: https://slotaudit.com/guides/what-are-the-odds-of-winning-on-a-slot. How it was made, and every column: DATA-DICTIONARY.md.",
-      "bytes": 6435,
-      "hash": "sha256:3c6fac5c6e63715b2709b271ee36fce554f3d1822b5d6053e7124a572a419b64",
+      "description": "One row per study and way of playing: 62 rows, 23 slots. Source: https://slotaudit.com/guides/what-are-the-odds-of-winning-on-a-slot. How it was made, and every column: DATA-DICTIONARY.md.",
+      "bytes": 7093,
+      "hash": "sha256:2caacac32fe01f1641efc35787a5910ffe43f0b0a594b747d6edb78239f64843",
       "sources": [
         {
           "title": "SlotAudit",
@@ -882,9 +975,9 @@
       "mediatype": "text/csv",
       "encoding": "utf-8",
       "title": "Evenings of 500 counted standard spins: how far ahead they stood, how they ended and how many came back from a loss",
-      "description": "One row per slot: 22 slots, 2,434 evenings cut from the standard spins of the studies in this package, at one flat bet. Source: https://slotaudit.com/guides/when-to-stop-playing-a-slot. How it was made, and every column: DATA-DICTIONARY.md.",
-      "bytes": 2217,
-      "hash": "sha256:6d39a9293159e7dc080816f952c294a4c37a769c482427c0175df00b7f82dd65",
+      "description": "One row per slot: 23 slots, 2,533 evenings cut from the standard spins of the studies in this package, at one flat bet. Source: https://slotaudit.com/guides/when-to-stop-playing-a-slot. How it was made, and every column: DATA-DICTIONARY.md.",
+      "bytes": 2296,
+      "hash": "sha256:a90a49293e13c81ce3726c67b9efbab394a0315a9df88e6b0f886adad4d5dec2",
       "sources": [
         {
           "title": "SlotAudit",
@@ -1044,6 +1137,119 @@
         ],
         "primaryKey": [
           "slot"
+        ]
+      }
+    },
+    {
+      "name": "trial-rounds",
+      "path": "trial-rounds/trials.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "Trial rounds played to test the software before a count was registered; none of them is in a study",
+      "description": "One row per study and way of playing that had a trial: 39 rows, 16 studies. Source: https://slotaudit.com/methodology. How it was made, and every column: DATA-DICTIONARY.md.",
+      "bytes": 5019,
+      "hash": "sha256:0005066251f442ed85c9af8b64a9fd409970ee61162864eca40b3ff72a716e7a",
+      "sources": [
+        {
+          "title": "SlotAudit",
+          "path": "https://slotaudit.com/methodology"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "slug",
+            "type": "string",
+            "description": "the slot, as in its address https://slotaudit.com/games/<slot>",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "way_of_playing",
+            "type": "string",
+            "description": "which way of playing, as mode in rounds.csv of the study; bonus_buy on The Dog House Megaways, without naming which of its two buys",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "standard",
+                "ante",
+                "bonus_buy",
+                "super_bonus_buy",
+                "bonus_buy_raining_wilds",
+                "bonus_buy_sticky_wilds"
+              ]
+            }
+          },
+          {
+            "name": "sessions",
+            "type": "integer",
+            "description": "playing sessions of the trial",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "rounds",
+            "type": "integer",
+            "description": "paid rounds the software read to the end",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "cost_credits",
+            "type": "number",
+            "description": "what those rounds cost, in demo credits",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "returned_credits",
+            "type": "number",
+            "description": "what those rounds paid back, in demo credits, their bonuses included",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "rounds_not_read",
+            "type": "integer",
+            "description": "paid rounds on which the software stopped; they are in none of the other figures",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "first_day",
+            "type": "date",
+            "description": "the first day of the trial"
+          },
+          {
+            "name": "last_day",
+            "type": "date",
+            "description": "the last day of the trial"
+          },
+          {
+            "name": "study",
+            "type": "string",
+            "description": "the study that followed, as in its address https://slotaudit.com/studies/<study>",
+            "constraints": {
+              "required": true
+            }
+          }
+        ],
+        "primaryKey": [
+          "study",
+          "way_of_playing"
         ]
       }
     },
@@ -2076,6 +2282,84 @@
         {
           "title": "Sweet Bonanza 1000: 50,000 standard spins v 50,000 ante spins v 1,000 of each bonus buy",
           "path": "https://slotaudit.com/studies/sweet-bonanza-1000-standard-v-ante-v-two-bonus-buys"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "mode",
+            "type": "string",
+            "description": "which way of playing the round belongs to: standard, ante, bonus_buy, super_bonus_buy, bonus_buy_raining_wilds or bonus_buy_sticky_wilds",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "standard",
+                "ante",
+                "bonus_buy",
+                "super_bonus_buy",
+                "bonus_buy_raining_wilds",
+                "bonus_buy_sticky_wilds"
+              ]
+            }
+          },
+          {
+            "name": "session",
+            "type": "integer",
+            "description": "number of the playing session inside that mode; it starts again at 1 in every mode",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "round",
+            "type": "integer",
+            "description": "number of the paid round inside that session, in the order played; it starts again at 1 in every session",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "debit_credits",
+            "type": "number",
+            "description": "what the round cost, in demo credits",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "return_credits",
+            "type": "number",
+            "description": "what the round paid back, in demo credits, free spins included",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "free_spin_steps",
+            "type": "integer",
+            "description": "how many free spins the round contained; 0 means no free spins",
+            "constraints": {
+              "required": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "sweet-bonanza-standard-v-ante-v-bonus-buy",
+      "path": "studies/sweet-bonanza-standard-v-ante-v-bonus-buy/rounds.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "Sweet Bonanza: 50,000 standard spins v 50,000 ante spins v 1,000 bonus buys",
+      "description": "Sweet Bonanza by Pragmatic Play: 101,000 paid rounds in the official demo. Study page: https://slotaudit.com/studies/sweet-bonanza-standard-v-ante-v-bonus-buy",
+      "bytes": 3409701,
+      "hash": "sha256:06a4470da6cc3c7513d96260d48eb7221774feb526db21e856399b65cb5c5b37",
+      "sources": [
+        {
+          "title": "Sweet Bonanza: 50,000 standard spins v 50,000 ante spins v 1,000 bonus buys",
+          "path": "https://slotaudit.com/studies/sweet-bonanza-standard-v-ante-v-bonus-buy"
         }
       ],
       "schema": {

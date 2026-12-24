@@ -22,7 +22,7 @@ configs:
 
 # SlotAudit counted slot rounds
 
-Every counted round of 22 slot studies, played in the studios' official demos by [SlotAudit](https://slotaudit.com/studies): **1,777,000 paid rounds** of 22 Pragmatic Play slots, with the standard spin, the ante bet and the bonus buys where a game has them.
+Every counted round of 23 slot studies, played in the studios' official demos by [SlotAudit](https://slotaudit.com/studies): **1,878,000 paid rounds** of 23 Pragmatic Play slots, with the standard spin, the ante bet and the bonus buys where a game has them.
 
 **The source is slotaudit.com.** Each study page there has the charts, the plain answers and the limits of the sample. This copy holds the rounds so anyone can check the arithmetic. The method is at https://slotaudit.com/methodology; corrections are logged at https://slotaudit.com/corrections. The same files, with each study's manifest, its analysis.json (the returns and their 95% ranges) and reproduce.cjs, which rebuilds that file from the rounds, are at https://github.com/slotaudit/slotaudit-data; there the rounds are CSV files, one per study.
 
@@ -30,8 +30,8 @@ Every counted round of 22 slot studies, played in the studios' official demos by
 
 | Config | File | Rows | What a row is |
 |---|---|---|---|
-| `rounds` (default) | `rounds.parquet` | 1,777,000 | one paid round |
-| `summary` | `summary.csv` | 59 | one study and mode: the stated RTP and who states it, what the sample paid back, its 95% range, the middle 100-spin stretch |
+| `rounds` (default) | `rounds.parquet` | 1,878,000 | one paid round |
+| `summary` | `summary.csv` | 62 | one study and mode: the stated RTP and who states it, what the sample paid back, its 95% range, the middle 100-spin stretch |
 
 `rounds.parquet` columns:
 
@@ -69,6 +69,7 @@ print(100 * by_mode.return_credits / by_mode.debit_credits)
 | Starlight Princess 1000 | 101,000 | https://slotaudit.com/studies/starlight-princess-1000-standard-v-ante-v-bonus-buy |
 | Sugar Rush | 51,000 | https://slotaudit.com/studies/sugar-rush-50000-spins-1000-bonus-buys |
 | Sugar Rush 1000 | 52,000 | https://slotaudit.com/studies/sugar-rush-1000-spins-v-two-bonus-buys |
+| Sweet Bonanza | 101,000 | https://slotaudit.com/studies/sweet-bonanza-standard-v-ante-v-bonus-buy |
 | Sweet Bonanza 1000 | 102,000 | https://slotaudit.com/studies/sweet-bonanza-1000-standard-v-ante-v-two-bonus-buys |
 | Sweet Rush Bonanza | 102,000 | https://slotaudit.com/studies/sweet-rush-bonanza-standard-v-ante-v-two-bonus-buys |
 | The Dog House | 100,000 | https://slotaudit.com/studies/the-dog-house-100000-standard-spins |
@@ -93,12 +94,12 @@ In the words of each study: every paid round played in the provider's official U
 
 Data under CC BY 4.0. Credit SlotAudit and link the study page you used:
 
-> Matze Karajanov, "SlotAudit data: 22 studies, 1,777,000 counted slot rounds from official studio demos", SlotAudit, 2026. https://slotaudit.com/studies. https://doi.org/10.5281/zenodo.25420147
+> Matze Karajanov, "SlotAudit data: 23 studies, 1,878,000 counted slot rounds from official studio demos", SlotAudit, 2026. https://slotaudit.com/studies. https://doi.org/10.5281/zenodo.25420147
 
 ```bibtex
 @misc{slotaudit_data_2026,
   author       = {Karajanov, Matze},
-  title        = {SlotAudit data: 22 studies, 1,777,000 counted slot rounds from official studio demos},
+  title        = {SlotAudit data: 23 studies, 1,878,000 counted slot rounds from official studio demos},
   publisher    = {SlotAudit},
   year         = {2026},
   howpublished = {\url{https://slotaudit.com/studies}},

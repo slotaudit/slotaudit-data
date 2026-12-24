@@ -117,8 +117,9 @@ Every paid round of Big Bass Trophy Catch played in the provider's official USD 
 - The registration did not name the equal outlay at which standard and ante are laid side by side. I used the block my method gives when an ante spin costs half as much again: 15 credits, 150 standard spins or 100 ante spins. It touches the budget replay only, not one return, range or feature count.
 - The recording software was build 2.0.373 from the first round to the last.
 - The software that presses the button ran the game faster than normal speed from the first spin; this was part of the registration. Results come from the provider server, and every round was matched against the demo balance before and after it.
-- Targets, stakes and the analysis were fixed before collection started, and every count ran to its registered target. With 95% ranges, one in twenty misses its true value by chance. The ranges are built by resampling my own sessions, so they cannot hold a big round that did not land.
+- Targets, stakes and the analysis were fixed before collection started, and every count ran to its registered target. A 95% range should miss its true value one time in twenty. Tested on my own rounds it is nearer one in ten, and a miss nearly always sits too low. The ranges are built by resampling my own sessions, so they cannot hold a big round that did not land.
 - Big Bass Splash, Bigger Bass Splash and Big Bass Splash 1000 are different games. Nothing counted on them is in these figures.
+- Before I registered this count I played a trial of 5,000 standard spins, 4,000 ante spins, 420 bonus buys and 100 super bonus buys on 19 and 20 December 2026, to test whether my software reads this game correctly. In demo credits, the standard spins cost 500.00 and paid back 519.93, the ante spins cost 600.00 and paid back 540.58, the bonus buys cost 4,200.00 and paid back 4,072.38 and the super bonus buys cost 3,000.00 and paid back 2,450.60. Rounds on which the software stopped are not in these sums. I could see what the trial paid before the count began. None of its rounds are in any figure on this page.
 
 ## What this is not
 

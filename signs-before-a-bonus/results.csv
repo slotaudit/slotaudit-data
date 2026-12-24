@@ -20,6 +20,7 @@ comparison,slot,spins_looked_at,spins_that_did_it,share_percent,any_spin_percent
 10 spins before a bonus: paid something,wild-west-gold-slot,2740,831,30.3285,29.9734,-1.3604,2.0705
 10 spins before a bonus: paid something,big-bass-trophy-catch,4279,541,12.6431,12.8494,-1.2089,0.7965
 10 spins before a bonus: paid something,sweet-rush-bonanza,1025,267,26.0488,26.4216,-3.0721,2.3265
+10 spins before a bonus: paid something,sweet-bonanza-slot,1041,448,43.0355,43.1892,-3.1628,2.8554
 10 spins before a bonus: paid 5x or more,gates-of-olympus-1000,1092,35,3.2051,2.1484,0.1968,1.9167
 10 spins before a bonus: paid 5x or more,big-bass-bonanza,4021,79,1.9647,1.8919,-0.3483,0.4939
 10 spins before a bonus: paid 5x or more,sugar-rush,1577,42,2.6633,2.5735,-0.6918,0.8713
@@ -41,6 +42,7 @@ comparison,slot,spins_looked_at,spins_that_did_it,share_percent,any_spin_percent
 10 spins before a bonus: paid 5x or more,wild-west-gold-slot,2740,54,1.9708,1.8266,-0.3572,0.6456
 10 spins before a bonus: paid 5x or more,big-bass-trophy-catch,4279,73,1.7060,1.8205,-0.5151,0.2861
 10 spins before a bonus: paid 5x or more,sweet-rush-bonanza,1025,25,2.4390,2.8968,-1.4846,0.5690
+10 spins before a bonus: paid 5x or more,sweet-bonanza-slot,1041,36,3.4582,2.8511,-0.4039,1.6182
 10 spins before a bonus of 100x or more: paid something,gates-of-olympus-1000,349,83,23.7822,27.8172,-8.7362,0.6663
 10 spins before a bonus of 100x or more: paid something,big-bass-bonanza,515,57,11.0680,12.1402,-3.8929,1.7485
 10 spins before a bonus of 100x or more: paid something,sugar-rush,557,205,36.8043,34.1797,-1.3144,6.5637
@@ -62,6 +64,7 @@ comparison,slot,spins_looked_at,spins_that_did_it,share_percent,any_spin_percent
 10 spins before a bonus of 100x or more: paid something,wild-west-gold-slot,669,205,30.6428,29.9734,-2.8023,4.1411
 10 spins before a bonus of 100x or more: paid something,big-bass-trophy-catch,829,89,10.7358,12.8494,-4.3915,0.1645
 10 spins before a bonus of 100x or more: paid something,sweet-rush-bonanza,398,106,26.6332,26.4216,-4.1202,4.5434
+10 spins before a bonus of 100x or more: paid something,sweet-bonanza-slot,300,142,47.3333,43.1892,-1.4612,9.7494
 25 spins before a bonus: paid something,gates-of-olympus-1000,2624,713,27.1723,27.8217,-2.3641,1.0651
 25 spins before a bonus: paid something,big-bass-bonanza,9239,1105,11.9602,12.1467,-0.8527,0.4796
 25 spins before a bonus: paid something,sugar-rush,3784,1331,35.1744,34.1454,-0.4819,2.5399
@@ -83,6 +86,7 @@ comparison,slot,spins_looked_at,spins_that_did_it,share_percent,any_spin_percent
 25 spins before a bonus: paid something,wild-west-gold-slot,6524,1957,29.9969,29.9965,-1.1115,1.1124
 25 spins before a bonus: paid something,big-bass-trophy-catch,9703,1250,12.8826,12.8884,-0.6725,0.6609
 25 spins before a bonus: paid something,sweet-rush-bonanza,2511,667,26.5631,26.4137,-1.5750,1.8739
+25 spins before a bonus: paid something,sweet-bonanza-slot,2530,1105,43.6759,43.1727,-1.4269,2.4333
 25 spins before a bonus: paid 5x or more,gates-of-olympus-1000,2624,66,2.5152,2.1469,-0.1863,0.9229
 25 spins before a bonus: paid 5x or more,big-bass-bonanza,9239,174,1.8833,1.9022,-0.2974,0.2597
 25 spins before a bonus: paid 5x or more,sugar-rush,3784,104,2.7484,2.5701,-0.3259,0.6825
@@ -104,6 +108,7 @@ comparison,slot,spins_looked_at,spins_that_did_it,share_percent,any_spin_percent
 25 spins before a bonus: paid 5x or more,wild-west-gold-slot,6524,121,1.8547,1.8280,-0.2984,0.3518
 25 spins before a bonus: paid 5x or more,big-bass-trophy-catch,9703,192,1.9788,1.8300,-0.1179,0.4155
 25 spins before a bonus: paid 5x or more,sweet-rush-bonanza,2511,67,2.6683,2.8983,-0.8862,0.4261
+25 spins before a bonus: paid 5x or more,sweet-bonanza-slot,2530,75,2.9644,2.8383,-0.5210,0.7732
 25 spins before a bonus of 100x or more: paid something,gates-of-olympus-1000,854,219,25.6440,27.8217,-5.1832,0.8278
 25 spins before a bonus of 100x or more: paid something,big-bass-bonanza,1263,140,11.0847,12.1467,-2.8636,0.7396
 25 spins before a bonus of 100x or more: paid something,sugar-rush,1333,455,34.1335,34.1454,-2.5575,2.5338
@@ -125,6 +130,7 @@ comparison,slot,spins_looked_at,spins_that_did_it,share_percent,any_spin_percent
 25 spins before a bonus of 100x or more: paid something,wild-west-gold-slot,1667,490,29.3941,29.9965,-2.8022,1.5974
 25 spins before a bonus of 100x or more: paid something,big-bass-trophy-catch,1994,239,11.9860,12.8884,-2.3732,0.5683
 25 spins before a bonus of 100x or more: paid something,sweet-rush-bonanza,983,255,25.9410,26.4137,-3.2288,2.2834
+25 spins before a bonus of 100x or more: paid something,sweet-bonanza-slot,747,348,46.5863,43.1727,-0.1384,6.9657
 50 spins before a bonus: paid something,gates-of-olympus-1000,4955,1335,26.9425,27.8230,-2.1283,0.3673
 50 spins before a bonus: paid something,big-bass-bonanza,16288,1983,12.1746,12.1384,-0.4653,0.5378
 50 spins before a bonus: paid something,sugar-rush,7012,2416,34.4552,34.1928,-0.8479,1.3727
@@ -146,6 +152,7 @@ comparison,slot,spins_looked_at,spins_that_did_it,share_percent,any_spin_percent
 50 spins before a bonus: paid something,wild-west-gold-slot,11907,3555,29.8564,30.0017,-0.9684,0.6778
 50 spins before a bonus: paid something,big-bass-trophy-catch,16836,2167,12.8712,12.9079,-0.5431,0.4698
 50 spins before a bonus: paid something,sweet-rush-bonanza,4779,1240,25.9469,26.3866,-1.6893,0.8098
+50 spins before a bonus: paid something,sweet-bonanza-slot,4784,2081,43.4992,43.2210,-1.1256,1.6820
 50 spins before a bonus: paid 5x or more,gates-of-olympus-1000,4955,108,2.1796,2.1427,-0.3662,0.4401
 50 spins before a bonus: paid 5x or more,big-bass-bonanza,16288,325,1.9953,1.8960,-0.1101,0.3088
 50 spins before a bonus: paid 5x or more,sugar-rush,7012,169,2.4102,2.5445,-0.5029,0.2342
@@ -167,6 +174,7 @@ comparison,slot,spins_looked_at,spins_that_did_it,share_percent,any_spin_percent
 50 spins before a bonus: paid 5x or more,wild-west-gold-slot,11907,216,1.8141,1.8232,-0.2495,0.2311
 50 spins before a bonus: paid 5x or more,big-bass-trophy-catch,16836,334,1.9838,1.8397,-0.0589,0.3471
 50 spins before a bonus: paid 5x or more,sweet-rush-bonanza,4779,138,2.8876,2.8988,-0.4868,0.4645
+50 spins before a bonus: paid 5x or more,sweet-bonanza-slot,4784,134,2.8010,2.8299,-0.4988,0.4410
 50 spins before a bonus of 100x or more: paid something,gates-of-olympus-1000,1654,428,25.8767,27.8230,-4.1060,0.2134
 50 spins before a bonus of 100x or more: paid something,big-bass-bonanza,2465,277,11.2373,12.1384,-2.1903,0.3882
 50 spins before a bonus of 100x or more: paid something,sugar-rush,2436,803,32.9639,34.1928,-3.1127,0.6548
@@ -188,6 +196,7 @@ comparison,slot,spins_looked_at,spins_that_did_it,share_percent,any_spin_percent
 50 spins before a bonus of 100x or more: paid something,wild-west-gold-slot,3247,967,29.7813,30.0017,-1.7966,1.3559
 50 spins before a bonus of 100x or more: paid something,big-bass-trophy-catch,3821,479,12.5360,12.9079,-1.4350,0.6912
 50 spins before a bonus of 100x or more: paid something,sweet-rush-bonanza,1905,489,25.6693,26.3866,-2.6965,1.2618
+50 spins before a bonus of 100x or more: paid something,sweet-bonanza-slot,1436,644,44.8468,43.2210,-0.9364,4.1881
 100 spins after a win of 50x or more: paid something,gates-of-olympus-1000,12007,3341,27.8254,27.9900,-0.9676,0.6385
 100 spins after a win of 50x or more: paid something,big-bass-bonanza,20088,2539,12.6394,12.8720,-0.6957,0.2305
 100 spins after a win of 50x or more: paid something,sugar-rush,9970,3397,34.0722,34.3620,-1.2220,0.6425
@@ -209,6 +218,7 @@ comparison,slot,spins_looked_at,spins_that_did_it,share_percent,any_spin_percent
 100 spins after a win of 50x or more: paid something,wild-west-gold-slot,10394,3157,30.3733,30.3920,-0.9030,0.8655
 100 spins after a win of 50x or more: paid something,big-bass-trophy-catch,17139,2266,13.2213,13.6320,-0.9244,0.1030
 100 spins after a win of 50x or more: paid something,sweet-rush-bonanza,12892,3382,26.2333,26.5900,-1.1193,0.4060
+100 spins after a win of 50x or more: paid something,sweet-bonanza-slot,5889,2574,43.7086,43.3020,-0.8589,1.6721
 100 spins after a win of 50x or more: started a bonus,gates-of-olympus-1000,12007,28,0.2332,0.2260,-0.0777,0.0921
 100 spins after a win of 50x or more: started a bonus,big-bass-bonanza,20088,176,0.8761,0.8540,-0.1051,0.1494
 100 spins after a win of 50x or more: started a bonus,sugar-rush,9970,30,0.3009,0.3240,-0.1346,0.0885
@@ -230,3 +240,4 @@ comparison,slot,spins_looked_at,spins_that_did_it,share_percent,any_spin_percent
 100 spins after a win of 50x or more: started a bonus,wild-west-gold-slot,10394,47,0.4522,0.5740,-0.2671,0.0234
 100 spins after a win of 50x or more: started a bonus,big-bass-trophy-catch,17139,155,0.9044,0.9120,-0.1500,0.1347
 100 spins after a win of 50x or more: started a bonus,sweet-rush-bonanza,12892,26,0.2017,0.2100,-0.0873,0.0707
+100 spins after a win of 50x or more: started a bonus,sweet-bonanza-slot,5889,12,0.2038,0.2120,-0.1257,0.1092

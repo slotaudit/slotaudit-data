@@ -27,15 +27,16 @@ const modeName = { standard: 'standard spin', ante: 'ante bet', bonus_buy: 'bonu
 const orList = items => items.length > 1 ? `${items.slice(0, -1).join(', ')} or ${items.at(-1)}` : items.join('');
 const andList = items => items.length > 1 ? `${items.slice(0, -1).join(', ')} and ${items.at(-1)}` : items.join('');
 
-// The demo of these games states no RTP per way of playing (The Dog House shows none; the others name a figure without saying for which bet),
-// so the figure is the studio's own, from its game page. The studio states one RTP for the whole game: it stands in the standard row, and every
-// other way of playing has no stated figure of its own, so its row is left empty. The key is the game code of the demo
+// The demo of these games states no RTP per way of playing (The Dog House shows none; the others name a figure, Sweet Bonanza two, without
+// saying for which bet), so the figure is the studio's own, from its game page. The studio states one RTP for the whole game: it stands in the
+// standard row, and every other way of playing has no stated figure of its own, so its row is left empty. The key is the game code of the demo
 // (measurement.providerGameId). A new study without a native RTP stops here until its studio figure and source are written in, so no row ever
 // carries a guessed RTP. DATA-DICTIONARY.md gets its list of these games from here.
 const studioRtp = {
   vs20doghouse: { rtp: 96.51, source: 'https://www.pragmaticplay.com/en/games/the-dog-house-slot/', readOn: '2026-12-16' },
   vswaysdogs: { rtp: 96.55, source: 'https://www.pragmaticplay.com/en/games/the-dog-house-megaways-slot/', readOn: '2026-12-16' },
   vs12bbb: { rtp: 96.71, source: 'https://www.pragmaticplay.com/en/games/bigger-bass-bonanza/', readOn: '2026-12-23' },
+  vs20fruitsw: { rtp: 96.48, source: 'https://www.pragmaticplay.com/en/games/sweet-bonanza-slot/', readOn: '2026-12-24', demo: 'names 96.49 and 96.60 without saying for which bet' },
   vs40wildwest: { rtp: 96.51, source: 'https://www.pragmaticplay.com/en/games/wild-west-gold-slot/', readOn: '2026-12-23' },
   vs25wolfgold: { rtp: 96.01, source: 'https://www.pragmaticplay.com/en/games/wolf-gold-slot/', readOn: '2026-12-23', demo: 'names 96.00 without saying for which bet, the figure its study page uses' },
 };
@@ -68,13 +69,14 @@ const feedingFields = [
   { name: 'scatters_on_the_reels', type: 'integer', description: 'scatters on the reels of that spin; three start the free spins by themselves, so on such a spin the start is not counted as his', constraints: { required: true, minimum: 2 } },
 ];
 
-// The rows of signs-before-a-bonus/results.csv for one slot, counted from its standard spins: what the spins before a bonus (a round with free
-// spins) or after a win of 50 bets or more did, beside any spin. A spin counts once and a session is never joined to the next one. Before a
-// bonus the bonus rounds stay out, and a spin takes part only when that many spins follow it in its session. In whole micro-credits.
-const signsOf = rows => {
-  const sessions = [...Map.groupBy(rows, row => row.session).values()], micro = value => Math.round(value * 1e6);
-  const bonus = row => row.free > 0, paid = row => row.paid > 0, atLeast = bets => row => micro(row.paid) >= bets * micro(row.cost), bigBonus = row => bonus(row) && atLeast(100)(row);
-  const beside = (mark, step, places, did) => {
+// What the spins around a marked spin did, beside any spin on the same slot. A bonus is a round with free spins. A spin counts once, also when
+// it lies near two marks, and a session is never joined to the next one. Before a bonus (step -1) the bonus rounds stay out, and a spin takes
+// part only when that many spins follow it in its session. In whole micro-credits.
+const micro = value => Math.round(value * 1e6);
+const bonus = row => row.free > 0, paid = row => row.paid > 0, atLeast = times => row => micro(row.paid) >= times * micro(row.cost), bigBonus = row => bonus(row) && atLeast(100)(row);
+const besideIn = rows => {
+  const sessions = [...Map.groupBy(rows, row => row.session).values()];
+  return (mark, step, places, did) => {
     const near = [0, 0], any = [0, 0];
     for (const own of sessions) {
       const looked = new Set();
@@ -87,6 +89,11 @@ const signsOf = rows => {
     const [n, hits] = near, rate = any[1] / any[0], gap = hits / n - rate, half = 1.96 * Math.sqrt(rate * (1 - rate) / n);
     return [n, hits, ...[hits / n, rate, gap - half, gap + half].map(value => 100 * value)];
   };
+};
+// The rows of signs-before-a-bonus/results.csv for one slot, counted from its standard spins: the spins before a bonus and after a win of 50
+// bets or more.
+const signsOf = rows => {
+  const beside = besideIn(rows);
   return Object.fromEntries([
     ...[10, 25, 50].flatMap(places => [
       [`${places} spins before a bonus: paid something`, beside(bonus, -1, places, paid)],
@@ -97,11 +104,28 @@ const signsOf = rows => {
     ['100 spins after a win of 50x or more: started a bonus', beside(atLeast(50), 1, 100, bonus)],
   ]);
 };
+// The rows of after-a-bonus/results.csv for one slot and one way of spinning: how many spins were looked at, how many did it, and both shares.
+// The last comparison is about runs of 100 spins: one from every bonus with 100 spins after it in its session that lies in no run before it,
+// beside every run of 100 that can be cut from the sessions.
+const afterOf = rows => {
+  const beside = besideIn(rows), smallBonus = row => bonus(row) && !atLeast(20)(row), runs = [0, 0], any = [0, 0];
+  for (const own of Map.groupBy(rows, row => row.session).values()) {
+    const sums = [0];
+    for (const row of own) sums.push(sums.at(-1) + micro(row.paid) - micro(row.cost));
+    for (let at = 0; at + 100 <= own.length; at += 1) { any[0] += 1; any[1] += sums[at + 100] > sums[at]; }
+    for (let at = 0; at + 100 < own.length; at += 1) if (bonus(own[at])) { runs[0] += 1; runs[1] += sums[at + 101] > sums[at + 1]; at += 100; }
+  }
+  return Object.fromEntries([
+    ...[20, 50, 100].flatMap(places => [['paid something', paid], ['paid 5x or more', atLeast(5)], ['started the next bonus', bonus]].map(([words, did]) => [`${places} spins after a bonus: ${words}`, beside(bonus, 1, places, did)])),
+    ...[['of 100x or more', bigBonus], ['under 20x', smallBonus]].flatMap(([size, mark]) => [['paid something', paid], ['started the next bonus', bonus]].map(([words, did]) => [`100 spins after a bonus ${size}: ${words}`, beside(mark, 1, 100, did)])),
+    ['the next 100 spins together: ended ahead', [...runs, 100 * runs[1] / runs[0], 100 * any[1] / any[0]]],
+  ].map(([name, counted]) => [name, counted.slice(0, 4)]));
+};
 
 // One row of when-to-stop/results.csv, counted from the rounds: evenings of 500 standard spins in a row inside one session, cut from its first
 // spin on, with the balance in bets. The sums are whole micro-credits, so a balance of exactly 50 bets counts as 50.
 const eveningsOf = rows => {
-  const micro = value => Math.round(value * 1e6), bet = micro(rows[0].cost), evenings = [];
+  const bet = micro(rows[0].cost), evenings = [];
   for (const own of Map.groupBy(rows, row => row.session).values()) for (let at = 0; at + 500 <= own.length; at += 500) {
     let sum = 0;
     evenings.push(own.slice(at, at + 500).map(row => (sum += micro(row.paid) - micro(row.cost)) / bet));
@@ -165,7 +189,7 @@ const studies = fs.readdirSync(path.join(root, 'studies')).sort().map(slug => {
     return {
       mode, label: modeName[mode] ?? mode, kind: isBuy ? 'buy' : 'spin', rounds: rows.length, paying: rows.filter(r => r.paid > 0).length, ahead: rows.filter(r => r.paid > r.cost + 1e-9).length, atLeast: rows.filter(r => r.paid >= r.cost - 1e-9).length, sessions: new Set(rows.map(r => r.session)).size,
       costCredits: rows[0].cost, stated: statedRtp(slug, manifest, mode),
-      observedRtp: a.observedReturnPercent, ci95: a.returnPercentInterval95, middle100, signs: mode === 'standard' ? signsOf(rows) : null, evenings: mode === 'standard' ? eveningsOf(rows) : null,
+      observedRtp: a.observedReturnPercent, ci95: a.returnPercentInterval95, middle100, signs: mode === 'standard' ? signsOf(rows) : null, after: !isBuy && rows.some(bonus) ? afterOf(rows) : null, evenings: mode === 'standard' ? eveningsOf(rows) : null,
     };
   });
   let other = null;
@@ -220,14 +244,14 @@ const hourSpins = hourSlots.reduce((sum, own) => sum + own.spins, 0);
 const hoursElsewhere = ['gates-of-olympus-1000-standard-v-ante', 'sugar-rush-1000-spins-v-two-bonus-buys'];
 const hoursLater = studies.filter(s => !hoursElsewhere.includes(s.slug) && !hourSlots.some(own => own.study === s)).map(s => s.game).sort((a, b) => a.localeCompare(b));
 // The other tables that come from a guide on slotaudit.com, byte for byte as published there. What rests on the counted rounds is held
-// against the studies here, so a study that changes without its table stops the build.
+// against the studies here, so a study that changes without its table stops the build. A table of another page gives the path of that page.
 const cellsOf = line => [...line.matchAll(/(?:^|,)(?:"((?:[^"]|"")*)"|([^",]*))/g)].map(cell => (cell[1] ?? cell[2]).replaceAll('""', '"'));
 const guideTable = table => {
   const at = path.join(root, table.path);
   if (!fs.existsSync(at)) return null;
   const bytes = fs.readFileSync(at), [head, ...lines] = bytes.toString('utf8').trim().split('\n'), names = table.fields.map(field => field.name);
   if (head !== names.join(',')) throw new Error(`${table.path}: unexpected header ${head}`);
-  return { ...table, guide: `${site}/guides/${table.guide}`, bytes: bytes.length, sha: crypto.createHash('sha256').update(bytes).digest('hex'), rows: lines.map(line => Object.fromEntries(cellsOf(line).map((cell, i) => [names[i], cell]))) };
+  return { ...table, guide: new URL(table.guide, `${site}/guides/`).href, bytes: bytes.length, sha: crypto.createHash('sha256').update(bytes).digest('hex'), rows: lines.map(line => Object.fromEntries(cellsOf(line).map((cell, i) => [names[i], cell]))) };
 };
 const slotField = { name: 'slot', type: 'string', description: 'the slot, as in its address https://slotaudit.com/games/<slot>', constraints: { required: true } };
 const figure = (name, description, constraints = { minimum: 0 }) => ({ name, type: 'number', description, constraints: { required: true, ...constraints } });
@@ -305,6 +329,8 @@ const beforeBonus = guideTable({
   ],
   primaryKey: ['comparison', 'slot'],
 });
+// The complementary error function for x of 0 and up, as in Numerical Recipes: off by less than 1.2e-7 of its value.
+const erfc = x => { const t = 1 / (1 + x / 2); return t * Math.exp(-x * x + [0.17087277, -0.82215223, 1.48851587, -1.13520398, 0.27886807, -0.18628806, 0.09678418, 0.37409196, 1.00002368, -1.26551223].reduce((sum, c) => c + t * sum, 0)); };
 const besideChance = { above: 0, below: 0 }, beforeSlots = Map.groupBy(beforeBonus?.rows ?? [], row => row.slot);
 for (const [slot, rows] of beforeSlots) {
   const told = row => beforeBonus.fields.slice(2).map(field => Number(row[field.name]));
@@ -313,6 +339,36 @@ for (const [slot, rows] of beforeSlots) {
   for (const row of rows) { besideChance.above += Number(row.difference_low_95) > 0; besideChance.below += Number(row.difference_high_95) < 0; }
 }
 const byLuck = Math.round(0.05 * (beforeBonus?.rows.length ?? 0));
+
+const afterBonus = guideTable({
+  name: 'spins-after-a-bonus', path: 'after-a-bonus/results.csv', guide: 'should-you-stop-after-a-bonus',
+  title: 'What the spins after a bonus did, beside all spins on the same slot',
+  about: rows => `One row per way of spinning, comparison and slot: ${rows.length} rows, ${new Set(rows.map(row => row.slot)).size} slots, counted from the standard and ante spins of the studies in this package.`,
+  fields: [
+    { name: 'mode', type: 'string', description: 'which way of spinning, as in rounds.csv of the study', constraints: { required: true, enum: ['standard', 'ante'] } },
+    { name: 'comparison', type: 'string', description: 'which spins were looked at and what was asked of them; x is times what a spin costs, and a bonus is a round with free spins', constraints: { required: true } },
+    slotField,
+    { name: 'looked_at', type: 'integer', description: 'the spins in those places, each counted once; in the last comparison the runs of 100 spins', constraints: { required: true, minimum: 1 } },
+    { name: 'did_it', type: 'integer', description: 'how many of them did what the comparison asks', constraints: { required: true, minimum: 0 } },
+    figure('share_percent', 'did_it out of looked_at, in percent', share),
+    figure('any_time_percent', 'the same share over all spins of that slot in that way of spinning, in percent; in the last comparison over every run of 100 spins inside a session', share),
+  ],
+  primaryKey: ['mode', 'comparison', 'slot'],
+});
+// One row of numbers per slot: held against its rounds, then the slots added up as the guide does it (never thrown on one heap: the
+// differences and their variances are added). README.md and DATA-DICTIONARY.md say that no comparison differs by more than chance explains.
+const afterRows = Map.groupBy(afterBonus?.rows ?? [], row => `${row.mode} ${row.slot}`), afterSums = new Map();
+for (const [key, rows] of afterRows) {
+  const told = row => afterBonus.fields.slice(3).map(field => Number(row[field.name]));
+  const same = studies.filter(s => s.modes.some(m => m.after && m.mode === rows[0].mode && rows.length === Object.keys(m.after).length && rows.every(row => m.after[row.comparison]?.every((counted, i) => Math.abs(counted - told(row)[i]) < 0.000051))));
+  if (same.length !== 1) throw new Error(`after-a-bonus/results.csv: the rows of ${key} fit the spins of ${same.length} studies; take the file from the guide again`);
+  for (const row of rows) {
+    const [n, hits, , any] = told(row), sum = afterSums.get(`${row.mode}: ${row.comparison}`) ?? [0, 0], rate = any / 100;
+    afterSums.set(`${row.mode}: ${row.comparison}`, [sum[0] + hits - n * rate, sum[1] + n * rate * (1 - rate)]);
+  }
+}
+const afterQuestions = new Set((afterBonus?.rows ?? []).map(row => row.comparison)).size, afterSlots = mode => new Set((afterBonus?.rows ?? []).filter(row => row.mode === mode).map(row => row.slot)).size;
+for (const [name, [difference, variance]] of afterSums) if (erfc(Math.abs(difference) / Math.sqrt(2 * variance)) < 0.05 / afterQuestions) throw new Error(`after-a-bonus/results.csv: "${name}" differs by more than chance explains; reword what the tables say`);
 
 const winStated = guideTable({
   name: 'odds-of-winning-stated', path: 'win-odds/stated.csv', guide: 'what-are-the-odds-of-winning-on-a-slot',
@@ -344,14 +400,12 @@ const winCounted = guideTable({
   ],
   primaryKey: ['study', 'mode'],
 });
-// The two-sided binomial test of that guide: exact, or the normal curve where 200 or more such rounds are expected (erfc as in Numerical
-// Recipes, off by less than 1.2e-7 of its value).
+// The two-sided binomial test of that guide: exact, or the normal curve where 200 or more such rounds are expected.
 const logFactorial = [0];
 const chanceOfGap = (hits, rounds, p) => {
   const expected = rounds * p;
   if (expected >= 200) {
-    const x = Math.abs(hits - expected) / Math.sqrt(2 * expected * (1 - p)), t = 1 / (1 + x / 2);
-    return t * Math.exp(-x * x + [0.17087277, -0.82215223, 1.48851587, -1.13520398, 0.27886807, -0.18628806, 0.09678418, 0.37409196, 1.00002368, -1.26551223].reduce((sum, c) => c + t * sum, 0));
+    return erfc(Math.abs(hits - expected) / Math.sqrt(2 * expected * (1 - p)));
   }
   while (logFactorial.length <= rounds) logFactorial.push(logFactorial.at(-1) + Math.log(logFactorial.length));
   const log = k => logFactorial[rounds] - logFactorial[k] - logFactorial[rounds - k] + k * Math.log(p) + (rounds - k) * Math.log(1 - p), own = log(hits) + 1e-9;
@@ -390,14 +444,41 @@ for (const row of whenToStop?.rows ?? []) {
   const same = studies.filter(s => s.modes.some(m => m.evenings?.every((counted, i) => Math.abs(counted - told[i]) < 0.0051)));
   if (same.length !== 1) throw new Error(`when-to-stop/results.csv: the row of ${row.slot} fits the standard spins of ${same.length} studies; take the file from the guide again`);
 }
+const trials = guideTable({
+  name: 'trial-rounds', path: 'trial-rounds/trials.csv', guide: '/methodology',
+  title: 'Trial rounds played to test the software before a count was registered; none of them is in a study',
+  about: rows => `One row per study and way of playing that had a trial: ${rows.length} rows, ${new Set(rows.map(row => row.study)).size} studies.`,
+  fields: [
+    { ...slotField, name: 'slug' },
+    { name: 'way_of_playing', type: 'string', description: 'which way of playing, as mode in rounds.csv of the study; bonus_buy on The Dog House Megaways, without naming which of its two buys', constraints: { required: true, enum: allModes } },
+    { name: 'sessions', type: 'integer', description: 'playing sessions of the trial', constraints: { required: true, minimum: 1 } },
+    { name: 'rounds', type: 'integer', description: 'paid rounds the software read to the end', constraints: { required: true, minimum: 0 } },
+    figure('cost_credits', 'what those rounds cost, in demo credits'),
+    figure('returned_credits', 'what those rounds paid back, in demo credits, their bonuses included'),
+    { name: 'rounds_not_read', type: 'integer', description: 'paid rounds on which the software stopped; they are in none of the other figures', constraints: { required: true, minimum: 0 } },
+    { name: 'first_day', type: 'date', description: 'the first day of the trial' },
+    { name: 'last_day', type: 'date', description: 'the last day of the trial' },
+    { name: 'study', type: 'string', description: 'the study that followed, as in its address https://slotaudit.com/studies/<study>', constraints: { required: true } },
+  ],
+  primaryKey: ['study', 'way_of_playing'],
+});
+// A trial is held against the price of a round in its study and against the Limits of that study, which name its number of rounds. The trial
+// of The Dog House Megaways says bonus_buy without naming which of its two buys, at one price.
+for (const row of trials?.rows ?? []) {
+  const own = studies.find(s => s.slug === row.study), mode = own?.modes.find(m => m.mode === row.way_of_playing || m.mode.startsWith(`${row.way_of_playing}_`)), limits = own && fs.readFileSync(path.join(root, 'studies', own.slug, 'README.md'), 'utf8').split('\n## Limits\n')[1];
+  if (!mode || Math.abs(mode.costCredits * Number(row.rounds) - Number(row.cost_credits)) > 0.0051 || row.last_day > own.published || !limits.includes(` ${fmt(Number(row.rounds))} `)) throw new Error(`trial-rounds/trials.csv: the ${row.way_of_playing} row of ${row.study} does not fit the study or its Limits; take the file from the site again`);
+}
+const trialStudies = new Set((trials?.rows ?? []).map(row => row.study)).size, trialRounds = (trials?.rows ?? []).reduce((sum, row) => sum + Number(row.rounds), 0);
 const evenings = (whenToStop?.rows ?? []).reduce((sum, row) => sum + Number(row.evenings_of_500_spins), 0);
-// What README.md, LICENSE-DATA.md and the abstract say about each guide; one whose files are not in this folder is left out.
+// What README.md, LICENSE-DATA.md and the abstract say about each guide or page; one whose files are not in this folder is left out.
 const guides = [
   { tables: [sameSlot], credit: 'for the slots under another name', says: () => `${sameSlot.rows.length} slots in ${sameGroups.length} groups that open with the same settings and carry the same stated figures under different names, found among 1,194 demos of ten studios` },
   { tables: [volatilityWord], credit: 'for the volatility word', says: () => `the volatility word on the rules screen of ${volatilityWord.rows.length} counted slots beside what 100 of their standard spins gave back` },
   { tables: [beforeBonus], credit: 'for the spins before a bonus', says: () => `what the spins just before a bonus and after a big win did on ${beforeSlots.size} counted slots, beside any spin on the same slot: ${besideChance.above + besideChance.below} of ${beforeBonus.rows.length} comparisons fall outside the range of chance, where luck alone gives about ${byLuck}` },
+  { tables: [afterBonus], credit: 'for the spins after a bonus', says: () => `what the spins after a bonus did on ${afterSlots('standard')} counted slots, and on the ${afterSlots('ante')} of them that were counted with the ante bet too, beside all spins on the same slot: added up over the slots, none of the ${afterQuestions} comparisons differs by more than chance explains` },
   { tables: [winStated, winCounted], credit: "for the odds of winning, with a word that the stated ones are Pragmatic Play's own and not measured", says: () => `the odds Pragmatic Play itself states that a spin or a bought feature pays back more than it cost, for ${new Set(winStated.rows.map(row => row.slot)).size} slots and per RTP version (stated, not measured), and those odds beside the counts in this repository: ${winCounted.rows.length} ways of playing on ${new Set(winCounted.rows.map(row => row.slot)).size} slots, none of which differs by more than chance explains` },
   { tables: [whenToStop], credit: 'for the evenings of 500 spins', says: () => `what ${fmt(evenings)} evenings of 500 counted standard spins did on ${whenToStop.rows.length} slots: how many stood 10, 25, 50 or 100 bets ahead at some moment, how many ended ahead, and how many came back to even from 50 or 100 bets down` },
+  { tables: [trials], credit: 'for the trial rounds', says: () => `the trial rounds played to test the software before ${trialStudies} of the ${studies.length} counts were registered, with what they cost and paid back: ${fmt(trialRounds)} rounds, none of them in a study` },
 ].filter(guide => guide.tables.every(Boolean)).map(guide => ({ ...guide, url: guide.tables[0].guide, files: guide.tables.map(table => table.path) }));
 const guideTables = guides.flatMap(guide => guide.tables);
 const withOther = studies.filter(s => s.other), withFeedings = studies.filter(s => s.feedings);
@@ -409,7 +490,7 @@ const abstract = `Round-by-round results of online slots, counted by SlotAudit (
   `Demo credits, not money; a count of one sample, not proof of a game's true return and not a statement about any casino. The study pages with charts and plain answers are at ${site}/studies; the method is at ${site}/methodology.` +
   (hasCasinos ? ` A second table, casinos/stated-rtp.csv, lists the RTP that licensed online casinos state on their own public game pages beside the studio's top figure (${casinoRows.toLocaleString('en-US')} rows): stated by the casino, not measured; source ${site}/casinos.` : '') +
   (hoursBytes ? ` A third, time-of-day/hours.csv, gives the standard spins of ${hourSlots.length} of the studies by the clock hour in which they were played; source ${hoursGuide}.` : '') +
-  (guides.length ? ` Tables that belong to a guide on the site: ${guides.map(guide => `${andList(guide.files)}, ${guide.says()} (${guide.url})`).join('; ')}.` : '');
+  (guides.length ? ` Tables that belong to a page on the site: ${guides.map(guide => `${andList(guide.files)}, ${guide.says()} (${guide.url})`).join('; ')}.` : '');
 const keywords = ['slot machines', 'online slots', 'return to player', 'RTP', 'volatility', 'gambling research', 'bonus buy', 'ante bet', 'Pragmatic Play', 'open data', ...(hasCasinos ? ['online casinos', 'consumer information'] : []), 'online gambling', 'probability', 'heavy-tailed distribution'];
 
 // summary.csv
@@ -495,13 +576,13 @@ const studyList = studies.map(s => `<li><a href="${s.url}">${s.title}</a> (${fmt
 const zenodo = {
   upload_type: 'dataset', title: collectionTitle, version, language: 'eng', access_right: 'open', license: 'cc-by-4.0', imprint_publisher: 'SlotAudit',
   creators: [{ name: 'Karajanov, Matze', affiliation: 'SlotAudit', orcid }],
-  description: `<p>${abstract}</p><p>Studies in this version:</p><ul>${studyList}</ul>${hasCasinos ? `<p>The casino table (casinos/stated-rtp.csv, ${casinoRows.toLocaleString('en-US')} rows) holds figures stated by the casinos on their own public game pages, not measured; source <a href="${site}/casinos">${site}/casinos</a>.</p>` : ''}<p>Data files (rounds.csv, ${withOther.length ? 'other-bonuses.csv, ' : ''}${withFeedings.length ? 'fishermen.csv, ' : ''}analysis.json, manifest.json, summary.csv${hasCasinos ? ', casinos/stated-rtp.csv' : ''}${hoursBytes ? ', time-of-day/hours.csv' : ''}${guideTables.map(table => `, ${table.path}`).join('')}) under CC BY 4.0; scripts under MIT. Credit SlotAudit and link the study page you used${hasCasinos ? ', or https://slotaudit.com/casinos for the casino table' : ''}${hoursBytes ? `, or ${hoursGuide} for the clock hours` : ''}${guideTables.length ? ', or for each other table the guide given above as its source' : ''}.</p>`,
+  description: `<p>${abstract}</p><p>Studies in this version:</p><ul>${studyList}</ul>${hasCasinos ? `<p>The casino table (casinos/stated-rtp.csv, ${casinoRows.toLocaleString('en-US')} rows) holds figures stated by the casinos on their own public game pages, not measured; source <a href="${site}/casinos">${site}/casinos</a>.</p>` : ''}<p>Data files (rounds.csv, ${withOther.length ? 'other-bonuses.csv, ' : ''}${withFeedings.length ? 'fishermen.csv, ' : ''}analysis.json, manifest.json, summary.csv${hasCasinos ? ', casinos/stated-rtp.csv' : ''}${hoursBytes ? ', time-of-day/hours.csv' : ''}${guideTables.map(table => `, ${table.path}`).join('')}) under CC BY 4.0; scripts under MIT. Credit SlotAudit and link the study page you used${hasCasinos ? ', or https://slotaudit.com/casinos for the casino table' : ''}${hoursBytes ? `, or ${hoursGuide} for the clock hours` : ''}${guideTables.length ? ', or for each other table the page given above as its source' : ''}.</p>`,
   keywords,
   related_identifiers: [
     { identifier: `${site}/studies`, relation: 'isSupplementTo', scheme: 'url', resource_type: 'publication-report' },
     { identifier: `${site}/methodology`, relation: 'isDocumentedBy', scheme: 'url', resource_type: 'publication-other' },
     ...(hasCasinos ? [{ identifier: `${site}/casinos`, relation: 'isSupplementTo', scheme: 'url', resource_type: 'publication-report' }] : []),
-    ...[...new Set([...(hoursBytes ? [hoursGuide] : []), ...guideTables.map(table => table.guide)])].map(identifier => ({ identifier, relation: 'isSupplementTo', scheme: 'url', resource_type: 'publication-article' })),
+    ...[...new Set([...(hoursBytes ? [hoursGuide] : []), ...guideTables.map(table => table.guide)])].filter(url => url !== `${site}/methodology`).map(identifier => ({ identifier, relation: 'isSupplementTo', scheme: 'url', resource_type: 'publication-article' })),
     ...studies.map(s => ({ identifier: s.url, relation: 'isSupplementTo', scheme: 'url', resource_type: 'publication-report' })),
     { identifier: repository, relation: 'isSupplementTo', scheme: 'url', resource_type: 'dataset' },
     { identifier: `${site}/data`, relation: 'isSupplementTo', scheme: 'url', resource_type: 'dataset' },
@@ -582,6 +663,8 @@ if (beforeBonus) {
   rewrite('DATA-DICTIONARY.md', /\*\*\d+ comparisons on \d+ counted slots\*\*/, `**${beforeBonus.rows.length} comparisons on ${beforeSlots.size} counted slots**`);
   rewrite('DATA-DICTIONARY.md', /luck alone puts about \d+ of the \d+ rows outside their range; \d+ are, \d+ above and \d+ below\./, `luck alone puts about ${byLuck} of the ${beforeBonus.rows.length} rows outside their range; ${besideChance.above + besideChance.below} are, ${besideChance.above} above and ${besideChance.below} below.`);
 }
+if (afterBonus) rewrite('DATA-DICTIONARY.md', /\*\*\d+ slots with the standard bet and \d+ with the ante bet\*\*/, `**${afterSlots('standard')} slots with the standard bet and ${afterSlots('ante')} with the ante bet**`);
+if (trials) rewrite('DATA-DICTIONARY.md', /\*\*\d+ of the \d+ counts, [\d,]+ rounds\*\*/, `**${trialStudies} of the ${studies.length} counts, ${fmt(trialRounds)} rounds**`);
 if (winStated) rewrite('DATA-DICTIONARY.md', /\*\*[\d,]+ rows for \d+ slots\*\*/, `**${fmt(winStated.rows.length)} rows for ${new Set(winStated.rows.map(row => row.slot)).size} slots**`);
 if (winCounted) rewrite('DATA-DICTIONARY.md', /\*\*\d+ ways of playing on \d+ slots\*\*/, `**${winCounted.rows.length} ways of playing on ${new Set(winCounted.rows.map(row => row.slot)).size} slots**`);
 if (winCounted) rewrite('DATA-DICTIONARY.md', /Read as "at least the price", [^\n]*? do\./, `Read as "at least the price", ${atLeastDiffers} of the ${winCounted.rows.length} rows do.`);
