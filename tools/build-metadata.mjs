@@ -115,6 +115,19 @@ const eveningsOf = rows => {
     count(up), count(run => up(run) && run.at(-1) >= 50), count(run => up(run) && run.at(-1) > 0 && run.at(-1) < 50), count(run => up(run) && run.at(-1) <= 0), down(50), back(50), down(100), back(100)];
 };
 
+// Paid rounds that are on file and not among the rows, for the line on the cards: those whose end was never seen (open rounds) and those
+// played after a session had its registered number of spins. The manifest lists them; the oldest one has no such list, and its text names
+// one bonus buy. The cards say that the study pages name them, so a study without a word about its own stops the build, and so does a
+// finished round left out for any other reason.
+const inTextOnly = { 'gates-of-olympus-1000-standard-v-ante': { unseen: 1, words: 'One bonus buy is excluded.' } };
+const outsideOf = (slug, manifest, readme) => {
+  const list = manifest.roundsOutsideTheCount, text = inTextOnly[slug];
+  if (!list && !(text && readme.includes(text.words))) throw new Error(`${slug}: manifest.json has no roundsOutsideTheCount and inTextOnly does not know the study`);
+  const unseen = list ? list.openRounds.length : text.unseen, late = list?.settledNotAccepted ?? [];
+  if (late.some(round => round.kind !== 'overrun') || (list?.sessionsExcludedInFull ?? []).some(session => session.settledRounds)) throw new Error(`${slug}: finished rounds are left out for a reason the cards do not name`);
+  if (unseen + late.length && !/not among the [\d,]+|never finished/.test(readme)) throw new Error(`${slug}: README.md does not name the ${unseen + late.length} rounds outside the count`);
+  return { unseen, late: late.length };
+};
 const studies = fs.readdirSync(path.join(root, 'studies')).sort().map(slug => {
   const dir = path.join(root, 'studies', slug);
   const readme = fs.readFileSync(path.join(dir, 'README.md'), 'utf8');
@@ -178,7 +191,7 @@ const studies = fs.readdirSync(path.join(root, 'studies')).sort().map(slug => {
     }
     feedings = { rows: rows.length, bytes: bytes.length, sha: crypto.createHash('sha256').update(bytes).digest('hex') };
   }
-  return { slug, title, game, studio, published, other, feedings, digest: manifest.sourceEvidenceSha256, url: `${site}/studies/${slug}`, rounds: lines.length - 1, bytes: csv.length, sha, modes, providerGameId: manifest.measurement.providerGameId };
+  return { slug, title, game, studio, published, other, feedings, digest: manifest.sourceEvidenceSha256, url: `${site}/studies/${slug}`, rounds: lines.length - 1, bytes: csv.length, sha, modes, outside: outsideOf(slug, manifest, readme), providerGameId: manifest.measurement.providerGameId };
 });
 
 const total = studies.reduce((sum, s) => sum + s.rounds, 0);
@@ -553,10 +566,13 @@ if (winStated) rewrite('DATA-DICTIONARY.md', /\*\*[\d,]+ rows for \d+ slots\*\*/
 if (winCounted) rewrite('DATA-DICTIONARY.md', /\*\*\d+ ways of playing on \d+ slots\*\*/, `**${winCounted.rows.length} ways of playing on ${new Set(winCounted.rows.map(row => row.slot)).size} slots**`);
 if (whenToStop) rewrite('DATA-DICTIONARY.md', /\*\*[\d,]+ evenings on \d+ slots\*\*, [\d,]+ spins/, `**${fmt(evenings)} evenings on ${whenToStop.rows.length} slots**, ${fmt(500 * evenings)} spins`);
 const countSentence = (text, where) => put(text, /\d+ studies, [\d,]+ paid rounds of [^,]+? slots,/, `${studies.length} studies, ${fmt(total)} paid rounds of ${slotsPhrase},`, where);
+const outside = key => fmt(studies.reduce((sum, study) => sum + study.outside[key], 0));
+const outsideLine = ` Not among the rows: ${outside('unseen')} paid rounds whose end was never seen and ${outside('late')} that finished after their session had reached its registered number of spins. The study pages name them.`;
 const cardText = (text, where) => {
   let out = put(text, /Every paid round of [\w-]+ counts of online slots/, `Every paid round of ${word(studies.length)} counts of online slots`, where);
   out = put(out, /\*\*[\d,]+ paid rounds\*\* of [^,]+? slots,/, `**${fmt(total)} paid rounds** of ${slotsPhrase},`, where);
   out = put(out, /(\| Game \| Paid rounds \| Study page \|\n\|---\|---\|---\|\n)(?:\|[^\n]*\n)+/, `| Game | Paid rounds | Study page |\n|---|---|---|\n${studyTable}\n`, where);
+  out = put(out, /(?<=every paid round played [^\n]*? before and after it\.)(?: Not among the rows: [^\n]*? The study pages name them\.)?(?= Each study's `manifest\.json`)/, outsideLine, where);
   return putAll(out, /SlotAudit data: \d+ studies, [\d,]+ counted slot rounds from official studio demos/, collectionTitle, where);
 };
 const card = (file, change) => { const at = path.join(root, 'mirrors', file); if (fs.existsSync(at)) fs.writeFileSync(at, change(fs.readFileSync(at, 'utf8'), `mirrors/${file}`)); };
