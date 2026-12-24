@@ -109,3 +109,5 @@ Data under CC BY 4.0. Credit SlotAudit and link the study page you used:
 ```
 
 Casinos and studios do not pay SlotAudit for a number, a verdict or a place. The counts are self-published and not peer-reviewed. Contact: matze@slotaudit.com
+
+An AI model, Claude (Anthropic), did most of the work on the code, the texts and the checks in this data set, working on my instructions. Every round was played in the studio's own demo; none of them was made by a model. SlotAudit is my project, and I am responsible for what it publishes.
