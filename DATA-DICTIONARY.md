@@ -392,7 +392,7 @@ What a bonus stood at after every free spin, for every bonus on eight slots, the
 | `total_x_bet_after_each_free_spin` | text | × bet | numbers with a space between them: what the bonus stood at after the spin that opens it, and then after every free spin. The bet is the standard one, with the ante bet too. They are rounded to two decimals |
 | `fisherman_collected` | text | | a 1 or a 0 for every free spin, with a space between them: 1 when the fisherman paid out the fish on the reels in it |
 
-How it was counted: from the messages the games sent during the counts, laid beside `rounds.csv` in the order they were played. Every bonus of these slots in `rounds.csv` has one line and ends on the payout that stands there. The bought ones stand in `bad-start/bonuses.csv.gz` too.
+How it was counted: from the messages the games sent during the counts. I read every bonus free spin by free spin and laid every one beside the round I published in `rounds.csv`, in the order they were played. Every bonus of these slots in `rounds.csv` has one line and ends on the payout that stands there. The bought ones stand in `bad-start/bonuses.csv.gz` too.
 
 What was asked beforehand: do the third to eighth free spin pay something more often than the first two and the last two of the first ten? It was first seen in bought bonuses, then written down as a question and tested on the bonuses from ordinary and ante spins. On the six fishing slots together they did: 34 against 28 in 100, over 5,635 bonuses. On the two slots without a fisherman there was no such difference.
 
