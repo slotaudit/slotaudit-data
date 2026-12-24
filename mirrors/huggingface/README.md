@@ -22,7 +22,7 @@ configs:
 
 # SlotAudit counted slot rounds
 
-Every paid round of 22 counts of online slots, played in the studios' official demos by [SlotAudit](https://slotaudit.com/studies): **1,777,000 paid rounds** of 22 Pragmatic Play slots, with the standard spin, the ante bet and the bonus buys where a game has them.
+Every counted round of 22 slot studies, played in the studios' official demos by [SlotAudit](https://slotaudit.com/studies): **1,777,000 paid rounds** of 22 Pragmatic Play slots, with the standard spin, the ante bet and the bonus buys where a game has them.
 
 **The source is slotaudit.com.** Each study page there has the charts, the plain answers and the limits of the sample. This copy holds the rounds so anyone can check the arithmetic. The method is at https://slotaudit.com/methodology; corrections are logged at https://slotaudit.com/corrections. The same files, with each study's manifest, its analysis.json (the returns and their 95% ranges) and reproduce.cjs, which rebuilds that file from the rounds, are at https://github.com/slotaudit/slotaudit-data.
 

@@ -80,7 +80,7 @@ def study_page(slug: str) -> str:
 
 
 def load_rounds(slug: str, mode: Optional[str] = None) -> List[Round]:
-    """All paid rounds of a study, in the order played; only one mode if `mode` is given."""
+    """All counted rounds of a study, in the order played; only one mode if `mode` is given."""
     text = _read(f"studies/{slug}/rounds.csv").decode("utf-8")
     rows = []
     for row in csv.DictReader(io.StringIO(text)):

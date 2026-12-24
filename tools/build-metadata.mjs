@@ -27,26 +27,24 @@ const modeName = { standard: 'standard spin', ante: 'ante bet', bonus_buy: 'bonu
 const orList = items => items.length > 1 ? `${items.slice(0, -1).join(', ')} or ${items.at(-1)}` : items.join('');
 const andList = items => items.length > 1 ? `${items.slice(0, -1).join(', ')} and ${items.at(-1)}` : items.join('');
 
-// The demo of these games states no RTP per way of playing (The Dog House shows none; The Dog House Megaways, Bigger Bass
-// Bonanza, Wild West Gold and Wolf Gold name one figure without saying for which bet; Wolf Gold's is 96.00, its studio page
-// prints 96.01), so the figure is the studio's own, from its game page. The studio
-// states one RTP for the whole game: it stands in the standard row. A buy listed under none has no stated figure of its own, so its row is left
-// empty. A new study without a native RTP stops here until its studio figure and source are written in, so no row ever
-// carries a guessed RTP.
+// The demo of these games states no RTP per way of playing (The Dog House shows none; the others name a figure without saying for which bet),
+// so the figure is the studio's own, from its game page. The studio states one RTP for the whole game: it stands in the standard row, and every
+// other way of playing has no stated figure of its own, so its row is left empty. The key is the game code of the demo
+// (measurement.providerGameId). A new study without a native RTP stops here until its studio figure and source are written in, so no row ever
+// carries a guessed RTP. DATA-DICTIONARY.md gets its list of these games from here.
 const studioRtp = {
-  'the-dog-house-100000-standard-spins': { standard: 96.51, source: 'https://www.pragmaticplay.com/en/games/the-dog-house-slot/', readOn: '2026-12-16' },
-  'the-dog-house-megaways-50000-spins-2000-bonus-buys': { standard: 96.55, none: ['bonus_buy_raining_wilds', 'bonus_buy_sticky_wilds'], source: 'https://www.pragmaticplay.com/en/games/the-dog-house-megaways-slot/', readOn: '2026-12-16' },
-  'bigger-bass-bonanza-100000-standard-spins': { standard: 96.71, source: 'https://www.pragmaticplay.com/en/games/bigger-bass-bonanza/', readOn: '2026-12-23' },
-  'wild-west-gold-50000-spins-1000-bonus-buys': { standard: 96.51, none: ['bonus_buy'], source: 'https://www.pragmaticplay.com/en/games/wild-west-gold-slot/', readOn: '2026-12-23' },
-  'wolf-gold-100000-standard-spins': { standard: 96.01, source: 'https://www.pragmaticplay.com/en/games/wolf-gold-slot/', readOn: '2026-12-23' },
+  vs20doghouse: { rtp: 96.51, source: 'https://www.pragmaticplay.com/en/games/the-dog-house-slot/', readOn: '2026-12-16' },
+  vswaysdogs: { rtp: 96.55, source: 'https://www.pragmaticplay.com/en/games/the-dog-house-megaways-slot/', readOn: '2026-12-16' },
+  vs12bbb: { rtp: 96.71, source: 'https://www.pragmaticplay.com/en/games/bigger-bass-bonanza/', readOn: '2026-12-23' },
+  vs40wildwest: { rtp: 96.51, source: 'https://www.pragmaticplay.com/en/games/wild-west-gold-slot/', readOn: '2026-12-23' },
+  vs25wolfgold: { rtp: 96.01, source: 'https://www.pragmaticplay.com/en/games/wolf-gold-slot/', readOn: '2026-12-23', demo: 'names 96.00 without saying for which bet, the figure its study page uses' },
 };
 const statedRtp = (slug, manifest, mode) => {
   const native = manifest.measurement.rtp.percentByMode?.[mode];
   if (native != null) return { value: Number(native), source: 'game' };
-  const studio = studioRtp[slug];
-  if (studio?.[mode] != null) return { value: studio[mode], source: 'studio' };
-  if (studio?.none?.includes(mode)) return { value: null, source: '' };
-  throw new Error(`${slug}: the demo states no RTP for ${mode}; add the studio's figure and source to studioRtp`);
+  const studio = studioRtp[manifest.measurement.providerGameId];
+  if (!studio) throw new Error(`${slug}: the demo states no RTP for ${mode}; add the studio's figure and source to studioRtp under ${manifest.measurement.providerGameId}`);
+  return mode === 'standard' ? { value: studio.rtp, source: 'studio' } : { value: null, source: '' };
 };
 
 // studies/<study>/other-bonuses.csv: the rounds that started a bonus other than free spins, as published with the study page.
@@ -165,7 +163,7 @@ const studies = fs.readdirSync(path.join(root, 'studies')).sort().map(slug => {
       middle100 = quantile(out.sort((x, y) => x - y), 0.5);
     }
     return {
-      mode, label: modeName[mode] ?? mode, kind: isBuy ? 'buy' : 'spin', rounds: rows.length, paying: rows.filter(r => r.paid > 0).length, ahead: rows.filter(r => r.paid > r.cost + 1e-9).length, sessions: new Set(rows.map(r => r.session)).size,
+      mode, label: modeName[mode] ?? mode, kind: isBuy ? 'buy' : 'spin', rounds: rows.length, paying: rows.filter(r => r.paid > 0).length, ahead: rows.filter(r => r.paid > r.cost + 1e-9).length, atLeast: rows.filter(r => r.paid >= r.cost - 1e-9).length, sessions: new Set(rows.map(r => r.session)).size,
       costCredits: rows[0].cost, stated: statedRtp(slug, manifest, mode),
       observedRtp: a.observedReturnPercent, ci95: a.returnPercentInterval95, middle100, signs: mode === 'standard' ? signsOf(rows) : null, evenings: mode === 'standard' ? eveningsOf(rows) : null,
     };
@@ -191,7 +189,7 @@ const studies = fs.readdirSync(path.join(root, 'studies')).sort().map(slug => {
     }
     feedings = { rows: rows.length, bytes: bytes.length, sha: crypto.createHash('sha256').update(bytes).digest('hex') };
   }
-  return { slug, title, game, studio, published, other, feedings, digest: manifest.sourceEvidenceSha256, url: `${site}/studies/${slug}`, rounds: lines.length - 1, bytes: csv.length, sha, modes, outside: outsideOf(slug, manifest, readme), providerGameId: manifest.measurement.providerGameId };
+  return { slug, title, game, studio, published, other, feedings, digest: manifest.sourceEvidenceSha256, url: `${site}/studies/${slug}`, rounds: lines.length - 1, bytes: csv.length, sha, modes, outside: outsideOf(slug, manifest, readme), noMaximum: manifest.roundsOutsideTheCount?.maximumWinMultiplier === null, providerGameId: manifest.measurement.providerGameId };
 });
 
 const total = studies.reduce((sum, s) => sum + s.rounds, 0);
@@ -342,9 +340,27 @@ const winCounted = guideTable({
   ],
   primaryKey: ['study', 'mode'],
 });
+// The two-sided binomial test of that guide: exact, or the normal curve where 200 or more such rounds are expected (erfc as in Numerical
+// Recipes, off by less than 1.2e-7 of its value).
+const logFactorial = [0];
+const chanceOfGap = (hits, rounds, p) => {
+  const expected = rounds * p;
+  if (expected >= 200) {
+    const x = Math.abs(hits - expected) / Math.sqrt(2 * expected * (1 - p)), t = 1 / (1 + x / 2);
+    return t * Math.exp(-x * x + [0.17087277, -0.82215223, 1.48851587, -1.13520398, 0.27886807, -0.18628806, 0.09678418, 0.37409196, 1.00002368, -1.26551223].reduce((sum, c) => c + t * sum, 0));
+  }
+  while (logFactorial.length <= rounds) logFactorial.push(logFactorial.at(-1) + Math.log(logFactorial.length));
+  const log = k => logFactorial[rounds] - logFactorial[k] - logFactorial[rounds - k] + k * Math.log(p) + (rounds - k) * Math.log(1 - p), own = log(hits) + 1e-9;
+  let sum = 0;
+  for (let k = 0; k <= rounds; k += 1) { const at = log(k); if (at <= own) sum += Math.exp(at); }
+  return Math.min(1, sum);
+};
+// Rows that differ by more than chance when "winning" is read as "at least the price": the reading the guide does not take.
+let atLeastDiffers = 0;
 for (const row of winCounted?.rows ?? []) {
   const own = studies.find(s => s.slug === row.study)?.modes.find(m => m.mode === row.mode), told = winStated?.rows.some(line => line.slot === row.slot && Number(line.stated_one_in) === Number(row.stated_one_in));
-  if (own?.rounds !== Number(row.rounds) || own.paying !== Number(row.rounds_that_paid_something) || own.ahead !== Number(row.rounds_that_paid_more_than_they_cost) || Math.abs(own.rounds / own.ahead - Number(row.counted_one_in)) > 0.0051 || !told || Number(row.chance_of_a_gap_this_large) < 0.05 / winCounted.rows.length) throw new Error(`win-odds/counted.csv: the ${row.mode} row of ${row.study} does not fit its rounds or win-odds/stated.csv, or differs by more than chance; take the files from the guide again or reword what the tables say`);
+  if (own?.rounds !== Number(row.rounds) || own.paying !== Number(row.rounds_that_paid_something) || own.ahead !== Number(row.rounds_that_paid_more_than_they_cost) || Math.abs(own.rounds / own.ahead - Number(row.counted_one_in)) > 0.0051 || !told || Number(row.chance_of_a_gap_this_large) < 0.05 / winCounted.rows.length || Math.abs(chanceOfGap(own.ahead, own.rounds, 1 / Number(row.stated_one_in)) - Number(row.chance_of_a_gap_this_large)) > 0.000051) throw new Error(`win-odds/counted.csv: the ${row.mode} row of ${row.study} does not fit its rounds or win-odds/stated.csv, or differs by more than chance; take the files from the guide again or reword what the tables say`);
+  atLeastDiffers += chanceOfGap(own.atLeast, own.rounds, 1 / Number(row.stated_one_in)) < 0.05 / winCounted.rows.length;
 }
 const evening = (name, description) => ({ name, type: 'integer', description, constraints: { required: true, minimum: 0 } });
 const whenToStop = guideTable({
@@ -454,7 +470,7 @@ const datapackage = {
     })),
     ...withOther.map(s => ({
       name: `${s.slug}-other-bonuses`, path: `studies/${s.slug}/other-bonuses.csv`, profile: 'tabular-data-resource', format: 'csv', mediatype: 'text/csv', encoding: 'utf-8',
-      title: `${s.game}: every round that started a bonus other than free spins`,
+      title: `${s.game}: every counted round that started a bonus other than free spins`,
       description: `${fmt(s.other.rows)} of the ${fmt(s.rounds)} counted rounds, with what started the bonus, where the bonus wheel stopped if one turned, and what the round paid back. Descriptive: read from the game's messages after the count. Study page: ${s.url}`,
       bytes: s.other.bytes, hash: `sha256:${s.other.sha}`, sources: [{ title: s.title, path: s.url }],
       schema: { fields: otherFields, primaryKey: ['mode', 'session', 'round'], foreignKeys: [{ fields: ['mode', 'session', 'round'], reference: { resource: s.slug, fields: ['mode', 'session', 'round'] } }] },
@@ -564,12 +580,18 @@ if (beforeBonus) {
 }
 if (winStated) rewrite('DATA-DICTIONARY.md', /\*\*[\d,]+ rows for \d+ slots\*\*/, `**${fmt(winStated.rows.length)} rows for ${new Set(winStated.rows.map(row => row.slot)).size} slots**`);
 if (winCounted) rewrite('DATA-DICTIONARY.md', /\*\*\d+ ways of playing on \d+ slots\*\*/, `**${winCounted.rows.length} ways of playing on ${new Set(winCounted.rows.map(row => row.slot)).size} slots**`);
+if (winCounted) rewrite('DATA-DICTIONARY.md', /Read as "at least the price", [^\n]*? do\./, `Read as "at least the price", ${atLeastDiffers} of the ${winCounted.rows.length} rows do.`);
 if (whenToStop) rewrite('DATA-DICTIONARY.md', /\*\*[\d,]+ evenings on \d+ slots\*\*, [\d,]+ spins/, `**${fmt(evenings)} evenings on ${whenToStop.rows.length} slots**, ${fmt(500 * evenings)} spins`);
+// The games whose stated figure is the studio's own, and those whose demo names no maximum win.
+const fromStudio = Object.entries(studioRtp).flatMap(([id, told]) => studies.filter(s => s.providerGameId === id && s.modes.some(m => m.stated.source !== 'game')).map(s => ({ ...told, game: s.game, empty: s.modes.filter(m => m.stated.value == null) })));
+const emptyWords = ({ game, empty }) => `the ${empty.length === 2 && empty.every(m => m.kind === 'buy') ? 'two bonus buys' : andList(empty.map(m => m.label))} of ${game}`;
+rewrite('DATA-DICTIONARY.md', /\(so far [^|\n]*?\)\. Empty with the figure: [^|\n]*? of their own/, `(so far ${fromStudio.map(own => `${own.game}: ${own.rtp.toFixed(2)}${own.empty.length ? ' for the whole game,' : ''} from ${own.source}, read ${own.readOn}${own.empty.length ? ', in its standard row' : ''}${own.demo ? `, while its demo ${own.demo}` : ''}`).join('; ')}). Empty with the figure: ${andList(fromStudio.filter(own => own.empty.length).map(emptyWords))} have no stated figure of their own`);
+rewrite('DATA-DICTIONARY.md', /(?<=`maximumWinMultiplier` is null; so far )[^)\n]*(?=\), an open round has a low bound only)/, andList(studies.filter(s => s.noMaximum).map(s => s.game)));
 const countSentence = (text, where) => put(text, /\d+ studies, [\d,]+ paid rounds of [^,]+? slots,/, `${studies.length} studies, ${fmt(total)} paid rounds of ${slotsPhrase},`, where);
 const outside = key => fmt(studies.reduce((sum, study) => sum + study.outside[key], 0));
 const outsideLine = ` Not among the rows: ${outside('unseen')} paid rounds whose end was never seen and ${outside('late')} that finished after their session had reached its registered number of spins. The study pages name them.`;
 const cardText = (text, where) => {
-  let out = put(text, /Every paid round of [\w-]+ counts of online slots/, `Every paid round of ${word(studies.length)} counts of online slots`, where);
+  let out = put(text, /Every counted round of [\w-]+ slot studies/, `Every counted round of ${word(studies.length)} slot studies`, where);
   out = put(out, /\*\*[\d,]+ paid rounds\*\* of [^,]+? slots,/, `**${fmt(total)} paid rounds** of ${slotsPhrase},`, where);
   out = put(out, /(\| Game \| Paid rounds \| Study page \|\n\|---\|---\|---\|\n)(?:\|[^\n]*\n)+/, `| Game | Paid rounds | Study page |\n|---|---|---|\n${studyTable}\n`, where);
   out = put(out, /(?<=every paid round played [^\n]*? before and after it\.)(?: Not among the rows: [^\n]*? The study pages name them\.)?(?= Each study's `manifest\.json`)/, outsideLine, where);
@@ -585,7 +607,7 @@ card('huggingface/README.md', (text, where) => {
 card('kaggle/dataset/dataset-metadata.json', (text, where) => {
   const k = JSON.parse(text);
   k.title = `SlotAudit: ${fmt(total)} counted slot rounds`;
-  k.subtitle = `Every paid round of ${studies.length} slot counts in official studio demos, with stated RTP`;
+  k.subtitle = `Every counted round of ${studies.length} slot studies in official studio demos, with stated RTP`;
   let d = cardText(k.description, where);
   d = put(d, /- `mode`: [^\n]+/, modeLine, where);
   d = put(d, /\| `rounds\/rounds\.csv` \| [\d,]+ \|/, `| \`rounds/rounds.csv\` | ${fmt(total)} |`, where);

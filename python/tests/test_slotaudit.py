@@ -46,6 +46,19 @@ PAGE_MIDDLE_100 = {
     ("zeus-vs-hades-50000-hades-spins-v-two-bonus-buys", "standard"): 37,
 }
 MEGAWAYS = "the-dog-house-megaways-50000-spins-2000-bonus-buys"
+# The RTP the studio's own game page prints for the whole game, for the studies whose demo states none per mode.
+STUDIO_FIGURE = {
+    "bigger-bass-bonanza-100000-standard-spins": "96.71",
+    "the-dog-house-100000-standard-spins": "96.51",
+    MEGAWAYS: "96.55",
+    "wild-west-gold-50000-spins-1000-bonus-buys": "96.51",
+    "wolf-gold-100000-standard-spins": "96.01",
+}
+
+
+def summary():
+    with (ROOT / "summary.csv").open(encoding="utf-8") as file:
+        return list(csv.DictReader(file))
 
 
 def test_reads_this_checkout():
@@ -57,6 +70,11 @@ def test_every_study_is_listed_once():
     studies = slotaudit.studies()
     assert sorted(study["slug"] for study in studies) == sorted(p.name for p in (ROOT / "studies").iterdir() if p.is_dir())
     assert all(study["path"] == f"studies/{study['slug']}/rounds.csv" for study in studies)
+
+
+def test_every_way_of_spinning_has_its_page_figure():
+    # A new study goes red here until what its page prints is in the table above.
+    assert {(row["study"], row["mode"]) for row in summary() if row["middle_100_spin_return_percent"]} == set(PAGE_MIDDLE_100)
 
 
 @pytest.mark.parametrize("slug,mode", sorted(PAGE_MIDDLE_100))
@@ -80,20 +98,14 @@ def test_stated_rtp_is_the_manifest_figure():
     assert slotaudit.stated_rtp("big-bass-bonanza-50000-standard-spins") == {"standard": 96.71}
 
 
-@pytest.mark.parametrize("slug,figure", [("the-dog-house-100000-standard-spins", "96.51"), ("bigger-bass-bonanza-100000-standard-spins", "96.71"), ("wolf-gold-100000-standard-spins", "96.01")])
-def test_a_demo_without_an_rtp_per_mode_gives_none_and_the_summary_names_the_studio(slug, figure):
-    assert slotaudit.stated_rtp(slug) == {}
-    rows = [row for row in csv.DictReader((ROOT / "summary.csv").open(encoding="utf-8")) if row["study"] == slug]
-    assert [(row["stated_rtp_percent"], row["stated_rtp_source"]) for row in rows] == [(figure, "studio")]
+def test_every_demo_without_an_rtp_per_mode_has_a_studio_figure():
+    assert {study["slug"] for study in slotaudit.studies() if not slotaudit.stated_rtp(study["slug"])} == set(STUDIO_FIGURE)
 
 
-@pytest.mark.parametrize("slug,expected", [
-    (MEGAWAYS, [("standard", "96.55", "studio"), ("bonus_buy_raining_wilds", "", ""), ("bonus_buy_sticky_wilds", "", "")]),
-    ("wild-west-gold-50000-spins-1000-bonus-buys", [("standard", "96.51", "studio"), ("bonus_buy", "", "")])])
-def test_one_studio_figure_for_the_whole_game_stands_in_the_standard_row_only(slug, expected):
-    assert slotaudit.stated_rtp(slug) == {}
-    rows = [row for row in csv.DictReader((ROOT / "summary.csv").open(encoding="utf-8")) if row["study"] == slug]
-    assert [(row["mode"], row["stated_rtp_percent"], row["stated_rtp_source"]) for row in rows] == expected
+@pytest.mark.parametrize("slug", sorted(STUDIO_FIGURE))
+def test_the_studio_figure_stands_in_the_standard_row_only(slug):
+    rows = [(row["mode"], row["stated_rtp_percent"], row["stated_rtp_source"]) for row in summary() if row["study"] == slug]
+    assert rows == [(mode, STUDIO_FIGURE[slug], "studio") if mode == "standard" else (mode, "", "") for mode in slotaudit.modes(slug)]
 
 
 def test_two_buys_at_one_price_load_as_two_modes():

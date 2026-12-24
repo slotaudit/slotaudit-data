@@ -3,6 +3,7 @@
 Usage: python tools/make_notebook.py [data folder to run against]
 The notebook finds its data itself: a Kaggle input folder, a Hugging Face or OSF download
 (flat rounds.csv with a `study` column), or a checkout of github.com/slotaudit/slotaudit-data.
+The same file goes to Kaggle and OSF (tools/build-mirrors.mjs copies it there).
 """
 import sys
 from pathlib import Path
@@ -35,8 +36,9 @@ assert summary_path is not None, 'summary.csv not found: put this notebook next 
 data_dir = summary_path.parent
 summary = pd.read_csv(summary_path)
 
-flat = data_dir / 'rounds.csv'
-if flat.exists():
+# On Kaggle the rounds sit in the folder rounds/ next to summary.csv.
+flat = next((p for p in [data_dir / 'rounds.csv', data_dir / 'rounds' / 'rounds.csv'] if p.exists()), None)
+if flat is not None:
     rounds = pd.read_csv(flat)
 else:
     parts = []

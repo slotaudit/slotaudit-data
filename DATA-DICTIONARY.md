@@ -181,7 +181,7 @@ Those odds beside the rounds in `studies/`: **56 ways of playing on 21 slots**, 
 | `stated_one_in` | decimal | rounds | the studio's figure, from `stated.csv` |
 | `chance_of_a_gap_this_large` | decimal | 0 to 1 | the chance of a gap at least this large when the stated odds are right (two-sided binomial test; the normal curve where 200 or more such rounds are expected) |
 
-The script does not say what it calls winning, so two readings were held against the rounds. Read as "more than the price", no row differs by more than chance explains (limit: 0.05 divided by the number of rows). Read as "at least the price", 25 of the 56 rows of 23 December 2026 do. The Dog House Megaways has one stated line for its two bonus buys, so both of its rows stand beside that line. Zeus vs Hades – Gods of War has no row. Its rounds are all on the Hades side, so the lines to hold them against are the ones that end in `in Hades mode`.
+The script does not say what it calls winning, so two readings were held against the rounds. Read as "more than the price", no row differs by more than chance explains (limit: 0.05 divided by the number of rows). Read as "at least the price", 25 of the 56 rows do. The Dog House Megaways has one stated line for its two bonus buys, so both of its rows stand beside that line. Zeus vs Hades – Gods of War has no row. Its rounds are all on the Hades side, so the lines to hold them against are the ones that end in `in Hades mode`.
 
 ## `when-to-stop/results.csv` (one row per counted slot)
 

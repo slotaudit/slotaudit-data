@@ -1,6 +1,6 @@
 # slotaudit (Python)
 
-Load the open round files of [SlotAudit](https://slotaudit.com/studies) and replay them as player sessions. Every round of every published study is in this repository; the source to credit is the study page on slotaudit.com.
+Load the open round files of [SlotAudit](https://slotaudit.com/studies) and replay them as player sessions. Every counted round of every published study is in this repository; the source to credit is the study page on slotaudit.com.
 
 ```python
 import slotaudit

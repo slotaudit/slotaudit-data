@@ -38,8 +38,9 @@ for (const mirror of ['kaggle', 'huggingface', 'dataverse', 'osf']) {
   if (mirror === 'dataverse' || mirror === 'osf') copyDir(path.join(root, 'studies'), path.join(dir, 'studies'));
   // The casino table (stated by the casino, not measured; source https://slotaudit.com/casinos) goes to Dataverse and OSF.
   if ((mirror === 'dataverse' || mirror === 'osf') && fs.existsSync(path.join(root, 'casinos'))) copyDir(path.join(root, 'casinos'), path.join(dir, 'casinos'));
-  if (mirror === 'osf') fs.copyFileSync(path.join(root, 'notebooks', 'median-session-vs-stated-rtp.ipynb'), path.join(dir, 'median-session-vs-stated-rtp.ipynb'));
-  // The Kaggle notebook is the copy as published there (it also finds rounds/rounds.csv and names the source in its first cell).
-  if (mirror === 'kaggle') copyDir(path.join(root, 'mirrors', 'kaggle', 'notebook'), path.join(dist, 'kaggle', 'notebook'));
+  // The notebook finds its data in every layout; for Kaggle it goes beside its own metadata file.
+  const notebookAt = { kaggle: path.join(dist, 'kaggle', 'notebook'), osf: dir }[mirror];
+  if (mirror === 'kaggle') copyDir(path.join(root, 'mirrors', 'kaggle', 'notebook'), notebookAt);
+  if (notebookAt) fs.copyFileSync(path.join(root, 'notebooks', 'median-session-vs-stated-rtp.ipynb'), path.join(notebookAt, 'median-session-vs-stated-rtp.ipynb'));
 }
 console.log(`dist/: ${lines.length - 1} rounds from ${slugs.length} studies in kaggle, huggingface, dataverse, osf`);
