@@ -3,8 +3,8 @@
 // (Dataverse gives one) is listed as a mirror identifier, never as the citation. Dataverse upload pieces: python tools/dataverse-upload.py dist/dataverse dist/dataverse-upload
 // Each folder holds the same files: rounds.csv (every study in one table, with a `study` column), summary.csv,
 // the per-study folders as published here, the licences and the mirror's own card. dist/ is not committed.
-// Hugging Face gets the same rows as one Parquet file (its page takes small files, its viewer reads Parquet):
-//   uv run --no-project --python 3.13 --with pyarrow python tools/rounds-parquet.py dist/huggingface/rounds.parquet
+// Hugging Face gets the rounds and the summary as Parquet files (its page takes small files, its viewer reads Parquet):
+//   uv run --no-project --python 3.13 --with pyarrow python tools/parquet-files.py dist/huggingface
 // Usage: node tools/build-mirrors.mjs   (run tools/build-metadata.mjs first)
 import fs from 'node:fs';
 import path from 'node:path';
@@ -45,4 +45,4 @@ for (const mirror of ['kaggle', 'huggingface', 'dataverse', 'osf']) {
   if (mirror === 'kaggle') copyDir(path.join(root, 'mirrors', 'kaggle', 'notebook'), notebookAt);
   if (notebookAt) fs.copyFileSync(path.join(root, 'notebooks', 'median-session-vs-stated-rtp.ipynb'), path.join(notebookAt, 'median-session-vs-stated-rtp.ipynb'));
 }
-console.log(`dist/: ${lines.length - 1} rounds from ${slugs.length} studies in kaggle, huggingface (its Parquet file: tools/rounds-parquet.py), dataverse, osf`);
+console.log(`dist/: ${lines.length - 1} rounds from ${slugs.length} studies in kaggle, huggingface (its Parquet files: tools/parquet-files.py), dataverse, osf`);

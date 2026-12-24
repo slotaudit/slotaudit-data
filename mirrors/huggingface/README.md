@@ -17,7 +17,7 @@ configs:
   data_files: rounds.parquet
   default: true
 - config_name: summary
-  data_files: summary.csv
+  data_files: summary.parquet
 ---
 
 # SlotAudit counted slot rounds
@@ -31,7 +31,7 @@ Every counted round of 23 slot studies, played in the studios' official demos by
 | Config | File | Rows | What a row is |
 |---|---|---|---|
 | `rounds` (default) | `rounds.parquet` | 1,878,000 | one paid round |
-| `summary` | `summary.csv` | 62 | one study and mode: the stated RTP and who states it, what the sample paid back, its 95% range, the middle 100-spin stretch |
+| `summary` | `summary.parquet`, the same rows also as `summary.csv` | 62 | one study and mode: the stated RTP and who states it, what the sample paid back, its 95% range, the middle 100-spin stretch |
 
 `rounds.parquet` columns:
 

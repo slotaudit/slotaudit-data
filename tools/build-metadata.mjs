@@ -689,7 +689,7 @@ card('huggingface/README.md', (text, where) => {
   let out = cardText(text, where);
   out = put(out, /- `mode`: [^\n]+/, modeLine, where);
   out = put(out, /\| `rounds` \(default\) \| `rounds\.parquet` \| [\d,]+ \|/, `| \`rounds\` (default) | \`rounds.parquet\` | ${fmt(total)} |`, where);
-  return put(out, /\| `summary` \| `summary\.csv` \| \d+ \|[^|\n]*\|/, `| \`summary\` | \`summary.csv\` | ${summaryRows} | one study and mode: the stated RTP and who states it, what the sample paid back, its 95% range, the middle 100-spin stretch |`, where);
+  return put(out, /\| `summary` \| `summary\.parquet`, the same rows also as `summary\.csv` \| \d+ \|[^|\n]*\|/, `| \`summary\` | \`summary.parquet\`, the same rows also as \`summary.csv\` | ${summaryRows} | one study and mode: the stated RTP and who states it, what the sample paid back, its 95% range, the middle 100-spin stretch |`, where);
 });
 card('kaggle/dataset/dataset-metadata.json', (text, where) => {
   const k = JSON.parse(text);
