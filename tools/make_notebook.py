@@ -144,7 +144,7 @@ nb = nbformat.v4.new_notebook(cells=cells, metadata={"kernelspec": {"name": "pyt
 run_in = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT
 NotebookClient(nb, timeout=600, kernel_name="python3", resources={"metadata": {"path": str(run_in)}}).execute()
 OUT.parent.mkdir(parents=True, exist_ok=True)
-nbformat.write(nb, str(OUT))
+OUT.write_text(nbformat.writes(nb) + "\n", encoding="utf-8", newline="\n")
 for cell in nb.cells:
     for output in cell.get("outputs", []):
         if output.get("output_type") == "stream":
