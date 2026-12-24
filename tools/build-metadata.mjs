@@ -605,7 +605,7 @@ const card = (file, change) => { const at = path.join(root, 'mirrors', file); if
 card('huggingface/README.md', (text, where) => {
   let out = cardText(text, where);
   out = put(out, /- `mode`: [^\n]+/, modeLine, where);
-  out = put(out, /\| `rounds` \(default\) \| `rounds\.csv` \| [\d,]+ \|/, `| \`rounds\` (default) | \`rounds.csv\` | ${fmt(total)} |`, where);
+  out = put(out, /\| `rounds` \(default\) \| `rounds\.parquet` \| [\d,]+ \|/, `| \`rounds\` (default) | \`rounds.parquet\` | ${fmt(total)} |`, where);
   return put(out, /\| `summary` \| `summary\.csv` \| \d+ \|[^|\n]*\|/, `| \`summary\` | \`summary.csv\` | ${summaryRows} | one study and mode: the stated RTP and who states it, what the sample paid back, its 95% range, the middle 100-spin stretch |`, where);
 });
 card('kaggle/dataset/dataset-metadata.json', (text, where) => {

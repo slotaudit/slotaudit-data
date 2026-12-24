@@ -11,10 +11,10 @@ tags:
 - statistics
 - tabular
 size_categories:
-- 100K<n<1M
+- 1M<n<10M
 configs:
 - config_name: rounds
-  data_files: rounds.csv
+  data_files: rounds.parquet
   default: true
 - config_name: summary
   data_files: summary.csv
@@ -24,16 +24,16 @@ configs:
 
 Every counted round of 22 slot studies, played in the studios' official demos by [SlotAudit](https://slotaudit.com/studies): **1,777,000 paid rounds** of 22 Pragmatic Play slots, with the standard spin, the ante bet and the bonus buys where a game has them.
 
-**The source is slotaudit.com.** Each study page there has the charts, the plain answers and the limits of the sample. This copy holds the rounds so anyone can check the arithmetic. The method is at https://slotaudit.com/methodology; corrections are logged at https://slotaudit.com/corrections. The same files, with each study's manifest, its analysis.json (the returns and their 95% ranges) and reproduce.cjs, which rebuilds that file from the rounds, are at https://github.com/slotaudit/slotaudit-data.
+**The source is slotaudit.com.** Each study page there has the charts, the plain answers and the limits of the sample. This copy holds the rounds so anyone can check the arithmetic. The method is at https://slotaudit.com/methodology; corrections are logged at https://slotaudit.com/corrections. The same files, with each study's manifest, its analysis.json (the returns and their 95% ranges) and reproduce.cjs, which rebuilds that file from the rounds, are at https://github.com/slotaudit/slotaudit-data; there the rounds are CSV files, one per study.
 
 ## What is in it
 
 | Config | File | Rows | What a row is |
 |---|---|---|---|
-| `rounds` (default) | `rounds.csv` | 1,777,000 | one paid round |
+| `rounds` (default) | `rounds.parquet` | 1,777,000 | one paid round |
 | `summary` | `summary.csv` | 59 | one study and mode: the stated RTP and who states it, what the sample paid back, its 95% range, the middle 100-spin stretch |
 
-`rounds.csv` columns:
+`rounds.parquet` columns:
 
 - `study`: the study, as in its address `https://slotaudit.com/studies/<study>`
 - `mode`: `standard`, `ante`, `bonus_buy`, `super_bonus_buy`, `bonus_buy_raining_wilds` or `bonus_buy_sticky_wilds`
@@ -47,7 +47,7 @@ The return of a mode is the sum of `return_credits` divided by the sum of `debit
 
 ```python
 from datasets import load_dataset
-rounds = load_dataset("<this repository>", "rounds", split="train").to_pandas()
+rounds = load_dataset("slotaudit/counted-slot-rounds", "rounds", split="train").to_pandas()
 by_mode = rounds.groupby(["study", "mode"])[["debit_credits", "return_credits"]].sum()
 print(100 * by_mode.return_credits / by_mode.debit_credits)
 ```

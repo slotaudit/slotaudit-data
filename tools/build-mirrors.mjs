@@ -3,6 +3,8 @@
 // (Dataverse gives one) is listed as a mirror identifier, never as the citation. Dataverse upload pieces: python tools/dataverse-upload.py dist/dataverse dist/dataverse-upload
 // Each folder holds the same files: rounds.csv (every study in one table, with a `study` column), summary.csv,
 // the per-study folders as published here, the licences and the mirror's own card. dist/ is not committed.
+// Hugging Face gets the same rows as one Parquet file (its page takes small files, its viewer reads Parquet):
+//   uv run --no-project --python 3.13 --with pyarrow python tools/rounds-parquet.py dist/huggingface/rounds.parquet
 // Usage: node tools/build-mirrors.mjs   (run tools/build-metadata.mjs first)
 import fs from 'node:fs';
 import path from 'node:path';
@@ -30,7 +32,7 @@ for (const mirror of ['kaggle', 'huggingface', 'dataverse', 'osf']) {
   // On Kaggle the rounds sit in the folder rounds/ (uploaded zipped, unpacked by Kaggle); everywhere else at the top.
   const roundsAt = mirror === 'kaggle' ? path.join(dir, 'rounds', 'rounds.csv') : path.join(dir, 'rounds.csv');
   fs.mkdirSync(path.dirname(roundsAt), { recursive: true });
-  fs.writeFileSync(roundsAt, flat);
+  if (mirror !== 'huggingface') fs.writeFileSync(roundsAt, flat);
   for (const file of common) fs.copyFileSync(path.join(root, file), path.join(dir, file));
   copyDir(path.join(root, 'mirrors', mirror, mirror === 'kaggle' ? 'dataset' : ''), dir);
   // Kaggle and Hugging Face get the flat tables only (their viewers read one table per file);
@@ -43,4 +45,4 @@ for (const mirror of ['kaggle', 'huggingface', 'dataverse', 'osf']) {
   if (mirror === 'kaggle') copyDir(path.join(root, 'mirrors', 'kaggle', 'notebook'), notebookAt);
   if (notebookAt) fs.copyFileSync(path.join(root, 'notebooks', 'median-session-vs-stated-rtp.ipynb'), path.join(notebookAt, 'median-session-vs-stated-rtp.ipynb'));
 }
-console.log(`dist/: ${lines.length - 1} rounds from ${slugs.length} studies in kaggle, huggingface, dataverse, osf`);
+console.log(`dist/: ${lines.length - 1} rounds from ${slugs.length} studies in kaggle, huggingface (its Parquet file: tools/rounds-parquet.py), dataverse, osf`);
