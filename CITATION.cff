@@ -35,6 +35,9 @@ identifiers:
   - type: doi
     value: 10.5281/zenodo.25420147
     description: "Concept DOI: all versions"
+  - type: doi
+    value: 10.5281/zenodo.25636471
+    description: "This version (1.10.0)"
 references:
   - type: article
     title: "1,878,000 counted rounds of 23 online slot games: an open, round-by-round data set from the studio's official demos"
