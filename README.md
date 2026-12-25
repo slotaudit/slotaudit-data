@@ -36,6 +36,22 @@ The source is **https://slotaudit.com**. Every study there has the charts, the a
 
 All studies and what is being counted now: https://slotaudit.com/studies
 
+## Short answers
+
+What the rounds and the tables made from them say. Each page has the charts, the method and the limits.
+
+- **How do online slots work?** You press spin, a server draws the result at random, and the reels show what it drew. Of every $100 bet on 23 counted slots, ordinary spins gave back $58.38 and bonus rounds $38.47. The game kept $3.15. Source: https://slotaudit.com/guides/how-do-online-slots-work
+- **Does the random number generator (RNG) of a slot remember the last spin?** There is no sign of it. In 1,300,000 counted spins on 23 slots, the next spin paid something 28.9 times in 100 after a spin that paid, and 28.9 times in 100 after a spin that paid nothing. Source: https://slotaudit.com/guides/how-does-a-slot-rng-work
+- **Is a slot due after a long run of dead spins?** No. After ten dead spins in a row or more the next spin paid something 17.0 times in 100, and other spins on the same slots 17.0 times in 100. Source: https://slotaudit.com/guides/how-does-a-slot-rng-work
+- **Can you tell when a slot is about to pay?** No. Of the 25 spins just before each of 6,053 bonuses on 22 slots, 21.8 in 100 paid something. Of all spins on the same slots it was 21.9 in 100. Source: https://slotaudit.com/guides/can-you-tell-when-a-slot-will-pay
+- **Should you stop playing after a bonus?** The slot gives no reason to. Of the 100 spins after each bonus, 23.0 in 100 paid something. Of all spins on the same slots it was 23.0 in 100. Source: https://slotaudit.com/guides/should-you-stop-after-a-bonus
+- **When should you stop playing a slot?** When the money or the time you set is up: no moment on the slot is better than another. Of 2,533 counted evenings of 500 spins, 48 in 100 stood 50 bets ahead at some point and 34 in 100 ended ahead. Source: https://slotaudit.com/guides/when-to-stop-playing-a-slot
+- **Do slots pay more at night?** No. Over 850,000 spins on 15 slots the hour made no difference to how often a spin paid. Source: https://slotaudit.com/guides/do-slots-pay-more-at-night
+- **Why do you keep getting two scatters and no bonus?** Because one scatter short is about 10 times as common as the bonus: 59,799 times against 5,781, in 1,150,000 spins on 20 slots. Source: https://slotaudit.com/guides/why-do-you-keep-getting-two-scatters
+- **Do four scatters give a better bonus than three?** Only where the fourth also gives more free spins. There the usual bonus with four paid about 1.5 times as much as one with three. On the other slots it was no better. Source: https://slotaudit.com/guides/do-more-scatters-give-a-better-bonus
+- **Can a bonus that starts badly still pay?** Yes, but not often. Of the bought bonuses that stood below a tenth of their price halfway, 14 in 100 still earned it back. Of all 24,000 it was 27 in 100. Source: https://slotaudit.com/guides/can-a-bad-bonus-still-pay
+- **How often does a spin give back more than it cost?** About 1 in 9 spins, on the middle one of 531 Pragmatic Play slots. These are the studio's own figures: stated, not measured. Source: https://slotaudit.com/guides/what-are-the-odds-of-winning-on-a-slot
+
 ## Questions answered, with the rounds to check them
 
 - [What do 100 spins on Big Bass Bonanza usually give back?](studies/big-bass-bonanza-50000-standard-spins/README.md) · [Big Bass Bonanza on SlotAudit](https://slotaudit.com/studies/big-bass-bonanza-50000-standard-spins)
