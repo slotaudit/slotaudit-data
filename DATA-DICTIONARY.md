@@ -119,7 +119,7 @@ One group shows two maximums, because the pages of its slots quote different pla
 
 ## `volatility-label/results.csv` (one row per counted slot whose rules screen names its volatility)
 
-The word on a slot's own rules screen beside what its standard spins did: **22 counted slots, 1,200,000 standard spins**, all of Pragmatic Play and all in `studies/`. Source: https://slotaudit.com/guides/can-you-trust-slot-volatility
+The word on a slot's own rules screen beside what its standard spins did: **23 counted slots, 1,250,000 standard spins**, all of Pragmatic Play and all in `studies/`. Source: https://slotaudit.com/guides/can-you-trust-slot-volatility
 
 | Column | Type | Unit | Meaning |
 |---|---|---|---|
@@ -139,7 +139,7 @@ The method was written down before the figures were looked at, with `range` as t
 
 ## `signs-before-a-bonus/results.csv` (one row per slot and comparison)
 
-What the standard spins of a slot did just before a bonus and after a big win, beside any of its spins: **242 comparisons on 22 counted slots**, all of Pragmatic Play and all in `studies/`. Source: https://slotaudit.com/guides/can-you-tell-when-a-slot-will-pay
+What the standard spins of a slot did just before a bonus and after a big win, beside any of its spins: **253 comparisons on 23 counted slots**, all of Pragmatic Play and all in `studies/`. Source: https://slotaudit.com/guides/can-you-tell-when-a-slot-will-pay
 
 | Column | Type | Unit | Meaning |
 |---|---|---|---|
@@ -155,11 +155,11 @@ The eleven comparisons: the 10, 25 and 50 spins before a bonus, how many paid so
 
 How it was counted: a bonus is a round with free spins (`free_spin_steps` above 0); a feature without free spins, such as the money respin of Wolf Gold, does not make a round a bonus here. A session is never joined to the next one. Before a bonus, the bonus rounds themselves stay out on both sides, and a spin takes part only when that many spins follow it in its session. After a big win every standard spin takes part. The method was written down before the figures were looked at. It is an extra look at the rounds and was not part of the registration of any count.
 
-How to read it: luck alone puts about 12 of the 242 rows outside their range; 14 are, 7 above and 7 below. The rows of one slot overlap, since the 10 spins before a bonus are also among the 25 and the 50. The slots are not thrown on one heap: the guide adds up the differences per slot. Wolf Gold 4 Pack is not in the file, because it has no free spins. Two scatters on the screen are not in the published rounds, so they are not tested.
+How to read it: luck alone puts about 13 of the 253 rows outside their range; 16 are, 9 above and 7 below. The rows of one slot overlap, since the 10 spins before a bonus are also among the 25 and the 50. The slots are not thrown on one heap: the guide adds up the differences per slot. Wolf Gold 4 Pack is not in the file, because it has no free spins. Two scatters on the screen are not in the published rounds, so they are not tested.
 
 ## `after-a-bonus/results.csv` (one row per way of spinning, comparison and slot)
 
-What the spins after a bonus did, beside all spins on the same slot: **22 slots with the standard bet and 11 with the ante bet**, all of Pragmatic Play and all in `studies/`. Source: https://slotaudit.com/guides/should-you-stop-after-a-bonus
+What the spins after a bonus did, beside all spins on the same slot: **23 slots with the standard bet and 12 with the ante bet**, all of Pragmatic Play and all in `studies/`. Source: https://slotaudit.com/guides/should-you-stop-after-a-bonus
 
 | Column | Type | Unit | Meaning |
 |---|---|---|---|
@@ -193,7 +193,7 @@ Where it comes from: the script that every Pragmatic Play demo loads before its 
 
 ## `win-odds/counted.csv` (one row per study and way of playing)
 
-Those odds beside the rounds in `studies/`: **62 ways of playing on 23 slots**, each against the highest RTP version the studio names. Source: https://slotaudit.com/guides/what-are-the-odds-of-winning-on-a-slot
+Those odds beside the rounds in `studies/`: **66 ways of playing on 24 slots**, each against the highest RTP version the studio names. Source: https://slotaudit.com/guides/what-are-the-odds-of-winning-on-a-slot
 
 | Column | Type | Unit | Meaning |
 |---|---|---|---|
@@ -205,11 +205,11 @@ Those odds beside the rounds in `studies/`: **62 ways of playing on 23 slots**, 
 | `stated_one_in` | decimal | rounds | the studio's figure, from `stated.csv` |
 | `chance_of_a_gap_this_large` | decimal | 0 to 1 | the chance of a gap at least this large when the stated odds are right (two-sided binomial test; the normal curve where 200 or more such rounds are expected) |
 
-The script does not say what it calls winning, so two readings were held against the rounds. Read as "more than the price", no row differs by more than chance explains (limit: 0.05 divided by the number of rows). Read as "at least the price", 27 of the 62 rows do. The Dog House Megaways has one stated line for its two bonus buys, so both of its rows stand beside that line. The rounds of Zeus vs Hades – Gods of War are all on the Hades side, so its rows stand beside the lines that end in `in Hades mode`.
+The script does not say what it calls winning, so two readings were held against the rounds. Read as "more than the price", no row differs by more than chance explains (limit: 0.05 divided by the number of rows). Read as "at least the price", 28 of the 66 rows do. The Dog House Megaways has one stated line for its two bonus buys, so both of its rows stand beside that line. The rounds of Zeus vs Hades – Gods of War are all on the Hades side, so its rows stand beside the lines that end in `in Hades mode`.
 
 ## `when-to-stop/results.csv` (one row per counted slot)
 
-The standard spins of `studies/`, cut into evenings of 500: **2,533 evenings on 23 slots**, 1,266,500 spins. Source: https://slotaudit.com/guides/when-to-stop-playing-a-slot
+The standard spins of `studies/`, cut into evenings of 500: **2,627 evenings on 24 slots**, 1,313,500 spins. Source: https://slotaudit.com/guides/when-to-stop-playing-a-slot
 
 | Column | Type | Unit | Meaning |
 |---|---|---|---|
@@ -229,7 +229,7 @@ How to read it: two slots with a hundred evenings each easily end up 10 points a
 
 ## `trial-rounds/trials.csv` (one row per study and way of playing that had a trial)
 
-Rounds played to test the software on a game before its count was registered: **16 of the 23 counts, 137,387 rounds**. None of them is in `studies/` or in any other table here. Source: https://slotaudit.com/methodology
+Rounds played to test the software on a game before its count was registered: **17 of the 24 counts, 147,079 rounds**. None of them is in `studies/` or in any other table here. Source: https://slotaudit.com/methodology
 
 | Column | Type | Unit | Meaning |
 |---|---|---|---|
@@ -245,7 +245,7 @@ Why they are here: what a trial paid was known before the count that followed be
 
 ## `two-scatters/slots.csv` (one row per slot)
 
-Standard spins that ended one scatter short of the bonus, beside the bonuses: **20 slots, 1,150,000 standard spins**, 59,799 of them one short and 5,781 with a bonus. All of Pragmatic Play and all in `studies/`. Source: https://slotaudit.com/guides/why-do-you-keep-getting-two-scatters
+Standard spins that ended one scatter short of the bonus, beside the bonuses: **21 slots, 1,200,000 standard spins**, 61,607 of them one short and 5,958 with a bonus. All of Pragmatic Play and all in `studies/`. Source: https://slotaudit.com/guides/why-do-you-keep-getting-two-scatters
 
 | Column | Type | Unit | Meaning |
 |---|---|---|---|
@@ -262,11 +262,11 @@ First and last screen: on some of these slots symbols fall away after a win and 
 
 How it was counted: from the messages the games sent during the counts, which hold the screen of every spin. Each line was held against `rounds.csv` of the study: the same sessions and the same bonuses in the same order. The questions were written down before the outcomes were looked at, except one: that some sets of reels hold scatters in two places only (`two-scatters/reels.csv`) was found while counting, and then counted a second time with another script. Studies without a file: Gates of Olympus 1000 and Sugar Rush 1000 (the recordings are no longer complete); Wolf Gold 4 Pack (it has no free spins).
 
-How to read it: in this count a spin that ended one short said nothing about the ones after it. In the next spin, the next ten and the next fifty of the same session came 349, 2,653 and 5,190 bonuses, where 364, 2,636 and 5,166 were to be expected from how often each slot brought one over its whole count. A spin counts once, also when it follows two that ended short.
+How to read it: in this count a spin that ended one short said nothing about the ones after it. In the next spin, the next ten and the next fifty of the same session came 355, 2,706 and 5,343 bonuses, where 371, 2,690 and 5,314 were to be expected from how often each slot brought one over its whole count. A spin counts once, also when it follows two that ended short.
 
 ## `two-scatters/reels.csv` (one row per slot and set of reels)
 
-The same spins by the set of reels they used: **79 rows** for the same slots. Many games hold several sets and name the one they used in the message that brings the spin; a player does not see that. Source: https://slotaudit.com/guides/why-do-you-keep-getting-two-scatters
+The same spins by the set of reels they used: **80 rows** for the same slots. Many games hold several sets and name the one they used in the message that brings the spin; a player does not see that. Source: https://slotaudit.com/guides/why-do-you-keep-getting-two-scatters
 
 | Column | Type | Unit | Meaning |
 |---|---|---|---|
@@ -314,6 +314,7 @@ One file per slot, packed with gzip. The lines stand in the order of the standar
 | `big-bass-trophy-catch` | 50,000 | [Big Bass Trophy Catch](https://slotaudit.com/studies/big-bass-trophy-catch-standard-v-ante-v-two-bonus-buys) · [data](studies/big-bass-trophy-catch-standard-v-ante-v-two-bonus-buys/) |
 | `sweet-rush-bonanza` | 50,000 | [Sweet Rush Bonanza](https://slotaudit.com/studies/sweet-rush-bonanza-standard-v-ante-v-two-bonus-buys) · [data](studies/sweet-rush-bonanza-standard-v-ante-v-two-bonus-buys/) |
 | `sweet-bonanza-slot` | 50,000 | [Sweet Bonanza](https://slotaudit.com/studies/sweet-bonanza-standard-v-ante-v-bonus-buy) · [data](studies/sweet-bonanza-standard-v-ante-v-bonus-buy/) |
+| `sugar-rush-super-scatter` | 50,000 | [Sugar Rush Super Scatter](https://slotaudit.com/studies/sugar-rush-super-scatter-standard-v-ante-v-two-bonus-buys) · [data](studies/sugar-rush-super-scatter-standard-v-ante-v-two-bonus-buys/) |
 
 ## `reel-sets/sets.csv` (one row per slot and set of reels)
 
@@ -350,7 +351,7 @@ How to read it: no test passes the line. With 48 tests luck alone puts about 2.4
 
 ## `max-win-reached/rounds.csv` (one row per round that was paid the top prize)
 
-**12 rounds on 3 slots**, all of them bought bonuses in the free demo: every counted round in `studies/` that was paid the top prize of its game. Read from the messages the games sent, after the counts. Source: https://slotaudit.com/guides/what-happens-when-you-hit-the-max-win
+**13 rounds on 4 slots**, all of them bought bonuses in the free demo: every counted round in `studies/` that was paid the top prize of its game. Read from the messages the games sent, after the counts. Source: https://slotaudit.com/guides/what-happens-when-you-hit-the-max-win
 
 | Column | Type | Unit | Meaning |
 |---|---|---|---|
@@ -366,7 +367,7 @@ How to read it: the rules of these games say that a round ends when it reaches t
 
 ## `bad-start/bonuses.csv.gz` (one row per bought bonus)
 
-What a bonus stood at after every free spin: **24,000 bought bonuses on 16 slots, 24 ways of buying**, packed with gzip. Source: https://slotaudit.com/guides/can-a-bad-bonus-still-pay
+What a bonus stood at after every free spin: **26,000 bought bonuses on 17 slots, 26 ways of buying**, packed with gzip. Source: https://slotaudit.com/guides/can-a-bad-bonus-still-pay
 
 | Column | Type | Unit | Meaning |
 |---|---|---|---|
@@ -378,7 +379,7 @@ What a bonus stood at after every free spin: **24,000 bought bonuses on 16 slots
 
 How it was counted: from the messages the games sent during the counts. Each bonus was held against `rounds.csv` of its study: the same price, the same number of free spins and the same payout at the end. In the eight rounds where `free_spin_steps` is one too high, the number here is the right one. Bonuses that came out of ordinary spins are not in the file, because they have no price. Purchases without a line: Gates of Olympus 1000 and Sugar Rush 1000 (the recordings are no longer complete); Wolf Gold 4 Pack (its bought bonus is a wheel).
 
-How to read it: the page takes a bonus halfway after half of `free_spins_at_start`, rounded down: the number at that place when the first is counted as 0. Free spins won on the way come after it, so the second half can be the longer one. Counted like that, 11,867 of the 24,000 stood below a tenth of their price halfway and 1,714 of those still earned it back; of all of them 6,381 did.
+How to read it: the page takes a bonus halfway after half of `free_spins_at_start`, rounded down: the number at that place when the first is counted as 0. Free spins won on the way come after it, so the second half can be the longer one. Counted like that, 13,085 of the 26,000 stood below a tenth of their price halfway and 1,961 of those still earned it back; of all of them 7,035 did.
 
 ## `free-spins-by-place/bonuses.csv.gz` (one row per bonus)
 
@@ -397,6 +398,34 @@ How it was counted: from the messages the games sent during the counts. I read e
 What was asked beforehand: do the third to eighth free spin pay something more often than the first two and the last two of the first ten? It was first seen in bought bonuses, then written down as a question and tested on the bonuses from ordinary and ante spins. On the six fishing slots together they did: 34 against 28 in 100, over 5,635 bonuses. On the two slots without a fisherman there was no such difference.
 
 What was found during that test, so not set beforehand: on Big Bass Bonanza the seventh free spin paid something in 64 of 100 bonuses and the first six in 21 to 24, in one count of 427 bonuses. And on the six fishing slots together a free spin paid something in 37 of 100 cases when nothing had come yet, and in 30 at the same place in bonuses that had already won. The help screens of these games do not say that it depends on which free spin you are in, and the count does not show why it happens.
+
+## `more-scatters/bonuses.csv.gz` (one row per bonus)
+
+With how many scatters a bonus began, how many free spins that gave and what it paid, the ones from ordinary and ante spins and the bought ones: `slot`, `way_of_playing`, `session`, `round`, `scatters`, `super_scatters`, `free_spins_at_start`, `free_spins_played`, `paid_by_the_scatters_x_bet` and `total_x_bet`. Source: https://slotaudit.com/guides/do-more-scatters-give-a-better-bonus. Every column, the method, what is not in the file and what the guide found are in `more-scatters/README.md`.
+
+## `multipliers/bonuses.csv.gz` (one row per bonus)
+
+What the free spins of a bonus won before any multiplier and what they paid with them, on Gates of Olympus, Starlight Princess, Sweet Bonanza and a second version of each, the bonuses from ordinary and ante spins and the bought ones: `slot`, `way_of_playing`, `session`, `round`, `free_spins_at_start`, `free_spins_played`, `wins_without_multipliers_x_bet`, `free_spins_paid_x_bet`, `free_spins_with_a_multiplied_win`, `multiplier_symbols`, `multiplier_symbols_that_did_nothing`, `highest_multiplier_symbol`, `running_total_at_the_end` and `total_x_bet`. Source: https://slotaudit.com/guides/what-makes-a-big-bonus-on-gates-of-olympus. Every column, the method, what is not in the file and what the guide found are in `multipliers/README.md`.
+
+## `splash-extras/bonuses.csv.gz` (one row per bonus)
+
+Which of the five modifiers a bonus on Big Bass Splash, Big Bass Splash 1000 or Bigger Bass Splash got before its free spins, and what it paid: `slot`, `way_of_playing`, `session`, `round`, `scatters`, `start_from_level_2`, `more_fish`, `more_fishermen`, `two_spins_more`, `more_dynamites_hooks_bazookas` and `total_x_bet`. Source: https://slotaudit.com/guides/which-big-bass-splash-modifier-is-best. Every column, the method and what the guide found are in `splash-extras/README.md`.
+
+## `super-scatters/bonuses.csv.gz` (one row per bonus)
+
+What the super scatters of a bonus on Sugar Rush Super Scatter paid beside the free spins, the bonuses from ordinary and ante spins and the bought ones: `slot`, `way_of_playing`, `session`, `round`, `scatters`, `super_scatters_at_start`, `super_scatters_during`, `prize_x_bet`, `free_spins` and `total_x_bet`. Source: https://slotaudit.com/studies/sugar-rush-super-scatter-standard-v-ante-v-two-bonus-buys. Every column, the method and what came out are in `super-scatters/README.md`.
+
+## `rng-memory/results.csv` (one row per question and slot)
+
+Whether a spin depends on what came before it in the same session, on every counted slot: the spins after a spin that paid, after a spin that paid 20 times what it cost or more and after ten dead spins in a row or more, each beside the other spins of the same slot: `came_before`, `slot`, `spins_after`, `spins_after_that_paid`, `other_spins`, `other_spins_that_paid`, `share_after_percent`, `share_other_percent`, `difference_low_95` and `difference_high_95`. Source: https://slotaudit.com/guides/how-does-a-slot-rng-work. Every column, the method and what was found are in `rng-memory/README.md`.
+
+## `rng-memory/dead-streaks.csv` (one row per slot)
+
+How many streaks of at least 10, 20 and 30 dead spins the standard spins of each slot held, beside the number that a draw without memory makes, and the longest one: `slot`, `standard_spins`, `sessions`, `spins_that_paid`, `streaks_of_10_or_more`, `streaks_of_10_or_more_by_chance`, `streaks_of_20_or_more`, `streaks_of_20_or_more_by_chance`, `streaks_of_30_or_more`, `streaks_of_30_or_more_by_chance` and `longest_streak`. Source: https://slotaudit.com/guides/how-does-a-slot-rng-work. Every column and the method are in `rng-memory/README.md`.
+
+## `money-split/slots.csv` (one row per slot)
+
+Of every 100 credits bet on the standard spins of each slot, what ordinary spins gave back, what bonus rounds gave back and what the game kept: `slot`, `standard_spins`, `bonus_rounds`, `ordinary_spins_gave_back`, `bonus_rounds_gave_back`, `game_kept`, `returned`, `returned_low_95`, `returned_high_95`, `best_hundredth_brought_percent`, `paid_nothing_percent`, `paid_less_than_cost_percent` and `paid_more_than_cost_percent`. `game_kept` is below zero where more came back than was bet. Source: https://slotaudit.com/guides/how-do-online-slots-work. Every column, and what counts as a bonus round: `money-split/README.md`.
 
 ## Licences
 

@@ -38,6 +38,12 @@ Hardly ever. In 433 of 990 stretches of 100 standard spins no bonus came, and 5 
 
 Source and charts: https://slotaudit.com/studies/bigger-bass-bonanza-100000-standard-spins
 
+### What are the chances of doubling your money on Bigger Bass Bonanza?
+
+29 in 100 with 100 bets to spend. I played 2,000 of those budgets out on my counted spins, until they had doubled or could not pay for a spin. The middle one took 161 spins.
+
+Source and charts: https://slotaudit.com/studies/bigger-bass-bonanza-100000-standard-spins
+
 ### Which free spin pays most often on Bigger Bass Bonanza?
 
 The seventh. It paid something in 43 of 100 bonuses, and the first six free spins in 30 to 36 of 100. I read 830 bonuses free spin by free spin.

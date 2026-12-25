@@ -62,6 +62,12 @@ Hardly ever. In 207 of 500 stretches of 100 standard spins no bonus came, and 4 
 
 Source and charts: https://slotaudit.com/studies/big-bass-trophy-catch-standard-v-ante-v-two-bonus-buys
 
+### What are the chances of doubling your money on Big Bass Trophy Catch?
+
+35 in 100 with 100 bets to spend. I played 1,000 of those budgets out on my counted spins, until they had doubled or could not pay for a spin. The middle one took 157 spins. One bonus buy at 100× the bet doubled its price 11 times in 100.
+
+Source and charts: https://slotaudit.com/studies/big-bass-trophy-catch-standard-v-ante-v-two-bonus-buys
+
 ### Which free spin pays most often on Big Bass Trophy Catch?
 
 The middle ones, by a little. In 1,282 bonuses the third to eighth free spin paid something 37 times in 100, the first two and the last two of the first ten 30 times.

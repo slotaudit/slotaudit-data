@@ -28,7 +28,13 @@ Source and charts: https://slotaudit.com/studies/wolf-gold-100000-standard-spins
 
 ### Can you win on Wolf Gold without the bonus?
 
-Sometimes. In 573 of 986 stretches of 100 standard spins no bonus came, and 167 of those ended ahead. Ordinary spins alone gave back 81 of every 100 staked.
+Sometimes. In 573 of 986 stretches of 100 standard spins no bonus came, and 167 of those ended ahead. Ordinary spins alone gave back 81 of every 100 staked. The Money Respin counts as an ordinary spin here.
+
+Source and charts: https://slotaudit.com/studies/wolf-gold-100000-standard-spins
+
+### What are the chances of doubling your money on Wolf Gold?
+
+39 in 100 with 100 bets to spend. I played 2,000 of those budgets out on my counted spins, until they had doubled or could not pay for a spin. The middle one took 336 spins.
 
 Source and charts: https://slotaudit.com/studies/wolf-gold-100000-standard-spins
 

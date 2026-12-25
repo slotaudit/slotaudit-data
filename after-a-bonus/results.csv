@@ -21,6 +21,7 @@ standard,20 spins after a bonus: paid something,wild-west-gold-slot,5434,1627,29
 standard,20 spins after a bonus: paid something,big-bass-trophy-catch,8133,1081,13.2915,13.6320
 standard,20 spins after a bonus: paid something,sweet-rush-bonanza,2031,497,24.4707,26.5900
 standard,20 spins after a bonus: paid something,sweet-bonanza-slot,2045,880,43.0318,43.3020
+standard,20 spins after a bonus: paid something,sugar-rush-super-scatter,3343,1103,32.9943,32.5420
 standard,20 spins after a bonus: paid 5x or more,gates-of-olympus-1000,2170,44,2.0276,2.3660
 standard,20 spins after a bonus: paid 5x or more,big-bass-bonanza,7769,218,2.8060,2.7220
 standard,20 spins after a bonus: paid 5x or more,sugar-rush,3106,76,2.4469,2.8820
@@ -43,6 +44,7 @@ standard,20 spins after a bonus: paid 5x or more,wild-west-gold-slot,5434,108,1.
 standard,20 spins after a bonus: paid 5x or more,big-bass-trophy-catch,8133,229,2.8157,2.7160
 standard,20 spins after a bonus: paid 5x or more,sweet-rush-bonanza,2031,67,3.2989,3.0960
 standard,20 spins after a bonus: paid 5x or more,sweet-bonanza-slot,2045,64,3.1296,3.0540
+standard,20 spins after a bonus: paid 5x or more,sugar-rush-super-scatter,3343,76,2.2734,2.4160
 standard,20 spins after a bonus: started the next bonus,gates-of-olympus-1000,2170,4,0.1843,0.2260
 standard,20 spins after a bonus: started the next bonus,big-bass-bonanza,7769,68,0.8753,0.8540
 standard,20 spins after a bonus: started the next bonus,sugar-rush,3106,8,0.2576,0.3240
@@ -65,6 +67,7 @@ standard,20 spins after a bonus: started the next bonus,wild-west-gold-slot,5434
 standard,20 spins after a bonus: started the next bonus,big-bass-trophy-catch,8133,83,1.0205,0.9120
 standard,20 spins after a bonus: started the next bonus,sweet-rush-bonanza,2031,1,0.0492,0.2100
 standard,20 spins after a bonus: started the next bonus,sweet-bonanza-slot,2045,6,0.2934,0.2120
+standard,20 spins after a bonus: started the next bonus,sugar-rush-super-scatter,3343,16,0.4786,0.3540
 standard,50 spins after a bonus: paid something,gates-of-olympus-1000,5138,1408,27.4037,27.9900
 standard,50 spins after a bonus: paid something,big-bass-bonanza,17022,2140,12.5720,12.8720
 standard,50 spins after a bonus: paid something,sugar-rush,7311,2484,33.9762,34.3620
@@ -87,6 +90,7 @@ standard,50 spins after a bonus: paid something,wild-west-gold-slot,12505,3803,3
 standard,50 spins after a bonus: paid something,big-bass-trophy-catch,17416,2333,13.3957,13.6320
 standard,50 spins after a bonus: paid something,sweet-rush-bonanza,4905,1229,25.0561,26.5900
 standard,50 spins after a bonus: paid something,sweet-bonanza-slot,4879,2142,43.9024,43.3020
+standard,50 spins after a bonus: paid something,sugar-rush-super-scatter,7763,2631,33.8915,32.5420
 standard,50 spins after a bonus: paid 5x or more,gates-of-olympus-1000,5138,110,2.1409,2.3660
 standard,50 spins after a bonus: paid 5x or more,big-bass-bonanza,17022,469,2.7553,2.7220
 standard,50 spins after a bonus: paid 5x or more,sugar-rush,7311,207,2.8314,2.8820
@@ -109,6 +113,7 @@ standard,50 spins after a bonus: paid 5x or more,wild-west-gold-slot,12505,290,2
 standard,50 spins after a bonus: paid 5x or more,big-bass-trophy-catch,17416,465,2.6700,2.7160
 standard,50 spins after a bonus: paid 5x or more,sweet-rush-bonanza,4905,144,2.9358,3.0960
 standard,50 spins after a bonus: paid 5x or more,sweet-bonanza-slot,4879,158,3.2384,3.0540
+standard,50 spins after a bonus: paid 5x or more,sugar-rush-super-scatter,7763,194,2.4990,2.4160
 standard,50 spins after a bonus: started the next bonus,gates-of-olympus-1000,5138,12,0.2336,0.2260
 standard,50 spins after a bonus: started the next bonus,big-bass-bonanza,17022,144,0.8460,0.8540
 standard,50 spins after a bonus: started the next bonus,sugar-rush,7311,21,0.2872,0.3240
@@ -131,6 +136,7 @@ standard,50 spins after a bonus: started the next bonus,wild-west-gold-slot,1250
 standard,50 spins after a bonus: started the next bonus,big-bass-trophy-catch,17416,172,0.9876,0.9120
 standard,50 spins after a bonus: started the next bonus,sweet-rush-bonanza,4905,12,0.2446,0.2100
 standard,50 spins after a bonus: started the next bonus,sweet-bonanza-slot,4879,11,0.2255,0.2120
+standard,50 spins after a bonus: started the next bonus,sugar-rush-super-scatter,7763,29,0.3736,0.3540
 standard,100 spins after a bonus: paid something,gates-of-olympus-1000,9634,2688,27.9012,27.9900
 standard,100 spins after a bonus: paid something,big-bass-bonanza,27886,3550,12.7304,12.8720
 standard,100 spins after a bonus: paid something,sugar-rush,13145,4534,34.4922,34.3620
@@ -153,6 +159,7 @@ standard,100 spins after a bonus: paid something,wild-west-gold-slot,21734,6593,
 standard,100 spins after a bonus: paid something,big-bass-trophy-catch,28142,3781,13.4354,13.6320
 standard,100 spins after a bonus: paid something,sweet-rush-bonanza,8970,2329,25.9643,26.5900
 standard,100 spins after a bonus: paid something,sweet-bonanza-slot,9024,3957,43.8497,43.3020
+standard,100 spins after a bonus: paid something,sugar-rush-super-scatter,13711,4567,33.3090,32.5420
 standard,100 spins after a bonus: paid 5x or more,gates-of-olympus-1000,9634,212,2.2005,2.3660
 standard,100 spins after a bonus: paid 5x or more,big-bass-bonanza,27886,762,2.7326,2.7220
 standard,100 spins after a bonus: paid 5x or more,sugar-rush,13145,378,2.8756,2.8820
@@ -175,6 +182,7 @@ standard,100 spins after a bonus: paid 5x or more,wild-west-gold-slot,21734,533,
 standard,100 spins after a bonus: paid 5x or more,big-bass-trophy-catch,28142,780,2.7717,2.7160
 standard,100 spins after a bonus: paid 5x or more,sweet-rush-bonanza,8970,278,3.0992,3.0960
 standard,100 spins after a bonus: paid 5x or more,sweet-bonanza-slot,9024,280,3.1028,3.0540
+standard,100 spins after a bonus: paid 5x or more,sugar-rush-super-scatter,13711,339,2.4725,2.4160
 standard,100 spins after a bonus: started the next bonus,gates-of-olympus-1000,9634,19,0.1972,0.2260
 standard,100 spins after a bonus: started the next bonus,big-bass-bonanza,27886,233,0.8355,0.8540
 standard,100 spins after a bonus: started the next bonus,sugar-rush,13145,38,0.2891,0.3240
@@ -197,6 +205,7 @@ standard,100 spins after a bonus: started the next bonus,wild-west-gold-slot,217
 standard,100 spins after a bonus: started the next bonus,big-bass-trophy-catch,28142,254,0.9026,0.9120
 standard,100 spins after a bonus: started the next bonus,sweet-rush-bonanza,8970,24,0.2676,0.2100
 standard,100 spins after a bonus: started the next bonus,sweet-bonanza-slot,9024,14,0.1551,0.2120
+standard,100 spins after a bonus: started the next bonus,sugar-rush-super-scatter,13711,52,0.3793,0.3540
 standard,100 spins after a bonus of 100x or more: paid something,gates-of-olympus-1000,3269,949,29.0303,27.9900
 standard,100 spins after a bonus of 100x or more: paid something,big-bass-bonanza,4995,618,12.3724,12.8720
 standard,100 spins after a bonus of 100x or more: paid something,sugar-rush,4734,1596,33.7136,34.3620
@@ -219,6 +228,7 @@ standard,100 spins after a bonus of 100x or more: paid something,wild-west-gold-
 standard,100 spins after a bonus of 100x or more: paid something,big-bass-trophy-catch,7691,1065,13.8474,13.6320
 standard,100 spins after a bonus of 100x or more: paid something,sweet-rush-bonanza,3707,930,25.0877,26.5900
 standard,100 spins after a bonus of 100x or more: paid something,sweet-bonanza-slot,2696,1168,43.3234,43.3020
+standard,100 spins after a bonus of 100x or more: paid something,sugar-rush-super-scatter,5648,1885,33.3746,32.5420
 standard,100 spins after a bonus of 100x or more: started the next bonus,gates-of-olympus-1000,3269,5,0.1530,0.2260
 standard,100 spins after a bonus of 100x or more: started the next bonus,big-bass-bonanza,4995,35,0.7007,0.8540
 standard,100 spins after a bonus of 100x or more: started the next bonus,sugar-rush,4734,14,0.2957,0.3240
@@ -241,6 +251,7 @@ standard,100 spins after a bonus of 100x or more: started the next bonus,wild-we
 standard,100 spins after a bonus of 100x or more: started the next bonus,big-bass-trophy-catch,7691,63,0.8191,0.9120
 standard,100 spins after a bonus of 100x or more: started the next bonus,sweet-rush-bonanza,3707,13,0.3507,0.2100
 standard,100 spins after a bonus of 100x or more: started the next bonus,sweet-bonanza-slot,2696,5,0.1855,0.2120
+standard,100 spins after a bonus of 100x or more: started the next bonus,sugar-rush-super-scatter,5648,27,0.4780,0.3540
 standard,100 spins after a bonus under 20x: paid something,gates-of-olympus-1000,2058,574,27.8912,27.9900
 standard,100 spins after a bonus under 20x: paid something,big-bass-bonanza,300,35,11.6667,12.8720
 standard,100 spins after a bonus under 20x: paid something,sugar-rush,4525,1585,35.0276,34.3620
@@ -263,6 +274,7 @@ standard,100 spins after a bonus under 20x: paid something,wild-west-gold-slot,1
 standard,100 spins after a bonus under 20x: paid something,big-bass-trophy-catch,7712,1028,13.3299,13.6320
 standard,100 spins after a bonus under 20x: paid something,sweet-rush-bonanza,974,268,27.5154,26.5900
 standard,100 spins after a bonus under 20x: paid something,sweet-bonanza-slot,1142,506,44.3082,43.3020
+standard,100 spins after a bonus under 20x: paid something,sugar-rush-super-scatter,5399,1815,33.6173,32.5420
 standard,100 spins after a bonus under 20x: started the next bonus,gates-of-olympus-1000,2058,6,0.2915,0.2260
 standard,100 spins after a bonus under 20x: started the next bonus,big-bass-bonanza,300,1,0.3333,0.8540
 standard,100 spins after a bonus under 20x: started the next bonus,sugar-rush,4525,11,0.2431,0.3240
@@ -285,6 +297,7 @@ standard,100 spins after a bonus under 20x: started the next bonus,wild-west-gol
 standard,100 spins after a bonus under 20x: started the next bonus,big-bass-trophy-catch,7712,68,0.8817,0.9120
 standard,100 spins after a bonus under 20x: started the next bonus,sweet-rush-bonanza,974,1,0.1027,0.2100
 standard,100 spins after a bonus under 20x: started the next bonus,sweet-bonanza-slot,1142,2,0.1751,0.2120
+standard,100 spins after a bonus under 20x: started the next bonus,sugar-rush-super-scatter,5399,21,0.3890,0.3540
 standard,the next 100 spins together: ended ahead,gates-of-olympus-1000,85,20,23.5294,27.7024
 standard,the next 100 spins together: ended ahead,big-bass-bonanza,211,74,35.0711,34.6761
 standard,the next 100 spins together: ended ahead,sugar-rush,110,22,20.0000,25.1804
@@ -307,6 +320,7 @@ standard,the next 100 spins together: ended ahead,wild-west-gold-slot,173,36,20.
 standard,the next 100 spins together: ended ahead,big-bass-trophy-catch,218,70,32.1101,31.5849
 standard,the next 100 spins together: ended ahead,sweet-rush-bonanza,77,23,29.8701,31.6670
 standard,the next 100 spins together: ended ahead,sweet-bonanza-slot,79,11,13.9241,21.3744
+standard,the next 100 spins together: ended ahead,sugar-rush-super-scatter,113,23,20.3540,22.0760
 ante,20 spins after a bonus: paid something,gates-of-olympus-1000,5075,1438,28.3350,28.4880
 ante,20 spins after a bonus: paid something,gates-of-olympus,4763,1349,28.3225,28.1240
 ante,20 spins after a bonus: paid something,sweet-bonanza-1000,5209,2248,43.1561,42.4420
@@ -318,6 +332,7 @@ ante,20 spins after a bonus: paid something,bigger-bass-splash,13811,2261,16.371
 ante,20 spins after a bonus: paid something,big-bass-trophy-catch,13970,1983,14.1947,14.4460
 ante,20 spins after a bonus: paid something,sweet-rush-bonanza,18624,5174,27.7814,27.9740
 ante,20 spins after a bonus: paid something,sweet-bonanza-slot,4048,1691,41.7737,41.7480
+ante,20 spins after a bonus: paid something,sugar-rush-super-scatter,23928,8082,33.7763,33.6620
 ante,20 spins after a bonus: paid 5x or more,gates-of-olympus-1000,5075,114,2.2463,2.0960
 ante,20 spins after a bonus: paid 5x or more,gates-of-olympus,4763,89,1.8686,2.0860
 ante,20 spins after a bonus: paid 5x or more,sweet-bonanza-1000,5209,107,2.0541,2.3700
@@ -329,6 +344,7 @@ ante,20 spins after a bonus: paid 5x or more,bigger-bass-splash,13811,327,2.3677
 ante,20 spins after a bonus: paid 5x or more,big-bass-trophy-catch,13970,342,2.4481,2.4340
 ante,20 spins after a bonus: paid 5x or more,sweet-rush-bonanza,18624,545,2.9263,2.8940
 ante,20 spins after a bonus: paid 5x or more,sweet-bonanza-slot,4048,89,2.1986,2.1140
+ante,20 spins after a bonus: paid 5x or more,sugar-rush-super-scatter,23928,528,2.2066,2.2360
 ante,20 spins after a bonus: started the next bonus,gates-of-olympus-1000,5075,26,0.5123,0.5400
 ante,20 spins after a bonus: started the next bonus,gates-of-olympus,4763,29,0.6089,0.5060
 ante,20 spins after a bonus: started the next bonus,sweet-bonanza-1000,5209,25,0.4799,0.5540
@@ -340,6 +356,7 @@ ante,20 spins after a bonus: started the next bonus,bigger-bass-splash,13811,219
 ante,20 spins after a bonus: started the next bonus,big-bass-trophy-catch,13970,235,1.6822,1.6520
 ante,20 spins after a bonus: started the next bonus,sweet-rush-bonanza,18624,444,2.3840,2.3300
 ante,20 spins after a bonus: started the next bonus,sweet-bonanza-slot,4048,15,0.3706,0.4200
+ante,20 spins after a bonus: started the next bonus,sugar-rush-super-scatter,23928,753,3.1469,3.2220
 ante,50 spins after a bonus: paid something,gates-of-olympus-1000,11648,3328,28.5714,28.4880
 ante,50 spins after a bonus: paid something,gates-of-olympus,10923,3073,28.1333,28.1240
 ante,50 spins after a bonus: paid something,sweet-bonanza-1000,11836,5109,43.1649,42.4420
@@ -351,6 +368,7 @@ ante,50 spins after a bonus: paid something,bigger-bass-splash,27223,4481,16.460
 ante,50 spins after a bonus: paid something,big-bass-trophy-catch,27419,3941,14.3732,14.4460
 ante,50 spins after a bonus: paid something,sweet-rush-bonanza,33389,9385,28.1081,27.9740
 ante,50 spins after a bonus: paid something,sweet-bonanza-slot,9399,3918,41.6853,41.7480
+ante,50 spins after a bonus: paid something,sugar-rush-super-scatter,39484,13345,33.7985,33.6620
 ante,50 spins after a bonus: paid 5x or more,gates-of-olympus-1000,11648,245,2.1034,2.0960
 ante,50 spins after a bonus: paid 5x or more,gates-of-olympus,10923,227,2.0782,2.0860
 ante,50 spins after a bonus: paid 5x or more,sweet-bonanza-1000,11836,256,2.1629,2.3700
@@ -362,6 +380,7 @@ ante,50 spins after a bonus: paid 5x or more,bigger-bass-splash,27223,659,2.4207
 ante,50 spins after a bonus: paid 5x or more,big-bass-trophy-catch,27419,675,2.4618,2.4340
 ante,50 spins after a bonus: paid 5x or more,sweet-rush-bonanza,33389,1002,3.0010,2.8940
 ante,50 spins after a bonus: paid 5x or more,sweet-bonanza-slot,9399,198,2.1066,2.1140
+ante,50 spins after a bonus: paid 5x or more,sugar-rush-super-scatter,39484,898,2.2743,2.2360
 ante,50 spins after a bonus: started the next bonus,gates-of-olympus-1000,11648,54,0.4636,0.5400
 ante,50 spins after a bonus: started the next bonus,gates-of-olympus,10923,61,0.5585,0.5060
 ante,50 spins after a bonus: started the next bonus,sweet-bonanza-1000,11836,67,0.5661,0.5540
@@ -373,6 +392,7 @@ ante,50 spins after a bonus: started the next bonus,bigger-bass-splash,27223,438
 ante,50 spins after a bonus: started the next bonus,big-bass-trophy-catch,27419,457,1.6667,1.6520
 ante,50 spins after a bonus: started the next bonus,sweet-rush-bonanza,33389,814,2.4379,2.3300
 ante,50 spins after a bonus: started the next bonus,sweet-bonanza-slot,9399,33,0.3511,0.4200
+ante,50 spins after a bonus: started the next bonus,sugar-rush-super-scatter,39484,1285,3.2545,3.2220
 ante,100 spins after a bonus: paid something,gates-of-olympus-1000,20325,5856,28.8118,28.4880
 ante,100 spins after a bonus: paid something,gates-of-olympus,19126,5372,28.0874,28.1240
 ante,100 spins after a bonus: paid something,sweet-bonanza-1000,20016,8604,42.9856,42.4420
@@ -384,6 +404,7 @@ ante,100 spins after a bonus: paid something,bigger-bass-splash,38477,6347,16.49
 ante,100 spins after a bonus: paid something,big-bass-trophy-catch,39128,5625,14.3759,14.4460
 ante,100 spins after a bonus: paid something,sweet-rush-bonanza,43295,12148,28.0587,27.9740
 ante,100 spins after a bonus: paid something,sweet-bonanza-slot,16911,7071,41.8130,41.7480
+ante,100 spins after a bonus: paid something,sugar-rush-super-scatter,46392,15627,33.6847,33.6620
 ante,100 spins after a bonus: paid 5x or more,gates-of-olympus-1000,20325,424,2.0861,2.0960
 ante,100 spins after a bonus: paid 5x or more,gates-of-olympus,19126,404,2.1123,2.0860
 ante,100 spins after a bonus: paid 5x or more,sweet-bonanza-1000,20016,450,2.2482,2.3700
@@ -395,6 +416,7 @@ ante,100 spins after a bonus: paid 5x or more,bigger-bass-splash,38477,936,2.432
 ante,100 spins after a bonus: paid 5x or more,big-bass-trophy-catch,39128,946,2.4177,2.4340
 ante,100 spins after a bonus: paid 5x or more,sweet-rush-bonanza,43295,1265,2.9218,2.8940
 ante,100 spins after a bonus: paid 5x or more,sweet-bonanza-slot,16911,333,1.9691,2.1140
+ante,100 spins after a bonus: paid 5x or more,sugar-rush-super-scatter,46392,1048,2.2590,2.2360
 ante,100 spins after a bonus: started the next bonus,gates-of-olympus-1000,20325,101,0.4969,0.5400
 ante,100 spins after a bonus: started the next bonus,gates-of-olympus,19126,98,0.5124,0.5060
 ante,100 spins after a bonus: started the next bonus,sweet-bonanza-1000,20016,116,0.5795,0.5540
@@ -406,6 +428,7 @@ ante,100 spins after a bonus: started the next bonus,bigger-bass-splash,38477,61
 ante,100 spins after a bonus: started the next bonus,big-bass-trophy-catch,39128,641,1.6382,1.6520
 ante,100 spins after a bonus: started the next bonus,sweet-rush-bonanza,43295,1018,2.3513,2.3300
 ante,100 spins after a bonus: started the next bonus,sweet-bonanza-slot,16911,64,0.3785,0.4200
+ante,100 spins after a bonus: started the next bonus,sugar-rush-super-scatter,46392,1504,3.2419,3.2220
 ante,100 spins after a bonus of 100x or more: paid something,gates-of-olympus-1000,6169,1732,28.0759,28.4880
 ante,100 spins after a bonus of 100x or more: paid something,gates-of-olympus,5246,1446,27.5639,28.1240
 ante,100 spins after a bonus of 100x or more: paid something,sweet-bonanza-1000,4386,1893,43.1601,42.4420
@@ -417,6 +440,7 @@ ante,100 spins after a bonus of 100x or more: paid something,bigger-bass-splash,
 ante,100 spins after a bonus of 100x or more: paid something,big-bass-trophy-catch,8065,1150,14.2591,14.4460
 ante,100 spins after a bonus of 100x or more: paid something,sweet-rush-bonanza,6128,1703,27.7905,27.9740
 ante,100 spins after a bonus of 100x or more: paid something,sweet-bonanza-slot,4900,2023,41.2857,41.7480
+ante,100 spins after a bonus of 100x or more: paid something,sugar-rush-super-scatter,6075,2100,34.5679,33.6620
 ante,100 spins after a bonus of 100x or more: started the next bonus,gates-of-olympus-1000,6169,38,0.6160,0.5400
 ante,100 spins after a bonus of 100x or more: started the next bonus,gates-of-olympus,5246,27,0.5147,0.5060
 ante,100 spins after a bonus of 100x or more: started the next bonus,sweet-bonanza-1000,4386,28,0.6384,0.5540
@@ -428,6 +452,7 @@ ante,100 spins after a bonus of 100x or more: started the next bonus,bigger-bass
 ante,100 spins after a bonus of 100x or more: started the next bonus,big-bass-trophy-catch,8065,154,1.9095,1.6520
 ante,100 spins after a bonus of 100x or more: started the next bonus,sweet-rush-bonanza,6128,123,2.0072,2.3300
 ante,100 spins after a bonus of 100x or more: started the next bonus,sweet-bonanza-slot,4900,18,0.3673,0.4200
+ante,100 spins after a bonus of 100x or more: started the next bonus,sugar-rush-super-scatter,6075,200,3.2922,3.2220
 ante,100 spins after a bonus under 20x: paid something,gates-of-olympus-1000,6165,1762,28.5807,28.4880
 ante,100 spins after a bonus under 20x: paid something,gates-of-olympus,5553,1573,28.3270,28.1240
 ante,100 spins after a bonus under 20x: paid something,sweet-bonanza-1000,6925,2979,43.0181,42.4420
@@ -439,6 +464,7 @@ ante,100 spins after a bonus under 20x: paid something,bigger-bass-splash,21536,
 ante,100 spins after a bonus under 20x: paid something,big-bass-trophy-catch,23606,3397,14.3904,14.4460
 ante,100 spins after a bonus under 20x: paid something,sweet-rush-bonanza,30919,8717,28.1930,27.9740
 ante,100 spins after a bonus under 20x: paid something,sweet-bonanza-slot,3707,1582,42.6760,41.7480
+ante,100 spins after a bonus under 20x: paid something,sugar-rush-super-scatter,40298,13524,33.5600,33.6620
 ante,100 spins after a bonus under 20x: started the next bonus,gates-of-olympus-1000,6165,25,0.4055,0.5400
 ante,100 spins after a bonus under 20x: started the next bonus,gates-of-olympus,5553,24,0.4322,0.5060
 ante,100 spins after a bonus under 20x: started the next bonus,sweet-bonanza-1000,6925,40,0.5776,0.5540
@@ -450,6 +476,7 @@ ante,100 spins after a bonus under 20x: started the next bonus,bigger-bass-splas
 ante,100 spins after a bonus under 20x: started the next bonus,big-bass-trophy-catch,23606,384,1.6267,1.6520
 ante,100 spins after a bonus under 20x: started the next bonus,sweet-rush-bonanza,30919,752,2.4322,2.3300
 ante,100 spins after a bonus under 20x: started the next bonus,sweet-bonanza-slot,3707,16,0.4316,0.4200
+ante,100 spins after a bonus under 20x: started the next bonus,sugar-rush-super-scatter,40298,1290,3.2012,3.2220
 ante,the next 100 spins together: ended ahead,gates-of-olympus-1000,166,58,34.9398,30.4981
 ante,the next 100 spins together: ended ahead,gates-of-olympus,156,40,25.6410,28.6668
 ante,the next 100 spins together: ended ahead,sweet-bonanza-1000,159,39,24.5283,23.9920
@@ -461,3 +488,4 @@ ante,the next 100 spins together: ended ahead,bigger-bass-splash,277,94,33.9350,
 ante,the next 100 spins together: ended ahead,big-bass-trophy-catch,295,104,35.2542,34.4728
 ante,the next 100 spins together: ended ahead,sweet-rush-bonanza,321,123,38.3178,39.4474
 ante,the next 100 spins together: ended ahead,sweet-bonanza-slot,137,33,24.0876,22.3330
+ante,the next 100 spins together: ended ahead,sugar-rush-super-scatter,352,104,29.5455,27.5854

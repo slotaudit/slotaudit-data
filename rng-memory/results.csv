@@ -1,0 +1,73 @@
+came_before,slot,spins_after,spins_after_that_paid,other_spins,other_spins_that_paid,share_after_percent,share_other_percent,difference_low_95,difference_high_95
+a spin that paid,big-bass-bonanza,6424,813,43523,5616,12.6557,12.9035,-1.1198,0.6241
+a spin that paid,big-bass-splash-1000,6769,897,43181,5867,13.2516,13.5870,-1.2054,0.5346
+a spin that paid,big-bass-splash,6731,911,43216,5823,13.5344,13.4742,-0.8182,0.9386
+a spin that paid,big-bass-trophy-catch,6809,967,43141,5846,14.2018,13.5509,-0.2389,1.5407
+a spin that paid,bigger-bass-bonanza,12119,1477,87771,10644,12.1875,12.1270,-0.5607,0.6817
+a spin that paid,bigger-bass-splash,7851,1250,42095,6604,15.9215,15.6883,-0.6475,1.1140
+a spin that paid,gates-of-olympus-1000,13976,3920,35969,10062,28.0481,27.9741,-0.8035,0.9514
+a spin that paid,gates-of-olympus,14409,4185,35539,10225,29.0443,28.7712,-0.6049,1.1512
+a spin that paid,gates-of-olympus-super-scatter,14003,3933,35947,10071,28.0868,28.0162,-0.8067,0.9479
+a spin that paid,starlight-princess-1000,14269,4068,35681,10191,28.5094,28.5614,-0.9286,0.8245
+a spin that paid,starlight-princess,14418,4070,35531,10351,28.2286,29.1323,-1.7772,-0.0302
+a spin that paid,sugar-rush-1000,17251,6029,32689,11218,34.9487,34.3174,-0.2468,1.5095
+a spin that paid,sugar-rush,17162,5879,32785,11286,34.2559,34.4243,-1.0451,0.7084
+a spin that paid,sugar-rush-super-scatter,16253,5311,33691,10940,32.6770,32.4716,-0.6720,1.0830
+a spin that paid,sweet-bonanza-1000,21640,9401,28307,12238,43.4427,43.2331,-0.6675,1.0866
+a spin that paid,sweet-bonanza-slot,21631,9421,28318,12206,43.5532,43.1033,-0.4272,1.3270
+a spin that paid,sweet-rush-bonanza,13279,3587,36671,9697,27.0126,26.4432,-0.3105,1.4492
+a spin that paid,the-dog-house-slot,27671,7625,72229,20049,27.5559,27.7575,-0.8211,0.4179
+a spin that paid,the-dog-house-dog-or-alive,8077,1286,41873,6789,15.9218,16.2133,-1.1641,0.5810
+a spin that paid,the-dog-house-megaways-slot,11803,2773,38146,9033,23.4940,23.6801,-1.0618,0.6898
+a spin that paid,wild-west-gold-slot,15179,4541,34771,10642,29.9163,30.6060,-1.5644,0.1852
+a spin that paid,wolf-gold-slot,41835,17543,58050,24301,41.9338,41.8622,-0.5486,0.6918
+a spin that paid,wolf-gold-4-pack,18988,7212,30955,11773,37.9819,38.0326,-0.9277,0.8262
+a spin that paid,zeus-vs-hades-gods-of-war,7751,1178,42195,6572,15.1980,15.5753,-1.2482,0.4936
+a spin that paid 20x or more,big-bass-bonanza,604,81,49343,6348,13.4106,12.8650,-2.1881,3.2792
+a spin that paid 20x or more,big-bass-splash-1000,532,73,49418,6691,13.7218,13.5396,-2.7572,3.1216
+a spin that paid 20x or more,big-bass-splash,503,74,49444,6660,14.7117,13.4698,-1.8683,4.3522
+a spin that paid 20x or more,big-bass-trophy-catch,506,74,49444,6739,14.6245,13.6296,-2.0987,4.0886
+a spin that paid 20x or more,bigger-bass-bonanza,989,112,98901,12009,11.3246,12.1424,-2.8034,1.1676
+a spin that paid 20x or more,bigger-bass-splash,428,72,49518,7782,16.8224,15.7155,-2.4514,4.6653
+a spin that paid 20x or more,gates-of-olympus-1000,342,119,49603,13863,34.7953,27.9479,1.7837,11.9111
+a spin that paid 20x or more,gates-of-olympus,317,93,49631,14317,29.3375,28.8469,-4.5374,5.5187
+a spin that paid 20x or more,gates-of-olympus-super-scatter,261,71,49689,13933,27.2031,28.0404,-6.2506,4.5759
+a spin that paid 20x or more,starlight-princess-1000,341,98,49609,14161,28.7390,28.5452,-4.6259,5.0135
+a spin that paid 20x or more,starlight-princess,312,86,49637,14335,27.5641,28.8797,-6.2898,3.6587
+a spin that paid 20x or more,sugar-rush-1000,255,84,49685,17163,32.9412,34.5436,-7.3864,4.1815
+a spin that paid 20x or more,sugar-rush,287,92,49660,17073,32.0557,34.3798,-7.7396,3.0915
+a spin that paid 20x or more,sugar-rush-super-scatter,259,76,49685,16175,29.3436,32.5551,-8.7722,2.3493
+a spin that paid 20x or more,sweet-bonanza-1000,120,52,49827,21587,43.3333,43.3239,-8.8675,8.8864
+a spin that paid 20x or more,sweet-bonanza-slot,112,43,49837,21584,38.3929,43.3092,-13.9340,4.1013
+a spin that paid 20x or more,sweet-rush-bonanza,400,99,49550,13185,24.7500,26.6095,-6.1066,2.3877
+a spin that paid 20x or more,the-dog-house-slot,549,163,99351,27511,29.6903,27.6907,-1.8324,5.8317
+a spin that paid 20x or more,the-dog-house-dog-or-alive,297,41,49653,8034,13.8047,16.1803,-6.3121,1.5609
+a spin that paid 20x or more,the-dog-house-megaways-slot,376,103,49573,11703,27.3936,23.6076,-0.7374,8.3094
+a spin that paid 20x or more,wild-west-gold-slot,231,74,49719,15109,32.0346,30.3888,-4.3850,7.6767
+a spin that paid 20x or more,wolf-gold-slot,1011,411,98874,41433,40.6528,41.9048,-4.2954,1.7913
+a spin that paid 20x or more,wolf-gold-4-pack,502,192,49441,18793,38.2470,38.0110,-4.0368,4.5089
+a spin that paid 20x or more,zeus-vs-hades-gods-of-war,296,41,49650,7709,13.8514,15.5267,-5.6235,2.2729
+10 dead spins or more,big-bass-bonanza,12416,1621,37054,4754,13.0557,12.8299,-0.4577,0.9093
+10 dead spins or more,big-bass-splash-1000,11481,1575,38019,5125,13.7183,13.4801,-0.4787,0.9551
+10 dead spins or more,big-bass-splash,11618,1577,37861,5100,13.5738,13.4703,-0.6080,0.8149
+10 dead spins or more,big-bass-trophy-catch,11452,1579,38048,5179,13.7880,13.6118,-0.5431,0.8956
+10 dead spins or more,bigger-bass-bonanza,26922,3307,71978,8699,12.2836,12.0856,-0.2608,0.6568
+10 dead spins or more,bigger-bass-splash,9030,1385,40430,6394,15.3378,15.8150,-1.3012,0.3467
+10 dead spins or more,gates-of-olympus-1000,1842,533,47610,13309,28.9359,27.9542,-1.1280,3.0915
+10 dead spins or more,gates-of-olympus,1806,491,47674,13775,27.1872,28.8942,-3.7990,0.3850
+10 dead spins or more,gates-of-olympus-super-scatter,1788,506,47712,13383,28.2998,28.0495,-1.8763,2.3768
+10 dead spins or more,starlight-princess-1000,1712,492,47788,13639,28.7383,28.5406,-1.9839,2.3793
+10 dead spins or more,starlight-princess,1587,470,47903,13805,29.6156,28.8187,-1.4856,3.0796
+10 dead spins or more,sugar-rush-1000,721,263,48688,16807,36.4771,34.5198,-1.5817,5.4963
+10 dead spins or more,sugar-rush,731,246,48739,16770,33.6525,34.4078,-4.2066,2.6961
+10 dead spins or more,sugar-rush-super-scatter,966,294,48474,15805,30.4348,32.6051,-5.1019,0.7612
+10 dead spins or more,sweet-bonanza-1000,191,81,49279,21368,42.4084,43.3613,-7.9754,6.0696
+10 dead spins or more,sweet-bonanza-slot,215,83,49275,21363,38.6047,43.3546,-11.2723,1.7724
+10 dead spins or more,sweet-rush-bonanza,2227,609,47273,12558,27.3462,26.5648,-1.1123,2.6750
+10 dead spins or more,the-dog-house-slot,3902,1064,95098,26351,27.2681,27.7093,-1.8672,0.9848
+10 dead spins or more,the-dog-house-dog-or-alive,8478,1367,41022,6636,16.1241,16.1767,-0.9127,0.8075
+10 dead spins or more,the-dog-house-megaways-slot,3344,796,46146,10913,23.8038,23.6489,-1.3397,1.6496
+10 dead spins or more,wild-west-gold-slot,1298,402,48202,14656,30.9707,30.4054,-1.9834,3.1141
+10 dead spins or more,wolf-gold-slot,404,170,98446,41248,42.0792,41.8991,-4.6439,5.0041
+10 dead spins or more,wolf-gold-4-pack,420,168,49017,18641,40.0000,38.0297,-2.7346,6.6753
+10 dead spins or more,zeus-vs-hades-gods-of-war,9232,1419,40228,6269,15.3705,15.5837,-1.0299,0.6034

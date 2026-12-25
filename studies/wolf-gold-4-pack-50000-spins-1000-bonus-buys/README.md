@@ -32,6 +32,12 @@ The middle bonus buy paid back 47.2× the bet on a price of 100×, which is 47% 
 
 Source and charts: https://slotaudit.com/studies/wolf-gold-4-pack-50000-spins-1000-bonus-buys
 
+### What are the chances of doubling your money on Wolf Gold 4 Pack?
+
+25 in 100 with 100 bets to spend. I played 1,000 of those budgets out on my counted spins, until they had doubled or could not pay for a spin. The middle one took 270 spins. One bonus buy at 100× the bet doubled its price 6 times in 100.
+
+Source and charts: https://slotaudit.com/studies/wolf-gold-4-pack-50000-spins-1000-bonus-buys
+
 ### How often does Wolf Gold 4 Pack pay a big win, and how much does it matter?
 
 Rounds that paid 100× their cost or more were 1 in 1,613 standard spins and carried 9% of everything the standard bet returned. 62% of standard spins paid nothing at all.

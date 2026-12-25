@@ -22,7 +22,7 @@ configs:
 
 # SlotAudit counted slot rounds
 
-[SlotAudit](https://slotaudit.com) counts slot rounds in the studios' free demos and publishes every counted round as open data: 23 studies, **1,878,000 paid rounds** of 23 Pragmatic Play slots, with the standard spin, the ante bet and the bonus buys where a game has them. Run by Matze Karajanov. No casino or studio pays for a number.
+[SlotAudit](https://slotaudit.com) counts slot rounds in the studios' free demos and publishes every counted round as open data: 24 studies, **1,980,000 paid rounds** of 24 Pragmatic Play slots, with the standard spin, the ante bet and the bonus buys where a game has them. Run by Matze Karajanov. No casino or studio pays for a number.
 
 **The source is [slotaudit.com](https://slotaudit.com).** Each [study page](https://slotaudit.com/studies) there has the charts, the plain answers and the limits of the sample. This copy holds the rounds so anyone can check the arithmetic. The method is at https://slotaudit.com/methodology; corrections are logged at https://slotaudit.com/corrections. The same files, with each study's manifest, its analysis.json (the returns and their 95% ranges) and reproduce.cjs, which rebuilds that file from the rounds, are at https://github.com/slotaudit/slotaudit-data; there the rounds are CSV files, one per study.
 
@@ -30,8 +30,8 @@ configs:
 
 | Config | File | Rows | What a row is |
 |---|---|---|---|
-| `rounds` (default) | `rounds.parquet` | 1,878,000 | one paid round |
-| `summary` | `summary.parquet`, the same rows also as `summary.csv` | 62 | one study and mode: the stated RTP and who states it, what the sample paid back, its 95% range, the middle 100-spin stretch |
+| `rounds` (default) | `rounds.parquet` | 1,980,000 | one paid round |
+| `summary` | `summary.parquet`, the same rows also as `summary.csv` | 66 | one study and mode: the stated RTP and who states it, what the sample paid back, its 95% range, the middle 100-spin stretch |
 
 `rounds.parquet` columns:
 
@@ -54,18 +54,19 @@ print(100 * by_mode.return_credits / by_mode.debit_credits)
 
 ## Short answers
 
-What the rounds and the tables made from them say. Each page has the charts, the method and the limits.
+What the rounds and the tables made from them say. Each page has the charts, the method and the limits; the tables are at https://github.com/slotaudit/slotaudit-data
 
-- **How do online slots work?** You press spin, a server draws the result at random, and the reels show what it drew. Of every $100 bet on 23 counted slots, ordinary spins gave back $58.38 and bonus rounds $38.47. The game kept $3.15. Source: https://slotaudit.com/guides/how-do-online-slots-work
-- **Does the random number generator (RNG) of a slot remember the last spin?** There is no sign of it. In 1,300,000 counted spins on 23 slots, the next spin paid something 28.9 times in 100 after a spin that paid, and 28.9 times in 100 after a spin that paid nothing. Source: https://slotaudit.com/guides/how-does-a-slot-rng-work
-- **Is a slot due after a long run of dead spins?** No. After ten dead spins in a row or more the next spin paid something 17.0 times in 100, and other spins on the same slots 17.0 times in 100. Source: https://slotaudit.com/guides/how-does-a-slot-rng-work
-- **Can you tell when a slot is about to pay?** No. Of the 25 spins just before each of 6,053 bonuses on 22 slots, 21.8 in 100 paid something. Of all spins on the same slots it was 21.9 in 100. Source: https://slotaudit.com/guides/can-you-tell-when-a-slot-will-pay
-- **Should you stop playing after a bonus?** The slot gives no reason to. Of the 100 spins after each bonus, 23.0 in 100 paid something. Of all spins on the same slots it was 23.0 in 100. Source: https://slotaudit.com/guides/should-you-stop-after-a-bonus
-- **When should you stop playing a slot?** When the money or the time you set is up: no moment on the slot is better than another. Of 2,533 counted evenings of 500 spins, 48 in 100 stood 50 bets ahead at some point and 34 in 100 ended ahead. Source: https://slotaudit.com/guides/when-to-stop-playing-a-slot
+- **How do online slots work?** You press spin, a server draws the result at random, and the reels show what it drew. Of every $100 bet on 24 counted slots, ordinary spins gave back $58.33 and bonus rounds $38.42. The game kept $3.25. Source: https://slotaudit.com/guides/how-do-online-slots-work
+- **Does the random number generator (RNG) of a slot remember the last spin?** There is no sign of it. In 1,350,000 counted spins on 24 slots, the next spin paid something 29.1 times in 100 after a spin that paid, and 29.1 times in 100 after a spin that paid nothing. Source: https://slotaudit.com/guides/how-does-a-slot-rng-work
+- **Does the next spin pay more often after ten dead spins in a row?** No. It paid something 17.2 times in 100, and other spins on the same slots 17.1 times in 100. Source: https://slotaudit.com/guides/how-does-a-slot-rng-work
+- **Is a slot due after a long losing streak?** No. On Gates of Olympus 1000 the free spins came within 100 spins in 10 of 62 cases after 300 standard spins without them, 16 in 100. For any 100 spins it was 20 in 100. With only 62 cases luck alone can make that gap. Source: https://slotaudit.com/guides/is-a-slot-ever-due
+- **Can you tell when a slot is about to pay?** No. Of the 25 spins just before each of 6,230 bonuses on 23 slots, 22.2 in 100 paid something. Of all spins on the same slots it was 22.2 in 100. Source: https://slotaudit.com/guides/can-you-tell-when-a-slot-will-pay
+- **Should you stop playing after a bonus?** The slot gives no reason to. Of the 100 spins after each bonus, 23.3 in 100 paid something. Of all spins on the same slots it was 23.3 in 100. Source: https://slotaudit.com/guides/should-you-stop-after-a-bonus
+- **When should you stop playing a slot?** When the money or the time you set is up: no moment on the slot is better than another. In 2,627 counted evenings of 500 spins, with each of the 24 slots weighing the same, 48 in 100 stood 50 bets ahead at some point and 33 in 100 ended ahead. Source: https://slotaudit.com/guides/when-to-stop-playing-a-slot
 - **Do slots pay more at night?** No. Over 850,000 spins on 15 slots the hour made no difference to how often a spin paid. Source: https://slotaudit.com/guides/do-slots-pay-more-at-night
-- **Why do you keep getting two scatters and no bonus?** Because one scatter short is about 10 times as common as the bonus: 59,799 times against 5,781, in 1,150,000 spins on 20 slots. Source: https://slotaudit.com/guides/why-do-you-keep-getting-two-scatters
-- **Do four scatters give a better bonus than three?** Only where the fourth also gives more free spins. There the usual bonus with four paid about 1.5 times as much as one with three. On the other slots it was no better. Source: https://slotaudit.com/guides/do-more-scatters-give-a-better-bonus
-- **Can a bonus that starts badly still pay?** Yes, but not often. Of the bought bonuses that stood below a tenth of their price halfway, 14 in 100 still earned it back. Of all 24,000 it was 27 in 100. Source: https://slotaudit.com/guides/can-a-bad-bonus-still-pay
+- **Why do you keep getting two scatters and no bonus?** Because one scatter short is about 10 times as common as the bonus: 61,607 times against 5,958, in 1,200,000 spins on 21 slots. Source: https://slotaudit.com/guides/why-do-you-keep-getting-two-scatters
+- **Do four scatters give a better bonus than three?** Only where the fourth also gives more free spins. There the usual bonus with four paid about 1.7 times as much as one with three. On the other slots it was no better. Source: https://slotaudit.com/guides/do-more-scatters-give-a-better-bonus
+- **Can a bonus that starts badly still pay?** Yes, but not often. Of the bought bonuses that stood below a tenth of their price halfway, 15 in 100 still earned it back. Of all 26,000 it was 27 in 100. Source: https://slotaudit.com/guides/can-a-bad-bonus-still-pay
 - **How often does a spin give back more than it cost?** About 1 in 9 spins, on the middle one of 531 Pragmatic Play slots. These are the studio's own figures: stated, not measured. Source: https://slotaudit.com/guides/what-are-the-odds-of-winning-on-a-slot
 
 ## The studies
@@ -85,6 +86,7 @@ What the rounds and the tables made from them say. Each page has the charts, the
 | Starlight Princess 1000 | 101,000 | https://slotaudit.com/studies/starlight-princess-1000-standard-v-ante-v-bonus-buy |
 | Sugar Rush | 51,000 | https://slotaudit.com/studies/sugar-rush-50000-spins-1000-bonus-buys |
 | Sugar Rush 1000 | 52,000 | https://slotaudit.com/studies/sugar-rush-1000-spins-v-two-bonus-buys |
+| Sugar Rush Super Scatter | 102,000 | https://slotaudit.com/studies/sugar-rush-super-scatter-standard-v-ante-v-two-bonus-buys |
 | Sweet Bonanza | 101,000 | https://slotaudit.com/studies/sweet-bonanza-standard-v-ante-v-bonus-buy |
 | Sweet Bonanza 1000 | 102,000 | https://slotaudit.com/studies/sweet-bonanza-1000-standard-v-ante-v-two-bonus-buys |
 | Sweet Rush Bonanza | 102,000 | https://slotaudit.com/studies/sweet-rush-bonanza-standard-v-ante-v-two-bonus-buys |
@@ -111,12 +113,12 @@ In the words of each study: every paid round played in the provider's official U
 
 Data under CC BY 4.0. Credit SlotAudit and link the study page you used:
 
-> Matze Karajanov, "SlotAudit data: 23 studies, 1,878,000 counted slot rounds from official studio demos", SlotAudit, 2026. https://slotaudit.com/studies. https://doi.org/10.5281/zenodo.25420147
+> Matze Karajanov, "SlotAudit data: 24 studies, 1,980,000 counted slot rounds from official studio demos", SlotAudit, 2026. https://slotaudit.com/studies. https://doi.org/10.5281/zenodo.25420147
 
 ```bibtex
 @misc{slotaudit_data_2026,
   author       = {Karajanov, Matze},
-  title        = {SlotAudit data: 23 studies, 1,878,000 counted slot rounds from official studio demos},
+  title        = {SlotAudit data: 24 studies, 1,980,000 counted slot rounds from official studio demos},
   publisher    = {SlotAudit},
   year         = {2026},
   howpublished = {\url{https://slotaudit.com/studies}},

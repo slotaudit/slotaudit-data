@@ -56,6 +56,12 @@ Sometimes. In 389 of 496 stretches of 100 standard spins no bonus came, and 46 o
 
 Source and charts: https://slotaudit.com/studies/zeus-vs-hades-50000-hades-spins-v-two-bonus-buys
 
+### What are the chances of doubling your money on Zeus vs Hades – Gods of War?
+
+19 in 100 with 100 bets to spend. I played 1,000 of those budgets out on my counted spins, until they had doubled or could not pay for a spin. The middle one took 138 spins. One bonus buy at 150× the bet doubled its price 12 times in 100.
+
+Source and charts: https://slotaudit.com/studies/zeus-vs-hades-50000-hades-spins-v-two-bonus-buys
+
 ### Can a bonus on Zeus vs Hades – Gods of War that starts badly still pay?
 
 Sometimes. Of 1,000 bonuses bought at 150× the bet, 822 stood below a tenth of that price halfway. 92 of those still earned the price back, which is 11 in 100. Over all of them it was 19 in 100.

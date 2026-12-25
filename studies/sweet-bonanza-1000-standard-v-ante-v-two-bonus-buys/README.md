@@ -56,6 +56,18 @@ Sometimes. In 391 of 497 stretches of 100 standard spins no bonus came, and 32 o
 
 Source and charts: https://slotaudit.com/studies/sweet-bonanza-1000-standard-v-ante-v-two-bonus-buys
 
+### What are the chances of doubling your money on Sweet Bonanza 1000?
+
+27 in 100 with 100 bets to spend. I played 1,000 of those budgets out on my counted spins, until they had doubled or could not pay for a spin. The middle one took 417 spins. One bonus buy at 100× the bet doubled its price 8 times in 100.
+
+Source and charts: https://slotaudit.com/studies/sweet-bonanza-1000-standard-v-ante-v-two-bonus-buys
+
+### Is it the wins or the multipliers that make a bonus on Sweet Bonanza 1000?
+
+Both. In the free spins of a usual bought bonus the wins were worth 6× the bet, and the multipliers made that 42×. What the scatters paid at the start is not in there. In the best one in ten the wins were 15× and the free spins paid 252×. Of every 100 credits, 92 were there because a win was multiplied.
+
+Source and charts: https://slotaudit.com/studies/sweet-bonanza-1000-standard-v-ante-v-two-bonus-buys
+
 ### Can a bonus on Sweet Bonanza 1000 that starts badly still pay?
 
 Sometimes. Of 1,000 bonuses bought at 100× the bet, 393 stood below a tenth of that price halfway. 41 of those still earned the price back, which is 10 in 100. Over all of them it was 24 in 100.

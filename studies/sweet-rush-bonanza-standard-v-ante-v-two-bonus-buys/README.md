@@ -62,6 +62,12 @@ Sometimes. In 408 of 500 stretches of 100 standard spins no bonus came, and 81 o
 
 Source and charts: https://slotaudit.com/studies/sweet-rush-bonanza-standard-v-ante-v-two-bonus-buys
 
+### What are the chances of doubling your money on Sweet Rush Bonanza?
+
+30 in 100 with 100 bets to spend. I played 1,000 of those budgets out on my counted spins, until they had doubled or could not pay for a spin. The middle one took 232 spins. One bonus buy at 100× the bet doubled its price 12 times in 100.
+
+Source and charts: https://slotaudit.com/studies/sweet-rush-bonanza-standard-v-ante-v-two-bonus-buys
+
 ### Can a bonus on Sweet Rush Bonanza that starts badly still pay?
 
 Sometimes. Of 1,000 bonuses bought at 100× the bet, 573 stood below a tenth of that price halfway. 110 of those still earned the price back, which is 19 in 100. Over all of them it was 32 in 100.

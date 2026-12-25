@@ -38,6 +38,12 @@ Sometimes. In 391 of 496 stretches of 100 standard spins no bonus came, and 69 o
 
 Source and charts: https://slotaudit.com/studies/gates-of-olympus-1000-standard-v-ante
 
+### What are the chances of doubling your money on Gates of Olympus 1000?
+
+28 in 100 with 100 bets to spend. I played 1,000 of those budgets out on my counted spins, until they had doubled or could not pay for a spin. The middle one took 201 spins. One bonus buy at 100× the bet doubled its price 10 times in 100.
+
+Source and charts: https://slotaudit.com/studies/gates-of-olympus-1000-standard-v-ante
+
 ### Is it better to buy the bonus or spin for it on Gates of Olympus 1000?
 
 The feature was worth about the same however it started: the middle one paid 61× the bet when it landed on a standard spin, 59× on an ante spin and 54× when bought for 100×. Per 100 bets staked, standard spins started 0.23 features, ante spins 0.43 and the bonus buy 1.00.

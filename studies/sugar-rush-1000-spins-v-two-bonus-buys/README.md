@@ -44,6 +44,12 @@ Sometimes. In 359 of 491 stretches of 100 standard spins no bonus came, and 37 o
 
 Source and charts: https://slotaudit.com/studies/sugar-rush-1000-spins-v-two-bonus-buys
 
+### What are the chances of doubling your money on Sugar Rush 1000?
+
+24 in 100 with 100 bets to spend. I played 1,000 of those budgets out on my counted spins, until they had doubled or could not pay for a spin. The middle one took 233 spins. One bonus buy at 100× the bet doubled its price 9 times in 100.
+
+Source and charts: https://slotaudit.com/studies/sugar-rush-1000-spins-v-two-bonus-buys
+
 ### Is it better to buy the bonus or spin for it on Sugar Rush 1000?
 
 The middle feature paid 34× the bet when it landed on a standard spin, 30× from a 100× bonus buy and 207× from a 500× super bonus buy. Per 100 bets staked, standard spins started 0.32 features, the bonus buy 1.00 and the super bonus buy 0.20.

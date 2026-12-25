@@ -62,6 +62,18 @@ Sometimes. In 412 of 500 stretches of 100 standard spins no bonus came, and 49 o
 
 Source and charts: https://slotaudit.com/studies/gates-of-olympus-super-scatter-standard-v-ante-v-two-bonus-buys
 
+### What are the chances of doubling your money on Gates of Olympus Super Scatter?
+
+22 in 100 with 100 bets to spend. I played 1,000 of those budgets out on my counted spins, until they had doubled or could not pay for a spin. The middle one took 193 spins. One bonus buy at 100× the bet doubled its price 11 times in 100.
+
+Source and charts: https://slotaudit.com/studies/gates-of-olympus-super-scatter-standard-v-ante-v-two-bonus-buys
+
+### Is it the wins or the multipliers that make a bonus on Gates of Olympus Super Scatter?
+
+Both. In the free spins of a usual bought bonus the wins were worth 10× the bet, and the multipliers made that 52×. What the scatters paid at the start is not in there. In the best one in ten the wins were 21× and the free spins paid 257×. Of every 100 credits, 87 were there because a win was multiplied.
+
+Source and charts: https://slotaudit.com/studies/gates-of-olympus-super-scatter-standard-v-ante-v-two-bonus-buys
+
 ### Can a bonus on Gates of Olympus Super Scatter that starts badly still pay?
 
 Sometimes. Of 1,000 bonuses bought at 100× the bet, 367 stood below a tenth of that price halfway. 50 of those still earned the price back, which is 14 in 100. Over all of them it was 34 in 100.

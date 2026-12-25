@@ -44,9 +44,21 @@ Hardly ever. In 209 of 497 stretches of 100 standard spins no bonus came, and 6 
 
 Source and charts: https://slotaudit.com/studies/big-bass-splash-50000-spins-1000-bonus-buys
 
+### What are the chances of doubling your money on Big Bass Splash?
+
+29 in 100 with 100 bets to spend. I played 1,000 of those budgets out on my counted spins, until they had doubled or could not pay for a spin. The middle one took 160 spins. One bonus buy at 100× the bet doubled its price 7 times in 100.
+
+Source and charts: https://slotaudit.com/studies/big-bass-splash-50000-spins-1000-bonus-buys
+
 ### Which free spin pays most often on Big Bass Splash?
 
 The middle ones, by a little. In 429 bonuses the third to eighth free spin paid something 33 times in 100, the first two and the last two of the first ten 26 times.
+
+Source and charts: https://slotaudit.com/studies/big-bass-splash-50000-spins-1000-bonus-buys
+
+### Does a start from level 2 help on Big Bass Splash?
+
+Yes. The usual bonus that started from level 2 paid 1.9 times as much as a similar one that did not. Of the bonuses I bought at 100× the bet, 33 in 100 earned the price back when they started from level 2, and 14 in 100 when they had no modifier at all.
 
 Source and charts: https://slotaudit.com/studies/big-bass-splash-50000-spins-1000-bonus-buys
 
@@ -119,7 +131,7 @@ Every paid round of Big Bass Splash played in the provider's official USD demo w
 - The recording software was build 2.0.374 from the first round to the last.
 - The software that presses the button ran the game faster than normal speed from the first spin; this was part of the registration. Results come from the provider server, and every round was matched against the demo balance before and after it.
 - Targets, stakes and the analysis were fixed before collection started, and every count ran to its registered target. A 95% range should miss its true value one time in twenty. Tested on my own rounds it is nearer one in ten, and a miss nearly always sits too low. The ranges are built by resampling my own sessions, so they cannot hold a big round that did not land.
-- Before the free spins the game can hand out extras, up to five of them. I counted every feature together and did not split them by extras.
+- Before the free spins the game can hand out extras, up to five of them. The return and the usual bonus are for every feature together. What the usual bonus paid with each extra I looked up after the count.
 - Big Bass Splash 1000 and Bigger Bass Splash are different games. Nothing counted on them is in these figures.
 - Before I registered this count I played a trial of 7,000 standard spins and 580 bonus buys between 19 and 21 December 2026, to test whether my software reads this game correctly. In demo credits, the standard spins cost 700.00 and paid back 619.17 and the bonus buys cost 5,800.00 and paid back 6,348.43. Rounds on which the software stopped are not in these sums. I could see what the trial paid before the count began. None of its rounds are in any figure on this page.
 

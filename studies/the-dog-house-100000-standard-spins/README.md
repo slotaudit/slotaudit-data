@@ -32,6 +32,12 @@ Hardly ever. In 585 of 1,000 stretches of 100 standard spins no bonus came, and 
 
 Source and charts: https://slotaudit.com/studies/the-dog-house-100000-standard-spins
 
+### What are the chances of doubling your money on The Dog House?
+
+27 in 100 with 100 bets to spend. I played 2,000 of those budgets out on my counted spins, until they had doubled or could not pay for a spin. The middle one took 177 spins.
+
+Source and charts: https://slotaudit.com/studies/the-dog-house-100000-standard-spins
+
 ### How often does The Dog House pay a big win, and how much does it matter?
 
 Rounds that paid 100× their cost or more were 1 in 606 spins and carried 42% of everything the slot returned. 72% of spins paid nothing at all.

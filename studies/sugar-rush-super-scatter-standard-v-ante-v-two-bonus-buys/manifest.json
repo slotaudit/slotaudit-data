@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 4,
+  "state": "VERIFIED_LOCAL_PUBLICATION_STAGE",
+  "study": "sugar-rush-super-scatter-20261224-matze-v1",
+  "gameSlug": "sugar-rush-super-scatter",
+  "source": "official_provider_demo",
+  "currency": "USD",
+  "protocolSha256": "a842c398d430daa027a9955a49dd4e558c6c6898e5f33e64eb0fdcafe5d0b09a",
+  "sourceEvidenceSha256": "d8305807ff8d30812c4bf1fd87f6d289be66b8f5b13e9f7cc9efbe10e6c585aa",
+  "measurement": {
+    "providerGameId": "vs20sugrushss",
+    "rtp": {
+      "basis": "native_by_mode",
+      "percentByMode": {
+        "standard": "96.58",
+        "ante": "96.56",
+        "bonus_buy": "96.50",
+        "super_bonus_buy": "96.55"
+      },
+      "evidence": {
+        "kind": "native_rtp_disclosure",
+        "sha256": "766c999bd13988f044f9b147e37bcb4d94054abef791af4df42608947b1809b0"
+      }
+    }
+  },
+  "cohorts": {
+    "baseStake": "0.200000",
+    "targets": {
+      "standard": 50000,
+      "ante": 50000,
+      "bonus_buy": 1000,
+      "super_bonus_buy": 1000
+    },
+    "actualWagers": {
+      "standard": "0.20",
+      "ante": "1.00",
+      "bonus_buy": "20.00",
+      "super_bonus_buy": "100.00"
+    },
+    "sessionsPerMode": {
+      "standard": 56,
+      "ante": 61,
+      "bonus_buy": 55,
+      "super_bonus_buy": 53
+    },
+    "fixedOutlayCredits": "100.000000",
+    "baseFixedOutlayCredits": "20.000000"
+  },
+  "fields": [
+    "mode",
+    "session",
+    "round",
+    "debit_credits",
+    "return_credits",
+    "free_spin_steps"
+  ],
+  "roundsOutsideTheCount": {
+    "maximumWinMultiplier": 50000,
+    "openRounds": [],
+    "settledNotAccepted": [],
+    "sessionsExcludedInFull": []
+  },
+  "files": {
+    "rounds.csv": {
+      "sha256": "d1d27e2ddc87ea506f4c695ee72e8662029f0fe1fc14355c666f260b35daa729",
+      "bytes": 3458445
+    },
+    "analysis.json": {
+      "sha256": "b94ca18298a65a8846adccfae8d7c1a16795444bf2f545d617802cc24a58d844",
+      "bytes": 8665
+    },
+    "reproduce.cjs": {
+      "sha256": "cc25130a5dc61a228ce015cb9439f515625039e12129df38d4e5fa27e7055a67",
+      "bytes": 29043
+    }
+  }
+}

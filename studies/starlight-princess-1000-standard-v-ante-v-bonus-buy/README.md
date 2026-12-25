@@ -50,6 +50,18 @@ Sometimes. In 398 of 500 stretches of 100 standard spins no bonus came, and 74 o
 
 Source and charts: https://slotaudit.com/studies/starlight-princess-1000-standard-v-ante-v-bonus-buy
 
+### What are the chances of doubling your money on Starlight Princess 1000?
+
+30 in 100 with 100 bets to spend. I played 1,000 of those budgets out on my counted spins, until they had doubled or could not pay for a spin. The middle one took 205 spins. One bonus buy at 100× the bet doubled its price 9 times in 100.
+
+Source and charts: https://slotaudit.com/studies/starlight-princess-1000-standard-v-ante-v-bonus-buy
+
+### Is it the wins or the multipliers that make a bonus on Starlight Princess 1000?
+
+Both. In the free spins of a usual bought bonus the wins were worth 9× the bet, and the multipliers made that 49×. What the scatters paid at the start is not in there. In the best one in ten the wins were 19× and the free spins paid 270×. Of every 100 credits, 87 were there because a win was multiplied.
+
+Source and charts: https://slotaudit.com/studies/starlight-princess-1000-standard-v-ante-v-bonus-buy
+
 ### Can a bonus on Starlight Princess 1000 that starts badly still pay?
 
 Sometimes. Of 1,000 bonuses bought at 100× the bet, 414 stood below a tenth of that price halfway. 48 of those still earned the price back, which is 12 in 100. Over all of them it was 27 in 100.

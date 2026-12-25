@@ -62,9 +62,21 @@ Hardly ever. In 214 of 496 stretches of 100 standard spins no bonus came, and 1 
 
 Source and charts: https://slotaudit.com/studies/bigger-bass-splash-standard-v-ante-v-two-bonus-buys
 
+### What are the chances of doubling your money on Bigger Bass Splash?
+
+26 in 100 with 100 bets to spend. I played 1,000 of those budgets out on my counted spins, until they had doubled or could not pay for a spin. The middle one took 165 spins. One bonus buy at 100× the bet doubled its price 8 times in 100.
+
+Source and charts: https://slotaudit.com/studies/bigger-bass-splash-standard-v-ante-v-two-bonus-buys
+
 ### Which free spin pays most often on Bigger Bass Splash?
 
 The middle ones, by a little. In 1,197 bonuses the third to eighth free spin paid something 33 times in 100, the first two and the last two of the first ten 29 times.
+
+Source and charts: https://slotaudit.com/studies/bigger-bass-splash-standard-v-ante-v-two-bonus-buys
+
+### Does a start from level 2 help on Bigger Bass Splash?
+
+Yes. The usual bonus that started from level 2 paid 1.9 times as much as a similar one that did not. Of the bonuses I bought at 100× the bet, 38 in 100 earned the price back when they started from level 2, and 12 in 100 when they had no modifier at all.
 
 Source and charts: https://slotaudit.com/studies/bigger-bass-splash-standard-v-ante-v-two-bonus-buys
 

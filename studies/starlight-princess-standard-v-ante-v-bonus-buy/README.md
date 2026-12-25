@@ -40,13 +40,25 @@ Source and charts: https://slotaudit.com/studies/starlight-princess-standard-v-a
 
 ### Are all spins on Starlight Princess the same?
 
-No. The game keeps several sets of reels and takes one of them for each spin. I saw 3 in 50,000 standard spins. The set it used most came on 60 of every 100 spins and gave back 42 for every 100 staked. The others together gave back 172.
+No. The game keeps several sets of reels and takes one of them for each spin. I saw 3 in 50,000 standard spins. The set it used most came on 60 of every 100 spins and gave back 42 for every 100 staked. The others together gave back 171.
 
 Source and charts: https://slotaudit.com/studies/starlight-princess-standard-v-ante-v-bonus-buy
 
 ### Can you win on Starlight Princess without the bonus?
 
 Sometimes. In 397 of 499 stretches of 100 standard spins no bonus came, and 62 of those ended ahead. Ordinary spins alone gave back 75 of every 100 staked.
+
+Source and charts: https://slotaudit.com/studies/starlight-princess-standard-v-ante-v-bonus-buy
+
+### What are the chances of doubling your money on Starlight Princess?
+
+27 in 100 with 100 bets to spend. I played 1,000 of those budgets out on my counted spins, until they had doubled or could not pay for a spin. The middle one took 216 spins. One bonus buy at 100× the bet doubled its price 14 times in 100.
+
+Source and charts: https://slotaudit.com/studies/starlight-princess-standard-v-ante-v-bonus-buy
+
+### Is it the wins or the multipliers that make a bonus on Starlight Princess?
+
+Both. In the free spins of a usual bought bonus the wins were worth 9× the bet, and the multipliers made that 52×. What the scatters paid at the start is not in there. In the best one in ten the wins were 20× and the free spins paid 338×. Of every 100 credits, 90 were there because a win was multiplied.
 
 Source and charts: https://slotaudit.com/studies/starlight-princess-standard-v-ante-v-bonus-buy
 

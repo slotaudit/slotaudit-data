@@ -8,6 +8,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import zlib from 'node:zlib';
+import { writeMemory, resultFields, streakFields, questions as cameBefore, lengths as streakLengths } from './rng-memory.mjs';
+import { writeSplit, splitFields } from './money-split.mjs';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..');
 const version = process.argv[2] ?? '1.0.0';
@@ -199,7 +201,7 @@ const studies = fs.readdirSync(path.join(root, 'studies')).sort().map(slug => {
     if (head !== otherFields.map(field => field.name).join(',')) throw new Error(`${slug}/other-bonuses.csv: unexpected header ${head}`);
     const paid = new Map(lines.slice(1).map(line => { const cells = line.split(','); return [['mode', 'session', 'round'].map(name => cells[col(name)]).join(), Number(cells[col('return_credits')])]; }));
     for (const row of rows) { const cells = row.split(','), back = paid.get(cells.slice(0, 3).join()); if (back == null || Math.abs(back / base - Number(cells.at(-1))) > 1e-9) throw new Error(`${slug}/other-bonuses.csv: "${row}" is not a counted round with that return`); }
-    other = { rows: rows.length, bytes: bytes.length, sha: crypto.createHash('sha256').update(bytes).digest('hex') };
+    other = { rows: rows.length, started: rows.map(row => row.split(',')).filter(cells => cells[0] === 'standard').map(cells => `${cells[1]},${cells[2]}`), bytes: bytes.length, sha: crypto.createHash('sha256').update(bytes).digest('hex') };
   }
   let feedings = null;
   if (fs.existsSync(path.join(dir, 'fishermen.csv'))) {
@@ -728,6 +730,7 @@ const placeCourse = guideTable({
   ],
   primaryKey: ['slot', 'way_of_playing', 'session', 'round'],
 });
+const placeStart = new Map((placeCourse?.rows ?? []).map(row => [[row.slot, row.way_of_playing, row.session, row.round].join(), Number(row.free_spins_at_start)]));
 const placeWays = Map.groupBy(placeCourse?.rows ?? [], row => `${row.slot},${row.way_of_playing}`), boughtCourse = new Map((bonusCourse?.rows ?? []).map(row => [[row.slot, row.way_of_buying, row.session, row.round].join(), row.total_x_bet_after_each_free_spin.split(' ').map(Number)]));
 for (const rows of placeWays.values()) {
   const s = studies.find(own => own.slot === rows[0].slot), mode = rows[0].way_of_playing, counted = new Map((s?.bonuses.get(mode) ?? []).map(round => [`${round.session},${round.round}`, round]));
@@ -752,6 +755,219 @@ const fishingPlaces = placeCourse && bonusPlaces(fishingSlots), otherPlaces = pl
 const firstSix = bassPlaces && [Math.min, Math.max].map(pick => Math.round(pick(...bassPlaces.places.slice(0, 6))));
 if (placeCourse && (fishingSlots.size !== 6 || fishingPlaces.middle - fishingPlaces.edges < 4 || Math.abs(otherPlaces.middle - otherPlaces.edges) > 1.5 || Math.max(...bassPlaces.places) !== bassPlaces.places[6])) throw new Error(`${placeCourse.path}: the figures are no longer those of the text; read what DATA-DICTIONARY.md says about it again`);
 
+// more-scatters/bonuses.csv.gz: with how many scatters each bonus began. Every line is a published round with the same payout and the same free spins.
+const startCourse = guideTable({
+  name: 'bonuses-by-number-of-scatters', path: 'more-scatters/bonuses.csv.gz', guide: 'do-more-scatters-give-a-better-bonus',
+  title: 'With how many scatters every bonus began, the free spins that gave and what it paid',
+  about: rows => `One row per bonus, the ones from spins and the bought ones: ${fmt(rows.length)} on ${new Set(rows.map(row => row.slot)).size} slots. How it was made and what is not in it: more-scatters/README.md.`,
+  fields: [
+    slotField, ...placeFields('way_of_playing'),
+    whole('scatters', 'scatters on the screen just before the free spins, super scatters included', 3),
+    whole('super_scatters', 'how many of them were super scatters, which only Gates of Olympus Super Scatter and Sugar Rush Super Scatter have'),
+    whole('free_spins_at_start', 'free spins the bonus began with', 1),
+    whole('free_spins_played', 'free spins played in all, those won on the way included', 1),
+    figure('paid_by_the_scatters_x_bet', 'what the scatters paid themselves, as a multiple of the standard bet'),
+    figure('total_x_bet', 'what the whole round paid, the scatters included, as a multiple of the standard bet'),
+  ],
+  primaryKey: ['slot', 'way_of_playing', 'session', 'round'],
+});
+const startWays = [...Map.groupBy(startCourse?.rows ?? [], row => `${row.slot},${row.way_of_playing}`).values()].map(rows => {
+  const s = studies.find(own => own.slot === rows[0].slot), mode = rows[0].way_of_playing, counted = new Map((s?.bonuses.get(mode) ?? []).map(round => [`${round.session},${round.round}`, round]));
+  for (const row of rows) {
+    const round = counted.get(`${row.session},${row.round}`), [scatters, supers, start, played, direct, whole] = startCourse.fields.slice(4).map(field => Number(row[field.name])), course = placeCourse && placeWays.get(`${row.slot},${mode}`);
+    if (!round || stepsOf(s, mode, round) !== played || Math.abs(whole * s.base - round.paid) > 0.005 * s.base + 1e-6 || direct > whole + 1e-9 || supers > scatters) throw new Error(`${startCourse.path}: ${row.slot}, ${mode} ${row.session}/${row.round} is not the round in rounds.csv`);
+    // A bonus stops before its free spins are played only when it reaches the top prize.
+    if (played < start && whole < Number(s.maximum) - 1) throw new Error(`${startCourse.path}: ${row.slot}, ${mode} ${row.session}/${row.round} played ${played} of its ${start} free spins`);
+    if (course && placeStart.get([row.slot, mode, row.session, row.round].join()) !== start) throw new Error(`${startCourse.path}: ${row.slot}, ${mode} ${row.session}/${row.round} begins with another number of free spins than in ${placeCourse.path}`);
+  }
+  // Left out: the bonuses a fisherman started, as fishermen.csv of the study names them, and what the recordings no longer hold.
+  const fishermen = s.feedings ? fs.readFileSync(path.join(root, 'studies', s.slug, 'fishermen.csv'), 'utf8').split('\n').map(line => line.split(',')).filter(cells => cells[0] === mode && cells[5] === '1').map(cells => `${cells[1]},${cells[2]}`) : [], own = new Set(rows.map(row => `${row.session},${row.round}`));
+  if (own.size !== rows.length || fishermen.some(at => own.has(at) || !counted.has(at)) || (rows.length + fishermen.length !== counted.size && !noScatterFile[s.game])) throw new Error(`${startCourse.path}: ${rows.length} bonuses for ${rows[0].slot}, ${mode}; the study has ${counted.size}, ${fishermen.length} of them started by a fisherman`);
+  const bonuses = rows.map(row => ({ slot: row.slot, scatters: Number(row.scatters), start: Number(row.free_spins_at_start), total: Number(row.total_x_bet), rest: Number(row.total_x_bet) - Number(row.paid_by_the_scatters_x_bet) })), least = Math.min(...bonuses.map(row => row.scatters));
+  return { s, slot: rows[0].slot, bought: s.bought.has(mode), least, few: bonuses.filter(row => row.scatters === least), more: bonuses.filter(row => row.scatters > least), apart: fishermen.length, rows: rows.length, counted: counted.size };
+});
+// Two kinds of slots: more scatters start more free spins, or they only pay more themselves.
+const longerSlots = new Set(startWays.filter(way => way.more.some(row => row.start > way.few[0].start + 2)).map(way => way.slot));
+const middleOf = values => { const own = [...values].sort((a, b) => a - b), half = own.length / 2; return own.length % 2 ? own[Math.floor(half)] : (own[half - 1] + own[half]) / 2; };
+const besideFewest = (ways, value, only = () => true) => { const all = ways.flatMap(way => { const beside = middleOf(way.few.map(value)); return way.more.filter(row => only(row.scatters - way.least)).map(row => ({ slot: row.slot, times: value(row) / beside, start: row.start / (way.few.reduce((sum, own) => sum + own.start, 0) / way.few.length) })); }); return { bonuses: all.length, times: middleOf(all.map(row => row.times)), start: all.reduce((sum, row) => sum + row.start, 0) / all.length, of: slot => all.filter(row => row.slot === slot).length }; };
+const [oneMore, oneMoreBought] = [false, true].map(bought => startCourse && besideFewest(startWays.filter(way => longerSlots.has(way.slot) && way.bought === bought), row => row.total, more => more === 1));
+const payOnly = startCourse && besideFewest(startWays.filter(way => !longerSlots.has(way.slot) && !way.bought), row => row.rest);
+if (startCourse && (longerSlots.size !== 10 || oneMore.times < 1.35 || oneMore.times > 1.98 || oneMoreBought.times < 1.6 || payOnly.times < 0.93 || payOnly.times > 1.31)) throw new Error(`${startCourse.path}: the figures are no longer those of the text; read more-scatters/README.md again`);
+
+// multipliers/bonuses.csv.gz and splash-extras/bonuses.csv.gz: what the free spins of a bonus won without and with multipliers, and which
+// modifiers a bonus on the Splash slots got. Every line is a published round with the same payout, and every bonus of those slots is in it.
+const startLine = new Map((startCourse?.rows ?? []).map(row => [[row.slot, row.way_of_playing, row.session, row.round].join(), row]));
+const wholeWays = (table, fits) => [...Map.groupBy(table?.rows ?? [], row => `${row.slot},${row.way_of_playing}`).values()].map(rows => {
+  const s = studies.find(own => own.slot === rows[0].slot), mode = rows[0].way_of_playing, counted = new Map((s?.bonuses.get(mode) ?? []).map(round => [`${round.session},${round.round}`, round]));
+  for (const row of rows) {
+    const round = counted.get(`${row.session},${row.round}`), begun = startLine.get([row.slot, mode, row.session, row.round].join());
+    if (!round || Math.abs(Number(row.total_x_bet) * s.base - round.paid) > 0.005 * s.base + 1e-6 || !fits(row, s, mode, round) || (begun && ['scatters', 'free_spins_at_start', 'free_spins_played', 'total_x_bet'].some(name => row[name] != null && row[name] !== begun[name]))) throw new Error(`${table.path}: ${row.slot}, ${mode} ${row.session}/${row.round} does not fit rounds.csv, ${startCourse?.path} or itself`);
+  }
+  if (rows.length !== counted.size || new Set(rows.map(row => `${row.session},${row.round}`)).size !== rows.length) throw new Error(`${table.path}: ${rows.length} bonuses for ${rows[0].slot}, ${mode}; the study has ${counted.size}`);
+  return { s, slot: s.slot, mode, rows, price: rows.length && s.bought.has(mode) ? Math.round(s.bought.get(mode)[0].cost / s.base) : null };
+});
+const mustSay = (file, sentences) => { const text = fs.readFileSync(path.join(root, file), 'utf8'); for (const sentence of sentences) if (!text.includes(sentence)) throw new Error(`${file} does not say "${sentence}"; the figures have changed, so read it again`); };
+const multiplied = guideTable({
+  name: 'bonuses-wins-and-multipliers', path: 'multipliers/bonuses.csv.gz', guide: 'what-makes-a-big-bonus-on-gates-of-olympus',
+  title: 'What the free spins of every bonus won before the multipliers and what they paid with them',
+  about: rows => `One row per bonus, the ones from spins and the bought ones: ${fmt(rows.length)} on ${new Set(rows.map(row => row.slot)).size} slots. How it was made and what is not in it: multipliers/README.md.`,
+  fields: [
+    slotField, ...placeFields('way_of_playing'),
+    whole('free_spins_at_start', 'free spins the bonus began with', 1),
+    whole('free_spins_played', 'free spins played in all, those won on the way included', 1),
+    figure('wins_without_multipliers_x_bet', 'what the free spins won before any multiplier, the scatters that paid during them included, as a multiple of the standard bet'),
+    figure('free_spins_paid_x_bet', 'what the free spins paid, with the multipliers, as a multiple of the standard bet'),
+    whole('free_spins_with_a_multiplied_win', 'free spins with a win that was multiplied'),
+    whole('multiplier_symbols', 'multiplier symbols that came during the free spins'),
+    whole('multiplier_symbols_that_did_nothing', 'how many of them came on a free spin that paid nothing'),
+    whole('highest_multiplier_symbol', 'the highest value on one of them; 0 when none came'),
+    { name: 'running_total_at_the_end', type: 'integer', description: 'the total multiplier the game showed when the bonus ended; empty on the slots that keep no total', constraints: { minimum: 0 } },
+    figure('total_x_bet', 'what the whole round paid, the spin that opened it included, as a multiple of the standard bet'),
+  ],
+  primaryKey: ['slot', 'way_of_playing', 'session', 'round'],
+});
+const multipliedWays = wholeWays(multiplied, (row, s, mode, round) => {
+  const [start, played, wins, paid, used, symbols, idle, highest] = multiplied.fields.slice(4, 12).map(field => Number(row[field.name])), total = Number(row.total_x_bet);
+  return stepsOf(s, mode, round) === played && (played >= start || total >= Number(s.maximum) - 1) && wins <= paid + 0.011 && paid <= total + 1e-9 && used <= played && idle <= symbols && (highest > 1) === (symbols > 0) && (used ? idle < symbols : Math.abs(paid - wins) < 0.011);
+});
+if (multiplied) {
+  const number = name => row => Number(row[name]), wins = number('wins_without_multipliers_x_bet'), paid = number('free_spins_paid_x_bet'), sum = (rows, value) => rows.reduce((all, row) => all + value(row), 0);
+  const normal = multipliedWays.filter(way => way.mode === 'bonus_buy'), notSuper = multipliedWays.filter(way => way.mode !== 'super_bonus_buy').flatMap(way => way.rows), running = normal.filter(way => way.rows.every(row => row.running_total_at_the_end !== ''));
+  if (multipliedWays.some(way => way.rows.some(row => (row.running_total_at_the_end === '') !== (way.rows[0].running_total_at_the_end === '')))) throw new Error(`${multiplied.path}: a slot with a running total on some lines only`);
+  const order = [...normal.find(way => way.slot === 'gates-of-olympus').rows].sort((a, b) => paid(a) - paid(b)), usual = order.slice(Math.floor(0.4 * order.length), Math.floor(0.6 * order.length)), best = order.slice(Math.floor(0.9 * order.length)), middle = (rows, value) => Math.round(middleOf(rows.map(value)));
+  const due = normal.map(way => 100 * (1 - sum(way.rows, wins) / sum(way.rows, paid))), top = running.flatMap(way => way.rows.map(row => ({ row, game: way.s.game }))).sort((a, b) => paid(b.row) - paid(a.row)), four = Map.groupBy(top.slice(0, 4), own => own.game);
+  multiplied.due = [Math.min(...due), Math.max(...due)].map(Math.round);
+  // Of the spread between the bonuses of one slot (in logarithms), the part that goes with the multiplier: about half, as the guide says.
+  const spread = normal.map(way => { const rows = way.rows.filter(wins), made = rows.map(row => Math.log(paid(row) / wins(row))), all = rows.map(row => Math.log(paid(row))), mean = values => values.reduce((a, b) => a + b, 0) / values.length, [a, b] = [mean(made), mean(all)]; return { with: all.reduce((total, value, i) => total + (value - b) * (made[i] - a), 0), of: all.reduce((total, value) => total + (value - b) ** 2, 0) }; }), part = 100 * sum(spread, own => own.with) / sum(spread, own => own.of);
+  if (part < 48 || part > 58) throw new Error(`multipliers/README.md says about equal parts, but ${part.toFixed(1)} in 100 of the spread goes with the multiplier; read it again`);
+  if (normal.some(way => way.rows.length !== 1000)) throw new Error(`${multiplied.path}: not 1,000 normal bonus buys on every slot; read multipliers/README.md again`);
+  mustSay('multipliers/README.md', [
+    `**${fmt(multiplied.rows.length)} bonuses on ${new Set(multipliedWays.map(way => way.slot)).size} slots, ${multipliedWays.length} ways of playing**`, `In each of the ${fmt(sum(multiplied.rows, number('free_spins_played')))} free spins`,
+    `The slots are ${andList([...new Set(multipliedWays.map(way => way.s.game))].sort())}.`, `four of the ${fmt(top.length)} normal bonus buys on the ${word(running.length)} slots with a running total`,
+    `by session and round: ${andList([...four].map(([game, own]) => `${game} ${andList(own.map(({ row }) => `${row.session}/${row.round}`))}`))}.`,
+    `a usual bonus had wins of ${middle(usual, wins)} times the bet, and its free spins paid ${middle(usual, paid)} times. In the best tenth the wins were ${middle(best, wins)} times the bet and the free spins paid ${middle(best, paid)} times.`,
+    `${multiplied.due.join(' to ')} were there because a win was multiplied`, `${Math.round(100 * sum(notSuper, number('multiplier_symbols_that_did_nothing')) / sum(notSuper, number('multiplier_symbols')))} in 100 did nothing`,
+  ]);
+}
+const modifiers = { start_from_level_2: 'Start from level 2', more_fish: 'More fish', more_fishermen: 'More fishermen', two_spins_more: 'Two spins more', more_dynamites_hooks_bazookas: 'More dynamites, hooks and bazookas' };
+const splashCourse = guideTable({
+  name: 'bonuses-with-splash-modifiers', path: 'splash-extras/bonuses.csv.gz', guide: 'which-big-bass-splash-modifier-is-best',
+  title: 'Which modifiers every bonus on the Big Bass Splash slots got, and what it paid',
+  about: rows => `One row per bonus, the ones from spins and the bought ones: ${fmt(rows.length)} on ${new Set(rows.map(row => row.slot)).size} slots. How it was made and what the guide compared: splash-extras/README.md.`,
+  fields: [
+    slotField, ...placeFields('way_of_playing'),
+    whole('scatters', 'scatters on the screen just before the free spins', 3),
+    ...Object.entries({ start_from_level_2: 'the bonus began one level up', more_fish: 'there were more fish with money on the reels', more_fishermen: 'there were more fishermen on the reels', two_spins_more: 'the bonus began with two free spins more', more_dynamites_hooks_bazookas: 'the animations that add fish or a fisherman came more often' }).map(([name, text]) => ({ name, type: 'integer', description: `1 when ${text}, 0 when not`, constraints: { required: true, enum: [0, 1] } })),
+    figure('total_x_bet', 'what the whole round paid, as a multiple of the standard bet'),
+  ],
+  primaryKey: ['slot', 'way_of_playing', 'session', 'round'],
+});
+const splashNames = Object.keys(modifiers), modifiersIn = row => splashNames.filter(name => row[name] === '1').length;
+const splashWays = wholeWays(splashCourse, row => splashNames.every(name => row[name] === '0' || row[name] === '1'));
+if (splashCourse) {
+  // The super buy that always has all five has nothing to be compared with.
+  const always = splashWays.filter(way => way.rows.every(row => modifiersIn(row) === 5)), compared = splashWays.filter(way => !always.includes(way)), payout = row => Number(row.total_x_bet);
+  splashCourse.worth = splashNames.map(name => {
+    const like = Map.groupBy(compared.flatMap(way => way.rows), row => [row.slot, row.way_of_playing, row.scatters, ...splashNames.filter(own => own !== name).map(own => row[own])].join());
+    const times = [...like.values()].flatMap(rows => { const without = rows.filter(row => row[name] === '0').map(payout); return without.length < 5 ? [] : rows.filter(row => row[name] === '1').map(row => payout(row) / middleOf(without)); });
+    return { name, bonuses: times.length, times: middleOf(times) };
+  });
+  const buys = compared.filter(way => way.mode === 'bonus_buy'), back = own => { const rows = buys.flatMap(way => way.rows.filter(row => own(modifiersIn(row))).map(row => payout(row) >= way.price)); return Math.round(100 * rows.filter(Boolean).length / rows.length); };
+  if (always.length !== 1 || always[0].slot !== 'bigger-bass-splash' || buys.some(way => way.price !== 100)) throw new Error(`${splashCourse.path}: another buy than the super buy of Bigger Bass Splash always has all five modifiers, or a bonus buy costs another price than 100 times the bet; read splash-extras/README.md again`);
+  mustSay('splash-extras/README.md', [
+    `**${fmt(splashCourse.rows.length)} bonuses on ${new Set(splashWays.map(way => way.slot)).size} slots, ${splashWays.length} ways of playing**`, `The slots are ${andList([...new Set(splashWays.map(way => way.s.game))].sort())}.`, `those ${fmt(always[0].rows.length)} bonuses always have all five modifiers`,
+    `Of the ${fmt(buys.reduce((sum, way) => sum + way.rows.length, 0))} bonuses bought for 100 times the bet, the ones without a modifier earned their price back in ${back(n => !n)} of 100 cases, the ones with three or more in ${back(n => n >= 3)} of 100.`,
+  ]);
+  // The ranges come from the guide, which drew them; the point has to lie inside its range, and the bonuses have to be as many.
+  const told = fs.readFileSync(path.join(root, 'splash-extras/README.md'), 'utf8');
+  for (const own of splashCourse.worth) { const [, times, low, high, bonuses] = told.match(new RegExp(`\\| ${modifiers[own.name]} \\| ([\\d.]+) times \\| ([\\d.]+) to ([\\d.]+) \\| ([\\d,]+) \\|`)) ?? []; if (times !== own.times.toFixed(2) || bonuses !== fmt(own.bonuses) || !(own.times > Number(low) && own.times < Number(high))) throw new Error(`splash-extras/README.md: ${modifiers[own.name]} is ${own.times.toFixed(2)} times over ${fmt(own.bonuses)} bonuses; take its line from the guide again`); }
+}
+
+// rng-memory/: does a spin depend on what came before it? No file of the site: tools/rng-memory.mjs counts both tables from the rounds above, writes
+// them and the figures in rng-memory/README.md, and stops when they no longer say that no memory was found.
+const memory = fs.existsSync(path.join(root, 'rng-memory')) ? writeMemory(root, studies.filter(s => s.standard.length).map(s => ({ slot: s.slot, game: s.game, rows: s.standard }))) : null;
+const memoryGuide = 'how-does-a-slot-rng-work', inOrder = (names, fields) => { if (names.join() !== fields.map(field => field.name).join()) throw new Error(`a counted table has the columns ${names.join()}, described are ${fields.map(field => field.name).join()}`); return fields; };
+const memoryTests = memory && guideTable({
+  name: 'rng-memory-tests', path: 'rng-memory/results.csv', guide: memoryGuide,
+  title: 'Does a spin depend on what came before it? What the spins after a spin that paid, after a big win and after ten dead spins did, per slot',
+  about: rows => `One row per question and slot: ${cameBefore.length} questions, ${new Set(rows.map(row => row.slot)).size} slots, ${fmt(memory.spins)} standard spins.`,
+  fields: inOrder(resultFields, [
+    { name: 'came_before', type: 'string', description: 'what came before the spin in the same session', constraints: { required: true, enum: cameBefore } }, slotField,
+    whole('spins_after', 'spins that came right after that', 1), whole('spins_after_that_paid', 'how many of them paid something'),
+    whole('other_spins', 'all other spins of the slot that could be asked the same', 1), whole('other_spins_that_paid', 'how many of those paid something'),
+    figure('share_after_percent', 'share of the spins after it that paid something, in percent', share), figure('share_other_percent', 'share of the other spins that paid something, in percent', share),
+    figure('difference_low_95', 'lower end of the 95% range of the first share minus the second, in percentage points', {}), figure('difference_high_95', 'upper end of that range', {}),
+  ]),
+  primaryKey: ['came_before', 'slot'],
+});
+const memoryStreaks = memory && guideTable({
+  name: 'dead-streaks', path: 'rng-memory/dead-streaks.csv', guide: memoryGuide,
+  title: 'Streaks of dead spins per slot, beside the number that a draw without memory makes',
+  about: rows => `One row per slot: ${rows.length} slots. A dead spin is a spin that paid nothing.`,
+  fields: inOrder(streakFields, [
+    slotField, whole('standard_spins', 'standard spins of the study', 1), whole('sessions', 'playing sessions they were played in', 1), whole('spins_that_paid', 'how many of the spins paid something'),
+    ...streakLengths.flatMap(k => [whole(`streaks_of_${k}_or_more`, `streaks of at least ${k} dead spins in one session; a longer one counts once`), figure(`streaks_of_${k}_or_more_by_chance`, 'how many of them a draw without memory makes on average, with the same sessions and the same share of dead spins')]),
+    whole('longest_streak', 'dead spins in the longest streak'),
+  ]),
+  primaryKey: ['slot'],
+});
+
+// money-split/: of every 100 bet on standard spins, what ordinary spins gave back, what bonus rounds gave back and what the game kept. Counted
+// from the rounds above by tools/money-split.mjs, which writes the table and the figures in money-split/README.md.
+const splitOf = s => { const { ci95: [low, high], stated } = s.modes.find(m => m.mode === 'standard'); return { slot: s.slot, game: s.game, rows: s.standard, other: s.other?.started, low, high, stated: stated.value }; };
+const split = fs.existsSync(path.join(root, 'money-split')) ? writeSplit(root, studies.filter(s => s.standard.length).map(splitOf)) : null;
+const per100 = (name, description, constraints) => figure(name, `${description}, per 100 credits bet`, constraints);
+const splitTable = split && guideTable({
+  name: 'money-split', path: 'money-split/slots.csv', guide: 'how-do-online-slots-work',
+  title: 'Where 100 credits in bets go: what ordinary spins gave back, what bonus rounds gave back and what the game kept, per slot',
+  about: rows => `One row per slot: ${rows.length} slots, ${fmt(split.spins)} standard spins. Counts with luck in them, not the RTP of the games.`,
+  fields: inOrder(splitFields, [
+    slotField, whole('standard_spins', 'standard spins of the study', 1), whole('bonus_rounds', 'how many of them held a bonus round', 1),
+    per100('ordinary_spins_gave_back', 'what the spins without a bonus round paid'), per100('bonus_rounds_gave_back', 'what the spins with a bonus round paid, everything in the round included'),
+    per100('game_kept', 'what did not come back (below zero where more came back than was bet)', {}), per100('returned', 'ordinary spins and bonus rounds together'),
+    per100('returned_low_95', 'lower end of the 95% range of that return'), per100('returned_high_95', 'upper end of that range'),
+    figure('best_hundredth_brought_percent', 'share of all money that came back which the best 1 in 100 spins brought, in percent', share), figure('paid_nothing_percent', 'spins that paid nothing, in percent', share),
+    figure('paid_less_than_cost_percent', 'spins that paid something, but less than they cost, in percent', share), figure('paid_more_than_cost_percent', 'spins that paid more than they cost, in percent', share),
+  ]),
+  primaryKey: ['slot'],
+});
+
+// super-scatters/bonuses.csv.gz: the prize a super scatter pays beside the free spins, on the one counted slot where the study names it. The prizes
+// follow from the number of super scatters, as the help screen of the game gives them: the ones at the start together, the added ones per time.
+const superPrizes = { 1: 100, 2: 500, 3: 5000, 4: 50000 }, prizesOf = count => count ? Object.keys(superPrizes).map(Number).filter(size => size <= count).flatMap(size => prizesOf(count - size).map(rest => superPrizes[size] + rest)) : [0];
+const prizeCourse = guideTable({
+  name: 'bonuses-with-super-scatters', path: 'super-scatters/bonuses.csv.gz', guide: '/studies/sugar-rush-super-scatter-standard-v-ante-v-two-bonus-buys',
+  title: 'What the super scatters of every bonus paid',
+  about: rows => `One row per bonus, the ones from spins and the bought ones: ${fmt(rows.length)} on ${new Set(rows.map(row => row.slot)).size === 1 ? 'Sugar Rush Super Scatter' : `${new Set(rows.map(row => row.slot)).size} slots`}. How it was made: super-scatters/README.md.`,
+  fields: [
+    slotField, ...placeFields('way_of_playing'),
+    whole('scatters', 'scatters on the screen that started the free spins, super scatters included', 3),
+    whole('super_scatters_at_start', 'how many of them were super scatters'),
+    whole('super_scatters_during', 'super scatters on the screens that added free spins'),
+    whole('prize_x_bet', 'what the super scatters paid, at the start and during the free spins together, as a multiple of the standard bet'),
+    whole('free_spins', 'free spins played in all, those won on the way included', 1),
+    figure('total_x_bet', 'what the whole round paid, the prize included, as a multiple of the standard bet'),
+  ],
+  primaryKey: ['slot', 'way_of_playing', 'session', 'round'],
+});
+const prizeWays = wholeWays(prizeCourse, (row, s, mode, round) => {
+  const [scatters, atStart, during, prize, played] = prizeCourse.fields.slice(4, 9).map(field => Number(row[field.name])), begun = startLine.get([row.slot, mode, row.session, row.round].join());
+  if (begun && (Number(begun.super_scatters) !== atStart || Number(begun.free_spins_played) !== played || (during && played === Number(begun.free_spins_at_start)))) return false;
+  return stepsOf(s, mode, round) === played && atStart <= scatters && prizesOf(during).includes(prize - (superPrizes[atStart] ?? 0)) && prize <= Number(row.total_x_bet) + 1e-9;
+});
+if (prizeCourse) {
+  if (new Set(prizeWays.map(way => way.slot)).size !== 1) throw new Error(`${prizeCourse.path}: another slot than Sugar Rush Super Scatter; read super-scatters/README.md again`);
+  // Every single prize: what is left after the prize of the start was won during the free spins.
+  const single = rows => { const seen = Object.fromEntries(Object.values(superPrizes).map(size => [size, 0])); for (const row of rows) { const first = superPrizes[row.super_scatters_at_start] ?? 0; if (first) seen[first] += 1; let rest = Number(row.prize_x_bet) - first; for (const size of Object.values(superPrizes).reverse()) while (rest >= size) { seen[size] += 1; rest -= size; } } return seen; };
+  const withPrize = rows => rows.filter(row => Number(row.prize_x_bet)).length, line = (name, rows) => `| ${name} | ${[rows.length, withPrize(rows), ...Object.values(single(rows))].map(fmt).join(' | ')} |`;
+  prizeCourse.single = single(prizeCourse.rows); prizeCourse.withPrize = withPrize(prizeCourse.rows);
+  mustSay('super-scatters/README.md', [
+    `**${fmt(prizeCourse.rows.length)} bonuses on ${prizeWays[0].s.game}, ${prizeWays.length} ways of playing**`,
+    ...prizeWays.map(way => line({ standard: 'Standard bet', ante: 'Ante bet', bonus_buy: 'Bonus buy', super_bonus_buy: 'Super bonus buy' }[way.mode], way.rows)), line('Together', prizeCourse.rows),
+    `${word(prizeCourse.rows.filter(row => Number(row.super_scatters_at_start) && Number(row.super_scatters_during)).length).replace(/^./, letter => letter.toUpperCase())} bonuses had a prize at the start and another one during the free spins`,
+  ]);
+}
+
 // What README.md, LICENSE-DATA.md and the abstract say about each guide or page; one whose files are not in this folder is left out.
 const guides = [
   { tables: [sameSlot], credit: 'for the slots under another name', says: () => `${sameSlot.rows.length} slots in ${sameGroups.length} groups that open with the same settings and carry the same stated figures under different names, found among 1,194 demos of ten studios` },
@@ -766,11 +982,19 @@ const guides = [
   { tables: [topPrizes], credit: 'for the rounds with the top prize', says: () => `the ${word(topPrizes.rows.length)} bought bonuses that were paid the top prize of their game, with the free spins that were left and what the reels showed when it stopped` },
   { tables: [bonusCourse], credit: 'for the bonuses spin by spin', says: () => `what ${fmt(bonusCourse.rows.length)} bought bonuses on ${new Set(bonusCourse.rows.map(row => row.slot)).size} slots stood at after every free spin` },
   { tables: [placeCourse], credit: 'for the free spins by place', says: () => `what ${fmt(placeCourse.rows.length)} bonuses on ${new Set(placeCourse.rows.map(row => row.slot)).size} slots stood at after every free spin, the ones from spins and the bought ones, and when the fisherman collected: on Big Bass Bonanza the seventh free spin paid something in ${Math.round(bassPlaces.places[6])} of 100 bonuses, the first six in ${firstSix.join(' to ')}` },
+  { tables: [startCourse], how: 'more-scatters/README.md', credit: 'for the number of scatters', says: () => `with how many scatters ${fmt(startCourse.rows.length)} bonuses on ${new Set(startWays.map(way => way.slot)).size} slots began, how many free spins that gave and what they paid: where a fourth scatter starts more free spins, the usual bonus with four paid ${oneMore.times.toFixed(1)} times the usual one with three (${fmt(oneMore.bonuses)} bonuses from spins)` },
+  { tables: [multiplied], how: 'multipliers/README.md', credit: 'for the wins and multipliers', says: () => `what the free spins of ${fmt(multiplied.rows.length)} bonuses on ${new Set(multipliedWays.map(way => way.slot)).size} slots won before the multipliers and what they paid with them: of every 100 credits the free spins of a normal bonus buy paid, ${multiplied.due.join(' to ')} were there because a win was multiplied, depending on the slot` },
+  { tables: [splashCourse], how: 'splash-extras/README.md', credit: 'for the Big Bass Splash modifiers', says: () => `which of the five modifiers ${fmt(splashCourse.rows.length)} bonuses on the ${word(new Set(splashWays.map(way => way.slot)).size)} Big Bass Splash slots got before their free spins, and what they paid: with a start from level 2 the usual bonus paid ${splashCourse.worth[0].times.toFixed(1)} times as much as a like one without (${fmt(splashCourse.worth[0].bonuses)} bonuses; looked at afterwards, not a question written down beforehand)` },
+  { tables: [prizeCourse], how: 'super-scatters/README.md', credit: 'for the prizes of the super scatters', says: () => `what the super scatters paid in each of ${fmt(prizeCourse.rows.length)} bonuses on Sugar Rush Super Scatter: ${fmt(prizeCourse.withPrize)} had such a prize, 100 times the bet came ${fmt(prizeCourse.single[100])} times, 500 times the bet ${fmt(prizeCourse.single[500])} times and 5,000 times the bet ${fmt(prizeCourse.single[5000])} times, all in the free demo (looked at afterwards, not a question written down beforehand)` },
+  { tables: [memoryTests, memoryStreaks], how: 'rng-memory/README.md', credit: 'for the test of the random number generator', says: () => `whether the random number generator of a slot remembers the last spin, tested on ${fmt(memory.spins)} counted standard spins of ${memory.slots.length} slots: after a spin that paid the next one paid something ${memory.totals[0].after.toFixed(1)} times in 100, after a spin that paid nothing ${memory.totals[0].other.toFixed(1)} times in 100; with the streaks of dead spins beside the number that chance alone makes` },
+  { tables: [splitTable], how: 'money-split/README.md', credit: 'for the division of the money', says: () => `where the money goes on ${split.slots.length} counted slots: of every $100 bet on ${fmt(split.spins)} standard spins, ordinary spins gave back $${split.average.ordinary.toFixed(2)}, bonus rounds $${split.average.bonus.toFixed(2)}, and the game kept $${split.average.kept.toFixed(2)}, on average over the slots (a count with luck in it, not their RTP)` },
 ].filter(guide => guide.tables.every(Boolean)).map(guide => ({ ...guide, url: guide.tables[0].guide, files: [...guide.tables.map(table => table.path), ...(guide.also ?? [])] }));
 const guideTables = guides.flatMap(guide => guide.tables);
 const withOther = studies.filter(s => s.other), withFeedings = studies.filter(s => s.feedings);
 const collectionTitle = `SlotAudit data: ${studies.length} studies, ${fmt(total)} counted slot rounds from official studio demos`;
-const abstract = `Round-by-round results of online slots, counted by SlotAudit (${site}) in the studios' official demo versions: ${studies.length} studies, ${fmt(total)} paid rounds. ` +
+// What SlotAudit is, in the same words on every place that holds the data, with the counts of this version.
+const opening = `counts slot rounds in the studios' free demos and publishes every counted round as open data: ${studies.length} studies, ${fmt(total)} paid rounds. Run by Matze Karajanov. No casino or studio pays for a number.`;
+const abstract = `SlotAudit (${site}) ${opening} ` +
   'Each study holds every counted round (mode, session, round, cost, return, free-spin steps), its analysis.json (the returns with their 95% ranges and the other figures of that file), a manifest of what was registered before counting with file digests, and reproduce.cjs, which rebuilds analysis.json from the rounds. ' +
   (withOther.length ? `For ${andList(withOther.map(s => s.game))}, other-bonuses.csv lists every counted round that started a bonus other than free spins (a respin or a bonus wheel): descriptive counts, read from the game's messages afterwards. ` : '') +
   (withFeedings.length ? `For ${andList(withFeedings.map(s => s.game))}, fishermen.csv lists every counted spin that fed one of the fishermen beside the reels, read from the game's messages afterwards. ` : '') +
@@ -869,18 +1093,35 @@ fs.writeFileSync(path.join(root, 'datapackage.json'), JSON.stringify(datapackage
 const paper = { doi: '10.5281/zenodo.25591067', published: '2026-12-24', title: "1,878,000 counted rounds of 23 online slot games: an open, round-by-round data set from the studio's official demos" };
 
 // .zenodo.json (read by Zenodo's GitHub integration; it takes precedence over CITATION.cff there)
-const studyList = studies.map(s => `<li><a href="${s.url}">${s.title}</a> (${fmt(s.rounds)} rounds)</li>`).join('');
+// The description is short and has few links, as Zenodo advises (https://support.zenodo.org/help/en-gb/2/146): every study, guide and page of the
+// site stands under related_identifiers below, which Zenodo shows as related works.
+const page = (url, words = url) => `<a href="${url}">${words}</a>`;
+const among = [scatterSlots && `where the scatters stood on ${fmt(scatterSum('spins'))} spins`, bonusCourse && `what ${fmt(bonusCourse.rows.length)} bought bonuses stood at after every free spin`, winStated && `the odds of winning that Pragmatic Play itself states for ${new Set(winStated.rows.map(row => row.slot)).size} slots (stated, not measured)`].filter(Boolean);
+// What the AI did, in the same words in the README, on both cards and at Zenodo. The README comes from the site's builder: a release stops when it came without it.
+const whatTheAIDid = 'An AI model, Claude (Anthropic), did most of the work on the code, the texts and the checks in this data set, working on my instructions. Every round was played in the studio\'s own demo; none of them was made by a model. SlotAudit is my project, and I am responsible for what it publishes.';
+for (const file of ['README.md', 'mirrors/huggingface/README.md', 'mirrors/kaggle/dataset/dataset-metadata.json']) if (!fs.readFileSync(path.join(root, file), 'utf8').includes(whatTheAIDid)) throw new Error(`${file} does not say what the AI did`);
+const forZenodo = [
+  `${page(site, 'SlotAudit')} ${opening}`,
+  `The slots: ${andList([...new Set(studies.map(s => s.game))].sort((a, b) => a.localeCompare(b)))}.`,
+  'Each study holds every counted round (mode, session, round, cost, return, free-spin steps), analysis.json (the returns with their 95% ranges and the other figures of that file), manifest.json (what was registered before counting, with file digests) and reproduce.cjs, which rebuilds analysis.json from the rounds. summary.csv has one line per study and mode.',
+  hasCasinos && `The casino table (casinos/stated-rtp.csv, ${casinoRows.toLocaleString('en-US')} rows) holds figures stated by the casinos on their own public game pages, not measured; source ${page(`${site}/casinos`)}.`,
+  guideTables.length && `The other tables each belong to a page on the site.${among.length ? ` They show, among other things, ${andList(among)}.` : ''} DATA-DICTIONARY.md explains their columns.`,
+  `Demo credits, not money; a count of one sample, not proof of a game's true return and not a statement about any casino. The method is at ${page(`${site}/methodology`)}.`,
+  knownIssue.replaceAll('`', ''),
+  'Data under CC BY 4.0, scripts under MIT. Credit SlotAudit and link the page your figures come from; LICENSE-DATA.md names it for every table.',
+  whatTheAIDid,
+].filter(Boolean).map(text => `<p>${text}</p>`).join('');
 const zenodo = {
   upload_type: 'dataset', title: collectionTitle, version, language: 'eng', access_right: 'open', license: 'cc-by-4.0', imprint_publisher: 'SlotAudit',
   creators: [{ name: 'Karajanov, Matze', affiliation: 'SlotAudit', orcid }],
-  description: `<p>${abstract}</p><p>Studies in this version:</p><ul>${studyList}</ul>${hasCasinos ? `<p>The casino table (casinos/stated-rtp.csv, ${casinoRows.toLocaleString('en-US')} rows) holds figures stated by the casinos on their own public game pages, not measured; source <a href="${site}/casinos">${site}/casinos</a>.</p>` : ''}<p>Data files (rounds.csv, ${withOther.length ? 'other-bonuses.csv, ' : ''}${withFeedings.length ? 'fishermen.csv, ' : ''}analysis.json, manifest.json, summary.csv${hasCasinos ? ', casinos/stated-rtp.csv' : ''}${hoursBytes ? ', time-of-day/hours.csv' : ''}${guides.flatMap(guide => guide.files).map(file => `, ${file}`).join('')}) under CC BY 4.0; scripts under MIT. Credit SlotAudit and link the study page you used${hasCasinos ? ', or https://slotaudit.com/casinos for the casino table' : ''}${hoursBytes ? `, or ${hoursGuide} for the clock hours` : ''}${guideTables.length ? ', or for each other table the page given above as its source' : ''}.</p><p>${knownIssue.replaceAll('`', '')}</p>`,
+  description: forZenodo,
   keywords,
   related_identifiers: [
     { identifier: `${site}/studies`, relation: 'isSupplementTo', scheme: 'url', resource_type: 'publication-report' },
     { identifier: `${site}/methodology`, relation: 'isDocumentedBy', scheme: 'url', resource_type: 'publication-other' },
     { identifier: paper.doi, relation: 'isDocumentedBy', scheme: 'doi', resource_type: 'publication-preprint' },
     ...(hasCasinos ? [{ identifier: `${site}/casinos`, relation: 'isSupplementTo', scheme: 'url', resource_type: 'publication-report' }] : []),
-    ...[...new Set([...(hoursBytes ? [hoursGuide] : []), ...guideTables.map(table => table.guide)])].filter(url => url !== `${site}/methodology`).map(identifier => ({ identifier, relation: 'isSupplementTo', scheme: 'url', resource_type: 'publication-article' })),
+    ...[...new Set([...(hoursBytes ? [hoursGuide] : []), ...guideTables.map(table => table.guide)])].filter(url => url !== `${site}/methodology` && !studies.some(s => s.url === url)).map(identifier => ({ identifier, relation: 'isSupplementTo', scheme: 'url', resource_type: 'publication-article' })),
     ...studies.map(s => ({ identifier: s.url, relation: 'isSupplementTo', scheme: 'url', resource_type: 'publication-report' })),
     { identifier: repository, relation: 'isSupplementTo', scheme: 'url', resource_type: 'dataset' },
     { identifier: `${site}/data`, relation: 'isSupplementTo', scheme: 'url', resource_type: 'dataset' },
@@ -961,7 +1202,7 @@ const rewrite = (file, pattern, value) => { const at = path.join(root, file); fs
 const code = items => andList(items.map(item => `\`${item}\``)), hoursFile = hoursBytes ? ['time-of-day/hours.csv'] : [];
 rewrite('README.md', /(?<=- `casinos\/stated-rtp\.csv`[^\n]*\n)(?:- `[a-z-]+\/[a-z-]+\.csv(?:\.gz)?`[^\n]*\n)*(?=- `notebooks\/)/,
   hoursFile.map(file => `- \`${file}\`: standard spins by the clock hour in which they were played, one row per slot and hour: how many, how many paid anything and what came back per 100 staked. Source ${hoursGuide}. Method, columns and the study behind each slot: \`time-of-day/README.md\`.\n`).join('') +
-  guides.map(guide => `- ${code(guide.files)}: ${guide.says()}. Source ${guide.url}. Columns and how it was made: \`DATA-DICTIONARY.md\`.\n`).join(''));
+  guides.map(guide => `- ${code(guide.files)}: ${guide.says()}. Source ${guide.url}. Columns and how it was made: \`${guide.how ?? 'DATA-DICTIONARY.md'}\`.\n`).join(''));
 rewrite('README.md', /(?<=- \*\*Method\*\* and \*\*corrections\*\*: [^\n]*\n\n)(?:## Known issues\n\n(?:- [^\n]*\n)+\n)?/, `## Known issues\n\n- ${oneTooMany.replace(/^in /, 'In ').replace(' Source: ', ' The files stay as they were published; `DATA-DICTIONARY.md` gives the right numbers. Source: ')}\n\n`);
 rewrite('LICENSE-DATA.md', /Applies to every `rounds\.csv`[^\n]*/, `Applies to every ${code(['rounds.csv', ...(withOther.length ? ['other-bonuses.csv'] : []), ...(withFeedings.length ? ['fishermen.csv'] : []), 'analysis.json', 'manifest.json'])} in this repository, to \`summary.csv\`, to ${code(['casinos/stated-rtp.csv', ...hoursFile, ...guides.flatMap(guide => guide.files)])}.`);
 rewrite('LICENSE-DATA.md', /\(for the casino table: [^\n]*\)(?=, and say if you changed it)/, `(for the casino table: ${site}/casinos, and say the figures are stated by the casinos, not measured${hoursFile.map(() => `; for the clock hours: ${hoursGuide}`).join('')}${guides.map(guide => `; ${guide.credit}: ${guide.url}`).join('')})`);
@@ -995,6 +1236,18 @@ if (placeCourse) {
   rewrite('DATA-DICTIONARY.md', /the seventh free spin paid something in \d+ of 100 bonuses and the first six in \d+ to \d+, in one count of [\d,]+ bonuses/, `the seventh free spin paid something in ${Math.round(bassPlaces.places[6])} of 100 bonuses and the first six in ${firstSix.join(' to ')}, in one count of ${fmt(bassPlaces.bonuses)} bonuses`);
   rewrite('DATA-DICTIONARY.md', /in \d+ of 100 cases when nothing had come yet, and in \d+ at the same place/, `in ${Math.round(fishingPlaces.next)} of 100 cases when nothing had come yet, and in ${Math.round(fishingPlaces.same)} at the same place`);
 }
+if (startCourse) {
+  const file = 'more-scatters/README.md', apart = startWays.filter(way => way.apart), part = Map.groupBy(startWays.filter(way => way.rows + way.apart !== way.counted), way => way.s), always = studies.filter(s => !startWays.some(way => way.s === s) && !(noScatterFile[s.game] ?? '').startsWith('the recordings')).map(s => s.game);
+  rewrite(file, /\*\*[\d,]+ bonuses on \d+ slots, \d+ ways of playing\*\*/, `**${fmt(startCourse.rows.length)} bonuses on ${new Set(startWays.map(way => way.slot)).size} slots, ${startWays.length} ways of playing**`);
+  rewrite(file, /\*\*Big Bass Trophy Catch:\*\* [\d,]+ of its bonuses/, `**${andList([...new Set(apart.map(way => way.s.game))])}:** ${fmt(apart.reduce((sum, way) => sum + way.apart, 0))} of its bonuses`);
+  rewrite(file, /(?<=- )\*\*Sugar Rush 1000:\*\* [\d,]+ of its [\d,]+ bonuses/, [...part].map(([s, own]) => `**${s.game}:** ${fmt(own.reduce((sum, way) => sum + way.rows, 0))} of its ${fmt(own.reduce((sum, way) => sum + way.counted, 0))} bonuses`).join('; '));
+  // Only a person can say that every bonus of a slot begins with three scatters, so a new name does not come in by itself.
+  const threeOnly = /(?<=no longer complete\); )[^\n]*(?= \(a bonus there always begins with exactly three scatters\))/, saidThree = fs.readFileSync(path.join(root, file), 'utf8').match(threeOnly)?.[0] ?? '', notSaid = always.filter(name => !saidThree.split(/, | and /).includes(name));
+  if (notSaid.length) throw new Error(`${file}: ${startCourse.path} has no line for ${andList(notSaid)}. Add its bonuses, or its name to the slots where a bonus always begins with exactly three scatters`);
+  rewrite(file, threeOnly, andList(always.sort((a, b) => a.localeCompare(b))));
+  rewrite(file, /\(\d+ slots\), four scatters from ordinary and ante spins began with [\d.]+ times as many free spins and usually paid [\d.]+ times as much, over [\d,]+ bonuses; [\d,]+ of those come from Big Bass Splash 1000\. Bought: [\d.]+ times, over [\d,]+\./, `(${longerSlots.size} slots), four scatters from ordinary and ante spins began with ${oneMore.start.toFixed(2)} times as many free spins and usually paid ${oneMore.times.toFixed(2)} times as much, over ${fmt(oneMore.bonuses)} bonuses; ${fmt(oneMore.of('big-bass-splash-1000'))} of those come from Big Bass Splash 1000. Bought: ${oneMoreBought.times.toFixed(2)} times, over ${fmt(oneMoreBought.bonuses)}.`);
+  rewrite(file, /\(\d+ slots\), a bonus with more scatters usually paid [\d.]+ times as much without that payment, over [\d,]+ bonuses/, `(${new Set(startWays.map(way => way.slot)).size - longerSlots.size} slots), a bonus with more scatters usually paid ${payOnly.times.toFixed(2)} times as much without that payment, over ${fmt(payOnly.bonuses)} bonuses`);
+}
 if (scatterFiles.length) {
   const short = andList(scatterFiles.filter(own => own.fewer).map(own => `${own.fewer} on ${own.study.game}`));
   rewrite('DATA-DICTIONARY.md', /\*\*\d+ slots, [\d,]+ standard spins\*\*, [\d,]+ of them one short and [\d,]+ with a bonus/, `**${scatterFiles.length} slots, ${fmt(scatterSum('spins'))} standard spins**, ${fmt(scatterSum('short'))} of them one short and ${fmt(scatterSum('bonuses'))} with a bonus`);
@@ -1020,9 +1273,62 @@ const cardText = (text, where) => {
   out = put(out, /(?<=## Limits\n\n)(?:- Known issue: [^\n]*\n)?/, `- ${knownIssue}\n`, where);
   return putAll(out, /SlotAudit data: \d+ studies, [\d,]+ counted slot rounds from official studio demos/, collectionTitle, where);
 };
+// The short answers in README.md and on the cards of Hugging Face and Kaggle. Every figure comes from the tables above; the tool stops when a figure no
+// longer carries the words beside it, so read the guide and write the line anew then.
+const guidePage = id => `${site}/guides/${id}`, added = (rows, field) => rows.reduce((sum, row) => sum + Number(row[field]), 0), holds = (fits, what) => { if (!fits) throw new Error(`the short answers no longer fit: ${what}`); };
+const besideAny = (rows, looked, did, any) => { // the share that did it, and any spin of the same slots in the same proportion; both in 100, and no further apart than chance explains
+  const spins = added(rows, looked), own = added(rows, did) / spins, all = rows.reduce((sum, row) => sum + row[looked] * row[any], 0) / spins / 100;
+  holds(Math.abs(own - all) < 2.58 * Math.sqrt(all * (1 - all) / spins), `${rows[0].comparison}: ${100 * own} against ${100 * all} in 100`);
+  return [own, all].map(share => (100 * share).toFixed(1));
+};
+// The free spins after a dry stretch, counted once when it reaches 300 standard spins in one session, beside every spin with 100 more after it.
+const afterDry = () => {
+  const { standard } = studies.find(s => s.slug === 'gates-of-olympus-1000-standard-v-ante'), seen = { cases: 0, came: 0, spins: 0, brought: 0 };
+  for (const own of Map.groupBy(standard, row => row.session).values()) {
+    const free = own.map(row => Number(row.free) > 0);
+    for (let at = 0, stretch = 0; at + 100 < free.length; at++) {
+      const comes = free.slice(at + 1, at + 101).includes(true); stretch = free[at] ? 0 : stretch + 1;
+      seen.spins++; seen.brought += comes; if (stretch === 300) { seen.cases++; seen.came += comes; }
+    }
+  }
+  const any = seen.brought / seen.spins;
+  holds(seen.cases < 100 && Math.abs(seen.came / seen.cases - any) < 1.96 * Math.sqrt(any * (1 - any) / seen.cases), `after 300 dry spins ${seen.came} of ${seen.cases}, any spin ${100 * any} in 100`);
+  return { ...seen, share: Math.round(100 * seen.came / seen.cases), any: Math.round(100 * any) };
+};
+const shortAnswers = () => {
+  const before = beforeBonus.rows.filter(row => row.comparison === '25 spins before a bonus: paid something'), after = afterBonus.rows.filter(row => row.mode === 'standard' && row.comparison === '100 spins after a bonus: paid something');
+  const near = besideAny(before, 'spins_looked_at', 'spins_that_did_it', 'any_spin_percent'), next = besideAny(after, 'looked_at', 'did_it', 'any_time_percent');
+  const bonuses = studies.filter(s => before.some(row => row.slot === s.slot)).reduce((sum, s) => sum + s.standard.filter(row => Number(row.free) > 0).length, 0);
+  const hours = [...Map.groupBy(hoursBytes.toString('utf8').trim().split(/\r?\n/).slice(1).map(line => line.split(',')), cells => cells[0]).values()].map(rows => rows.map(([, , spins, paid]) => [Number(spins), Number(paid)]));
+  const apart = hours.reduce(([sum, free], rows) => { const p = rows.reduce((all, [, paid]) => all + paid, 0) / rows.reduce((all, [spins]) => all + spins, 0); return [sum + rows.reduce((all, [spins, paid]) => all + (paid - spins * p) ** 2 / (spins * p * (1 - p)), 0), free + rows.length - 1]; }, [0, 0]);
+  holds((apart[0] - apart[1]) / Math.sqrt(2 * apart[1]) < 2.58, `the hours differ by more than chance explains (${apart.join(', ')})`);
+  const short = scatterSum('short') / scatterSum('bonuses'), [up, ahead] = ['stood_50_bets_ahead_percent', 'ended_ahead_percent'].map(name => Math.round(added(whenToStop.rows, name) / whenToStop.rows.length));          // every slot weighs the same, as on the guide
+  const dry = afterDry();
+  const back = [halfway.badBack / halfway.bad, halfway.back / bonusCourse.rows.length].map(share => Math.round(100 * share));
+  const newest = [...Map.groupBy(winStated.rows.filter(row => row.option === 'Normal spin'), row => row.slot).values()].map(rows => Number(rows.reduce((best, row) => Number(row.rtp_version) > Number(best.rtp_version) ? row : best).stated_one_in)).sort((a, b) => a - b);
+  holds(short > 5 && up - ahead >= 5 && back[0] * 1.5 < back[1] && payOnly.times < 1.15, `scatters ${short}, evenings ${up} and ${ahead}, bonuses ${back}, other slots ${payOnly.times}`);
+  return [
+    ...(split ? [['How do online slots work?', `You press spin, a server draws the result at random, and the reels show what it drew. Of every $100 bet on ${split.slots.length} counted slots, ordinary spins gave back $${split.average.ordinary.toFixed(2)} and bonus rounds $${split.average.bonus.toFixed(2)}. The game kept $${split.average.kept.toFixed(2)}.`, 'how-do-online-slots-work']] : []),
+    ['Does the random number generator (RNG) of a slot remember the last spin?', `There is no sign of it. In ${fmt(memory.spins)} counted spins on ${memory.slots.length} slots, the next spin paid something ${memory.totals[0].after.toFixed(1)} times in 100 after a spin that paid, and ${memory.totals[0].other.toFixed(1)} times in 100 after a spin that paid nothing.`, memoryGuide],
+    ['Does the next spin pay more often after ten dead spins in a row?', `No. It paid something ${memory.totals[2].after.toFixed(1)} times in 100, and other spins on the same slots ${memory.totals[2].other.toFixed(1)} times in 100.`, memoryGuide],
+    ['Is a slot due after a long losing streak?', `No. On Gates of Olympus 1000 the free spins came within 100 spins in ${dry.came} of ${dry.cases} cases after 300 standard spins without them, ${dry.share} in 100. For any 100 spins it was ${dry.any} in 100. With only ${dry.cases} cases luck alone can make that gap.`, 'is-a-slot-ever-due'],
+    ['Can you tell when a slot is about to pay?', `No. Of the 25 spins just before each of ${fmt(bonuses)} bonuses on ${before.length} slots, ${near[0]} in 100 paid something. Of all spins on the same slots it was ${near[1]} in 100.`, 'can-you-tell-when-a-slot-will-pay'],
+    ['Should you stop playing after a bonus?', `The slot gives no reason to. Of the 100 spins after each bonus, ${next[0]} in 100 paid something. Of all spins on the same slots it was ${next[1]} in 100.`, 'should-you-stop-after-a-bonus'],
+    ['When should you stop playing a slot?', `When the money or the time you set is up: no moment on the slot is better than another. In ${fmt(evenings)} counted evenings of 500 spins, with each of the ${whenToStop.rows.length} slots weighing the same, ${up} in 100 stood 50 bets ahead at some point and ${ahead} in 100 ended ahead.`, 'when-to-stop-playing-a-slot'],
+    ['Do slots pay more at night?', `No. Over ${fmt(hourSpins)} spins on ${hourSlots.length} slots the hour made no difference to how often a spin paid.`, 'do-slots-pay-more-at-night'],
+    ['Why do you keep getting two scatters and no bonus?', `Because one scatter short is about ${Math.round(short)} times as common as the bonus: ${fmt(scatterSum('short'))} times against ${fmt(scatterSum('bonuses'))}, in ${fmt(scatterSum('spins'))} spins on ${scatterFiles.length} slots.`, 'why-do-you-keep-getting-two-scatters'],
+    ['Do four scatters give a better bonus than three?', `Only where the fourth also gives more free spins. There the usual bonus with four paid about ${oneMore.times.toFixed(1)} times as much as one with three. On the other slots it was no better.`, 'do-more-scatters-give-a-better-bonus'],
+    ['Can a bonus that starts badly still pay?', `Yes, but not often. Of the bought bonuses that stood below a tenth of their price halfway, ${back[0]} in 100 still earned it back. Of all ${fmt(bonusCourse.rows.length)} it was ${back[1]} in 100.`, 'can-a-bad-bonus-still-pay'],
+    ['How often does a spin give back more than it cost?', `About 1 in ${Math.round(quantile(newest, 0.5))} spins, on the middle one of ${newest.length} Pragmatic Play slots. These are the studio's own figures: stated, not measured.`, 'what-are-the-odds-of-winning-on-a-slot'],
+  ].map(([question, answer, guide]) => `- **${question}** ${answer} Source: ${guidePage(guide)}\n`).join('');
+};
+const withAnswers = guides.length && memory && hoursBytes ? shortAnswers() : null;
+const answersIn = (text, intro, before, where) => withAnswers ? put(text.replace(/## Short answers\n\n[^\n]*\n\n(?:- \*\*[^\n]*\n)+\n/, ''), new RegExp(`(?=${before}\\n)`), `## Short answers\n\n${intro}\n\n${withAnswers}\n`, where) : text;
+fs.writeFileSync(path.join(root, 'README.md'), answersIn(fs.readFileSync(path.join(root, 'README.md'), 'utf8'), 'What the rounds and the tables in this repository say. Each page has the charts, the method and the limits.', '## Questions answered, with the rounds to check them', 'README.md'));
+const answersOnCard = (text, where) => answersIn(text, `What the rounds and the tables made from them say. Each page has the charts, the method and the limits; the tables are at https://github.com/slotaudit/slotaudit-data`, '## The studies', where);
 const card = (file, change) => { const at = path.join(root, 'mirrors', file); if (fs.existsSync(at)) fs.writeFileSync(at, change(fs.readFileSync(at, 'utf8'), `mirrors/${file}`)); };
 card('huggingface/README.md', (text, where) => {
-  let out = cardText(text, where);
+  let out = answersOnCard(cardText(text, where), where);
   out = put(out, /- `mode`: [^\n]+/, modeLine, where);
   out = put(out, /\| `rounds` \(default\) \| `rounds\.parquet` \| [\d,]+ \|/, `| \`rounds\` (default) | \`rounds.parquet\` | ${fmt(total)} |`, where);
   return put(out, /\| `summary` \| `summary\.parquet`, the same rows also as `summary\.csv` \| \d+ \|[^|\n]*\|/, `| \`summary\` | \`summary.parquet\`, the same rows also as \`summary.csv\` | ${summaryRows} | one study and mode: the stated RTP and who states it, what the sample paid back, its 95% range, the middle 100-spin stretch |`, where);
@@ -1031,7 +1337,7 @@ card('kaggle/dataset/dataset-metadata.json', (text, where) => {
   const k = JSON.parse(text);
   k.title = `SlotAudit: ${fmt(total)} counted slot rounds`;
   k.subtitle = `Every counted round of ${studies.length} slot studies in official studio demos, with stated RTP`;
-  let d = cardText(k.description, where);
+  let d = answersOnCard(cardText(k.description, where), where);
   d = put(d, /- `mode`: [^\n]+/, modeLine, where);
   d = put(d, /\| `rounds\/rounds\.csv` \| [\d,]+ \|/, `| \`rounds/rounds.csv\` | ${fmt(total)} |`, where);
   d = put(d, /\| `summary\.csv` \| \d+ \|[^|\n]*\|/, `| \`summary.csv\` | ${summaryRows} | one study and mode: the stated RTP and who states it, what the sample paid back, its 95% range, the middle 100-spin stretch |`, where);

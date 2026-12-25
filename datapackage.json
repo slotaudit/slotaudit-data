@@ -2,10 +2,10 @@
   "profile": "tabular-data-package",
   "name": "slotaudit-data",
   "id": "https://doi.org/10.5281/zenodo.25420147",
-  "title": "SlotAudit data: 23 studies, 1,878,000 counted slot rounds from official studio demos",
-  "description": "Round-by-round results of online slots, counted by SlotAudit (https://slotaudit.com) in the studios' official demo versions: 23 studies, 1,878,000 paid rounds. Each study holds every counted round (mode, session, round, cost, return, free-spin steps), its analysis.json (the returns with their 95% ranges and the other figures of that file), a manifest of what was registered before counting with file digests, and reproduce.cjs, which rebuilds analysis.json from the rounds. For Wolf Gold and Wolf Gold 4 Pack, other-bonuses.csv lists every counted round that started a bonus other than free spins (a respin or a bonus wheel): descriptive counts, read from the game's messages afterwards. For Big Bass Trophy Catch, fishermen.csv lists every counted spin that fed one of the fishermen beside the reels, read from the game's messages afterwards. Demo credits, not money; a count of one sample, not proof of a game's true return and not a statement about any casino. The study pages with charts and plain answers are at https://slotaudit.com/studies; the method is at https://slotaudit.com/methodology. A second table, casinos/stated-rtp.csv, lists the RTP that licensed online casinos state on their own public game pages beside the studio's top figure (379 rows): stated by the casino, not measured; source https://slotaudit.com/casinos. A third, time-of-day/hours.csv, gives the standard spins of 15 of the studies by the clock hour in which they were played; source https://slotaudit.com/guides/do-slots-pay-more-at-night. Tables that belong to a page on the site: same-slot/groups.csv, 165 slots in 72 groups that open with the same settings and carry the same stated figures under different names, found among 1,194 demos of ten studios (https://slotaudit.com/guides/same-slot-different-name); volatility-label/results.csv, the volatility word on the rules screen of 22 counted slots beside what 100 of their standard spins gave back (https://slotaudit.com/guides/can-you-trust-slot-volatility); signs-before-a-bonus/results.csv, what the spins just before a bonus and after a big win did on 22 counted slots, beside any spin on the same slot: 14 of 242 comparisons fall outside the range of chance, where luck alone gives about 12 (https://slotaudit.com/guides/can-you-tell-when-a-slot-will-pay); after-a-bonus/results.csv, what the spins after a bonus did on 22 counted slots, and on the 11 of them that were counted with the ante bet too, beside all spins on the same slot: added up over the slots, none of the 14 comparisons differs by more than chance explains (https://slotaudit.com/guides/should-you-stop-after-a-bonus); win-odds/stated.csv and win-odds/counted.csv, the odds Pragmatic Play itself states that a spin or a bought feature pays back more than it cost, for 532 slots and per RTP version (stated, not measured), and those odds beside the counts in this repository: 62 ways of playing on 23 slots, none of which differs by more than chance explains (https://slotaudit.com/guides/what-are-the-odds-of-winning-on-a-slot); when-to-stop/results.csv, what 2,533 evenings of 500 counted standard spins did on 23 slots: how many stood 10, 25, 50 or 100 bets ahead at some moment, how many ended ahead, and how many came back to even from 50 or 100 bets down (https://slotaudit.com/guides/when-to-stop-playing-a-slot); trial-rounds/trials.csv, the trial rounds played to test the software before 16 of the 23 counts were registered, with what they cost and paid back: 137,387 rounds, none of them in a study (https://slotaudit.com/methodology); two-scatters/slots.csv, two-scatters/reels.csv and two-scatters/spins/*.csv.gz, where the scatters stood on 1,150,000 counted standard spins of 20 slots, one line per spin: 59,799 ended one scatter short of the bonus and 5,781 brought it, and in the spins after one that ended short the bonus came no more often than chance explains (https://slotaudit.com/guides/why-do-you-keep-getting-two-scatters); reel-sets/sets.csv and reel-sets/tests.csv, how often each set of reels came on 650,000 counted standard spins of 12 slots, by what went before the spin, with 48 tests, none of which found that the choice of the set depends on it (https://slotaudit.com/guides/are-all-spins-on-a-slot-the-same); max-win-reached/rounds.csv, the twelve bought bonuses that were paid the top prize of their game, with the free spins that were left and what the reels showed when it stopped (https://slotaudit.com/guides/what-happens-when-you-hit-the-max-win); bad-start/bonuses.csv.gz, what 24,000 bought bonuses on 16 slots stood at after every free spin (https://slotaudit.com/guides/can-a-bad-bonus-still-pay); free-spins-by-place/bonuses.csv.gz, what 15,325 bonuses on 8 slots stood at after every free spin, the ones from spins and the bought ones, and when the fisherman collected: on Big Bass Bonanza the seventh free spin paid something in 64 of 100 bonuses, the first six in 21 to 24 (https://slotaudit.com/guides/are-all-free-spins-in-a-bonus-the-same).",
-  "version": "1.8.0",
-  "created": "2026-12-24T00:00:00Z",
+  "title": "SlotAudit data: 24 studies, 1,980,000 counted slot rounds from official studio demos",
+  "description": "SlotAudit (https://slotaudit.com) counts slot rounds in the studios' free demos and publishes every counted round as open data: 24 studies, 1,980,000 paid rounds. Run by Matze Karajanov. No casino or studio pays for a number. Each study holds every counted round (mode, session, round, cost, return, free-spin steps), its analysis.json (the returns with their 95% ranges and the other figures of that file), a manifest of what was registered before counting with file digests, and reproduce.cjs, which rebuilds analysis.json from the rounds. For Wolf Gold and Wolf Gold 4 Pack, other-bonuses.csv lists every counted round that started a bonus other than free spins (a respin or a bonus wheel): descriptive counts, read from the game's messages afterwards. For Big Bass Trophy Catch, fishermen.csv lists every counted spin that fed one of the fishermen beside the reels, read from the game's messages afterwards. Demo credits, not money; a count of one sample, not proof of a game's true return and not a statement about any casino. The study pages with charts and plain answers are at https://slotaudit.com/studies; the method is at https://slotaudit.com/methodology. A second table, casinos/stated-rtp.csv, lists the RTP that licensed online casinos state on their own public game pages beside the studio's top figure (379 rows): stated by the casino, not measured; source https://slotaudit.com/casinos. A third, time-of-day/hours.csv, gives the standard spins of 15 of the studies by the clock hour in which they were played; source https://slotaudit.com/guides/do-slots-pay-more-at-night. Tables that belong to a page on the site: same-slot/groups.csv, 165 slots in 72 groups that open with the same settings and carry the same stated figures under different names, found among 1,194 demos of ten studios (https://slotaudit.com/guides/same-slot-different-name); volatility-label/results.csv, the volatility word on the rules screen of 23 counted slots beside what 100 of their standard spins gave back (https://slotaudit.com/guides/can-you-trust-slot-volatility); signs-before-a-bonus/results.csv, what the spins just before a bonus and after a big win did on 23 counted slots, beside any spin on the same slot: 16 of 253 comparisons fall outside the range of chance, where luck alone gives about 13 (https://slotaudit.com/guides/can-you-tell-when-a-slot-will-pay); after-a-bonus/results.csv, what the spins after a bonus did on 23 counted slots, and on the 12 of them that were counted with the ante bet too, beside all spins on the same slot: added up over the slots, none of the 14 comparisons differs by more than chance explains (https://slotaudit.com/guides/should-you-stop-after-a-bonus); win-odds/stated.csv and win-odds/counted.csv, the odds Pragmatic Play itself states that a spin or a bought feature pays back more than it cost, for 532 slots and per RTP version (stated, not measured), and those odds beside the counts in this repository: 66 ways of playing on 24 slots, none of which differs by more than chance explains (https://slotaudit.com/guides/what-are-the-odds-of-winning-on-a-slot); when-to-stop/results.csv, what 2,627 evenings of 500 counted standard spins did on 24 slots: how many stood 10, 25, 50 or 100 bets ahead at some moment, how many ended ahead, and how many came back to even from 50 or 100 bets down (https://slotaudit.com/guides/when-to-stop-playing-a-slot); trial-rounds/trials.csv, the trial rounds played to test the software before 17 of the 24 counts were registered, with what they cost and paid back: 147,079 rounds, none of them in a study (https://slotaudit.com/methodology); two-scatters/slots.csv, two-scatters/reels.csv and two-scatters/spins/*.csv.gz, where the scatters stood on 1,200,000 counted standard spins of 21 slots, one line per spin: 61,607 ended one scatter short of the bonus and 5,958 brought it, and in the spins after one that ended short the bonus came no more often than chance explains (https://slotaudit.com/guides/why-do-you-keep-getting-two-scatters); reel-sets/sets.csv and reel-sets/tests.csv, how often each set of reels came on 650,000 counted standard spins of 12 slots, by what went before the spin, with 48 tests, none of which found that the choice of the set depends on it (https://slotaudit.com/guides/are-all-spins-on-a-slot-the-same); max-win-reached/rounds.csv, the thirteen bought bonuses that were paid the top prize of their game, with the free spins that were left and what the reels showed when it stopped (https://slotaudit.com/guides/what-happens-when-you-hit-the-max-win); bad-start/bonuses.csv.gz, what 26,000 bought bonuses on 17 slots stood at after every free spin (https://slotaudit.com/guides/can-a-bad-bonus-still-pay); free-spins-by-place/bonuses.csv.gz, what 15,325 bonuses on 8 slots stood at after every free spin, the ones from spins and the bought ones, and when the fisherman collected: on Big Bass Bonanza the seventh free spin paid something in 64 of 100 bonuses, the first six in 21 to 24 (https://slotaudit.com/guides/are-all-free-spins-in-a-bonus-the-same); more-scatters/bonuses.csv.gz, with how many scatters 33,794 bonuses on 17 slots began, how many free spins that gave and what they paid: where a fourth scatter starts more free spins, the usual bonus with four paid 1.7 times the usual one with three (492 bonuses from spins) (https://slotaudit.com/guides/do-more-scatters-give-a-better-bonus); multipliers/bonuses.csv.gz, what the free spins of 10,190 bonuses on 6 slots won before the multipliers and what they paid with them: of every 100 credits the free spins of a normal bonus buy paid, 87 to 93 were there because a win was multiplied, depending on the slot (https://slotaudit.com/guides/what-makes-a-big-bonus-on-gates-of-olympus); splash-extras/bonuses.csv.gz, which of the five modifiers 8,096 bonuses on the three Big Bass Splash slots got before their free spins, and what they paid: with a start from level 2 the usual bonus paid 1.7 times as much as a like one without (1,397 bonuses; looked at afterwards, not a question written down beforehand) (https://slotaudit.com/guides/which-big-bass-splash-modifier-is-best); super-scatters/bonuses.csv.gz, what the super scatters paid in each of 3,788 bonuses on Sugar Rush Super Scatter: 423 had such a prize, 100 times the bet came 387 times, 500 times the bet 38 times and 5,000 times the bet 3 times, all in the free demo (looked at afterwards, not a question written down beforehand) (https://slotaudit.com/studies/sugar-rush-super-scatter-standard-v-ante-v-two-bonus-buys); rng-memory/results.csv and rng-memory/dead-streaks.csv, whether the random number generator of a slot remembers the last spin, tested on 1,350,000 counted standard spins of 24 slots: after a spin that paid the next one paid something 29.1 times in 100, after a spin that paid nothing 29.1 times in 100; with the streaks of dead spins beside the number that chance alone makes (https://slotaudit.com/guides/how-does-a-slot-rng-work); money-split/slots.csv, where the money goes on 24 counted slots: of every $100 bet on 1,350,000 standard spins, ordinary spins gave back $58.33, bonus rounds $38.42, and the game kept $3.25, on average over the slots (a count with luck in it, not their RTP) (https://slotaudit.com/guides/how-do-online-slots-work).",
+  "version": "1.9.0",
+  "created": "2026-12-25T00:00:00Z",
   "homepage": "https://slotaudit.com/studies",
   "keywords": [
     "slot machines",
@@ -143,8 +143,8 @@
       "encoding": "utf-8",
       "title": "The RTP licensed casinos state on their own public game pages, beside the studio's top figure (stated by the casino, not measured)",
       "description": "One row per figure, read without an account, with the date and the casino page. Source: https://slotaudit.com/casinos. Licence holders are counted per market; rows with counted_once_with are left out of totals.",
-      "bytes": 188139,
-      "hash": "sha256:6c36d8b389703c4758234f3a0badcdce50b953944fa7822f53224c1c6bbedb07",
+      "bytes": 188113,
+      "hash": "sha256:4826aa3dae375635e3ff9533157265789fe5dc6ae03e34b1941e866e9a046034",
       "sources": [
         {
           "title": "SlotAudit: the RTP casinos state",
@@ -418,9 +418,9 @@
       "mediatype": "text/csv",
       "encoding": "utf-8",
       "title": "The volatility word on a slot's own rules screen beside what its counted standard spins did",
-      "description": "One row per slot: 22 slots, 1,200,000 standard spins of the studies in this package. Source: https://slotaudit.com/guides/can-you-trust-slot-volatility. How it was made, and every column: DATA-DICTIONARY.md.",
-      "bytes": 2946,
-      "hash": "sha256:bb6a0c816c8103b84177db228500cdd6e2706cf267b17b69441556f7be1a16a3",
+      "description": "One row per slot: 23 slots, 1,250,000 standard spins of the studies in this package. Source: https://slotaudit.com/guides/can-you-trust-slot-volatility. How it was made, and every column: DATA-DICTIONARY.md.",
+      "bytes": 3069,
+      "hash": "sha256:fbf451d97077f55692a7a4546f52ab844d0c10351157bfd9f1869665f7450f9f",
       "sources": [
         {
           "title": "SlotAudit",
@@ -603,9 +603,9 @@
       "mediatype": "text/csv",
       "encoding": "utf-8",
       "title": "What the spins before a bonus and after a big win did, beside any spin on the same slot",
-      "description": "One row per slot and comparison: 242 rows, 22 slots, counted from the standard spins of the studies in this package. Source: https://slotaudit.com/guides/can-you-tell-when-a-slot-will-pay. How it was made, and every column: DATA-DICTIONARY.md.",
-      "bytes": 25967,
-      "hash": "sha256:f33a3e8ef19bd05a56c43b39244ef4fd2e78eb9bea06d3a635bf9290f903c295",
+      "description": "One row per slot and comparison: 253 rows, 23 slots, counted from the standard spins of the studies in this package. Source: https://slotaudit.com/guides/can-you-tell-when-a-slot-will-pay. How it was made, and every column: DATA-DICTIONARY.md.",
+      "bytes": 27190,
+      "hash": "sha256:09257bb746925964957dd3f3baa0f2081d2fa4bb8ce89edb17607ce10e576aff",
       "sources": [
         {
           "title": "SlotAudit",
@@ -699,9 +699,9 @@
       "mediatype": "text/csv",
       "encoding": "utf-8",
       "title": "What the spins after a bonus did, beside all spins on the same slot",
-      "description": "One row per way of spinning, comparison and slot: 462 rows, 22 slots, counted from the standard and ante spins of the studies in this package. Source: https://slotaudit.com/guides/should-you-stop-after-a-bonus. How it was made, and every column: DATA-DICTIONARY.md.",
-      "bytes": 45665,
-      "hash": "sha256:421e0491a7cd6bc7d95feda46a8d5ce4b4aa51765f0f6681158fe8a939a1fa21",
+      "description": "One row per way of spinning, comparison and slot: 490 rows, 23 slots, counted from the standard and ante spins of the studies in this package. Source: https://slotaudit.com/guides/should-you-stop-after-a-bonus. How it was made, and every column: DATA-DICTIONARY.md.",
+      "bytes": 48551,
+      "hash": "sha256:81367dbd863e0f9ac361aa1a2f407c7e51e419867b372f75ee9f03ebe92c2e74",
       "sources": [
         {
           "title": "SlotAudit",
@@ -862,9 +862,9 @@
       "mediatype": "text/csv",
       "encoding": "utf-8",
       "title": "Pragmatic Play's stated odds of winning beside the counted rounds of the studies",
-      "description": "One row per study and way of playing: 62 rows, 23 slots. Source: https://slotaudit.com/guides/what-are-the-odds-of-winning-on-a-slot. How it was made, and every column: DATA-DICTIONARY.md.",
-      "bytes": 7093,
-      "hash": "sha256:2caacac32fe01f1641efc35787a5910ffe43f0b0a594b747d6edb78239f64843",
+      "description": "One row per study and way of playing: 66 rows, 24 slots. Source: https://slotaudit.com/guides/what-are-the-odds-of-winning-on-a-slot. How it was made, and every column: DATA-DICTIONARY.md.",
+      "bytes": 7596,
+      "hash": "sha256:7360da03f12e91fe35949790ea63614982156398fbd2b37a5166bdfc28a82d20",
       "sources": [
         {
           "title": "SlotAudit",
@@ -975,9 +975,9 @@
       "mediatype": "text/csv",
       "encoding": "utf-8",
       "title": "Evenings of 500 counted standard spins: how far ahead they stood, how they ended and how many came back from a loss",
-      "description": "One row per slot: 23 slots, 2,533 evenings cut from the standard spins of the studies in this package, at one flat bet. Source: https://slotaudit.com/guides/when-to-stop-playing-a-slot. How it was made, and every column: DATA-DICTIONARY.md.",
-      "bytes": 2296,
-      "hash": "sha256:a90a49293e13c81ce3726c67b9efbab394a0315a9df88e6b0f886adad4d5dec2",
+      "description": "One row per slot: 24 slots, 2,627 evenings cut from the standard spins of the studies in this package, at one flat bet. Source: https://slotaudit.com/guides/when-to-stop-playing-a-slot. How it was made, and every column: DATA-DICTIONARY.md.",
+      "bytes": 2382,
+      "hash": "sha256:82571e45fab72312c2664689f6b3bf4b0ef3e3941965260ec06793c560a79958",
       "sources": [
         {
           "title": "SlotAudit",
@@ -1148,9 +1148,9 @@
       "mediatype": "text/csv",
       "encoding": "utf-8",
       "title": "Trial rounds played to test the software before a count was registered; none of them is in a study",
-      "description": "One row per study and way of playing that had a trial: 39 rows, 16 studies. Source: https://slotaudit.com/methodology. How it was made, and every column: DATA-DICTIONARY.md.",
-      "bytes": 5019,
-      "hash": "sha256:0005066251f442ed85c9af8b64a9fd409970ee61162864eca40b3ff72a716e7a",
+      "description": "One row per study and way of playing that had a trial: 43 rows, 17 studies. Source: https://slotaudit.com/methodology. How it was made, and every column: DATA-DICTIONARY.md.",
+      "bytes": 5581,
+      "hash": "sha256:24f0fc8e314366d522aa74848dfbec176754cd2e22cd3b4f28b347c688ad4d88",
       "sources": [
         {
           "title": "SlotAudit",
@@ -1261,9 +1261,9 @@
       "mediatype": "text/csv",
       "encoding": "utf-8",
       "title": "Standard spins that ended one scatter short of the bonus, beside the bonuses, per slot",
-      "description": "One row per slot: 20 slots, 1,150,000 standard spins of the studies in this package. Source: https://slotaudit.com/guides/why-do-you-keep-getting-two-scatters. How it was made, and every column: DATA-DICTIONARY.md.",
-      "bytes": 1251,
-      "hash": "sha256:f8221bc2db27e5d5ec14f1d963566397c815167f878271a61268b146f6f19721",
+      "description": "One row per slot: 21 slots, 1,200,000 standard spins of the studies in this package. Source: https://slotaudit.com/guides/why-do-you-keep-getting-two-scatters. How it was made, and every column: DATA-DICTIONARY.md.",
+      "bytes": 1312,
+      "hash": "sha256:f212172da497ab0437589b35ede131619be4a53685beff2c98718313bc8a1c8e",
       "sources": [
         {
           "title": "SlotAudit",
@@ -1366,9 +1366,9 @@
       "mediatype": "text/csv",
       "encoding": "utf-8",
       "title": "The same spins by the set of reels they used, with how often each reel held a scatter",
-      "description": "One row per slot and set of reels: 79 rows. Source: https://slotaudit.com/guides/why-do-you-keep-getting-two-scatters. How it was made, and every column: DATA-DICTIONARY.md.",
-      "bytes": 6278,
-      "hash": "sha256:2caa446f8652907c584c83f4501139c8f1ebbce06388d781a73b5ad65f7ffaaf",
+      "description": "One row per slot and set of reels: 80 rows. Source: https://slotaudit.com/guides/why-do-you-keep-getting-two-scatters. How it was made, and every column: DATA-DICTIONARY.md.",
+      "bytes": 6367,
+      "hash": "sha256:239534899464d1e4f6f1dbc018b3558383036117f08b08190c661e1fec1624e5",
       "sources": [
         {
           "title": "SlotAudit",
@@ -1722,9 +1722,9 @@
       "mediatype": "text/csv",
       "encoding": "utf-8",
       "title": "The counted rounds that were paid the top prize of their game, and what the reels showed when it stopped",
-      "description": "One row per round: 12 rounds on 3 slots, all of them bought bonuses in the free demo. Source: https://slotaudit.com/guides/what-happens-when-you-hit-the-max-win. How it was made, and every column: DATA-DICTIONARY.md.",
-      "bytes": 938,
-      "hash": "sha256:8518f8914dddd4586bd0d70ced52a1d18078632eec1e89d4cddf70cc48fd8b03",
+      "description": "One row per round: 13 rounds on 4 slots, all of them bought bonuses in the free demo. Source: https://slotaudit.com/guides/what-happens-when-you-hit-the-max-win. How it was made, and every column: DATA-DICTIONARY.md.",
+      "bytes": 1012,
+      "hash": "sha256:6194f89b7fd1bdd5b279973badda8c5e5fe05bd288cb6a875927033e70e47077",
       "sources": [
         {
           "title": "SlotAudit",
@@ -1839,9 +1839,9 @@
       "mediatype": "text/csv",
       "encoding": "utf-8",
       "title": "What every bought bonus stood at after each free spin",
-      "description": "One row per bought bonus: 24,000 on 16 slots. Source: https://slotaudit.com/guides/can-a-bad-bonus-still-pay. How it was made, and every column: DATA-DICTIONARY.md.",
-      "bytes": 433460,
-      "hash": "sha256:826fb946b821f21b78578acb042f909f0e5c561e8bd17ba22269eaff7b137f3a",
+      "description": "One row per bought bonus: 26,000 on 17 slots. Source: https://slotaudit.com/guides/can-a-bad-bonus-still-pay. How it was made, and every column: DATA-DICTIONARY.md.",
+      "bytes": 472715,
+      "hash": "sha256:d9b1dab1945521cb2923c3df0469e3fea2927130a106da285fd5db3078b2a0d4",
       "sources": [
         {
           "title": "SlotAudit",
@@ -2004,6 +2004,919 @@
           "way_of_playing",
           "session",
           "round"
+        ]
+      }
+    },
+    {
+      "name": "bonuses-by-number-of-scatters",
+      "path": "more-scatters/bonuses.csv.gz",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "compression": "gz",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "With how many scatters every bonus began, the free spins that gave and what it paid",
+      "description": "One row per bonus, the ones from spins and the bought ones: 33,794 on 17 slots. How it was made and what is not in it: more-scatters/README.md. Source: https://slotaudit.com/guides/do-more-scatters-give-a-better-bonus. How it was made, and every column: DATA-DICTIONARY.md.",
+      "bytes": 205089,
+      "hash": "sha256:a15b9700039bca630544493317e978f2bb110ef4664ae7f090e7ad2a057d6a5c",
+      "sources": [
+        {
+          "title": "SlotAudit",
+          "path": "https://slotaudit.com/guides/do-more-scatters-give-a-better-bonus"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "slot",
+            "type": "string",
+            "description": "the slot, as in its address https://slotaudit.com/games/<slot>",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "way_of_playing",
+            "type": "string",
+            "description": "the way of playing, as in the column mode of rounds.csv of the study",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "session",
+            "type": "integer",
+            "description": "number of the playing session, as in rounds.csv of the study",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "round",
+            "type": "integer",
+            "description": "number of the round in its session, as in rounds.csv of the study",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "scatters",
+            "type": "integer",
+            "description": "scatters on the screen just before the free spins, super scatters included",
+            "constraints": {
+              "required": true,
+              "minimum": 3
+            }
+          },
+          {
+            "name": "super_scatters",
+            "type": "integer",
+            "description": "how many of them were super scatters, which only Gates of Olympus Super Scatter and Sugar Rush Super Scatter have",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "free_spins_at_start",
+            "type": "integer",
+            "description": "free spins the bonus began with",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "free_spins_played",
+            "type": "integer",
+            "description": "free spins played in all, those won on the way included",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "paid_by_the_scatters_x_bet",
+            "type": "number",
+            "description": "what the scatters paid themselves, as a multiple of the standard bet",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "total_x_bet",
+            "type": "number",
+            "description": "what the whole round paid, the scatters included, as a multiple of the standard bet",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          }
+        ],
+        "primaryKey": [
+          "slot",
+          "way_of_playing",
+          "session",
+          "round"
+        ]
+      }
+    },
+    {
+      "name": "bonuses-wins-and-multipliers",
+      "path": "multipliers/bonuses.csv.gz",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "compression": "gz",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "What the free spins of every bonus won before the multipliers and what they paid with them",
+      "description": "One row per bonus, the ones from spins and the bought ones: 10,190 on 6 slots. How it was made and what is not in it: multipliers/README.md. Source: https://slotaudit.com/guides/what-makes-a-big-bonus-on-gates-of-olympus. How it was made, and every column: DATA-DICTIONARY.md.",
+      "bytes": 147949,
+      "hash": "sha256:020dfbe7cd37399195d4e2b999b6d5cf237bbe30f8ec3090108014a7540b2954",
+      "sources": [
+        {
+          "title": "SlotAudit",
+          "path": "https://slotaudit.com/guides/what-makes-a-big-bonus-on-gates-of-olympus"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "slot",
+            "type": "string",
+            "description": "the slot, as in its address https://slotaudit.com/games/<slot>",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "way_of_playing",
+            "type": "string",
+            "description": "the way of playing, as in the column mode of rounds.csv of the study",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "session",
+            "type": "integer",
+            "description": "number of the playing session, as in rounds.csv of the study",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "round",
+            "type": "integer",
+            "description": "number of the round in its session, as in rounds.csv of the study",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "free_spins_at_start",
+            "type": "integer",
+            "description": "free spins the bonus began with",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "free_spins_played",
+            "type": "integer",
+            "description": "free spins played in all, those won on the way included",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "wins_without_multipliers_x_bet",
+            "type": "number",
+            "description": "what the free spins won before any multiplier, the scatters that paid during them included, as a multiple of the standard bet",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "free_spins_paid_x_bet",
+            "type": "number",
+            "description": "what the free spins paid, with the multipliers, as a multiple of the standard bet",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "free_spins_with_a_multiplied_win",
+            "type": "integer",
+            "description": "free spins with a win that was multiplied",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "multiplier_symbols",
+            "type": "integer",
+            "description": "multiplier symbols that came during the free spins",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "multiplier_symbols_that_did_nothing",
+            "type": "integer",
+            "description": "how many of them came on a free spin that paid nothing",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "highest_multiplier_symbol",
+            "type": "integer",
+            "description": "the highest value on one of them; 0 when none came",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "running_total_at_the_end",
+            "type": "integer",
+            "description": "the total multiplier the game showed when the bonus ended; empty on the slots that keep no total",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "total_x_bet",
+            "type": "number",
+            "description": "what the whole round paid, the spin that opened it included, as a multiple of the standard bet",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          }
+        ],
+        "primaryKey": [
+          "slot",
+          "way_of_playing",
+          "session",
+          "round"
+        ]
+      }
+    },
+    {
+      "name": "bonuses-with-splash-modifiers",
+      "path": "splash-extras/bonuses.csv.gz",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "compression": "gz",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "Which modifiers every bonus on the Big Bass Splash slots got, and what it paid",
+      "description": "One row per bonus, the ones from spins and the bought ones: 8,096 on 3 slots. How it was made and what the guide compared: splash-extras/README.md. Source: https://slotaudit.com/guides/which-big-bass-splash-modifier-is-best. How it was made, and every column: DATA-DICTIONARY.md.",
+      "bytes": 51993,
+      "hash": "sha256:9016a6e5e10b6de2ad58b8be43d8524509ad10eb44d507303cd03708d4063716",
+      "sources": [
+        {
+          "title": "SlotAudit",
+          "path": "https://slotaudit.com/guides/which-big-bass-splash-modifier-is-best"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "slot",
+            "type": "string",
+            "description": "the slot, as in its address https://slotaudit.com/games/<slot>",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "way_of_playing",
+            "type": "string",
+            "description": "the way of playing, as in the column mode of rounds.csv of the study",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "session",
+            "type": "integer",
+            "description": "number of the playing session, as in rounds.csv of the study",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "round",
+            "type": "integer",
+            "description": "number of the round in its session, as in rounds.csv of the study",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "scatters",
+            "type": "integer",
+            "description": "scatters on the screen just before the free spins",
+            "constraints": {
+              "required": true,
+              "minimum": 3
+            }
+          },
+          {
+            "name": "start_from_level_2",
+            "type": "integer",
+            "description": "1 when the bonus began one level up, 0 when not",
+            "constraints": {
+              "required": true,
+              "enum": [
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "name": "more_fish",
+            "type": "integer",
+            "description": "1 when there were more fish with money on the reels, 0 when not",
+            "constraints": {
+              "required": true,
+              "enum": [
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "name": "more_fishermen",
+            "type": "integer",
+            "description": "1 when there were more fishermen on the reels, 0 when not",
+            "constraints": {
+              "required": true,
+              "enum": [
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "name": "two_spins_more",
+            "type": "integer",
+            "description": "1 when the bonus began with two free spins more, 0 when not",
+            "constraints": {
+              "required": true,
+              "enum": [
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "name": "more_dynamites_hooks_bazookas",
+            "type": "integer",
+            "description": "1 when the animations that add fish or a fisherman came more often, 0 when not",
+            "constraints": {
+              "required": true,
+              "enum": [
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "name": "total_x_bet",
+            "type": "number",
+            "description": "what the whole round paid, as a multiple of the standard bet",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          }
+        ],
+        "primaryKey": [
+          "slot",
+          "way_of_playing",
+          "session",
+          "round"
+        ]
+      }
+    },
+    {
+      "name": "bonuses-with-super-scatters",
+      "path": "super-scatters/bonuses.csv.gz",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "compression": "gz",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "What the super scatters of every bonus paid",
+      "description": "One row per bonus, the ones from spins and the bought ones: 3,788 on Sugar Rush Super Scatter. How it was made: super-scatters/README.md. Source: https://slotaudit.com/studies/sugar-rush-super-scatter-standard-v-ante-v-two-bonus-buys. How it was made, and every column: DATA-DICTIONARY.md.",
+      "bytes": 23797,
+      "hash": "sha256:5c451e46531ff6a4ca2b187a489cf514697c4af922ba0e438153d455d7d35025",
+      "sources": [
+        {
+          "title": "SlotAudit",
+          "path": "https://slotaudit.com/studies/sugar-rush-super-scatter-standard-v-ante-v-two-bonus-buys"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "slot",
+            "type": "string",
+            "description": "the slot, as in its address https://slotaudit.com/games/<slot>",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "way_of_playing",
+            "type": "string",
+            "description": "the way of playing, as in the column mode of rounds.csv of the study",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "session",
+            "type": "integer",
+            "description": "number of the playing session, as in rounds.csv of the study",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "round",
+            "type": "integer",
+            "description": "number of the round in its session, as in rounds.csv of the study",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "scatters",
+            "type": "integer",
+            "description": "scatters on the screen that started the free spins, super scatters included",
+            "constraints": {
+              "required": true,
+              "minimum": 3
+            }
+          },
+          {
+            "name": "super_scatters_at_start",
+            "type": "integer",
+            "description": "how many of them were super scatters",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "super_scatters_during",
+            "type": "integer",
+            "description": "super scatters on the screens that added free spins",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "prize_x_bet",
+            "type": "integer",
+            "description": "what the super scatters paid, at the start and during the free spins together, as a multiple of the standard bet",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "free_spins",
+            "type": "integer",
+            "description": "free spins played in all, those won on the way included",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "total_x_bet",
+            "type": "number",
+            "description": "what the whole round paid, the prize included, as a multiple of the standard bet",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          }
+        ],
+        "primaryKey": [
+          "slot",
+          "way_of_playing",
+          "session",
+          "round"
+        ]
+      }
+    },
+    {
+      "name": "rng-memory-tests",
+      "path": "rng-memory/results.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "Does a spin depend on what came before it? What the spins after a spin that paid, after a big win and after ten dead spins did, per slot",
+      "description": "One row per question and slot: 3 questions, 24 slots, 1,350,000 standard spins. Source: https://slotaudit.com/guides/how-does-a-slot-rng-work. How it was made, and every column: DATA-DICTIONARY.md.",
+      "bytes": 6986,
+      "hash": "sha256:5ba91737762f211259bc8661bd3ca274e4916e44891f665024e2b7fcd522481b",
+      "sources": [
+        {
+          "title": "SlotAudit",
+          "path": "https://slotaudit.com/guides/how-does-a-slot-rng-work"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "came_before",
+            "type": "string",
+            "description": "what came before the spin in the same session",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "a spin that paid",
+                "a spin that paid 20x or more",
+                "10 dead spins or more"
+              ]
+            }
+          },
+          {
+            "name": "slot",
+            "type": "string",
+            "description": "the slot, as in its address https://slotaudit.com/games/<slot>",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "spins_after",
+            "type": "integer",
+            "description": "spins that came right after that",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "spins_after_that_paid",
+            "type": "integer",
+            "description": "how many of them paid something",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "other_spins",
+            "type": "integer",
+            "description": "all other spins of the slot that could be asked the same",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "other_spins_that_paid",
+            "type": "integer",
+            "description": "how many of those paid something",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "share_after_percent",
+            "type": "number",
+            "description": "share of the spins after it that paid something, in percent",
+            "constraints": {
+              "required": true,
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "share_other_percent",
+            "type": "number",
+            "description": "share of the other spins that paid something, in percent",
+            "constraints": {
+              "required": true,
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "difference_low_95",
+            "type": "number",
+            "description": "lower end of the 95% range of the first share minus the second, in percentage points",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "difference_high_95",
+            "type": "number",
+            "description": "upper end of that range",
+            "constraints": {
+              "required": true
+            }
+          }
+        ],
+        "primaryKey": [
+          "came_before",
+          "slot"
+        ]
+      }
+    },
+    {
+      "name": "dead-streaks",
+      "path": "rng-memory/dead-streaks.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "Streaks of dead spins per slot, beside the number that a draw without memory makes",
+      "description": "One row per slot: 24 slots. A dead spin is a spin that paid nothing. Source: https://slotaudit.com/guides/how-does-a-slot-rng-work. How it was made, and every column: DATA-DICTIONARY.md.",
+      "bytes": 1754,
+      "hash": "sha256:706a7a9eb357d96c949039f4b183d61f6fecd80b9cca8c7fc274aadac7210d35",
+      "sources": [
+        {
+          "title": "SlotAudit",
+          "path": "https://slotaudit.com/guides/how-does-a-slot-rng-work"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "slot",
+            "type": "string",
+            "description": "the slot, as in its address https://slotaudit.com/games/<slot>",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "standard_spins",
+            "type": "integer",
+            "description": "standard spins of the study",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "sessions",
+            "type": "integer",
+            "description": "playing sessions they were played in",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "spins_that_paid",
+            "type": "integer",
+            "description": "how many of the spins paid something",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "streaks_of_10_or_more",
+            "type": "integer",
+            "description": "streaks of at least 10 dead spins in one session; a longer one counts once",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "streaks_of_10_or_more_by_chance",
+            "type": "number",
+            "description": "how many of them a draw without memory makes on average, with the same sessions and the same share of dead spins",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "streaks_of_20_or_more",
+            "type": "integer",
+            "description": "streaks of at least 20 dead spins in one session; a longer one counts once",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "streaks_of_20_or_more_by_chance",
+            "type": "number",
+            "description": "how many of them a draw without memory makes on average, with the same sessions and the same share of dead spins",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "streaks_of_30_or_more",
+            "type": "integer",
+            "description": "streaks of at least 30 dead spins in one session; a longer one counts once",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "streaks_of_30_or_more_by_chance",
+            "type": "number",
+            "description": "how many of them a draw without memory makes on average, with the same sessions and the same share of dead spins",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "longest_streak",
+            "type": "integer",
+            "description": "dead spins in the longest streak",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          }
+        ],
+        "primaryKey": [
+          "slot"
+        ]
+      }
+    },
+    {
+      "name": "money-split",
+      "path": "money-split/slots.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "Where 100 credits in bets go: what ordinary spins gave back, what bonus rounds gave back and what the game kept, per slot",
+      "description": "One row per slot: 24 slots, 1,350,000 standard spins. Counts with luck in them, not the RTP of the games. Source: https://slotaudit.com/guides/how-do-online-slots-work. How it was made, and every column: DATA-DICTIONARY.md.",
+      "bytes": 2645,
+      "hash": "sha256:4d9063a5b488ce6cc727ef9c5caaffee1d951cd8e1206dc5d7f25a7cdce1fb4e",
+      "sources": [
+        {
+          "title": "SlotAudit",
+          "path": "https://slotaudit.com/guides/how-do-online-slots-work"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "slot",
+            "type": "string",
+            "description": "the slot, as in its address https://slotaudit.com/games/<slot>",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "standard_spins",
+            "type": "integer",
+            "description": "standard spins of the study",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "bonus_rounds",
+            "type": "integer",
+            "description": "how many of them held a bonus round",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "ordinary_spins_gave_back",
+            "type": "number",
+            "description": "what the spins without a bonus round paid, per 100 credits bet",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "bonus_rounds_gave_back",
+            "type": "number",
+            "description": "what the spins with a bonus round paid, everything in the round included, per 100 credits bet",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "game_kept",
+            "type": "number",
+            "description": "what did not come back (below zero where more came back than was bet), per 100 credits bet",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "returned",
+            "type": "number",
+            "description": "ordinary spins and bonus rounds together, per 100 credits bet",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "returned_low_95",
+            "type": "number",
+            "description": "lower end of the 95% range of that return, per 100 credits bet",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "returned_high_95",
+            "type": "number",
+            "description": "upper end of that range, per 100 credits bet",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "best_hundredth_brought_percent",
+            "type": "number",
+            "description": "share of all money that came back which the best 1 in 100 spins brought, in percent",
+            "constraints": {
+              "required": true,
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "paid_nothing_percent",
+            "type": "number",
+            "description": "spins that paid nothing, in percent",
+            "constraints": {
+              "required": true,
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "paid_less_than_cost_percent",
+            "type": "number",
+            "description": "spins that paid something, but less than they cost, in percent",
+            "constraints": {
+              "required": true,
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "paid_more_than_cost_percent",
+            "type": "number",
+            "description": "spins that paid more than they cost, in percent",
+            "constraints": {
+              "required": true,
+              "minimum": 0,
+              "maximum": 100
+            }
+          }
+        ],
+        "primaryKey": [
+          "slot"
         ]
       }
     },
@@ -3408,6 +4321,76 @@
       }
     },
     {
+      "name": "two-scatters-sugar-rush-super-scatter",
+      "path": "two-scatters/spins/sugar-rush-super-scatter.csv.gz",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "compression": "gz",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "Sugar Rush Super Scatter: where the scatters stood, spin by spin",
+      "description": "50,000 standard spins, one line each, in the order of the standard rounds in studies/sugar-rush-super-scatter-standard-v-ante-v-two-bonus-buys/rounds.csv. Source: https://slotaudit.com/guides/why-do-you-keep-getting-two-scatters. Every column: DATA-DICTIONARY.md.",
+      "bytes": 32174,
+      "hash": "sha256:50e10053801ada6586ceac1919ce7a439ad9942e53dd15169304a949d812008f",
+      "sources": [
+        {
+          "title": "SlotAudit",
+          "path": "https://slotaudit.com/guides/why-do-you-keep-getting-two-scatters"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "session",
+            "type": "integer",
+            "description": "number of the playing session, as in rounds.csv of the study",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "scatters_per_reel",
+            "type": "string",
+            "description": "one digit per reel, from left to right: how many scatters it held on the first screen of the spin; read it as text, or the zeros in front are lost",
+            "constraints": {
+              "required": true,
+              "pattern": "[0-9]{5,7}"
+            }
+          },
+          {
+            "name": "scatters_at_the_end",
+            "type": "integer",
+            "description": "scatters on the last screen of the spin, before any free spins began",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "free_spins_started",
+            "type": "integer",
+            "description": "1 when the spin started free spins, otherwise 0",
+            "constraints": {
+              "required": true,
+              "enum": [
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "name": "set_of_reels",
+            "type": "string",
+            "description": "the set of reels the game named for this spin; - when it names none",
+            "constraints": {
+              "required": true
+            }
+          }
+        ]
+      }
+    },
+    {
       "name": "big-bass-bonanza-50000-standard-spins",
       "path": "studies/big-bass-bonanza-50000-standard-spins/rounds.csv",
       "profile": "tabular-data-resource",
@@ -4358,6 +5341,84 @@
         {
           "title": "Sugar Rush: what 50,000 spins and 1,000 bonus buys paid back",
           "path": "https://slotaudit.com/studies/sugar-rush-50000-spins-1000-bonus-buys"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "mode",
+            "type": "string",
+            "description": "which way of playing the round belongs to: standard, ante, bonus_buy, super_bonus_buy, bonus_buy_raining_wilds or bonus_buy_sticky_wilds",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "standard",
+                "ante",
+                "bonus_buy",
+                "super_bonus_buy",
+                "bonus_buy_raining_wilds",
+                "bonus_buy_sticky_wilds"
+              ]
+            }
+          },
+          {
+            "name": "session",
+            "type": "integer",
+            "description": "number of the playing session inside that mode; it starts again at 1 in every mode",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "round",
+            "type": "integer",
+            "description": "number of the paid round inside that session, in the order played; it starts again at 1 in every session",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "debit_credits",
+            "type": "number",
+            "description": "what the round cost, in demo credits",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "return_credits",
+            "type": "number",
+            "description": "what the round paid back, in demo credits, free spins included",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "free_spin_steps",
+            "type": "integer",
+            "description": "how many free spins the round contained; 0 means no free spins",
+            "constraints": {
+              "required": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "sugar-rush-super-scatter-standard-v-ante-v-two-bonus-buys",
+      "path": "studies/sugar-rush-super-scatter-standard-v-ante-v-two-bonus-buys/rounds.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "Sugar Rush Super Scatter: 50,000 standard spins v 50,000 ante spins v two bonus buys",
+      "description": "Sugar Rush Super Scatter by Pragmatic Play: 102,000 paid rounds in the official demo. Study page: https://slotaudit.com/studies/sugar-rush-super-scatter-standard-v-ante-v-two-bonus-buys",
+      "bytes": 3458445,
+      "hash": "sha256:d1d27e2ddc87ea506f4c695ee72e8662029f0fe1fc14355c666f260b35daa729",
+      "sources": [
+        {
+          "title": "Sugar Rush Super Scatter: 50,000 standard spins v 50,000 ante spins v two bonus buys",
+          "path": "https://slotaudit.com/studies/sugar-rush-super-scatter-standard-v-ante-v-two-bonus-buys"
         }
       ],
       "schema": {

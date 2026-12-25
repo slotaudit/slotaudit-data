@@ -46,6 +46,8 @@ PAGE_MIDDLE_100 = {
     ("zeus-vs-hades-50000-hades-spins-v-two-bonus-buys", "standard"): 37,
     ("sweet-bonanza-standard-v-ante-v-bonus-buy", "standard"): 78,
     ("sweet-bonanza-standard-v-ante-v-bonus-buy", "ante"): 65,
+    ("sugar-rush-super-scatter-standard-v-ante-v-two-bonus-buys", "standard"): 60,
+    ("sugar-rush-super-scatter-standard-v-ante-v-two-bonus-buys", "ante"): 60,
 }
 MEGAWAYS = "the-dog-house-megaways-50000-spins-2000-bonus-buys"
 # The RTP the studio's own game page prints for the whole game, for the studies whose demo states none per mode.
