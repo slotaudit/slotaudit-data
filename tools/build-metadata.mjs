@@ -40,6 +40,7 @@ const studioRtp = {
   vswaysdogs: { rtp: 96.55, source: 'https://www.pragmaticplay.com/en/games/the-dog-house-megaways-slot/', readOn: '2026-12-16' },
   vs12bbb: { rtp: 96.71, source: 'https://www.pragmaticplay.com/en/games/bigger-bass-bonanza/', readOn: '2026-12-23' },
   vs20fruitsw: { rtp: 96.48, source: 'https://www.pragmaticplay.com/en/games/sweet-bonanza-slot/', readOn: '2026-12-24', demo: 'names 96.49 and 96.60 without saying for which bet' },
+  vs10bookoftut: { rtp: 96.50, source: 'https://www.pragmaticplay.com/en/games/john-hunter-and-the-book-of-tut-slot/', readOn: '2026-12-25', demo: 'names the same figure without saying for which bet' },
   vs40wildwest: { rtp: 96.51, source: 'https://www.pragmaticplay.com/en/games/wild-west-gold-slot/', readOn: '2026-12-23' },
   vs25wolfgold: { rtp: 96.01, source: 'https://www.pragmaticplay.com/en/games/wolf-gold-slot/', readOn: '2026-12-23', demo: 'names 96.00 without saying for which bet, the figure its study page uses' },
 };
@@ -70,6 +71,17 @@ const feedingFields = [
   { name: 'earlier_feedings', type: 'integer', description: 'how often he had been fed before, counted since he last started the free spins or since the session began', constraints: { required: true, minimum: 0 } },
   { name: 'fisherman_started_free_spins', type: 'integer', description: '1 when this feeding started his free spins, 0 when it did not', constraints: { required: true, enum: [0, 1] } },
   { name: 'scatters_on_the_reels', type: 'integer', description: 'scatters on the reels of that spin; three start the free spins by themselves, so on such a spin the start is not counted as his', constraints: { required: true, minimum: 2 } },
+];
+
+// studies/<study>/expanding-symbols.csv: the free-spin bonuses of a book slot with the symbol that grew in them, as published with the study page.
+const growthFields = [
+  ...otherFields.slice(0, 3),
+  { name: 'expanding_symbol', type: 'string', description: 'the symbol the game drew for this bonus', constraints: { required: true } },
+  { name: 'free_spins', type: 'integer', description: 'how many free spins the bonus had, extra ones included; the same number as free_spin_steps in rounds.csv', constraints: { required: true, minimum: 1 } },
+  { name: 'free_spins_with_growth', type: 'integer', description: 'on how many of them the symbol grew over its reels', constraints: { required: true, minimum: 0 } },
+  { name: 'full_screens', type: 'integer', description: 'on how many of them it filled all five reels', constraints: { required: true, minimum: 0 } },
+  { name: 'free_spins_return_x_bet', type: 'number', description: 'what the free spins paid together, as a multiple of the bet', constraints: { required: true, minimum: 0 } },
+  { name: 'round_return_x_bet', type: 'number', description: 'what the whole round paid back, the opening spin included, as a multiple of the bet', constraints: { required: true, minimum: 0 } },
 ];
 
 // What the spins around a marked spin did, beside any spin on the same slot. A bonus is a round with free spins. A spin counts once, also when
@@ -216,7 +228,20 @@ const studies = fs.readdirSync(path.join(root, 'studies')).sort().map(slug => {
     }
     feedings = { rows: rows.length, bytes: bytes.length, sha: crypto.createHash('sha256').update(bytes).digest('hex') };
   }
-  return { slug, slot: manifest.gameSlug, base, maximum: manifest.roundsOutsideTheCount?.maximumWinMultiplier, bought: new Map([...byMode].filter(([, rows]) => rows[0].cost >= 10 * base)), bonuses: new Map([...byMode].map(([mode, rows]) => [mode, rows.filter(bonus)])), title, game, studio, published, other, feedings, digest: manifest.sourceEvidenceSha256, url: `${site}/studies/${slug}`, rounds: lines.length - 1, bytes: csv.length, sha, modes, standard: byMode.get('standard') ?? [], outside: outsideOf(slug, manifest, readme), noMaximum: manifest.roundsOutsideTheCount?.maximumWinMultiplier === null, providerGameId: manifest.measurement.providerGameId };
+  let growth = null;
+  if (fs.existsSync(path.join(dir, 'expanding-symbols.csv'))) {
+    const bytes = fs.readFileSync(path.join(dir, 'expanding-symbols.csv')), [head, ...rows] = bytes.toString('utf8').trim().split('\n');
+    if (head !== growthFields.map(field => field.name).join(',')) throw new Error(`${slug}/expanding-symbols.csv: unexpected header ${head}`);
+    // Every round with free spins has its line and no other round has one, in the order of rounds.csv, with the same free spins and the same return.
+    const counted = lines.slice(1).map(line => line.split(',')).filter(cells => Number(cells[col('free_spin_steps')]) > 0);
+    if (rows.length !== counted.length) throw new Error(`${slug}/expanding-symbols.csv: ${rows.length} rows for ${counted.length} rounds with free spins`);
+    rows.forEach((row, at) => {
+      const [mode, session, round, , spins, grew, full, fromSpins, whole] = row.split(','), cells = counted[at];
+      if (['mode', 'session', 'round'].map(name => cells[col(name)]).join() !== [mode, session, round].join() || cells[col('free_spin_steps')] !== spins || Math.abs(Number(cells[col('return_credits')]) / base - Number(whole)) > 1e-9 || Number(full) > Number(grew) || Number(grew) > Number(spins) || Number(fromSpins) > Number(whole)) throw new Error(`${slug}/expanding-symbols.csv: "${row}" does not fit rounds.csv`);
+    });
+    growth = { rows: rows.length, bought: rows.filter(row => !row.startsWith('standard,')).length, bytes: bytes.length, sha: crypto.createHash('sha256').update(bytes).digest('hex') };
+  }
+  return { slug, slot: manifest.gameSlug, base, maximum: manifest.roundsOutsideTheCount?.maximumWinMultiplier, bought: new Map([...byMode].filter(([, rows]) => rows[0].cost >= 10 * base)), bonuses: new Map([...byMode].map(([mode, rows]) => [mode, rows.filter(bonus)])), title, game, studio, published, other, feedings, growth, digest: manifest.sourceEvidenceSha256, url: `${site}/studies/${slug}`, rounds: lines.length - 1, bytes: csv.length, sha, modes, standard: byMode.get('standard') ?? [], outside: outsideOf(slug, manifest, readme), noMaximum: manifest.roundsOutsideTheCount?.maximumWinMultiplier === null, providerGameId: manifest.measurement.providerGameId };
 });
 
 const total = studies.reduce((sum, s) => sum + s.rounds, 0);
@@ -990,7 +1015,7 @@ const guides = [
   { tables: [splitTable], how: 'money-split/README.md', credit: 'for the division of the money', says: () => `where the money goes on ${split.slots.length} counted slots: of every $100 bet on ${fmt(split.spins)} standard spins, ordinary spins gave back $${split.average.ordinary.toFixed(2)}, bonus rounds $${split.average.bonus.toFixed(2)}, and the game kept $${split.average.kept.toFixed(2)}, on average over the slots (a count with luck in it, not their RTP)` },
 ].filter(guide => guide.tables.every(Boolean)).map(guide => ({ ...guide, url: guide.tables[0].guide, files: [...guide.tables.map(table => table.path), ...(guide.also ?? [])] }));
 const guideTables = guides.flatMap(guide => guide.tables);
-const withOther = studies.filter(s => s.other), withFeedings = studies.filter(s => s.feedings);
+const withOther = studies.filter(s => s.other), withFeedings = studies.filter(s => s.feedings), withGrowth = studies.filter(s => s.growth);
 const collectionTitle = `SlotAudit data: ${studies.length} studies, ${fmt(total)} counted slot rounds from official studio demos`;
 // What SlotAudit is, in the same words on every place that holds the data, with the counts of this version.
 const opening = `counts slot rounds in the studios' free demos and publishes every counted round as open data: ${studies.length} studies, ${fmt(total)} paid rounds. Run by Matze Karajanov. No casino or studio pays for a number.`;
@@ -998,6 +1023,7 @@ const abstract = `SlotAudit (${site}) ${opening} ` +
   'Each study holds every counted round (mode, session, round, cost, return, free-spin steps), its analysis.json (the returns with their 95% ranges and the other figures of that file), a manifest of what was registered before counting with file digests, and reproduce.cjs, which rebuilds analysis.json from the rounds. ' +
   (withOther.length ? `For ${andList(withOther.map(s => s.game))}, other-bonuses.csv lists every counted round that started a bonus other than free spins (a respin or a bonus wheel): descriptive counts, read from the game's messages afterwards. ` : '') +
   (withFeedings.length ? `For ${andList(withFeedings.map(s => s.game))}, fishermen.csv lists every counted spin that fed one of the fishermen beside the reels, read from the game's messages afterwards. ` : '') +
+  (withGrowth.length ? `For ${andList(withGrowth.map(s => s.game))}, expanding-symbols.csv lists every free-spin bonus with the symbol that grew in it, read from the game's messages afterwards. ` : '') +
   `Demo credits, not money; a count of one sample, not proof of a game's true return and not a statement about any casino. The study pages with charts and plain answers are at ${site}/studies; the method is at ${site}/methodology.` +
   (hasCasinos ? ` A second table, casinos/stated-rtp.csv, lists the RTP that licensed online casinos state on their own public game pages beside the studio's top figure (${casinoRows.toLocaleString('en-US')} rows): stated by the casino, not measured; source ${site}/casinos.` : '') +
   (hoursBytes ? ` A third, time-of-day/hours.csv, gives the standard spins of ${hourSlots.length} of the studies by the clock hour in which they were played; source ${hoursGuide}.` : '') +
@@ -1083,6 +1109,13 @@ const datapackage = {
       description: `${fmt(s.feedings.rows)} of the ${fmt(s.rounds)} counted rounds, with which fisherman was fed, how often he had been fed before and whether it started his free spins. Read from the game's messages after the count. Study page: ${s.url}`,
       bytes: s.feedings.bytes, hash: `sha256:${s.feedings.sha}`, sources: [{ title: s.title, path: s.url }],
       schema: { fields: feedingFields, primaryKey: ['mode', 'session', 'round'], foreignKeys: [{ fields: ['mode', 'session', 'round'], reference: { resource: s.slug, fields: ['mode', 'session', 'round'] } }] },
+    })),
+    ...withGrowth.map(s => ({
+      name: `${s.slug}-expanding-symbols`, path: `studies/${s.slug}/expanding-symbols.csv`, profile: 'tabular-data-resource', format: 'csv', mediatype: 'text/csv', encoding: 'utf-8',
+      title: `${s.game}: every free-spin bonus with the symbol that grew in it`,
+      description: `${fmt(s.growth.rows)} of the ${fmt(s.rounds)} counted rounds, with the symbol the game drew, how many free spins the bonus had, on how many of them the symbol grew and what they paid. Read from the game's messages after the count; the questions asked of it were fixed before the first round. Study page: ${s.url}`,
+      bytes: s.growth.bytes, hash: `sha256:${s.growth.sha}`, sources: [{ title: s.title, path: s.url }],
+      schema: { fields: growthFields, primaryKey: ['mode', 'session', 'round'], foreignKeys: [{ fields: ['mode', 'session', 'round'], reference: { resource: s.slug, fields: ['mode', 'session', 'round'] } }] },
     })),
   ],
 };
@@ -1204,8 +1237,9 @@ rewrite('README.md', /(?<=- `casinos\/stated-rtp\.csv`[^\n]*\n)(?:- `[a-z-]+\/[a
   hoursFile.map(file => `- \`${file}\`: standard spins by the clock hour in which they were played, one row per slot and hour: how many, how many paid anything and what came back per 100 staked. Source ${hoursGuide}. Method, columns and the study behind each slot: \`time-of-day/README.md\`.\n`).join('') +
   guides.map(guide => `- ${code(guide.files)}: ${guide.says()}. Source ${guide.url}. Columns and how it was made: \`${guide.how ?? 'DATA-DICTIONARY.md'}\`.\n`).join(''));
 rewrite('README.md', /(?<=- \*\*Method\*\* and \*\*corrections\*\*: [^\n]*\n\n)(?:## Known issues\n\n(?:- [^\n]*\n)+\n)?/, `## Known issues\n\n- ${oneTooMany.replace(/^in /, 'In ').replace(' Source: ', ' The files stay as they were published; `DATA-DICTIONARY.md` gives the right numbers. Source: ')}\n\n`);
-rewrite('LICENSE-DATA.md', /Applies to every `rounds\.csv`[^\n]*/, `Applies to every ${code(['rounds.csv', ...(withOther.length ? ['other-bonuses.csv'] : []), ...(withFeedings.length ? ['fishermen.csv'] : []), 'analysis.json', 'manifest.json'])} in this repository, to \`summary.csv\`, to ${code(['casinos/stated-rtp.csv', ...hoursFile, ...guides.flatMap(guide => guide.files)])}.`);
+rewrite('LICENSE-DATA.md', /Applies to every `rounds\.csv`[^\n]*/, `Applies to every ${code(['rounds.csv', ...(withOther.length ? ['other-bonuses.csv'] : []), ...(withFeedings.length ? ['fishermen.csv'] : []), ...(withGrowth.length ? ['expanding-symbols.csv'] : []), 'analysis.json', 'manifest.json'])} in this repository, to \`summary.csv\`, to ${code(['casinos/stated-rtp.csv', ...hoursFile, ...guides.flatMap(guide => guide.files)])}.`);
 rewrite('LICENSE-DATA.md', /\(for the casino table: [^\n]*\)(?=, and say if you changed it)/, `(for the casino table: ${site}/casinos, and say the figures are stated by the casinos, not measured${hoursFile.map(() => `; for the clock hours: ${hoursGuide}`).join('')}${guides.map(guide => `; ${guide.credit}: ${guide.url}`).join('')})`);
+if (withGrowth.length) rewrite('DATA-DICTIONARY.md', /(?<=of a book slot\)\n\nOnly in the folder of )[^\n]*? bought ones\)/, withGrowth.map(s => `${s.game} (${fmt(s.growth.rows)} rows: ${fmt(s.growth.rows - s.growth.bought)} bonuses that spins brought and ${fmt(s.growth.bought)} bought ones)`).join('; '));
 if (sameSlot) rewrite('DATA-DICTIONARY.md', /\*\*\d+ slots in \d+ groups\*\*/, `**${sameSlot.rows.length} slots in ${sameGroups.length} groups**`);
 if (volatilityWord) rewrite('DATA-DICTIONARY.md', /\*\*\d+ counted slots, [\d,]+ standard spins\*\*/, `**${volatilityWord.rows.length} counted slots, ${fmt(volatilityWord.rows.reduce((sum, row) => sum + Number(row.standard_spins), 0))} standard spins**`);
 if (beforeBonus) {
@@ -1217,6 +1251,8 @@ if (trials) rewrite('DATA-DICTIONARY.md', /\*\*\d+ of the \d+ counts, [\d,]+ rou
 if (winStated) rewrite('DATA-DICTIONARY.md', /\*\*[\d,]+ rows for \d+ slots\*\*/, `**${fmt(winStated.rows.length)} rows for ${new Set(winStated.rows.map(row => row.slot)).size} slots**`);
 if (winCounted) rewrite('DATA-DICTIONARY.md', /\*\*\d+ ways of playing on \d+ slots\*\*/, `**${winCounted.rows.length} ways of playing on ${new Set(winCounted.rows.map(row => row.slot)).size} slots**`);
 if (winCounted) rewrite('DATA-DICTIONARY.md', /Read as "at least the price", [^\n]*? do\./, `Read as "at least the price", ${atLeastDiffers} of the ${winCounted.rows.length} rows do.`);
+// The sentence on luck under that table comes from a test of its own (evenings dealt over the slots at random), so it is written by a person and dated by its number of slots.
+if (whenToStop && Number(fs.readFileSync(path.join(root, 'DATA-DICTIONARY.md'), 'utf8').match(/In this version of the file, with (\d+) slots, \w+ of the twelve shares/)?.[1]) !== whenToStop.rows.length) throw new Error(`DATA-DICTIONARY.md: the sentence on luck under ${whenToStop.path} speaks of another number of slots than ${whenToStop.rows.length}; test the twelve shares again and write it anew`);
 if (whenToStop) rewrite('DATA-DICTIONARY.md', /\*\*[\d,]+ evenings on \d+ slots\*\*, [\d,]+ spins/, `**${fmt(evenings)} evenings on ${whenToStop.rows.length} slots**, ${fmt(500 * evenings)} spins`);
 if (reelCounts) {
   rewrite('DATA-DICTIONARY.md', /\*\*\d+ rows for \d+ slots, [\d,]+ standard spins\*\*/, `**${reelCounts.rows.length} rows for ${new Set(reelCounts.rows.map(row => row.slot)).size} slots, ${fmt(reelSpins)} standard spins**`);

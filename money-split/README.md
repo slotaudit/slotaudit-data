@@ -2,7 +2,7 @@
 
 **Source: https://slotaudit.com/guides/how-do-online-slots-work**
 
-Most of it comes back in ordinary spins, a large part comes back in bonus rounds, and a small part stays with the game. Of every $100 bet, ordinary spins gave back $58.33 and bonus rounds $38.42, and the game kept $3.25. That is the average of **1,350,000 counted spins on 24 slots**, all in the free demos of one studio, Pragmatic Play, with every slot weighing the same.
+Most of it comes back in ordinary spins, a large part comes back in bonus rounds, and a small part stays with the game. Of every $100 bet, ordinary spins gave back $58.05 and bonus rounds $38.81, and the game kept $3.14. That is the average of **1,400,000 counted spins on 25 slots**, all in the free demos of one studio, Pragmatic Play, with every slot weighing the same.
 
 The table in this folder holds the same division for every slot. The guide above follows one spin from the button to the money.
 
@@ -10,11 +10,11 @@ The table in this folder holds the same division for every slot. The guide above
 
 | Of every $100 bet | Ordinary spins gave back | Bonus rounds gave back | The game kept |
 |---|---|---|---|
-| The average slot | $58.33 | $38.42 | $3.25 |
+| The average slot | $58.05 | $38.81 | $3.14 |
 | Wolf Gold, most from ordinary spins | $81.37 | $16.55 | $2.08 |
 | Bigger Bass Bonanza, least from ordinary spins | $31.51 | $61.89 | $6.60 |
 
-Luck is still in these figures. By the RTP these games state the game would keep about $3.50, and on 6 of the 24 slots it even gave back more than was bet. There `game_kept` is below zero. That is what the count held, and no reason to expect it from those slots: the 95% range of each return stands beside it.
+Luck is still in these figures. By the RTP these games state the game would keep about $3.50, and on 6 of the 25 slots it even gave back more than was bet. There `game_kept` is below zero. That is what the count held, and no reason to expect it from those slots: the 95% range of each return stands beside it.
 
 ## `slots.csv` (one row per slot)
 

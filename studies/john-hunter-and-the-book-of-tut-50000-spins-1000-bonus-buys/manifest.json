@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 4,
+  "state": "VERIFIED_LOCAL_PUBLICATION_STAGE",
+  "study": "john-hunter-and-the-book-of-tut-slot-20261225-matze-v1",
+  "gameSlug": "john-hunter-and-the-book-of-tut-slot",
+  "source": "official_provider_demo",
+  "currency": "USD",
+  "protocolSha256": "8589d24d24756f7633880be113b70d9913cfc4614f2e4a58e14ca7d43d92e28e",
+  "sourceEvidenceSha256": "120f161c4e411d93e62d1304cfd636a46bc8d53c13011f05734b6f0faee8fa2f",
+  "measurement": {
+    "providerGameId": "vs10bookoftut",
+    "rtp": {
+      "basis": "unavailable"
+    }
+  },
+  "cohorts": {
+    "baseStake": "0.100000",
+    "targets": {
+      "standard": 50000,
+      "bonus_buy": 1000
+    },
+    "actualWagers": {
+      "standard": "0.10",
+      "bonus_buy": "10.00"
+    },
+    "sessionsPerMode": {
+      "standard": 50,
+      "bonus_buy": 50
+    },
+    "fixedOutlayCredits": "10.000000",
+    "baseFixedOutlayCredits": "10.000000"
+  },
+  "fields": [
+    "mode",
+    "session",
+    "round",
+    "debit_credits",
+    "return_credits",
+    "free_spin_steps"
+  ],
+  "roundsOutsideTheCount": {
+    "maximumWinMultiplier": null,
+    "openRounds": [],
+    "settledNotAccepted": [],
+    "sessionsExcludedInFull": []
+  },
+  "files": {
+    "rounds.csv": {
+      "sha256": "c5b7635a0899031f481b2199898018b6a53b9fa111eed61c12421d4c46d6372d",
+      "bytes": 1823800
+    },
+    "analysis.json": {
+      "sha256": "f3c243e65ea21ee6cf01deabf809cda02c6ae4e65e852f4b583581e659c5606c",
+      "bytes": 4417
+    },
+    "reproduce.cjs": {
+      "sha256": "cc25130a5dc61a228ce015cb9439f515625039e12129df38d4e5fa27e7055a67",
+      "bytes": 29043
+    }
+  }
+}

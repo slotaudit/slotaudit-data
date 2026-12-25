@@ -12,7 +12,7 @@
             "typeName": "title",
             "multiple": false,
             "typeClass": "primitive",
-            "value": "SlotAudit data: 24 studies, 1,980,000 counted slot rounds from official studio demos, and the RTP licensed casinos state"
+            "value": "SlotAudit data: 25 studies, 2,031,000 counted slot rounds from official studio demos, and the RTP licensed casinos state"
           },
           {
             "typeName": "otherId",
@@ -99,7 +99,7 @@
                   "typeName": "dsDescriptionValue",
                   "multiple": false,
                   "typeClass": "primitive",
-                  "value": "Cite the archive at Zenodo, https://doi.org/10.5281/zenodo.25420147 (every version); this Dataverse record is a mirror of it. SlotAudit (https://slotaudit.com) counts slot rounds in the studios' free demos and publishes every counted round as open data: 24 studies, 1,980,000 paid rounds of 24 Pragmatic Play slots, for the standard spin, the ante bet and the bonus buys where a game has them. Run by Matze Karajanov. No casino or studio pays for a number. rounds.csv holds every counted round of every study in one table; summary.csv gives, per study and mode, the stated RTP and who states it, what the sample paid back with its 95% range, and the middle 100-spin stretch. The folder studies/ holds each study as published: a manifest of what was registered before counting with file digests, the study's analysis.json (the returns with their 95% ranges and the other figures of that file) and reproduce.cjs, which rebuilds analysis.json from the rounds. The folder casinos/ holds the RTP that licensed online casinos state on their own public game pages beside the studio's top figure, one row per figure with the date and the casino page: stated by the casino, not measured; source https://slotaudit.com/casinos. The source is slotaudit.com: each study page has the charts, the plain answers and the limits of its sample; the method is at https://slotaudit.com/methodology. Demo credits, not money; one count per game is one sample, not proof of a game's true return and not a statement about any casino. Known issue: in eight super bonus buys that reached the top prize, free_spin_steps is one too high: one on Big Bass Splash 1000 (session/round 43/15) and seven on Sweet Rush Bonanza (session/round 3/11, 5/9, 9/5, 10/8, 40/9, 48/19 and 51/18). What those rounds cost and paid is right. Source: https://slotaudit.com/corrections"
+                  "value": "Cite the archive at Zenodo, https://doi.org/10.5281/zenodo.25420147 (every version); this Dataverse record is a mirror of it. SlotAudit (https://slotaudit.com) counts slot rounds in the studios' free demos and publishes every counted round as open data: 25 studies, 2,031,000 paid rounds of 25 Pragmatic Play slots, for the standard spin, the ante bet and the bonus buys where a game has them. Run by Matze Karajanov. No casino or studio pays for a number. rounds.csv holds every counted round of every study in one table; summary.csv gives, per study and mode, the stated RTP and who states it, what the sample paid back with its 95% range, and the middle 100-spin stretch. The folder studies/ holds each study as published: a manifest of what was registered before counting with file digests, the study's analysis.json (the returns with their 95% ranges and the other figures of that file) and reproduce.cjs, which rebuilds analysis.json from the rounds. The folder casinos/ holds the RTP that licensed online casinos state on their own public game pages beside the studio's top figure, one row per figure with the date and the casino page: stated by the casino, not measured; source https://slotaudit.com/casinos. The source is slotaudit.com: each study page has the charts, the plain answers and the limits of its sample; the method is at https://slotaudit.com/methodology. Demo credits, not money; one count per game is one sample, not proof of a game's true return and not a statement about any casino. Known issue: in eight super bonus buys that reached the top prize, free_spin_steps is one too high: one on Big Bass Splash 1000 (session/round 43/15) and seven on Sweet Rush Bonanza (session/round 3/11, 5/9, 9/5, 10/8, 40/9, 48/19 and 51/18). What those rounds cost and paid is right. Source: https://slotaudit.com/corrections"
                 }
               }
             ]
@@ -305,6 +305,20 @@
                   "multiple": false,
                   "typeClass": "primitive",
                   "value": "https://slotaudit.com/studies/gates-of-olympus-super-scatter-standard-v-ante-v-two-bonus-buys"
+                }
+              },
+              {
+                "publicationCitation": {
+                  "typeName": "publicationCitation",
+                  "multiple": false,
+                  "typeClass": "primitive",
+                  "value": "Karajanov, M. (2026). John Hunter and the Book of Tut: 50,000 standard spins v 1,000 bonus buys. SlotAudit, 2026-12-25."
+                },
+                "publicationURL": {
+                  "typeName": "publicationURL",
+                  "multiple": false,
+                  "typeClass": "primitive",
+                  "value": "https://slotaudit.com/studies/john-hunter-and-the-book-of-tut-50000-spins-1000-bonus-buys"
                 }
               },
               {

@@ -2,6 +2,7 @@ import csv
 import json
 from collections import Counter
 from pathlib import Path
+from statistics import median
 
 import pytest
 
@@ -48,11 +49,13 @@ PAGE_MIDDLE_100 = {
     ("sweet-bonanza-standard-v-ante-v-bonus-buy", "ante"): 65,
     ("sugar-rush-super-scatter-standard-v-ante-v-two-bonus-buys", "standard"): 60,
     ("sugar-rush-super-scatter-standard-v-ante-v-two-bonus-buys", "ante"): 60,
+    ("john-hunter-and-the-book-of-tut-50000-spins-1000-bonus-buys", "standard"): 65,
 }
 MEGAWAYS = "the-dog-house-megaways-50000-spins-2000-bonus-buys"
 # The RTP the studio's own game page prints for the whole game, for the studies whose demo states none per mode.
 STUDIO_FIGURE = {
     "bigger-bass-bonanza-100000-standard-spins": "96.71",
+    "john-hunter-and-the-book-of-tut-50000-spins-1000-bonus-buys": "96.50",
     "sweet-bonanza-standard-v-ante-v-bonus-buy": "96.48",
     "the-dog-house-100000-standard-spins": "96.51",
     MEGAWAYS: "96.55",
@@ -151,6 +154,23 @@ def test_every_other_bonus_is_one_counted_round_with_that_return(slug):
     assert len(set(keys)) == len(rows) > 0
     for key, row in zip(keys, rows):
         assert float(row["round_return_x_bet"]) == pytest.approx(rounds[key].paid / bet, abs=1e-9)
+
+
+def test_the_growing_symbols_are_the_ones_on_the_study_page():
+    slug = "john-hunter-and-the-book-of-tut-50000-spins-1000-bonus-buys"
+    with (ROOT / "studies" / slug / "expanding-symbols.csv").open(encoding="utf-8") as file:
+        rows = list(csv.DictReader(file))
+    rounds = {(r.mode, r.session, r.round): r for r in slotaudit.load_rounds(slug) if r.free_spin_steps}
+    assert [(row["mode"], int(row["session"]), int(row["round"])) for row in rows] == list(rounds)
+    assert all(int(row["free_spins"]) == r.free_spin_steps for row, r in zip(rows, rounds.values()))
+    paid = {}
+    for row in rows:
+        paid.setdefault(row["expanding_symbol"], []).append(float(row["free_spins_return_x_bet"]))
+    assert (len(paid), len(paid["Q"]), len(paid["John Hunter"])) == (9, 208, 63)
+    assert {symbol: median(paid[symbol]) for symbol in ("K", "10", "John Hunter")} == {"K": 79, "10": 74.5, "John Hunter": 17}
+    extra = Counter((row["mode"], int(row["free_spins"]) // 10 - 1) for row in rows)
+    assert sum(n for (mode, more), n in extra.items() if mode == "standard" and more) == 49
+    assert sum(n for (mode, more), n in extra.items() if mode == "bonus_buy" and more) == 88
 
 
 def test_the_wheels_and_respins_are_the_ones_on_the_study_pages():
