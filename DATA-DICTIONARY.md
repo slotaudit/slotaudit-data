@@ -159,7 +159,7 @@ What was registered before counting and how to check the files: the game and its
 
 The RTP that licensed online casinos print on their own public game pages, beside the studio's top figure. **Stated by the casino, not measured.** Source: https://slotaudit.com/casinos. Every column is described in `casinos/README.md`.
 
-## `casinos/licence-holders.csv` and `casinos/countries.csv` (one row per company, one row per market)
+## `casinos/licence-holders.csv` and `casinos/countries.csv` (one row per company and market, one row per market)
 
 Every company on the online casino licence lists I read, and whether a visitor without an account sees an RTP on its public pages: `country`, `regulator`, `licence_holder`, `brands`, `sites`, `what_a_visitor_sees`, `note`, `casinos_with_figures`, `figures_read`, `figures_compared`, `below_top`, `register`, `register_read_on`, `country_page` and `source`. `countries.csv` holds the sums per market. **`not checked` says something about where I read from, the Netherlands, not about the company.** Source: https://slotaudit.com/casinos. Every column, and how it was read, are in `casinos/README.md`.
 

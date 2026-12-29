@@ -73,7 +73,7 @@ ${countryRows}
 
 ## The companies behind it
 
-\`licence-holders.csv\` has one row for every company on the licence lists I read, the ones without a figure too, and \`countries.csv\` has the sums per market. They answer a plainer question: can you see what a casino's slots pay back before you sign up? \`notebooks/which-casinos-show-their-rtp.ipynb\` works it out.
+\`licence-holders.csv\` has one row for every company on the licence lists I read, the ones without a figure too. A company on the lists of two countries has two rows. \`countries.csv\` has the sums per market. They answer a plainer question: can you see what a casino's slots pay back before you sign up? \`notebooks/which-casinos-show-their-rtp.ipynb\` works it out.
 
 \`what_a_visitor_sees\` is one of four:
 

@@ -4,7 +4,7 @@
 
 I read the public pages of 81 licensed casinos in 14 countries and regions on 26 December 2026, twice, and wrote down what they say about how long a withdrawal takes and what it costs.
 
-- `casinos.csv`: one line per casino, with the shortest and the longest time it names. This is the table of the guide.
+- `casinos.csv`: one line per casino, with the shortest and the longest time it names. This is the table of the guide. A brand with a licence in two countries has two lines, because its pages can differ: the 81 lines are 65 brands.
 - `times.csv`: one line per page and way of being paid, 422 lines from 204 pages, with the casino's words and the address.
 
 `notebooks/what-does-instant-withdrawal-mean.ipynb` answers one question with them: when a casino says minutes, how long can you still wait?

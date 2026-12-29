@@ -26,6 +26,26 @@ The totals count a page once where brands on one platform show the same page (`c
 | Peru | MINCETUR | 39 | 2 | 8 | 8 | 4 | https://slotaudit.com/casinos/peru |
 | Buenos Aires City | LOTBA | 11 | 1 | 5 | 5 | 5 | https://slotaudit.com/casinos/buenos-aires-city |
 
+## The companies behind it
+
+`licence-holders.csv` has one row for every company on the licence lists I read, the ones without a figure too. A company on the lists of two countries has two rows. `countries.csv` has the sums per market. They answer a plainer question: can you see what a casino's slots pay back before you sign up? `notebooks/which-casinos-show-their-rtp.ipynb` works it out.
+
+`what_a_visitor_sees` is one of four:
+
+- `figures read`: one of its public game pages prints an RTP for a slot, and printed the same one at a second visit. The figures are in `stated-rtp.csv`.
+- `shows no rtp`: I read its public pages and saw no RTP. It can still stand inside the game or behind the login. I did not look there.
+- `figure not usable`: it prints a figure I could not use; `note` says why.
+- `not checked`: I could not read its pages. Most often I got a block page, or the site is closed to visitors from the Netherlands, where I read; some have no website in the register. The column `note` says which. It says nothing about what the company shows its own visitors.
+
+| Column | Meaning |
+|---|---|
+| `country`, `regulator`, `register`, `register_read_on` | the market, its regulator, and the register with the day I read it |
+| `licence_holder`, `brands`, `sites` | the company as the register names it, its brands with a figure, and its sites as in the register |
+| `what_a_visitor_sees`, `note` | see above, and what I met on the site |
+| `casinos_with_figures`, `figures_read`, `figures_compared`, `below_top` | what of `stated-rtp.csv` belongs to this company, a page shown by two brands counted once |
+| `country_page`, `source` | the page of the market on slotaudit.com, and https://slotaudit.com/casinos |
+| `name`, `register_name`, `licence_holders`, `figures_read_at`, `shows_no_rtp`, `figure_not_usable`, `not_checked` | only in `countries.csv`: the market and its register in words, how many companies are on it and how many fall under each of the four |
+
 ## How the figures were read
 
 The public game page is opened as a visitor without an account, at least twice, and what it says is written down with the address and the date; SlotAudit keeps a picture of each page (on slotaudit.com, not in this table). The reading is done from the Netherlands, and many sites turn away visitors from abroad, so a missing casino often says more about where the reading is done than about the casino. The studio's top figure is the figure the studio states for the game, or the highest version on its own list; where a studio states a range that only spans its modes, the low end. Method: https://slotaudit.com/methodology
