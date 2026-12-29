@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this data, please cite it as below and link the SlotAudit study page you used."
 type: dataset
 title: "SlotAudit data: 28 studies, 2,184,000 counted slot rounds from official studio demos"
-version: "1.12.0"
+version: "1.12.1"
 date-released: 2026-12-29
 doi: 10.5281/zenodo.25420147
 authors:
@@ -35,9 +35,6 @@ identifiers:
   - type: doi
     value: 10.5281/zenodo.25420147
     description: "Concept DOI: all versions"
-  - type: doi
-    value: 10.5281/zenodo.25736414
-    description: "This version (1.12.0)"
 references:
   - type: article
     title: "1,878,000 counted rounds of 23 online slot games: an open, round-by-round data set from the studio's official demos"
