@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 4,
+  "state": "VERIFIED_LOCAL_PUBLICATION_STAGE",
+  "study": "sweet-bonanza-xmas-slot-20261225-matze-v1",
+  "gameSlug": "sweet-bonanza-xmas-slot",
+  "source": "official_provider_demo",
+  "currency": "USD",
+  "protocolSha256": "62c80ecabd5dede134cc4a66fabca4b11de79eaf9a02c54ff1eeed82dcfdd317",
+  "sourceEvidenceSha256": "3731febcbe698e836ad4b5a315ea64eb80e3438ca6ccd061fb59ff9656d1cbfe",
+  "measurement": {
+    "providerGameId": "vs20sbxmas",
+    "rtp": {
+      "basis": "unavailable"
+    }
+  },
+  "cohorts": {
+    "baseStake": "0.200000",
+    "targets": {
+      "standard": 50000,
+      "bonus_buy": 1000
+    },
+    "actualWagers": {
+      "standard": "0.20",
+      "bonus_buy": "20.00"
+    },
+    "sessionsPerMode": {
+      "standard": 51,
+      "bonus_buy": 54
+    },
+    "fixedOutlayCredits": "20.000000",
+    "baseFixedOutlayCredits": "20.000000"
+  },
+  "fields": [
+    "mode",
+    "session",
+    "round",
+    "debit_credits",
+    "return_credits",
+    "free_spin_steps"
+  ],
+  "roundsOutsideTheCount": {
+    "maximumWinMultiplier": null,
+    "openRounds": [],
+    "settledNotAccepted": [],
+    "sessionsExcludedInFull": []
+  },
+  "files": {
+    "rounds.csv": {
+      "sha256": "f71465b9909f4f8a2924f9bee5ca16fe7c5735496ab73400efe6bb6dbf564a3c",
+      "bytes": 1823827
+    },
+    "analysis.json": {
+      "sha256": "0165c355f6f373042313209fffc98c28c3d8750a3ec15c89baa5538a3e61f711",
+      "bytes": 4488
+    },
+    "reproduce.cjs": {
+      "sha256": "cc25130a5dc61a228ce015cb9439f515625039e12129df38d4e5fa27e7055a67",
+      "bytes": 29043
+    }
+  }
+}

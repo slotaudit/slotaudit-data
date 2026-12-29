@@ -50,6 +50,9 @@ PAGE_MIDDLE_100 = {
     ("sugar-rush-super-scatter-standard-v-ante-v-two-bonus-buys", "standard"): 60,
     ("sugar-rush-super-scatter-standard-v-ante-v-two-bonus-buys", "ante"): 60,
     ("john-hunter-and-the-book-of-tut-50000-spins-1000-bonus-buys", "standard"): 65,
+    ("gravity-bonanza-50000-spins-1000-bonus-buys", "standard"): 54,
+    ("sweet-bonanza-xmas-50000-spins-1000-bonus-buys", "standard"): 80,
+    ("buffalo-king-megaways-50000-spins-1000-bonus-buys", "standard"): 72,
 }
 MEGAWAYS = "the-dog-house-megaways-50000-spins-2000-bonus-buys"
 # The RTP the studio's own game page prints for the whole game, for the studies whose demo states none per mode.
@@ -57,6 +60,7 @@ STUDIO_FIGURE = {
     "bigger-bass-bonanza-100000-standard-spins": "96.71",
     "john-hunter-and-the-book-of-tut-50000-spins-1000-bonus-buys": "96.50",
     "sweet-bonanza-standard-v-ante-v-bonus-buy": "96.48",
+    "sweet-bonanza-xmas-50000-spins-1000-bonus-buys": "96.48",
     "the-dog-house-100000-standard-spins": "96.51",
     MEGAWAYS: "96.55",
     "wild-west-gold-50000-spins-1000-bonus-buys": "96.51",
@@ -171,6 +175,35 @@ def test_the_growing_symbols_are_the_ones_on_the_study_page():
     extra = Counter((row["mode"], int(row["free_spins"]) // 10 - 1) for row in rows)
     assert sum(n for (mode, more), n in extra.items() if mode == "standard" and more) == 49
     assert sum(n for (mode, more), n in extra.items() if mode == "bonus_buy" and more) == 88
+
+
+def beside_the_rounds(slug, file):
+    with (ROOT / "studies" / slug / file).open(encoding="utf-8") as lines:
+        return list(csv.DictReader(lines))
+
+
+def test_the_black_holes_are_the_ones_on_the_study_page():
+    slug = "gravity-bonanza-50000-spins-1000-bonus-buys"
+    rows = beside_the_rounds(slug, "collecting-symbols.csv")
+    rounds = [r for r in slotaudit.load_rounds(slug) if r.free_spin_steps]
+    assert [(row["mode"], int(row["session"]), int(row["round"]), int(row["free_spins"])) for row in rows] == [(r.mode, r.session, r.round, r.free_spin_steps) for r in rounds]
+    low = [row for row in rows if float(row["before_last_free_spin_x_bet"]) < 10]
+    assert (len(low), sum(row["collector_on_last_free_spin"] == "1" for row in low), sum(float(row["collector_on_last_free_spin_x_bet"]) == 0 for row in low)) == (318, 318, 82)
+
+
+def test_the_multipliers_that_did_nothing_are_the_ones_on_the_study_page():
+    rows = beside_the_rounds("sweet-bonanza-xmas-50000-spins-1000-bonus-buys", "empty-multipliers.csv")
+    landed = [(int(value), float(row["win_before_multipliers_x_bet"]) == 0) for row in rows for value in row["multipliers"].split("+") if value]
+    assert (len(landed), sum(empty for _, empty in landed)) == (17556, 9858)
+    assert (sum(value >= 10 for value, _ in landed), sum(value >= 10 and empty for value, empty in landed)) == (3975, 2236)
+
+
+def test_the_ways_are_the_ones_on_the_study_page():
+    rows = beside_the_rounds("buffalo-king-megaways-50000-spins-1000-bonus-buys", "ways-and-wins.csv")
+    spins = [(int(row["ways"]), float(row["won_x_bet"]) > 0) for row in rows if row["mode"] == "standard" and row["free_spin"] == "0"]
+    assert (len(spins), max(int(row["ways"]) for row in rows)) == (50000, 98784)
+    won = [[hit for ways, hit in spins if low < ways <= high] for low, high in ((0, 5000), (5000, 20000), (20000, 50000))]
+    assert [round(100 * sum(hits) / len(hits), 1) for hits in won] == [21.0, 27.5, 38.9]
 
 
 def test_the_wheels_and_respins_are_the_ones_on_the_study_pages():

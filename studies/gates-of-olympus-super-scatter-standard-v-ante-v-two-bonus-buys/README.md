@@ -22,7 +22,7 @@ Source and charts: https://slotaudit.com/studies/gates-of-olympus-super-scatter-
 
 ### How many spins does it take to hit free spins on Gates of Olympus Super Scatter?
 
-The middle wait between free-spin features was 391 spins on the standard bet and 111 on the ante bet. 1 in 10 standard waits ran past 958 spins. The longest gap in the recorded order was 3,856 spins, across 4 sessions laid end to end; the longest inside one session was 1,000, still dry when that session ended. A long wait did not make the next spin more likely to hit.
+About once every 526 spins on the normal bet and once every 160 on the ante bet. The middle wait was shorter, 391 spins and 111 with the ante: half the waits were over by then, and a few very long ones pull the average up. 1 in 10 waits on the normal bet ran past 958 spins. The longest gap in the recorded order was 3,856 spins, across 4 sessions laid end to end; the longest inside one session was 1,000, still dry when that session ended. A long wait did not make the next spin more likely to hit.
 
 Source and charts: https://slotaudit.com/studies/gates-of-olympus-super-scatter-standard-v-ante-v-two-bonus-buys
 
@@ -52,7 +52,7 @@ Source and charts: https://slotaudit.com/studies/gates-of-olympus-super-scatter-
 
 ### Are all spins on Gates of Olympus Super Scatter the same?
 
-No. The game keeps several sets of reels and takes one of them for each spin. I saw 3 in 50,000 standard spins. The set it used most came on 65 of every 100 spins and gave back 43 for every 100 staked. The others together gave back 158.
+No. The game keeps several sets of reels and takes one of them for each spin. Over 50,000 standard spins I saw 3 different sets. The set it used most came on 65 of every 100 spins and gave back 43 for every 100 staked. The others together gave back 158.
 
 Source and charts: https://slotaudit.com/studies/gates-of-olympus-super-scatter-standard-v-ante-v-two-bonus-buys
 

@@ -22,7 +22,7 @@ Source and charts: https://slotaudit.com/studies/sweet-bonanza-standard-v-ante-v
 
 ### How many spins does it take to hit free spins on Sweet Bonanza?
 
-The middle wait between free-spin features was 337 spins on the standard bet and 172 on the ante bet. 1 in 10 standard waits ran past 1,067 spins. The longest gap in the recorded order was 2,248 spins, across 3 sessions laid end to end; the longest inside one session was 1,000, still dry when that session ended. A long wait did not make the next spin more likely to hit.
+About once every 472 spins on the normal bet and once every 238 on the ante bet. The middle wait was shorter, 337 spins and 172 with the ante: half the waits were over by then, and a few very long ones pull the average up. 1 in 10 waits on the normal bet ran past 1,067 spins. The longest gap in the recorded order was 2,248 spins, across 3 sessions laid end to end; the longest inside one session was 1,000, still dry when that session ended. A long wait did not make the next spin more likely to hit.
 
 Source and charts: https://slotaudit.com/studies/sweet-bonanza-standard-v-ante-v-bonus-buy
 

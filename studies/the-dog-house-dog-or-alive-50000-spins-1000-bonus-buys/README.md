@@ -16,7 +16,7 @@ Source and charts: https://slotaudit.com/studies/the-dog-house-dog-or-alive-5000
 
 ### How many spins does it take to hit free spins on The Dog House – Dog or Alive?
 
-The middle wait between free-spin features was 140 spins on the standard bet. 1 in 10 standard waits ran past 442 spins. The longest gap in the recorded order was 1,136 spins, across 3 sessions laid end to end; the longest inside one session was 1,000, still dry when that session ended. A long wait did not make the next spin more likely to hit.
+About once every 194 spins on the normal bet. The middle wait was shorter, 140 spins: half the waits were over by then, and a few very long ones pull the average up. 1 in 10 waits ran past 442 spins. The longest gap in the recorded order was 1,136 spins, across 3 sessions laid end to end; the longest inside one session was 1,000, still dry when that session ended. A long wait did not make the next spin more likely to hit.
 
 Source and charts: https://slotaudit.com/studies/the-dog-house-dog-or-alive-50000-spins-1000-bonus-buys
 
@@ -34,7 +34,7 @@ Source and charts: https://slotaudit.com/studies/the-dog-house-dog-or-alive-5000
 
 ### Are all spins on The Dog House – Dog or Alive the same?
 
-No. The game keeps several sets of reels and takes one of them for each spin. I saw 6 in 50,000 standard spins. The set it used most came on 25 of every 100 spins and gave back 66 for every 100 staked. The others together gave back 104.
+No. The game keeps several sets of reels and takes one of them for each spin. Over 50,000 standard spins I saw 6 different sets. The set it used most came on 25 of every 100 spins and gave back 66 for every 100 staked. The others together gave back 104.
 
 Source and charts: https://slotaudit.com/studies/the-dog-house-dog-or-alive-50000-spins-1000-bonus-buys
 

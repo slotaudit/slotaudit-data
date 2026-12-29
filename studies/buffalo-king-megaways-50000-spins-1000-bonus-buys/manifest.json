@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 4,
+  "state": "VERIFIED_LOCAL_PUBLICATION_STAGE",
+  "study": "buffalo-king-megaways-20261226-matze-v1",
+  "gameSlug": "buffalo-king-megaways",
+  "source": "official_provider_demo",
+  "currency": "USD",
+  "protocolSha256": "1feb741f7fceddb735b33bb33661ad8330af98e9fac1cf86043a2f6e966757cb",
+  "sourceEvidenceSha256": "669fff01c30cbecf9fbb520a4e701eefb5c14eefbe6df9d2a109956870798233",
+  "measurement": {
+    "providerGameId": "vswaysbufking",
+    "rtp": {
+      "basis": "native_by_mode",
+      "percentByMode": {
+        "standard": "96.52",
+        "bonus_buy": "96.50"
+      },
+      "evidence": {
+        "kind": "native_rtp_disclosure",
+        "sha256": "8f1fa125bdf5536f3e700cb093212e9798cf5baa1e471bcf7aa63dbc91fe14c6"
+      }
+    }
+  },
+  "cohorts": {
+    "baseStake": "0.200000",
+    "targets": {
+      "standard": 50000,
+      "bonus_buy": 1000
+    },
+    "actualWagers": {
+      "standard": "0.20",
+      "bonus_buy": "20.00"
+    },
+    "sessionsPerMode": {
+      "standard": 50,
+      "bonus_buy": 52
+    },
+    "fixedOutlayCredits": "20.000000",
+    "baseFixedOutlayCredits": "20.000000"
+  },
+  "fields": [
+    "mode",
+    "session",
+    "round",
+    "debit_credits",
+    "return_credits",
+    "free_spin_steps"
+  ],
+  "roundsOutsideTheCount": {
+    "maximumWinMultiplier": 5000,
+    "openRounds": [],
+    "settledNotAccepted": [],
+    "sessionsExcludedInFull": [
+      {
+        "mode": "standard",
+        "settledRounds": 1,
+        "openRound": false,
+        "stakeCredits": "2.000000"
+      }
+    ]
+  },
+  "files": {
+    "rounds.csv": {
+      "sha256": "61ec87bb7fe358d738facea311f70f316c5e8128a80603f07e4098c3f0f84d72",
+      "bytes": 1823854
+    },
+    "analysis.json": {
+      "sha256": "591cb7f926d5db08ac62211731082000eb4f4e57fe8cbd5466336acd72fbad3c",
+      "bytes": 4605
+    },
+    "reproduce.cjs": {
+      "sha256": "c05d43e15e159622ebf7356ffe24a3ccf669890d7db217ccd5b4ee7bb2f35c46",
+      "bytes": 29550
+    }
+  }
+}

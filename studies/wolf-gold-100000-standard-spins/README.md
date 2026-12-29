@@ -16,7 +16,7 @@ Source and charts: https://slotaudit.com/studies/wolf-gold-100000-standard-spins
 
 ### How many spins does it take to hit free spins on Wolf Gold?
 
-The middle wait between free-spin features was 133 spins. 1 in 10 waits ran past 380 spins. The longest gap in the recorded order was 1,695 spins, across 2 sessions laid end to end; the longest inside one session was 940, still dry when that session ended. A long wait did not make the next spin more likely to hit.
+About once every 186 spins. The middle wait was shorter, 133 spins: half the waits were over by then, and a few very long ones pull the average up. 1 in 10 waits ran past 380 spins. The longest gap in the recorded order was 1,695 spins, across 2 sessions laid end to end; the longest inside one session was 940, still dry when that session ended. A long wait did not make the next spin more likely to hit.
 
 Source and charts: https://slotaudit.com/studies/wolf-gold-100000-standard-spins
 

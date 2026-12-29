@@ -16,7 +16,7 @@ Source and charts: https://slotaudit.com/studies/john-hunter-and-the-book-of-tut
 
 ### How many spins does it take to hit free spins on John Hunter and the Book of Tut?
 
-The middle wait between free-spin features was 116 spins on the standard bet. 1 in 10 standard waits ran past 388 spins. The longest gap in the recorded order was 1,055 spins, across 2 sessions laid end to end; the longest inside one session was 975. A long wait did not make the next spin more likely to hit.
+About once every 169 spins on the normal bet. The middle wait was shorter, 116 spins: half the waits were over by then, and a few very long ones pull the average up. 1 in 10 waits ran past 388 spins. The longest gap in the recorded order was 1,055 spins, across 2 sessions laid end to end; the longest inside one session was 975. A long wait did not make the next spin more likely to hit.
 
 Source and charts: https://slotaudit.com/studies/john-hunter-and-the-book-of-tut-50000-spins-1000-bonus-buys
 

@@ -16,7 +16,7 @@ Source and charts: https://slotaudit.com/studies/wolf-gold-4-pack-50000-spins-10
 
 ### How many spins does it take to hit the bonus on Wolf Gold 4 Pack?
 
-The bonus came once every 113 spins on the standard bet. The middle wait was 81 spins, 1 in 10 waits ran past 247, and the longest inside one session was 683. The usual bonus paid 24× the bet and the usual super bonus 50×. A long wait did not make the next spin more likely to hit.
+The bonus came about once every 113 spins on the normal bet. The middle wait was shorter, 81 spins: half the waits were over by then, and a few very long ones pull the average up. 1 in 10 waits ran past 247, and the longest inside one session was 683. The usual bonus paid 24× the bet and the usual super bonus 50×. A long wait did not make the next spin more likely to hit.
 
 Source and charts: https://slotaudit.com/studies/wolf-gold-4-pack-50000-spins-1000-bonus-buys
 

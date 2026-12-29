@@ -16,7 +16,7 @@ Source and charts: https://slotaudit.com/studies/big-bass-splash-50000-spins-100
 
 ### How many spins does it take to hit free spins on Big Bass Splash?
 
-The middle wait between free-spin features was 84 spins on the standard bet. 1 in 10 standard waits ran past 255 spins. The longest gap in the recorded order was 945 spins, across 2 sessions laid end to end; the longest inside one session was 716. A long wait did not make the next spin more likely to hit.
+About once every 117 spins on the normal bet. The middle wait was shorter, 84 spins: half the waits were over by then, and a few very long ones pull the average up. 1 in 10 waits ran past 255 spins. The longest gap in the recorded order was 945 spins, across 2 sessions laid end to end; the longest inside one session was 716. A long wait did not make the next spin more likely to hit.
 
 Source and charts: https://slotaudit.com/studies/big-bass-splash-50000-spins-1000-bonus-buys
 
@@ -34,7 +34,7 @@ Source and charts: https://slotaudit.com/studies/big-bass-splash-50000-spins-100
 
 ### Are all spins on Big Bass Splash the same?
 
-No. The game keeps several sets of reels and takes one of them for each spin. I saw 11 in 50,000 standard spins. The set it used most came on 38 of every 100 spins and gave back 41 for every 100 staked. The others together gave back 133.
+No. The game keeps several sets of reels and takes one of them for each spin. Over 50,000 standard spins I saw 11 different sets. The set it used most came on 38 of every 100 spins and gave back 41 for every 100 staked. The others together gave back 133.
 
 Source and charts: https://slotaudit.com/studies/big-bass-splash-50000-spins-1000-bonus-buys
 

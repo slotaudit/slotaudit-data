@@ -16,7 +16,7 @@ Source and charts: https://slotaudit.com/studies/zeus-vs-hades-50000-hades-spins
 
 ### How many spins does it take to hit free spins on Zeus vs Hades – Gods of War?
 
-The middle wait between free-spin features was 300 spins on the standard bet. 1 in 10 standard waits ran past 857 spins. The longest gap in the recorded order was 2,200 spins, across 3 sessions laid end to end; the longest inside one session was 1,000, still dry when that session ended. A long wait did not make the next spin more likely to hit.
+About once every 413 spins on the normal bet. The middle wait was shorter, 300 spins: half the waits were over by then, and a few very long ones pull the average up. 1 in 10 waits ran past 857 spins. The longest gap in the recorded order was 2,200 spins, across 3 sessions laid end to end; the longest inside one session was 1,000, still dry when that session ended. A long wait did not make the next spin more likely to hit.
 
 Source and charts: https://slotaudit.com/studies/zeus-vs-hades-50000-hades-spins-v-two-bonus-buys
 
@@ -46,7 +46,7 @@ Source and charts: https://slotaudit.com/studies/zeus-vs-hades-50000-hades-spins
 
 ### Are all spins on Zeus vs Hades – Gods of War the same?
 
-No. The game keeps several sets of reels and takes one of them for each spin. I saw 6 in 50,000 standard spins. The set it used most came on 38 of every 100 spins and gave back 0 for every 100 staked. The others together gave back 164.
+No. The game keeps several sets of reels and takes one of them for each spin. Over 50,000 standard spins I saw 6 different sets. The set it used most came on 38 of every 100 spins and gave back 0 for every 100 staked. The others together gave back 164.
 
 Source and charts: https://slotaudit.com/studies/zeus-vs-hades-50000-hades-spins-v-two-bonus-buys
 

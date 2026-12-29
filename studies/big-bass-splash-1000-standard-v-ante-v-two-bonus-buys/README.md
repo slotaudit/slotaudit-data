@@ -22,7 +22,7 @@ Source and charts: https://slotaudit.com/studies/big-bass-splash-1000-standard-v
 
 ### How many spins does it take to hit free spins on Big Bass Splash 1000?
 
-The middle wait between free-spin features was 78 spins on the standard bet and 34 on the ante bet. 1 in 10 standard waits ran past 256 spins. The longest gap in the recorded order was 601 spins, across 2 sessions laid end to end; the longest inside one session was 415. A long wait did not make the next spin more likely to hit.
+About once every 111 spins on the normal bet and once every 49 on the ante bet. The middle wait was shorter, 78 spins and 34 with the ante: half the waits were over by then, and a few very long ones pull the average up. 1 in 10 waits on the normal bet ran past 256 spins. The longest gap in the recorded order was 601 spins, across 2 sessions laid end to end; the longest inside one session was 415. A long wait did not make the next spin more likely to hit.
 
 Source and charts: https://slotaudit.com/studies/big-bass-splash-1000-standard-v-ante-v-two-bonus-buys
 

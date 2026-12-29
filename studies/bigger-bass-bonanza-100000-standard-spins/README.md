@@ -16,7 +16,7 @@ Source and charts: https://slotaudit.com/studies/bigger-bass-bonanza-100000-stan
 
 ### How many spins does it take to hit free spins on Bigger Bass Bonanza?
 
-The middle wait between free-spin features was 86 spins. 1 in 10 waits ran past 269 spins. The longest gap in the recorded order was 821 spins, across 2 sessions laid end to end; the longest inside one session was 688. A long wait did not make the next spin more likely to hit.
+About once every 120 spins. The middle wait was shorter, 86 spins: half the waits were over by then, and a few very long ones pull the average up. 1 in 10 waits ran past 269 spins. The longest gap in the recorded order was 821 spins, across 2 sessions laid end to end; the longest inside one session was 688. A long wait did not make the next spin more likely to hit.
 
 Source and charts: https://slotaudit.com/studies/bigger-bass-bonanza-100000-standard-spins
 
@@ -28,7 +28,7 @@ Source and charts: https://slotaudit.com/studies/bigger-bass-bonanza-100000-stan
 
 ### Are all spins on Bigger Bass Bonanza the same?
 
-No. The game keeps several sets of reels and takes one of them for each spin. I saw 3 in 100,000 standard spins. The set it used most came on 92 of every 100 spins and gave back 102 for every 100 staked. The others together gave back 0.
+No. The game keeps several sets of reels and takes one of them for each spin. Over 100,000 standard spins I saw 3 different sets. The set it used most came on 92 of every 100 spins and gave back 102 for every 100 staked. The others together gave back 0.
 
 Source and charts: https://slotaudit.com/studies/bigger-bass-bonanza-100000-standard-spins
 

@@ -16,7 +16,7 @@ Source and charts: https://slotaudit.com/studies/wild-west-gold-50000-spins-1000
 
 ### How many spins does it take to hit free spins on Wild West Gold?
 
-The middle wait between free-spin features was 129 spins on the standard bet. 1 in 10 standard waits ran past 397 spins. The longest gap in the recorded order was 804 spins, across 2 sessions laid end to end; the longest inside one session was 717. A long wait did not make the next spin more likely to hit.
+About once every 174 spins on the normal bet. The middle wait was shorter, 129 spins: half the waits were over by then, and a few very long ones pull the average up. 1 in 10 waits ran past 397 spins. The longest gap in the recorded order was 804 spins, across 2 sessions laid end to end; the longest inside one session was 717. A long wait did not make the next spin more likely to hit.
 
 Source and charts: https://slotaudit.com/studies/wild-west-gold-50000-spins-1000-bonus-buys
 

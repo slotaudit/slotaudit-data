@@ -22,7 +22,7 @@ Source and charts: https://slotaudit.com/studies/big-bass-trophy-catch-standard-
 
 ### How many spins does it take to hit free spins on Big Bass Trophy Catch?
 
-The middle wait between free-spin features was 77 spins on the standard bet and 40 on the ante bet. 1 in 10 standard waits ran past 258 spins. The longest gap in the recorded order was 598 spins, across 2 sessions laid end to end; the longest inside one session was 566. A long wait did not make the next spin more likely to hit.
+About once every 110 spins on the normal bet and once every 61 on the ante bet. The middle wait was shorter, 77 spins and 40 with the ante: half the waits were over by then, and a few very long ones pull the average up. 1 in 10 waits on the normal bet ran past 258 spins. The longest gap in the recorded order was 598 spins, across 2 sessions laid end to end; the longest inside one session was 566. A long wait did not make the next spin more likely to hit.
 
 Source and charts: https://slotaudit.com/studies/big-bass-trophy-catch-standard-v-ante-v-two-bonus-buys
 

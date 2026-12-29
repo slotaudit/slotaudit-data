@@ -22,7 +22,7 @@ Source and charts: https://slotaudit.com/studies/gates-of-olympus-1000-standard-
 
 ### How many spins does it take to hit free spins on Gates of Olympus 1000?
 
-The middle wait between free-spin features was 313 spins on the standard bet and 130 on the ante bet. 1 in 10 standard waits ran past 939 spins. The longest gap in the recorded order was 2,516 spins, across 4 sessions laid end to end; the longest inside one session was 1,000, still dry when that session ended. A long wait did not make the next spin more likely to hit.
+About once every 442 spins on the normal bet and once every 185 on the ante bet. The middle wait was shorter, 313 spins and 130 with the ante: half the waits were over by then, and a few very long ones pull the average up. 1 in 10 waits on the normal bet ran past 939 spins. The longest gap in the recorded order was 2,516 spins, across 4 sessions laid end to end; the longest inside one session was 1,000, still dry when that session ended. A long wait did not make the next spin more likely to hit.
 
 Source and charts: https://slotaudit.com/studies/gates-of-olympus-1000-standard-v-ante
 

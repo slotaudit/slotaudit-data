@@ -16,7 +16,7 @@ Source and charts: https://slotaudit.com/studies/the-dog-house-megaways-50000-sp
 
 ### How many spins does it take to hit free spins on The Dog House Megaways?
 
-The middle wait between free-spin features was 277 spins on the standard bet. 1 in 10 standard waits ran past 996 spins. The longest gap in the recorded order was 1,781 spins, across 4 sessions laid end to end; the longest inside one session was 1,000, still dry when that session ended. A long wait did not make the next spin more likely to hit.
+About once every 413 spins on the normal bet. The middle wait was shorter, 277 spins: half the waits were over by then, and a few very long ones pull the average up. 1 in 10 waits ran past 996 spins. The longest gap in the recorded order was 1,781 spins, across 4 sessions laid end to end; the longest inside one session was 1,000, still dry when that session ended. A long wait did not make the next spin more likely to hit.
 
 Source and charts: https://slotaudit.com/studies/the-dog-house-megaways-50000-spins-2000-bonus-buys
 
@@ -46,7 +46,7 @@ Source and charts: https://slotaudit.com/studies/the-dog-house-megaways-50000-sp
 
 ### Are all spins on The Dog House Megaways the same?
 
-No. The game keeps several sets of reels and takes one of them for each spin. I saw 8 in 50,000 standard spins. The set it used most came on 27 of every 100 spins and gave back 86 for every 100 staked. The others together gave back 106.
+No. The game keeps several sets of reels and takes one of them for each spin. Over 50,000 standard spins I saw 8 different sets. The set it used most came on 27 of every 100 spins and gave back 86 for every 100 staked. The others together gave back 106. Luck alone makes a gap like that.
 
 Source and charts: https://slotaudit.com/studies/the-dog-house-megaways-50000-spins-2000-bonus-buys
 

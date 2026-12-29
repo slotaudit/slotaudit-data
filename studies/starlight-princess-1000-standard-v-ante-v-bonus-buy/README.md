@@ -22,7 +22,7 @@ Source and charts: https://slotaudit.com/studies/starlight-princess-1000-standar
 
 ### How many spins does it take to hit free spins on Starlight Princess 1000?
 
-The middle wait between free-spin features was 288 spins on the standard bet and 165 on the ante bet. 1 in 10 standard waits ran past 1,040 spins. The longest gap in the recorded order was 3,096 spins, across 4 sessions laid end to end; the longest inside one session was 1,000, still dry when that session ended. A long wait did not make the next spin more likely to hit.
+About once every 446 spins on the normal bet and once every 214 on the ante bet. The middle wait was shorter, 288 spins and 165 with the ante: half the waits were over by then, and a few very long ones pull the average up. 1 in 10 waits on the normal bet ran past 1,040 spins. The longest gap in the recorded order was 3,096 spins, across 4 sessions laid end to end; the longest inside one session was 1,000, still dry when that session ended. A long wait did not make the next spin more likely to hit.
 
 Source and charts: https://slotaudit.com/studies/starlight-princess-1000-standard-v-ante-v-bonus-buy
 
@@ -40,7 +40,7 @@ Source and charts: https://slotaudit.com/studies/starlight-princess-1000-standar
 
 ### Are all spins on Starlight Princess 1000 the same?
 
-No. The game keeps several sets of reels and takes one of them for each spin. I saw 3 in 50,000 standard spins. The set it used most came on 61 of every 100 spins and gave back 42 for every 100 staked. The others together gave back 202.
+No. The game keeps several sets of reels and takes one of them for each spin. Over 50,000 standard spins I saw 3 different sets. The set it used most came on 61 of every 100 spins and gave back 42 for every 100 staked. The others together gave back 202.
 
 Source and charts: https://slotaudit.com/studies/starlight-princess-1000-standard-v-ante-v-bonus-buy
 

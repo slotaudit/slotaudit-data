@@ -16,7 +16,7 @@ Source and charts: https://slotaudit.com/studies/sugar-rush-50000-spins-1000-bon
 
 ### How many spins does it take to hit free spins on Sugar Rush?
 
-The middle wait between free-spin features was 195 spins on the standard bet. 1 in 10 standard waits ran past 646 spins. The longest gap in the recorded order was 2,045 spins, across 3 sessions laid end to end; the longest inside one session was 1,000, still dry when that session ended. A long wait did not make the next spin more likely to hit.
+About once every 309 spins on the normal bet. The middle wait was shorter, 195 spins: half the waits were over by then, and a few very long ones pull the average up. 1 in 10 waits ran past 646 spins. The longest gap in the recorded order was 2,045 spins, across 3 sessions laid end to end; the longest inside one session was 1,000, still dry when that session ended. A long wait did not make the next spin more likely to hit.
 
 Source and charts: https://slotaudit.com/studies/sugar-rush-50000-spins-1000-bonus-buys
 
