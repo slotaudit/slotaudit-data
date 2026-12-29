@@ -1,0 +1,146 @@
+# Teaching material in this repository and on slotaudit.com, for OERSI (https://oersi.org), the index of open teaching material for universities.
+# It reads this file because the repository carries the topic open-educational-resources.
+
+- "@context": https://schema.org/
+  type: LearningResource
+  creativeWorkStatus: Published
+  id: https://slotaudit.com/data/handle-with-care
+  name: "Handle with care: 50,000 slot spins and what an average hides"
+  description: >-
+    An exercise of about an hour on 50,000 rows, one row for each spin of a slot in the studio's free demo. The average spin paid back 91% of its cost and the middle spin nothing. Five questions with their answers: mean and median, who carries the average, when it settles, blocks of 100 spins, and what a 95% range promises. For a spreadsheet, R or Python.
+  creator:
+    - type: Organization
+      name: SlotAudit
+      id: https://slotaudit.com
+  license: https://creativecommons.org/licenses/by/4.0/
+  inLanguage:
+    - en
+  learningResourceType:
+    - https://w3id.org/kim/hcrt/worksheet
+    - https://w3id.org/kim/hcrt/data
+    - https://w3id.org/kim/hcrt/web_page
+  about:
+    - https://w3id.org/kim/hochschulfaechersystematik/n312
+  educationalLevel:
+    - https://w3id.org/kim/educationalLevel/level_A
+  datePublished: "2026-12-24"
+  keywords:
+    - "mean and median"
+    - "skewed data"
+    - "resampling"
+    - "confidence interval"
+    - "teaching data"
+
+- "@context": https://schema.org/
+  type: LearningResource
+  creativeWorkStatus: Published
+  id: https://github.com/slotaudit/slotaudit-data/blob/main/notebooks/why-10000-spins-are-still-noisy.ipynb
+  name: "Why an average over 10,000 heavy-tailed rounds is still unstable"
+  description: >-
+    A Python notebook on 50,000 counted rounds of one slot. It follows the running average, sets blocks of 10,000 rounds side by side, takes out the one or two largest rounds and draws the sample again. Every figure is computed from the open file.
+  creator:
+    - type: Organization
+      name: SlotAudit
+      id: https://slotaudit.com
+  license: https://opensource.org/licenses/MIT
+  inLanguage:
+    - en
+  learningResourceType:
+    - https://w3id.org/kim/hcrt/application
+    - https://w3id.org/kim/hcrt/data
+  about:
+    - https://w3id.org/kim/hochschulfaechersystematik/n312
+  educationalLevel:
+    - https://w3id.org/kim/educationalLevel/level_A
+  datePublished: "2026-12-19"
+  keywords:
+    - "heavy tails"
+    - "law of large numbers"
+    - "running mean"
+    - "resampling"
+    - "Python"
+
+- "@context": https://schema.org/
+  type: LearningResource
+  creativeWorkStatus: Published
+  id: https://github.com/slotaudit/slotaudit-data/blob/main/notebooks/does-a-slot-remember-the-last-spin.ipynb
+  name: "Does a slot remember the last spin? Test it yourself"
+  description: >-
+    A Python notebook that tests independence on every ordinary spin SlotAudit has counted: the next spin after one that paid something, after one that paid nothing and after a run of dead spins, slot by slot. It ends with a cell in which students test a hunch of their own.
+  creator:
+    - type: Organization
+      name: SlotAudit
+      id: https://slotaudit.com
+  license: https://opensource.org/licenses/MIT
+  inLanguage:
+    - en
+  learningResourceType:
+    - https://w3id.org/kim/hcrt/application
+    - https://w3id.org/kim/hcrt/data
+  about:
+    - https://w3id.org/kim/hochschulfaechersystematik/n312
+  educationalLevel:
+    - https://w3id.org/kim/educationalLevel/level_A
+  datePublished: "2026-12-25"
+  keywords:
+    - "independence"
+    - "hypothesis test"
+    - "gambler's fallacy"
+    - "random number generator"
+    - "Python"
+
+- "@context": https://schema.org/
+  type: LearningResource
+  creativeWorkStatus: Published
+  id: https://github.com/slotaudit/slotaudit-data/blob/main/notebooks/two-scatters-and-no-bonus.ipynb
+  name: "Two scatters and no bonus: does the next spin know?"
+  description: >-
+    A Python notebook on near misses: how often a spin ends one symbol short of the bonus, whether the bonus comes sooner after it, and on which reels it could not have come at all. From one line per spin.
+  creator:
+    - type: Organization
+      name: SlotAudit
+      id: https://slotaudit.com
+  license: https://opensource.org/licenses/MIT
+  inLanguage:
+    - en
+  learningResourceType:
+    - https://w3id.org/kim/hcrt/application
+    - https://w3id.org/kim/hcrt/data
+  about:
+    - https://w3id.org/kim/hochschulfaechersystematik/n312
+  educationalLevel:
+    - https://w3id.org/kim/educationalLevel/level_A
+  datePublished: "2026-12-24"
+  keywords:
+    - "near miss"
+    - "conditional probability"
+    - "comparing proportions"
+    - "Python"
+
+- "@context": https://schema.org/
+  type: LearningResource
+  creativeWorkStatus: Published
+  id: https://github.com/slotaudit/slotaudit-data/blob/main/notebooks/median-session-vs-stated-rtp.ipynb
+  name: "The usual 100 spins against the stated RTP"
+  description: >-
+    A Python notebook that compares the return a slot states, an average over a very long run, with what the middle stretch of 100 counted spins gave back, for every game in the data set. It then asks the same question by resampling.
+  creator:
+    - type: Organization
+      name: SlotAudit
+      id: https://slotaudit.com
+  license: https://opensource.org/licenses/MIT
+  inLanguage:
+    - en
+  learningResourceType:
+    - https://w3id.org/kim/hcrt/application
+    - https://w3id.org/kim/hcrt/data
+  about:
+    - https://w3id.org/kim/hochschulfaechersystematik/n312
+  educationalLevel:
+    - https://w3id.org/kim/educationalLevel/level_A
+  datePublished: "2026-12-19"
+  keywords:
+    - "median"
+    - "expected value"
+    - "sampling variation"
+    - "Python"

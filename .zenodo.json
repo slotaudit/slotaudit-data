@@ -1,7 +1,7 @@
 {
   "upload_type": "dataset",
   "title": "SlotAudit data: 28 studies, 2,184,000 counted slot rounds from official studio demos",
-  "version": "1.11.0",
+  "version": "1.12.0",
   "language": "eng",
   "access_right": "open",
   "license": "cc-by-4.0",
@@ -172,6 +172,18 @@
     },
     {
       "identifier": "https://slotaudit.com/guides/chance-of-clearing-a-casino-bonus",
+      "relation": "isSupplementTo",
+      "scheme": "url",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://slotaudit.com/guides/how-long-does-a-casino-withdrawal-take",
+      "relation": "isSupplementTo",
+      "scheme": "url",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://slotaudit.com/guides/which-slots-do-not-count-towards-a-casino-bonus",
       "relation": "isSupplementTo",
       "scheme": "url",
       "resource_type": "publication-article"

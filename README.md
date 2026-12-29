@@ -6,6 +6,20 @@ The source is **https://slotaudit.com**. Every study there has the charts, the a
 
 **Query the data in your browser:** https://data.slotaudit.com. Read-only and built from this repository: filter the rounds, the summary and the casino table, or write SQL.
 
+## What do players say, and what did I count?
+
+[![A dot for each of 500 runs of 100 spins on Gates of Olympus. The usual run left 62 of the 100 that went in, and 132 runs ended ahead.](pictures/100-spins-on-gates-of-olympus.png)](https://slotaudit.com/studies/gates-of-olympus-standard-v-ante-v-bonus-buy)
+
+Gates of Olympus states 96.50%, and over all 50,000 spins I counted 96.61%. Yet the usual run of 100 spins left 62 of the 100. A few big rounds carry that average, and most runs do not have one. [The study](https://slotaudit.com/studies/gates-of-olympus-standard-v-ante-v-bonus-buy) · [the rounds](studies/gates-of-olympus-standard-v-ante-v-bonus-buy/)
+
+| You have heard | I counted | On slotaudit.com |
+|---|---|---|
+| "It has to be due." | After ten dead spins or more in a row the next spin paid something 17.6 times in 100. Any other spin on the same slots: 17.6. | [How a slot draws its spins](https://slotaudit.com/guides/how-does-a-slot-rng-work) |
+| "Two scatters. So close." | One scatter short came 68,369 times, the bonus 6,630 times. It came no sooner after a near miss. | [Two scatters and no bonus](https://slotaudit.com/guides/why-do-you-keep-getting-two-scatters) |
+| "At least I won something." | 54 of every 100 payouts were smaller than the spin that brought them. | [Losses that look like wins](https://slotaudit.com/data/losses-disguised-as-wins) |
+| "The bonus is free money." | I put a bonus of 100 on my counted spins, at 1 a spin. At 35 times wagering 9 in 100 were cleared, at 10 times 21. In all the others the money was gone first. | [The chance of clearing a bonus](https://slotaudit.com/guides/chance-of-clearing-a-casino-bonus) |
+| "It is the same slot everywhere." | One casino states 96.21% for Book of Dead, another 84%. That is what they print themselves, not a count of mine. | [Book of Dead, casino by casino](https://slotaudit.com/games/book-of-dead) |
+
 ## The studies
 
 | Slot | Studio | Paid rounds | Short answer | Study on SlotAudit |
@@ -469,11 +483,17 @@ RTP (return to player) is the share of all stakes a game pays back over a very l
 - `false-wins/results.csv`: how often a payout is worth less than the spin that brought it: 54 of every 100 normal spins that paid something on 28 counted slots paid back less than they cost, from 28 on Bigger Bass Bonanza to 69 on Wolf Gold 4 Pack; ante bets and bought bonuses have rows of their own. Source https://slotaudit.com/data/losses-disguised-as-wins. Columns and how it was made: `DATA-DICTIONARY.md`.
 - `winners-list/big-wins-lists-and-spins.csv`: how often a win of 2, 10, 100 or 1,000 times the bet came in 1,550,000 counted normal spins, beside how often one stands on public bet lists: 100 times the bet or more came on 1 in 769 spins and stands on 1 in 143 listed bets (the four rows about the lists are not our count but The Betaro Slot Study 2026, CC BY 4.0). Source https://slotaudit.com/guides/are-the-wins-on-a-casino-site-real. Columns and how it was made: `DATA-DICTIONARY.md`.
 - `bonus-replay/results.csv` and `bonus-replay/replay.py`: how often a casino bonus is cleared, played again on the counted normal spins of 28 slots in the order they fell: a bonus of 100 bets with none of your own money in it was cleared 21 times in 100 at 10 times wagering and 9 times in 100 at 35 times, on average over the slots, with the script that plays it. Source https://slotaudit.com/guides/chance-of-clearing-a-casino-bonus. Columns and how it was made: `DATA-DICTIONARY.md`.
+- `casinos/licence-holders.csv` and `casinos/countries.csv`: the 804 companies on the online casino licence lists of 25 countries and regions, and whether a visitor without an account sees an RTP there: 346 have pages that could be read from the Netherlands, and 58 of those print a figure that could be used. Source https://slotaudit.com/casinos. Columns and how it was made: `casinos/README.md`.
+- `withdrawals/casinos.csv` and `withdrawals/times.csv`: what 81 licensed casinos in 14 countries and regions say about how long a withdrawal takes and what it can cost, from 204 pages read twice: 19 say they handle a request within 24 hours, 18 name a cost (their own promises; no payout was tested). Source https://slotaudit.com/guides/how-long-does-a-casino-withdrawal-take. Columns and how it was made: `withdrawals/README.md`.
+- `bonus-lists/casinos.csv` and `bonus-lists/games.csv`: the games that 14 casinos print as left out of a bonus or counting for less, 2,496 names as printed, with what a bet on them counts for. Source https://slotaudit.com/guides/which-slots-do-not-count-towards-a-casino-bonus. Columns and how it was made: `bonus-lists/README.md`.
 - `notebooks/median-session-vs-stated-rtp.ipynb`: the usual 100 spins against the stated RTP; it runs as is on this folder.
 - `notebooks/why-10000-spins-are-still-noisy.ipynb`: why an average over 10,000 heavy-tailed rounds is still unstable; opens in Colab (https://colab.research.google.com/github/slotaudit/slotaudit-data/blob/main/notebooks/why-10000-spins-are-still-noisy.ipynb).
 - `notebooks/bought-bonuses-and-the-ones-from-spins.ipynb`: on two slots none of the bonuses that ordinary spins brought paid less than 10 times the bet, and some of the bought ones did; opens in Colab (https://colab.research.google.com/github/slotaudit/slotaudit-data/blob/main/notebooks/bought-bonuses-and-the-ones-from-spins.ipynb).
 - `notebooks/two-scatters-and-no-bonus.ipynb`: how often a spin ends one scatter short, whether the bonus comes sooner after it, and the reels on which the third never landed, from one line per spin; opens in Colab (https://colab.research.google.com/github/slotaudit/slotaudit-data/blob/main/notebooks/two-scatters-and-no-bonus.ipynb).
 - `notebooks/does-a-slot-remember-the-last-spin.ipynb`: whether the next spin pays more or less often after a spin that paid, after an empty one or after a run of dead spins, counted from the rounds, with a cell to test a hunch of your own; opens in Colab (https://colab.research.google.com/github/slotaudit/slotaudit-data/blob/main/notebooks/does-a-slot-remember-the-last-spin.ipynb).
+- `notebooks/which-casinos-show-their-rtp.ipynb`: at how many licensed online casinos a visitor can see what a slot pays back, country by country, with a cell to look up your own; opens in Colab (https://colab.research.google.com/github/slotaudit/slotaudit-data/blob/main/notebooks/which-casinos-show-their-rtp.ipynb).
+- `notebooks/what-does-instant-withdrawal-mean.ipynb`: the casinos that say a withdrawal takes minutes, and the longest time the same casinos name; opens in Colab (https://colab.research.google.com/github/slotaudit/slotaudit-data/blob/main/notebooks/what-does-instant-withdrawal-mean.ipynb).
+- `notebooks/do-casinos-agree-on-bonus-slots.ipynb`: the lists of slots that 14 casinos leave out of a bonus, side by side, with a cell to look up your slot; opens in Colab (https://colab.research.google.com/github/slotaudit/slotaudit-data/blob/main/notebooks/do-casinos-agree-on-bonus-slots.ipynb).
 - `python/`: a small Python loader, `pip install ./python`, then `slotaudit.load_rounds(...)`.
 - `tools/`: the scripts that write the files above (`node tools/build-metadata.mjs`) and the mirror folders (`node tools/build-mirrors.mjs`).
 
@@ -486,9 +506,17 @@ RTP (return to player) is the share of all stakes a game pays back over a very l
 
 All of them come from https://slotaudit.com, organisation https://github.com/slotaudit. The counted rounds and summary.csv are also on Kaggle: https://www.kaggle.com/datasets/matzekarajanov/slotaudit-counted-slot-rounds.
 
-## Who counts
+## Who counts, and why?
 
-SlotAudit is run by Matze Karajanov. Casinos and studios do not pay for a number, a verdict or a place on the site. The counts are self-published and not peer-reviewed; texts are checked against the round files. Wrong somewhere: https://slotaudit.com/corrections tells you how to say so.
+I am Matze Karajanov, and SlotAudit is mine. It started with a demo, a script and too much coffee. I let Gates of Olympus 1000 run for 142,467 spins, put the result in charts and posted them on Reddit. Nobody in the replies asked for a star rating. They asked how long a dry stretch gets, whether a bonus buy ever pays for itself and how fast a hundred euros is gone. Those questions became this work. Those first runs are not in here: I made them before I had the checks I use now.
+
+**How do I read a round?** One paid click is one round, with every tumble, free spin and payout it sets off. The balance before it, minus the bet, plus the win, has to equal the balance after it, to the cent. A round that cannot pass that test stays out, and the study says how many did and why. How many rounds I count is fixed before the first spin. The whole method: https://slotaudit.com/methodology
+
+**What did I get wrong?** Enough to need a page for it. On 24 December 2026 it was eight rounds in these files that show one free spin too many. They stand under Known issues. A day later it was 542 slot pages on the site that gave a figure under the name of the wrong company. Every correction stands with its date at https://slotaudit.com/corrections, and that page tells you how to report the next one.
+
+**Who pays for this?** No casino and no studio. I pay for the site myself. It has no casino links that pay, and nobody can buy a number, a verdict or a place. I also own iGaming.stream, which sells data about casino streamers to companies, casinos among them. They have no say here, and none of them sees a figure before you do. The whole answer: https://slotaudit.com/editorial-policy#money
+
+**Has anybody checked it?** Nobody from outside. The counts are self-published and not peer-reviewed; texts are checked against the round files. That is why every counted round is in here: count them again and tell me where I am wrong.
 
 An AI model, Claude (Anthropic), did most of the work on the code, the texts and the checks in this data set, working on my instructions. Every round was played in the studio's own demo; none of them was made by a model. SlotAudit is my project, and I am responsible for what it publishes.
 

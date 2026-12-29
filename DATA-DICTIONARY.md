@@ -159,6 +159,18 @@ What was registered before counting and how to check the files: the game and its
 
 The RTP that licensed online casinos print on their own public game pages, beside the studio's top figure. **Stated by the casino, not measured.** Source: https://slotaudit.com/casinos. Every column is described in `casinos/README.md`.
 
+## `casinos/licence-holders.csv` and `casinos/countries.csv` (one row per company, one row per market)
+
+Every company on the online casino licence lists I read, and whether a visitor without an account sees an RTP on its public pages: `country`, `regulator`, `licence_holder`, `brands`, `sites`, `what_a_visitor_sees`, `note`, `casinos_with_figures`, `figures_read`, `figures_compared`, `below_top`, `register`, `register_read_on`, `country_page` and `source`. `countries.csv` holds the sums per market. **`not checked` says something about where I read from, the Netherlands, not about the company.** Source: https://slotaudit.com/casinos. Every column, and how it was read, are in `casinos/README.md`.
+
+## `withdrawals/casinos.csv` and `withdrawals/times.csv` (one row per casino, one row per page and way of being paid)
+
+What licensed casinos say about how long a withdrawal takes and what it can cost, from public pages read twice on 26 December 2026. **The casinos' own promises; no payout was tested.** Source: https://slotaudit.com/guides/how-long-does-a-casino-withdrawal-take. Every column, and what a 0 in the hours means, are in `withdrawals/README.md`.
+
+## `bonus-lists/casinos.csv` and `bonus-lists/games.csv` (one row per casino, one row per game on a list)
+
+The games that casinos print as left out of a bonus, or counting for less, read twice on 26 December 2026. **The lists are the casinos' own.** Source: https://slotaudit.com/guides/which-slots-do-not-count-towards-a-casino-bonus. Names are as printed, usually without the studio, and `0%` does not mean that you may play the slot. Every column, and which lists are the same, are in `bonus-lists/README.md`.
+
 ## `time-of-day/hours.csv` (one row per slot and clock hour)
 
 Standard spins by the clock hour (UTC+1) in which they were played, for the studies whose play times are on file: `slot`, `hour_utc_plus_1`, `standard_spins`, `spins_that_paid` and `returned_per_100_staked`. Source: https://slotaudit.com/guides/do-slots-pay-more-at-night. The method, every column and the study behind each slot are in `time-of-day/README.md`.

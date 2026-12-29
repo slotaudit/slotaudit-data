@@ -1175,6 +1175,106 @@ if (replayed) {
 }
 
 // What README.md, LICENSE-DATA.md and the abstract say about each guide or page; one whose files are not in this folder is left out.
+// casinos/licence-holders.csv and countries.csv: every company on the licence lists and what a visitor sees there. withdrawals/: what casinos say about
+// paying out. Both are what somebody else states, never a count of ours; the sums are held against each other and against casinos/stated-rtp.csv.
+const text = (name, description, needed = true, more = {}) => ({ name, type: 'string', description, constraints: { ...(needed ? { required: true } : {}), ...more } });
+const number = (name, description) => ({ name, type: 'integer', description, constraints: { required: true, minimum: 0 } });
+const optional = (name, type, description) => ({ name, type, description });
+const day = (name, description) => ({ name, type: 'date', description, constraints: { required: true } });
+const market = text('country', 'the market of the licence, as in its address on slotaudit.com'), pageOnSite = text('source', 'the page on slotaudit.com this table belongs to');
+const seenWords = { 'figures read': 'figures_read_at', 'shows no rtp': 'shows_no_rtp', 'figure not usable': 'figure_not_usable', 'not checked': 'not_checked' };
+const holders = guideTable({
+  name: 'casino-licence-holders', path: 'casinos/licence-holders.csv', guide: '/casinos',
+  title: 'Every company on the online casino licence lists that were read, and whether a visitor sees an RTP there',
+  about: rows => `One row per licence holder and market: ${rows.length} rows, ${new Set(rows.map(row => row.country)).size} countries and regions. Read from the Netherlands, without an account.`,
+  fields: [
+    market, text('regulator', 'the regulator of that market'), text('licence_holder', "the company, as named in the regulator's register"),
+    text('brands', 'its casino brands with a figure in stated-rtp.csv, separated by semicolons', false), text('sites', 'its sites as in the register, separated by semicolons', false),
+    text('what_a_visitor_sees', 'figures read (a public page prints an RTP that could be used), shows no rtp, figure not usable, or not checked (its pages could not be read)', true, { enum: Object.keys(seenWords) }),
+    text('note', 'what was met on the site', false), number('casinos_with_figures', 'casinos of this company with a figure in stated-rtp.csv'), number('figures_read', 'figures read there, a page shown by two brands counted once'),
+    number('figures_compared', "how many of them could be compared with the studio's top figure"), number('below_top', 'how many of those were below it'),
+    text('register', 'address of the register'), day('register_read_on', 'date the register was read'), text('country_page', 'the page of the market on slotaudit.com'), pageOnSite,
+  ],
+  primaryKey: ['country', 'licence_holder'],
+});
+const markets = guideTable({
+  name: 'casino-countries', path: 'casinos/countries.csv', guide: '/casinos',
+  title: 'The markets whose licence lists were read: how many companies, and at how many a visitor sees an RTP',
+  about: rows => `One row per market: ${rows.length} countries and regions, the sums of licence-holders.csv.`,
+  fields: [
+    market, text('name', 'the market in words'), text('regulator', 'its regulator'), text('register_name', 'the register, in words'), text('register', 'address of the register'), day('register_read_on', 'date the register was read'),
+    number('licence_holders', 'companies in the register with a licence for online casino games'), number('figures_read_at', 'companies where an RTP could be read'), number('shows_no_rtp', 'companies whose public pages show none'),
+    number('figure_not_usable', 'companies that print a figure that could not be used'), number('not_checked', 'companies whose pages could not be read'), number('figures_read', 'figures read'), number('figures_compared', "figures that could be compared with the studio's top figure"),
+    number('below_top', 'how many of those were below it'), text('country_page', 'the page of the market on slotaudit.com'), pageOnSite,
+  ],
+  primaryKey: ['country'],
+});
+const sumOf = (rows, field) => rows.reduce((sum, row) => sum + Number(row[field]), 0), seenAt = words => holders.rows.filter(row => row.what_a_visitor_sees === words).length;
+if (holders && markets) {
+  for (const row of markets.rows) {
+    const own = holders.rows.filter(holder => holder.country === row.country), wrong = own.length !== Number(row.licence_holders) || Object.entries(seenWords).some(([words, field]) => own.filter(holder => holder.what_a_visitor_sees === words).length !== Number(row[field])) || ['figures_read', 'figures_compared', 'below_top'].some(field => sumOf(own, field) !== Number(row[field]));
+    if (wrong) throw new Error(`casinos/countries.csv: ${row.country} is not the sum of its rows in licence-holders.csv`);
+  }
+  const once = casinoBytes.toString('utf8').trim().split('\n').slice(1).map(line => Object.fromEntries(cellsOf(line).map((cell, i) => [casinoHeader[i], cell]))).filter(row => !row.counted_once_with);
+  for (const [field, there] of [['figures_read', once.length], ['figures_compared', once.filter(row => row.compared === 'true').length], ['below_top', once.filter(row => row.below_top === 'true').length]]) if (sumOf(holders.rows, field) !== there) throw new Error(`casinos/licence-holders.csv: ${field} adds up to ${sumOf(holders.rows, field)}, stated-rtp.csv has ${there}`);
+}
+const payouts = guideTable({
+  name: 'withdrawals-casinos', path: 'withdrawals/casinos.csv', guide: 'how-long-does-a-casino-withdrawal-take',
+  title: 'The shortest and the longest withdrawal time each casino names, and what it says it can cost',
+  about: rows => `One row per casino: ${rows.length} casinos in ${new Set(rows.map(row => row.country)).size} countries and regions. The casinos' own promises; no payout was tested.`,
+  fields: [
+    market, text('casino', 'the brand'), text('casino_id', 'the brand as in its address on slotaudit.com'), text('shortest_named', 'the shortest time it names for itself, in English; empty where it names none', false),
+    text('longest_named', 'the longest time it names; empty where it names none', false), { name: 'handled_within_24_hours', type: 'boolean', description: 'true where it says it handles a request within 24 hours', constraints: { required: true } },
+    text('cost_named', 'what it says a withdrawal can cost; empty where nothing was found, which is not the same as free', false), number('pages_read', 'pages behind the row'), day('read_on', 'the day they were read'),
+    text('casino_page', 'the page of the casino on slotaudit.com'), pageOnSite,
+  ],
+  primaryKey: ['country', 'casino_id'],
+});
+const stepOf = (own, words) => [text(`${own}_time`, `${words}, as printed`, false), optional(`${own}_hours_from`, 'number', 'the same in hours, from; empty where the page gives no number'), optional(`${own}_hours_to`, 'number', 'the same in hours, to'), optional(`${own}_working_days`, 'boolean', 'true where the page counts in working days, 24 hours each')];
+const payoutTimes = guideTable({
+  name: 'withdrawals-times', path: 'withdrawals/times.csv', guide: 'how-long-does-a-casino-withdrawal-take',
+  title: 'What casinos print about withdrawals, page by page and per way of being paid',
+  about: rows => `${rows.length} rows from ${new Set(rows.map(row => row.page)).size} pages, each read twice. The casinos' own words; no payout was tested.`,
+  fields: [
+    market, text('casino', 'the brand'), text('casino_id', 'the brand as in its address on slotaudit.com'), text('page', "the casino's page"), { name: 'read_first', type: 'datetime', description: 'first visit, UTC', constraints: { required: true } }, { name: 'read_again', type: 'datetime', description: 'second visit, UTC', constraints: { required: true } },
+    ...stepOf('casino', 'the time the casino names for its own part'), text('way_to_be_paid', 'the card, bank or wallet the row is about', false), ...stepOf('payment', 'the time it names for the payment after the approval'),
+    text('smallest', 'smallest withdrawal named, as printed', false), text('largest', 'largest withdrawal named, as printed', false), text('fee', 'fee named, as printed', false), optional('weekend', 'boolean', 'whether it says it pays out in the weekend; empty where it does not say'),
+    text('checks', 'what it says it can ask for first', false), text('quote', "the casino's words, at most 15"), text('quote_in_english', 'what they mean; empty where the page is in English', false), text('note', 'what was noted beside it', false), pageOnSite,
+  ],
+});
+if (payouts && payoutTimes) for (const row of payouts.rows) {
+  const pages = new Set(payoutTimes.rows.filter(own => own.country === row.country && own.casino_id === row.casino_id).map(own => own.page)).size;
+  if (pages !== Number(row.pages_read)) throw new Error(`withdrawals/casinos.csv: ${row.casino}, ${row.country} has ${row.pages_read} pages, times.csv ${pages}`);
+}
+// bonus-lists/: the games casinos print as left out of a bonus. Their lists, not ours; the counts per casino are held against the lines.
+const bonusCasinos = guideTable({
+  name: 'bonus-lists-casinos', path: 'bonus-lists/casinos.csv', guide: 'which-slots-do-not-count-towards-a-casino-bonus',
+  title: 'Casinos that print by name which slots do not count, or count for less, towards a bonus',
+  about: rows => `One row per casino: ${rows.length} casinos. The lists are the casinos' own.`,
+  fields: [
+    text('casino', 'the brand'), text('casino_id', 'the brand as in its address on slotaudit.com'), text('countries', 'the markets whose list was read, separated by semicolons'), number('games_named', 'different names on its lists'),
+    text('counts_for', 'which of the values of games.csv it uses, separated by semicolons'), text('list_says', 'the words above the list'), text('in_english', 'what they mean'),
+    text('same_house_as', 'casino_id of another casino in the table with the same list or nearly the same one: count the two as one', false), text('list_pages', 'addresses of the lists, separated by spaces'), day('read_on', 'the day they were read'),
+    text('casino_page', 'the page of the casino on slotaudit.com, where it has one', false), pageOnSite,
+  ],
+  primaryKey: ['casino_id'],
+});
+const bonusGames = guideTable({
+  name: 'bonus-lists-games', path: 'bonus-lists/games.csv', guide: 'which-slots-do-not-count-towards-a-casino-bonus',
+  title: 'The games on those lists, as printed',
+  about: rows => `One row per game, casino, market and offer: ${fmt(rows.length)} rows. Most lists print no studio, so two slots with one name can be mixed up.`,
+  fields: [
+    market, text('casino', 'the brand'), text('casino_id', 'the brand as in its address on slotaudit.com'), text('game_as_printed', 'the name as it stands on the list'),
+    text('counts_for', 'share of a bet that counts towards the wagering, or excluded where the list only says the game is left out', true, { enum: ['0%', '10%', '25%', '70%', 'excluded'] }), text('offer', 'the bonus the list belongs to'),
+    text('slot_id', 'the slot the name was taken for, as in its address on slotaudit.com; empty where that is not sure or there is no page', false), text('slot_page', 'the page of that slot', false), text('series_of', 'where the list names a series: its first slot', false),
+    text('list_page', 'address of the list'), { name: 'read_first', type: 'datetime', description: 'first visit, UTC', constraints: { required: true } }, { name: 'read_again', type: 'datetime', description: 'second visit, UTC', constraints: { required: true } }, pageOnSite,
+  ],
+  primaryKey: ['country', 'casino_id', 'game_as_printed', 'counts_for', 'offer'],
+});
+if (bonusCasinos && bonusGames) for (const row of bonusCasinos.rows) {
+  const names = new Set(bonusGames.rows.filter(own => own.casino_id === row.casino_id).map(own => `${own.game_as_printed} ${own.counts_for}`)).size;
+  if (names !== Number(row.games_named)) throw new Error(`bonus-lists/casinos.csv: ${row.casino} names ${row.games_named} games, games.csv has ${names}`);
+}
 const guides = [
   { tables: [sameSlot], credit: 'for the slots under another name', says: () => `${sameSlot.rows.length} slots in ${sameGroups.length} groups that open with the same settings and carry the same stated figures under different names, found among 1,194 demos of ten studios` },
   { tables: [volatilityWord], credit: 'for the volatility word', says: () => `the volatility word on the rules screen of ${volatilityWord.rows.length} counted slots beside what 100 of their standard spins gave back` },
@@ -1197,6 +1297,9 @@ const guides = [
   { tables: [falseWins], credit: 'for the wins below the cost of a spin', says: () => `how often a payout is worth less than the spin that brought it: ${(100 * lessOf(falseNormal)).toFixed(0)} of every 100 normal spins that paid something on ${falseNormal.length} counted slots paid back less than they cost, from ${lessPer100(falseOrder[0]).toFixed(0)} on ${gameOf(falseOrder[0])} to ${lessPer100(falseOrder.at(-1)).toFixed(0)} on ${gameOf(falseOrder.at(-1))}; ante bets and bought bonuses have rows of their own` },
   { tables: [bigWins], credit: 'for the big wins on bet lists and in counted spins', says: () => `how often a win of 2, 10, 100 or 1,000 times the bet came in ${fmt(Number(allSlotsRow(100).rounds))} counted normal spins, beside how often one stands on public bet lists: 100 times the bet or more came on 1 in ${fmt(Math.round(Number(allSlotsRow(100).one_in)))} spins and stands on 1 in ${fmt(Math.round(Number(listRows[2].one_in)))} listed bets (the ${word(listRows.length)} rows about the lists are not our count but The Betaro Slot Study 2026, CC BY 4.0)` },
   { tables: [replayed], also: ['bonus-replay/replay.py'], credit: 'for the casino bonus played again', says: () => `how often a casino bonus is cleared, played again on the counted normal spins of ${studies.length} slots in the order they fell: a bonus of 100 bets with none of your own money in it was cleared ${Math.round(Number(replayedAt(10).finished_percent))} times in 100 at 10 times wagering and ${Math.round(Number(replayedAt(35).finished_percent))} times in 100 at 35 times, on average over the slots, with the script that plays it` },
+  { tables: [holders, markets], how: 'casinos/README.md', credit: 'for what a visitor sees at each licence holder', says: () => `the ${holders.rows.length} companies on the online casino licence lists of ${markets.rows.length} countries and regions, and whether a visitor without an account sees an RTP there: ${holders.rows.length - seenAt('not checked')} have pages that could be read from the Netherlands, and ${seenAt('figures read')} of those print a figure that could be used` },
+  { tables: [payouts, payoutTimes], how: 'withdrawals/README.md', credit: "for the withdrawals, with a word that they are the casinos' own promises", says: () => `what ${payouts.rows.length} licensed casinos in ${new Set(payouts.rows.map(row => row.country)).size} countries and regions say about how long a withdrawal takes and what it can cost, from ${new Set(payoutTimes.rows.map(row => row.page)).size} pages read twice: ${payouts.rows.filter(row => row.handled_within_24_hours === 'true').length} say they handle a request within 24 hours, ${payouts.rows.filter(row => row.cost_named).length} name a cost (their own promises; no payout was tested)` },
+  { tables: [bonusCasinos, bonusGames], how: 'bonus-lists/README.md', credit: "for the bonus lists, with a word that they are the casinos' own", says: () => `the games that ${bonusCasinos.rows.length} casinos print as left out of a bonus or counting for less, ${fmt(new Set(bonusGames.rows.map(row => row.game_as_printed)).size)} names as printed, with what a bet on them counts for` },
 ].filter(guide => guide.tables.every(Boolean)).map(guide => ({ ...guide, url: guide.tables[0].guide, files: [...guide.tables.map(table => table.path), ...(guide.also ?? [])] }));
 const guideTables = guides.flatMap(guide => guide.tables);
 const withOther = studies.filter(s => s.other), withFeedings = studies.filter(s => s.feedings), withGrowth = studies.filter(s => s.growth), withExtra = studies.flatMap(s => s.extra.map(own => ({ s, own })));
@@ -1346,7 +1449,7 @@ const zenodo = {
     { identifier: `${site}/methodology`, relation: 'isDocumentedBy', scheme: 'url', resource_type: 'publication-other' },
     { identifier: paper.doi, relation: 'isDocumentedBy', scheme: 'doi', resource_type: 'publication-preprint' },
     ...(hasCasinos ? [{ identifier: `${site}/casinos`, relation: 'isSupplementTo', scheme: 'url', resource_type: 'publication-report' }] : []),
-    ...[...new Set([...(hoursBytes ? [hoursGuide] : []), ...guideTables.map(table => table.guide)])].filter(url => url !== `${site}/methodology` && !studies.some(s => s.url === url)).map(identifier => ({ identifier, relation: 'isSupplementTo', scheme: 'url', resource_type: 'publication-article' })),
+    ...[...new Set([...(hoursBytes ? [hoursGuide] : []), ...guideTables.map(table => table.guide)])].filter(url => ![`${site}/methodology`, `${site}/casinos`].includes(url) && !studies.some(s => s.url === url)).map(identifier => ({ identifier, relation: 'isSupplementTo', scheme: 'url', resource_type: 'publication-article' })),
     ...studies.map(s => ({ identifier: s.url, relation: 'isSupplementTo', scheme: 'url', resource_type: 'publication-report' })),
     { identifier: repository, relation: 'isSupplementTo', scheme: 'url', resource_type: 'dataset' },
     { identifier: `${site}/data`, relation: 'isSupplementTo', scheme: 'url', resource_type: 'dataset' },
@@ -1559,6 +1662,35 @@ const shortAnswers = () => {
 const withAnswers = guides.length && memory && hoursBytes ? shortAnswers() : null;
 const answersIn = (text, intro, before, where) => withAnswers ? put(text.replace(/## Short answers\n\n[^\n]*\n\n(?:- \*\*[^\n]*\n)+\n/, ''), new RegExp(`(?=${before}\\n)`), `## Short answers\n\n${intro}\n\n${withAnswers}\n`, where) : text;
 fs.writeFileSync(path.join(root, 'README.md'), answersIn(fs.readFileSync(path.join(root, 'README.md'), 'utf8'), 'What the rounds and the tables in this repository say. Each page has the charts, the method and the limits.', '## Questions answered, with the rounds to check them', 'README.md'));
+// What players say beside what the rounds say: the picture and the table above the list of studies in README.md. The words were written by hand, the
+// figures come from the tables; it stops when a figure no longer carries the words. pictures/ is drawn by hundred-spins-dots.py from the same rounds.
+const heardAndCounted = () => {
+  const own = studies.find(s => s.slug === 'gates-of-olympus-standard-v-ante-v-bonus-buy'), at = summary[0].reduce((names, name, i) => ({ ...names, [name]: i }), {}), line = summary.slice(1).find(cells => cells[at.study] === own.slug && cells[at.mode] === 'standard');
+  const runs = Array.from({ length: Math.floor(own.standard.length / 100) }, (_, i) => own.standard.slice(100 * i, 100 * i + 100)).map(run => 100 * run.reduce((sum, row) => sum + row.paid, 0) / run.reduce((sum, row) => sum + row.cost, 0)), ahead = runs.filter(back => back > 100).length;
+  const [usual, stated, average] = ['middle_100_spin_return_percent', 'stated_rtp_percent', 'observed_return_percent'].map(name => Number(line[at[name]])), dead = [memory.totals[2].after, memory.totals[2].other].map(share => share.toFixed(1));
+  const book = casinoBytes.toString('utf8').trim().split('\n').slice(1).map(row => Object.fromEntries(cellsOf(row).map((cell, i) => [casinoHeader[i], cell]))).filter(row => row.slot === 'Book of Dead' && row.compared === 'true').map(row => Number(row.stated_rtp)).sort((a, b) => a - b);
+  const falseShare = Math.round(100 * lessOf(falseNormal)), cleared = [35, 10].map(times => Math.round(Number(replayedAt(times).finished_percent)));
+  holds(runs.length === 500 && ahead / runs.length > 0.2 && ahead / runs.length < 0.3 && usual < 70 && average > 90 && dead[0] === dead[1] && falseShare > 50 && cleared[0] < 12 && book.at(-1) - book[0] > 10, `the table of what players say (${[runs.length, ahead, usual, average, dead, falseShare, cleared, book[0], book.at(-1)]})`);
+  const rows = [
+    ['"It has to be due."', `After ten dead spins or more in a row the next spin paid something ${dead[0]} times in 100. Any other spin on the same slots: ${dead[1]}.`, 'How a slot draws its spins', guidePage(memoryGuide)],
+    ['"Two scatters. So close."', `One scatter short came ${fmt(scatterSum('short'))} times, the bonus ${fmt(scatterSum('bonuses'))} times. It came no sooner after a near miss.`, 'Two scatters and no bonus', guidePage('why-do-you-keep-getting-two-scatters')],
+    ['"At least I won something."', `${falseShare} of every 100 payouts were smaller than the spin that brought them.`, 'Losses that look like wins', `${site}/data/losses-disguised-as-wins`],
+    ['"The bonus is free money."', `I put a bonus of 100 on my counted spins, at 1 a spin. At 35 times wagering ${cleared[0]} in 100 were cleared, at 10 times ${cleared[1]}. In all the others the money was gone first.`, 'The chance of clearing a bonus', guidePage('chance-of-clearing-a-casino-bonus')],
+    ['"It is the same slot everywhere."', `One casino states ${book.at(-1).toFixed(2)}% for Book of Dead, another ${book[0]}%. That is what they print themselves, not a count of mine.`, 'Book of Dead, casino by casino', `${site}/games/book-of-dead`],
+  ];
+  return `## What do players say, and what did I count?
+
+[![A dot for each of ${runs.length} runs of 100 spins on Gates of Olympus. The usual run left ${Math.round(usual)} of the 100 that went in, and ${ahead} runs ended ahead.](pictures/100-spins-on-gates-of-olympus.png)](${own.url})
+
+Gates of Olympus states ${stated.toFixed(2)}%, and over all ${fmt(own.standard.length)} spins I counted ${average.toFixed(2)}%. Yet the usual run of 100 spins left ${Math.round(usual)} of the 100. A few big rounds carry that average, and most runs do not have one. [The study](${own.url}) · [the rounds](studies/${own.slug}/)
+
+| You have heard | I counted | On slotaudit.com |
+|---|---|---|
+${rows.map(([heard, counted, name, url]) => `| ${heard} | ${counted} | [${name}](${url}) |`).join('\n')}
+
+`;
+};
+if (withAnswers && falseWins && replayed && hasCasinos) { const at = path.join(root, 'README.md'); fs.writeFileSync(at, put(fs.readFileSync(at, 'utf8').replace(/## What do players say, and what did I count\?\n[\s\S]*?(?=## The studies\n)/, ''), /(?=## The studies\n)/, heardAndCounted(), 'README.md')); }
 const answersOnCard = (text, where) => answersIn(text, `What the rounds and the tables made from them say. Each page has the charts, the method and the limits; the tables are at https://github.com/slotaudit/slotaudit-data`, '## The studies', where);
 const card = (file, change) => { const at = path.join(root, 'mirrors', file); if (fs.existsSync(at)) fs.writeFileSync(at, change(fs.readFileSync(at, 'utf8'), `mirrors/${file}`)); };
 card('huggingface/README.md', (text, where) => {
