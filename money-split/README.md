@@ -2,7 +2,7 @@
 
 **Source: https://slotaudit.com/guides/how-do-online-slots-work**
 
-Most of it comes back in ordinary spins, a large part comes back in bonus rounds, and a small part stays with the game. Of every $100 bet, ordinary spins gave back $60.21 and bonus rounds $37.80, and the game kept $1.99. That is the average of **1,750,000 counted spins on 32 slots**, all in the free demos of one studio, Pragmatic Play, with every slot weighing the same.
+Most of it comes back in ordinary spins, a large part comes back in bonus rounds, and a small part stays with the game. Of every $100 bet, ordinary spins gave back $60.76 and bonus rounds $36.93, and the game kept $2.31. That is the average of **1,850,000 counted spins on 34 slots**, all in the free demos of one studio, Pragmatic Play, with every slot weighing the same.
 
 The table in this folder holds the same division for every slot. The guide above follows one spin from the button to the money.
 
@@ -10,11 +10,11 @@ The table in this folder holds the same division for every slot. The guide above
 
 | Of every $100 bet | Ordinary spins gave back | Bonus rounds gave back | The game kept |
 |---|---|---|---|
-| The average slot | $60.21 | $37.80 | $1.99 |
+| The average slot | $60.76 | $36.93 | $2.31 |
 | Wolf Gold, most from ordinary spins | $81.37 | $16.55 | $2.08 |
 | Bigger Bass Bonanza, least from ordinary spins | $31.51 | $61.89 | $6.60 |
 
-Luck is still in these figures. By the RTP these games state the game would keep about $3.51, and on 9 of the 32 slots it even gave back more than was bet. There `game_kept` is below zero. That is what the count held, and no reason to expect it from those slots: the 95% range of each return stands beside it. Five spins on Fruit Party and ten bonuses on Big Bass Bonanza 1000 make most of the difference with the stated RTP: without those rounds the game would have kept about $3.29.
+Luck is still in these figures. By the RTP these games state the game would keep about $3.53, and on 9 of the 34 slots it even gave back more than was bet. There `game_kept` is below zero. That is what the count held, and no reason to expect it from those slots: the 95% range of each return stands beside it. Five spins on Fruit Party and ten bonuses on Big Bass Bonanza 1000 make most of the difference with the stated RTP: without those rounds the game would have kept about $3.54.
 
 Big Bass Bonanza 1000 was counted twice. This table holds the first count of 50,000 spins; in the second, $91.70 of every $100 came back. The two are never added up.
 
@@ -24,9 +24,9 @@ Big Bass Bonanza 1000 was counted twice. This table holds the first count of 50,
 |---|---|---|---|
 | `slot` | text | | the slot, as in its address `https://slotaudit.com/games/<slot>` |
 | `standard_spins` | integer | spins | the standard spins of its study, all at the same bet |
-| `bonus_rounds` | integer | spins | how many of them held a bonus round |
+| `bonus_rounds` | integer | spins | how many of them held a bonus round; empty where the slot has no bonus |
 | `ordinary_spins_gave_back` | decimal | per 100 bet | what the spins without a bonus round paid |
-| `bonus_rounds_gave_back` | decimal | per 100 bet | what the spins with a bonus round paid, everything in the round included |
+| `bonus_rounds_gave_back` | decimal | per 100 bet | what the spins with a bonus round paid, everything in the round included; empty where the slot has no bonus |
 | `game_kept` | decimal | per 100 bet | what did not come back; below zero where more came back than was bet |
 | `returned` | decimal | per 100 bet | the first two together |
 | `returned_low_95`, `returned_high_95` | decimal | per 100 bet | the 95% range of that return, as in the `analysis.json` of the study |
@@ -41,6 +41,7 @@ This division was made on 25 December 2026, after the spins of the first 23 slot
 
 - **A bonus round** is a spin with free spins in it. On Wolf Gold 4 Pack, which has no free spins, a bonus round is its coin bonus or its bonus wheel (`other-bonuses.csv` of its study).
 - **Wolf Gold has a coin round beside its free spins.** It counts as an ordinary spin here, and $20.50 of the $81.37 in its row came from it.
+- **Joker's Jewels has no bonus at all.** All $95.89 that came back on it came from ordinary spins. Its two cells about bonus rounds are empty, and in the average they count as $0.
 - **The average** gives every slot the same weight, also the ones with 100,000 spins.
 - `node tools/money-split.mjs` makes the table and the figures on this page again from the rounds in `studies/`.
 

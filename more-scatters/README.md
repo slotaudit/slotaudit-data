@@ -25,7 +25,7 @@ The question and the tests were written down on 24 December 2026, before any pay
 
 - **Big Bass Trophy Catch:** 623 of its bonuses are not in the file. A fisherman started those with two scatters on the screen, so no number of scatters decided how long they were. They are the ones with a 1 under `fisherman_started_free_spins` in `fishermen.csv` of that study.
 - **Sugar Rush 1000:** 1,251 of its 2,159 bonuses, because a part of its recordings is gone.
-- **Slots not in the file:** Gates of Olympus 1000 (its recordings are no longer complete); The Dog House, The Dog House – Dog or Alive, Wild West Gold, Wolf Gold, Wolf Gold 4 Pack and Zeus vs Hades – Gods of War (a bonus there always begins with exactly three scatters); Buffalo King Megaways (its free spins start at four bonus symbols, and what a fifth or a sixth brings is in its own study); Fruit Party (it gives ten free spins, however many scatters land); Madame Destiny Megaways (a wheel decides how many free spins it gives).
+- **Slots not in the file:** Gates of Olympus 1000 (its recordings are no longer complete); The Dog House, The Dog House – Dog or Alive, The Dog House Multihold, Wild West Gold, Wolf Gold, Wolf Gold 4 Pack and Zeus vs Hades – Gods of War (a bonus there always begins with exactly three scatters); Buffalo King Megaways (its free spins start at four bonus symbols, and what a fifth or a sixth brings is in its own study); Fruit Party (it gives ten free spins, however many scatters land); Joker's Jewels (it has no bonus); Madame Destiny Megaways (a wheel decides how many free spins it gives).
 
 ## What the guide found
 

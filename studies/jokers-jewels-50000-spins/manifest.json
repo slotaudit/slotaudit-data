@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 4,
+  "state": "VERIFIED_LOCAL_PUBLICATION_STAGE",
+  "study": "jokers-jewels-20261230-matze-v1",
+  "gameSlug": "jokers-jewels-slot",
+  "source": "official_provider_demo",
+  "currency": "USD",
+  "protocolSha256": "0cc0684fe8483ee3dff0547d8df8445c9605e9342cf59713f749025a55dd766e",
+  "sourceEvidenceSha256": "50ba297bb18bbde663ba1d443f44f67f1a0a9c9829c581f083a8597321a55c7d",
+  "measurement": {
+    "providerGameId": "vs5joker",
+    "rtp": {
+      "basis": "unavailable"
+    }
+  },
+  "cohorts": {
+    "baseStake": "0.050000",
+    "targets": {
+      "standard": 50000
+    },
+    "actualWagers": {
+      "standard": "0.05"
+    },
+    "sessionsPerMode": {
+      "standard": 50
+    },
+    "fixedOutlayCredits": "5.000000",
+    "baseFixedOutlayCredits": "5.000000"
+  },
+  "fields": [
+    "mode",
+    "session",
+    "round",
+    "debit_credits",
+    "return_credits",
+    "free_spin_steps"
+  ],
+  "roundsOutsideTheCount": {
+    "maximumWinMultiplier": null,
+    "openRounds": [],
+    "settledNotAccepted": [],
+    "sessionsExcludedInFull": []
+  },
+  "files": {
+    "rounds.csv": {
+      "sha256": "d5a1b302f5743196de98add8f803d572dd30cf4c6db2ee56295a9d670afe5acb",
+      "bytes": 1785727
+    },
+    "analysis.json": {
+      "sha256": "9331b6742653c03e9a621867a066070d5f251a4d47532b759a0606a7033f68e4",
+      "bytes": 2729
+    },
+    "reproduce.cjs": {
+      "sha256": "c05d43e15e159622ebf7356ffe24a3ccf669890d7db217ccd5b4ee7bb2f35c46",
+      "bytes": 29550
+    }
+  }
+}

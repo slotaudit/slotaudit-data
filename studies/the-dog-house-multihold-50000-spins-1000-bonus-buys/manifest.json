@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 4,
+  "state": "VERIFIED_LOCAL_PUBLICATION_STAGE",
+  "study": "the-dog-house-multihold-20261229-matze-v1",
+  "gameSlug": "the-dog-house-multihold",
+  "source": "official_provider_demo",
+  "currency": "USD",
+  "protocolSha256": "e0d80ae671ec55caca5d9bd3fe0907dede54ae9a6a568a39dc5a3caa0dc839ab",
+  "sourceEvidenceSha256": "696de35f607095d623697fc4ce2f486b4c18b502c253cd365bffd4b11f68d1e3",
+  "measurement": {
+    "providerGameId": "vs20doghousemh",
+    "rtp": {
+      "basis": "native_by_mode",
+      "percentByMode": {
+        "standard": "96.06",
+        "bonus_buy": "96.08"
+      },
+      "evidence": {
+        "kind": "native_rtp_disclosure",
+        "sha256": "f1d16f3b0f8008d8516067ddb12c1c2216d67ddf874d4da23e4ab7e254bdee8a"
+      }
+    }
+  },
+  "cohorts": {
+    "baseStake": "0.200000",
+    "targets": {
+      "standard": 50000,
+      "bonus_buy": 1000
+    },
+    "actualWagers": {
+      "standard": "0.20",
+      "bonus_buy": "20.00"
+    },
+    "sessionsPerMode": {
+      "standard": 65,
+      "bonus_buy": 51
+    },
+    "fixedOutlayCredits": "20.000000",
+    "baseFixedOutlayCredits": "20.000000"
+  },
+  "fields": [
+    "mode",
+    "session",
+    "round",
+    "debit_credits",
+    "return_credits",
+    "free_spin_steps"
+  ],
+  "roundsOutsideTheCount": {
+    "maximumWinMultiplier": 9000,
+    "openRounds": [],
+    "settledNotAccepted": [],
+    "sessionsExcludedInFull": []
+  },
+  "files": {
+    "rounds.csv": {
+      "sha256": "1e20606bb3dee4b665b3d8bfc8101776206f61d8a1c979084df3c6eb6e974ba6",
+      "bytes": 1824599
+    },
+    "analysis.json": {
+      "sha256": "d235fe3f1c3b338cdd746eebef81b208ce8a4ae547ecb91ab3bea57cb3f72866",
+      "bytes": 4451
+    },
+    "reproduce.cjs": {
+      "sha256": "c05d43e15e159622ebf7356ffe24a3ccf669890d7db217ccd5b4ee7bb2f35c46",
+      "bytes": 29550
+    }
+  }
+}

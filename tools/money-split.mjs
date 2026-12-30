@@ -19,33 +19,43 @@ const liftOf = (slot, rows) => {
   return back(rows) - back(rows.filter(row => !top.has(row)));
 };
 
+// On two slots the demo names an RTP that differs a hair from the one on the studio's page, which summary.csv has. The guide takes the demo's, so the
+// average of what the games state does too.
+const demoRtp = { 'fruit-party-slot': 96.47, 'wolf-gold-slot': 96.00 };
+
+// The slots without a bonus of any kind, by their rules.
+export const noBonus = ['jokers-jewels-slot'];
+
 // A bonus round is a paid spin with free spins in it, with everything it paid. On a slot whose rounds never hold a free spin it is a round of
 // other-bonuses.csv. A coin round on a slot that has free spins too stays with the ordinary spins; `coin` says how much that is.
 const slotOf = ({ slot, game, rows, other, low, high, stated }) => {
   const started = new Set(other), key = row => `${row.session},${row.round}`, free = rows.some(row => Number(row.free) > 0), isBonus = row => free ? Number(row.free) > 0 : started.has(key(row));
-  if (!free && !started.size) throw new Error(`${slot}: no free spins and no other-bonuses.csv, so no bonus rounds to tell apart`);
+  // A slot with neither has no bonus: everything came back in ordinary spins and its two cells about bonus rounds stay empty. That it has none at
+  // all, and none that merely never came, is for a person to say.
+  const none = !free && !started.size;
+  if (none && !noBonus.includes(slot)) throw new Error(`${slot}: no free spins and no other-bonuses.csv. Has the game no bonus at all? Then add it to noBonus`);
   const bet = sum(rows, row => micro(row.cost)), back = sum(rows, row => micro(row.paid)), of = list => 100 * sum(list, row => micro(row.paid)) / bet, per = list => 100 * list.length / rows.length;
   const bonuses = rows.filter(isBonus), best = rows.map(row => micro(row.paid)).sort((a, b) => b - a).slice(0, Math.ceil(rows.length / 100)), coins = free ? rows.filter(row => started.has(key(row)) && !isBonus(row)) : [];
   return {
-    slot, game, spins: rows.length, bonuses: bonuses.length, ordinary: of(rows.filter(row => !isBonus(row))), bonus: of(bonuses), returned: 100 * back / bet, kept: 100 * (bet - back) / bet, low, high, stated,
+    slot, game, spins: rows.length, bonuses: bonuses.length, ordinary: of(rows.filter(row => !isBonus(row))), bonus: of(bonuses), returned: 100 * back / bet, kept: 100 * (bet - back) / bet, low, high, stated: demoRtp[slot] ?? stated,
     best: 100 * sum(best, paid => paid) / back, nothing: per(rows.filter(row => micro(row.paid) === 0)), less: per(rows.filter(row => micro(row.paid) > 0 && micro(row.paid) < micro(row.cost))), more: per(rows.filter(row => micro(row.paid) > micro(row.cost))),
-    coin: coins.length ? of(coins) : 0, without: !free, lift: liftOf(slot, rows),
+    coin: coins.length ? of(coins) : 0, without: !free && !none, none, lift: liftOf(slot, rows),
   };
 };
 export const moneySplit = studies => {
   const slots = studies.map(slotOf), mean = name => sum(slots, own => own[name]) / slots.length, ranked = slots.toSorted((a, b) => b.ordinary - a.ordinary);
   const average = Object.fromEntries(['ordinary', 'bonus', 'kept', 'returned', 'best', 'nothing', 'stated'].map(name => [name, mean(name)]));
-  // The most among the slots that kept something: one that luck lifted over 100% makes no split of $100.
-  return { slots, average, lift: mean('lift'), most: ranked.find(own => own.kept > 0), least: ranked.at(-1), above: slots.filter(own => own.kept < 0).length, spins: sum(slots, own => own.spins) };
+  // The most among the slots with a bonus that kept something: one that luck lifted over 100% makes no split of $100, and one without a bonus has nothing to split.
+  return { slots, average, lift: mean('lift'), most: ranked.find(own => own.kept > 0 && !own.none), least: ranked.at(-1), above: slots.filter(own => own.kept < 0).length, spins: sum(slots, own => own.spins) };
 };
 
 // The figures of the README, and a stop when one of its sentences no longer holds.
 export const writeSplit = (root, studies) => {
   const own = moneySplit(studies), folder = path.join(root, 'money-split'), usd = n => `${n < 0 ? '−' : ''}$${Math.abs(n).toFixed(2)}`, { average, most, least } = own;
   if (!(average.ordinary > average.bonus && average.bonus > average.kept && average.kept > 0)) throw new Error(`money-split/: the order of the three parts changed (${average.ordinary}, ${average.bonus}, ${average.kept}); write anew what the texts say about it`);
-  const coins = own.slots.filter(slot => slot.coin), without = own.slots.filter(slot => slot.without);
-  if (coins.length !== 1 || without.length !== 1) throw new Error('money-split/README.md names one slot with a coin round beside its free spins and one slot without free spins; write that part anew');
-  const cells = slot => [slot.slot, slot.spins, slot.bonuses, ...[slot.ordinary, slot.bonus, slot.kept, slot.returned, slot.low, slot.high, slot.best, slot.nothing, slot.less, slot.more].map(n => n.toFixed(3).replace(/^-(0\.0+)$/, '$1'))];
+  const coins = own.slots.filter(slot => slot.coin), without = own.slots.filter(slot => slot.without), none = own.slots.filter(slot => slot.none);
+  if (coins.length !== 1 || without.length !== 1 || none.length !== 1) throw new Error('money-split/README.md names one slot with a coin round beside its free spins, one with a bonus but no free spins and one without a bonus; write that part anew');
+  const cells = slot => [slot.slot, slot.spins, slot.none ? '' : slot.bonuses, ...[slot.ordinary, slot.none ? null : slot.bonus, slot.kept, slot.returned, slot.low, slot.high, slot.best, slot.nothing, slot.less, slot.more].map(n => n == null ? '' : n.toFixed(3).replace(/^-(0\.0+)$/, '$1'))];
   fs.writeFileSync(path.join(folder, 'slots.csv'), [splitFields, ...own.slots.map(cells)].map(row => row.join(',')).join('\n') + '\n');
   const at = path.join(folder, 'README.md'); let text = fs.readFileSync(at, 'utf8');
   const put = (pattern, value) => { if ((text.match(new RegExp(pattern, 'g')) ?? []).length !== 1) throw new Error(`money-split/README.md: not one match for ${pattern}`); text = text.replace(pattern, () => value); };
@@ -57,6 +67,7 @@ export const writeSplit = (root, studies) => {
   if (own.lift < 0.7 * (100 - average.stated - average.kept) || own.slots.filter(slot => slot.lift).length !== 2) throw new Error('money-split/README.md: the rounds of two slots no longer make most of the difference with the stated RTP; write that sentence anew');
   put(/without those rounds the game would have kept about \$\d+\.\d\d/, `without those rounds the game would have kept about ${usd(Number(average.kept.toFixed(2)) + own.lift)}`);
   put(/On [^\n.]*?, which has no free spins, a bonus round is/, `On ${without[0].game}, which has no free spins, a bonus round is`);
+  put(/\*\*[^\n*]*? has no bonus at all\.\*\* All \$\d+\.\d\d that came back/, `**${none[0].game} has no bonus at all.** All ${usd(none[0].ordinary)} that came back`);
   put(/\*\*[^\n*]*? has a coin round beside its free spins\.\*\* It counts as an ordinary spin here, and \$\d+\.\d\d of the \$\d+\.\d\d/, `**${coins[0].game} has a coin round beside its free spins.** It counts as an ordinary spin here, and ${usd(coins[0].coin)} of the ${usd(coins[0].ordinary)}`);
   fs.writeFileSync(at, text);
   return own;
