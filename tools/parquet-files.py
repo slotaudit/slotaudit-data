@@ -20,7 +20,7 @@ types = {
 schema = pa.schema([("study", pa.string()), *types.items()])
 rows = 0
 with pq.ParquetWriter(out / "rounds.parquet", schema, compression="zstd", use_dictionary=["study", "mode"]) as writer:
-    for study in sorted(folder.name for folder in (root / "studies").iterdir()):
+    for study in sorted(file.parent.relative_to(root / "studies").as_posix() for file in (root / "studies").rglob("rounds.csv")):
         table = csv.read_csv(root / "studies" / study / "rounds.csv", convert_options=csv.ConvertOptions(column_types=types))
         if table.column_names != list(types):
             raise SystemExit(f"{study}: unexpected columns {table.column_names}")

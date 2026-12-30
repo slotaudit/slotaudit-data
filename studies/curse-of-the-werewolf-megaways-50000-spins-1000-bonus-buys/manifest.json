@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 4,
+  "state": "VERIFIED_LOCAL_PUBLICATION_STAGE",
+  "study": "curse-of-the-werewolf-megaways-20261229-matze-v1",
+  "gameSlug": "curse-of-the-werewolf-megaways-slot",
+  "source": "official_provider_demo",
+  "currency": "USD",
+  "protocolSha256": "2c3c874224d042b99cb4267edc0b3537fc4013b686dc87a6b8bfc85203bf97d3",
+  "sourceEvidenceSha256": "fdef4de75aa1f8c330bc3ba56196ad52f4c1ee47f0faafdf3df0183a69b5c3a2",
+  "measurement": {
+    "providerGameId": "vswayswerewolf",
+    "rtp": {
+      "basis": "unavailable"
+    }
+  },
+  "cohorts": {
+    "baseStake": "0.100000",
+    "targets": {
+      "standard": 50000,
+      "bonus_buy": 1000
+    },
+    "actualWagers": {
+      "standard": "0.10",
+      "bonus_buy": "10.00"
+    },
+    "sessionsPerMode": {
+      "standard": 50,
+      "bonus_buy": 50
+    },
+    "fixedOutlayCredits": "10.000000",
+    "baseFixedOutlayCredits": "10.000000"
+  },
+  "fields": [
+    "mode",
+    "session",
+    "round",
+    "debit_credits",
+    "return_credits",
+    "free_spin_steps"
+  ],
+  "roundsOutsideTheCount": {
+    "maximumWinMultiplier": null,
+    "openRounds": [],
+    "settledNotAccepted": [],
+    "sessionsExcludedInFull": []
+  },
+  "files": {
+    "rounds.csv": {
+      "sha256": "4d786e880db04e5e3c0798b6acff0cb0399c87747b46e34cc125dcc5be49d27d",
+      "bytes": 1823582
+    },
+    "analysis.json": {
+      "sha256": "ed6dcffc7cdfa67e57d6bd61e0cf0166905abfeaf2f3a28cb0b9f58bfc1b8bcf",
+      "bytes": 4409
+    },
+    "reproduce.cjs": {
+      "sha256": "c05d43e15e159622ebf7356ffe24a3ccf669890d7db217ccd5b4ee7bb2f35c46",
+      "bytes": 29550
+    }
+  }
+}

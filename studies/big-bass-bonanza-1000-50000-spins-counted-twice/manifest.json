@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 4,
+  "state": "VERIFIED_LOCAL_PUBLICATION_STAGE",
+  "study": "big-bass-bonanza-1000-20261229-matze-v1",
+  "gameSlug": "big-bass-bonanza-1000",
+  "source": "official_provider_demo",
+  "currency": "USD",
+  "protocolSha256": "ae14f0840589de77f4162dda9c86ce0943a2a25f86dd4e7b2e00b112b5fafffd",
+  "sourceEvidenceSha256": "8475e70fa5520071d28cdf681593a32ce74d18dee7bdaf4ed2449a62b12eadad",
+  "measurement": {
+    "providerGameId": "vs10bbbnz1000",
+    "rtp": {
+      "basis": "native_by_mode",
+      "percentByMode": {
+        "standard": "96.51",
+        "bonus_buy": "96.51",
+        "super_bonus_buy": "96.51"
+      },
+      "evidence": {
+        "kind": "native_rtp_disclosure",
+        "sha256": "93564841656785bf4b30178635152b0f4caad07329f0df6a3a8bcd3eca9f6247"
+      }
+    }
+  },
+  "cohorts": {
+    "baseStake": "0.100000",
+    "targets": {
+      "standard": 50000,
+      "bonus_buy": 1000,
+      "super_bonus_buy": 1000
+    },
+    "actualWagers": {
+      "standard": "0.10",
+      "bonus_buy": "10.00",
+      "super_bonus_buy": "45.00"
+    },
+    "sessionsPerMode": {
+      "standard": 50,
+      "bonus_buy": 50,
+      "super_bonus_buy": 51
+    },
+    "fixedOutlayCredits": "90.000000",
+    "baseFixedOutlayCredits": "10.000000"
+  },
+  "fields": [
+    "mode",
+    "session",
+    "round",
+    "debit_credits",
+    "return_credits",
+    "free_spin_steps"
+  ],
+  "roundsOutsideTheCount": {
+    "maximumWinMultiplier": 20000,
+    "openRounds": [
+      {
+        "mode": "super_bonus_buy",
+        "session": 14,
+        "afterRound": 2,
+        "kind": "standstill",
+        "debitCredits": "45.000000",
+        "lowReturnCredits": "1.400000",
+        "highReturnCredits": "2000.000000",
+        "freeSpinCounter": 5,
+        "freeSpinsAwarded": 10
+      }
+    ],
+    "settledNotAccepted": [],
+    "sessionsExcludedInFull": []
+  },
+  "files": {
+    "rounds.csv": {
+      "sha256": "297793eacc176318755256d3b8b04da364123e5404c51dd8964651d77cf7506e",
+      "bytes": 1867947
+    },
+    "analysis.json": {
+      "sha256": "e6f93b1dd1cfb4e59d6fc6b4a48d0d9dbfa2bfb992a344210dea79f0a254a05b",
+      "bytes": 7011
+    },
+    "reproduce.cjs": {
+      "sha256": "c05d43e15e159622ebf7356ffe24a3ccf669890d7db217ccd5b4ee7bb2f35c46",
+      "bytes": 29550
+    }
+  }
+}

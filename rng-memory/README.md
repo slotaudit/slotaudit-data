@@ -2,7 +2,7 @@
 
 **Source: https://slotaudit.com/guides/how-does-a-slot-rng-work**
 
-The random number generator (RNG) is the part of a slot that draws the result of a spin. There was no sign that it remembers the spin before, in **1,550,000 counted spins on 28 slots**: after a spin that paid, the next one paid something 30.0 times in 100, and after a spin that paid nothing 29.9 times in 100.
+The random number generator (RNG) is the part of a slot that draws the result of a spin. There was no sign that it remembers the spin before, in **1,750,000 counted spins on 32 slots**: after a spin that paid, the next one paid something 29.9 times in 100, and after a spin that paid nothing 29.9 times in 100.
 
 The two tables in this folder hold that test for every slot, two more questions of the same kind, and how many long streaks of dead spins there were beside the number that chance alone makes. The guide above explains with them how the RNG of a slot works.
 
@@ -12,17 +12,17 @@ A dead spin is a spin that paid nothing.
 
 | What came before | Spins after it | They paid something | Other spins on the same slots | Difference, in 100 spins | Its 95% range |
 |---|---|---|---|---|---|
-| A spin that paid something | 424,859 | 30.0 in 100 | 29.9 in 100 | 0.02 | −0.15 to 0.18 |
-| A spin that paid 20 times the bet or more | 10,824 | 25.3 in 100 | 25.4 in 100 | −0.10 | −0.90 to 0.70 |
-| Ten dead spins in a row or more | 128,471 | 17.6 in 100 | 17.6 in 100 | 0.02 | −0.21 to 0.24 |
+| A spin that paid something | 479,041 | 29.9 in 100 | 29.9 in 100 | 0.02 | −0.13 to 0.18 |
+| A spin that paid 20 times the bet or more | 12,373 | 25.4 in 100 | 25.3 in 100 | 0.09 | −0.66 to 0.84 |
+| Ten dead spins in a row or more | 143,806 | 17.7 in 100 | 17.7 in 100 | 0.04 | −0.18 to 0.25 |
 
 A slot without a memory gives a difference of 0, and 0 lies inside each of the three ranges. The shares differ from row to row because the slots do: ten dead spins in a row come mostly on slots that pay seldom, so that row leans on those. Within a row both sides are the same slots, in the same proportion.
 
 | Dead spins in a row | Counted | A draw without memory makes, on average | And in 95 of 100 cases |
 |---|---|---|---|
-| 10 or more | 21,944 | 21,833 | 21,626 to 22,040 |
-| 20 or more | 3,422 | 3,426 | 3,329 to 3,523 |
-| 30 or more | 750 | 742 | 691 to 792 |
+| 10 or more | 24,705 | 24,623 | 24,402 to 24,843 |
+| 20 or more | 3,823 | 3,821 | 3,718 to 3,925 |
+| 30 or more | 828 | 821 | 768 to 874 |
 
 The longest streak was 83 dead spins, on Big Bass Trophy Catch.
 
@@ -42,7 +42,7 @@ This second table stands on the page about dead spins: https://slotaudit.com/gui
 | `share_other_percent` | decimal | percent | the share of the second group that paid something |
 | `difference_low_95`, `difference_high_95` | decimal | percentage points | the 95% range of the first share minus the second |
 
-Of the 84 rows 3 lie outside their own 95% range, where luck alone puts about 4.
+Of the 96 rows 3 lie outside their own 95% range, where luck alone puts about 5.
 
 ## `dead-streaks.csv` (one row per slot)
 
@@ -69,6 +69,6 @@ The questions were written down on 24 December 2026, before one of these figures
 
 ## What it is not
 
-- Not a look inside the generator. A test lab reads the code; here only the results of the spins are known. A memory so weak that the last spin moves the next one by less than about 0.2 in 100 would not show, and after a big win the count leaves room for up to 0.9 in 100.
+- Not a look inside the generator. A test lab reads the code; here only the results of the spins are known. A memory so weak that the last spin moves the next one by less than about 0.2 in 100 would not show, and after a big win the count leaves room for up to 0.8 in 100.
 - Not a way to tell what the next spin will do. The tables say the opposite: what came before is no help.
 - Not a statement about any casino or any other studio: these are free demo rounds of one studio, Pragmatic Play, and one count per slot.

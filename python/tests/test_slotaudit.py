@@ -53,11 +53,18 @@ PAGE_MIDDLE_100 = {
     ("gravity-bonanza-50000-spins-1000-bonus-buys", "standard"): 54,
     ("sweet-bonanza-xmas-50000-spins-1000-bonus-buys", "standard"): 80,
     ("buffalo-king-megaways-50000-spins-1000-bonus-buys", "standard"): 72,
+    ("madame-destiny-megaways-50000-spins-1000-bonus-buys", "standard"): 79,
+    ("fruit-party-50000-spins-1000-bonus-buys", "standard"): 60,
+    ("big-bass-bonanza-1000-50000-spins-counted-twice", "standard"): 68,
+    ("big-bass-bonanza-1000-50000-spins-counted-twice/repeat", "standard"): 55,
+    ("curse-of-the-werewolf-megaways-50000-spins-1000-bonus-buys", "standard"): 70,
 }
 MEGAWAYS = "the-dog-house-megaways-50000-spins-2000-bonus-buys"
 # The RTP the studio's own game page prints for the whole game, for the studies whose demo states none per mode.
 STUDIO_FIGURE = {
     "bigger-bass-bonanza-100000-standard-spins": "96.71",
+    "curse-of-the-werewolf-megaways-50000-spins-1000-bonus-buys": "96.50",
+    "fruit-party-50000-spins-1000-bonus-buys": "96.50",
     "john-hunter-and-the-book-of-tut-50000-spins-1000-bonus-buys": "96.50",
     "sweet-bonanza-standard-v-ante-v-bonus-buy": "96.48",
     "sweet-bonanza-xmas-50000-spins-1000-bonus-buys": "96.48",
@@ -66,6 +73,8 @@ STUDIO_FIGURE = {
     "wild-west-gold-50000-spins-1000-bonus-buys": "96.51",
     "wolf-gold-100000-standard-spins": "96.01",
 }
+
+COUNTS = sorted(p.parent.relative_to(ROOT / "studies").as_posix() for p in (ROOT / "studies").rglob("rounds.csv"))
 
 
 def summary():
@@ -78,9 +87,10 @@ def test_reads_this_checkout():
 
 
 def test_every_study_is_listed_once():
-    # A study folder can hold a second table (other-bonuses.csv); only rounds.csv makes it a study.
+    # A study folder can hold a second table (other-bonuses.csv); only rounds.csv makes it a study. A second count of a slot is <study>/repeat.
     studies = slotaudit.studies()
-    assert sorted(study["slug"] for study in studies) == sorted(p.name for p in (ROOT / "studies").iterdir() if p.is_dir())
+    assert sorted(study["slug"] for study in studies) == COUNTS
+    assert {study["page"] for study in studies} == {f"https://slotaudit.com/studies/{p.name}" for p in (ROOT / "studies").iterdir() if p.is_dir()}
     assert all(study["path"] == f"studies/{study['slug']}/rounds.csv" for study in studies)
 
 
@@ -97,7 +107,7 @@ def test_middle_stretch_matches_the_study_page(slug, mode):
     assert int(middle + 0.5) == PAGE_MIDDLE_100[(slug, mode)]
 
 
-@pytest.mark.parametrize("slug", sorted(p.name for p in (ROOT / "studies").iterdir() if p.is_dir()))
+@pytest.mark.parametrize("slug", COUNTS)
 def test_return_matches_analysis_json(slug):
     analysis = json.loads((ROOT / "studies" / slug / "analysis.json").read_text(encoding="utf-8"))
     for mode, figures in analysis["modes"].items():

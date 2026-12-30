@@ -15,7 +15,7 @@ pieces = [pack('rounds.zip', [(os.path.join(src, 'rounds.csv'), 'rounds.csv')])]
 pieces.append(pack('casinos.zip', [(os.path.join(src, 'casinos', f), 'casinos/' + f) for f in sorted(os.listdir(os.path.join(src, 'casinos')))]))
 for slug in sorted(os.listdir(os.path.join(src, 'studies'))):
     folder = os.path.join(src, 'studies', slug)
-    pieces.append(pack(f'study-{slug}.zip', [(os.path.join(folder, f), f'studies/{slug}/{f}') for f in sorted(os.listdir(folder))]))
+    pieces.append(pack(f'study-{slug}.zip', [(os.path.join(at, f), os.path.relpath(os.path.join(at, f), src).replace(os.sep, '/')) for at, _, files in sorted(os.walk(folder)) for f in sorted(files)]))
 for f in ['summary.csv', 'README.md', 'CITATION.cff', 'LICENSE-DATA.md', 'LICENSE-CODE.md']:
     shutil.copyfile(os.path.join(src, f), os.path.join(out, f))
 limit = 10 * 1024 * 1024

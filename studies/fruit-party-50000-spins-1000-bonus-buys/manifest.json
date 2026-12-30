@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 4,
+  "state": "VERIFIED_LOCAL_PUBLICATION_STAGE",
+  "study": "fruit-party-slot-20261229-matze-v1",
+  "gameSlug": "fruit-party-slot",
+  "source": "official_provider_demo",
+  "currency": "USD",
+  "protocolSha256": "671d11cdaae0995df42e04fa5d8870e16bbbfd4a77d385f2121c222afecc2296",
+  "sourceEvidenceSha256": "e126ccff3a72658eca26fabb0ac00e3fd5e62b33071fc3f546fbae712fed8ac3",
+  "measurement": {
+    "providerGameId": "vs20fruitparty",
+    "rtp": {
+      "basis": "unavailable"
+    }
+  },
+  "cohorts": {
+    "baseStake": "0.200000",
+    "targets": {
+      "standard": 50000,
+      "bonus_buy": 1000
+    },
+    "actualWagers": {
+      "standard": "0.20",
+      "bonus_buy": "20.00"
+    },
+    "sessionsPerMode": {
+      "standard": 51,
+      "bonus_buy": 50
+    },
+    "fixedOutlayCredits": "20.000000",
+    "baseFixedOutlayCredits": "20.000000"
+  },
+  "fields": [
+    "mode",
+    "session",
+    "round",
+    "debit_credits",
+    "return_credits",
+    "free_spin_steps"
+  ],
+  "roundsOutsideTheCount": {
+    "maximumWinMultiplier": 5000,
+    "openRounds": [],
+    "settledNotAccepted": [],
+    "sessionsExcludedInFull": []
+  },
+  "files": {
+    "rounds.csv": {
+      "sha256": "f770b7d0dd2a7b0bbd3991ede04b999325ce278a305cec493b23b0363f5e240b",
+      "bytes": 1823871
+    },
+    "analysis.json": {
+      "sha256": "b217bd208e2f1c45886d217036bc5c68014301e55b645b91faaeb8a132f90cd9",
+      "bytes": 4469
+    },
+    "reproduce.cjs": {
+      "sha256": "c05d43e15e159622ebf7356ffe24a3ccf669890d7db217ccd5b4ee7bb2f35c46",
+      "bytes": 29550
+    }
+  }
+}

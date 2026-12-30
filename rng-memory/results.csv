@@ -1,4 +1,5 @@
 came_before,slot,spins_after,spins_after_that_paid,other_spins,other_spins_that_paid,share_after_percent,share_other_percent,difference_low_95,difference_high_95
+a spin that paid,big-bass-bonanza-1000,6921,947,43029,5973,13.6830,13.8813,-1.0714,0.6748
 a spin that paid,big-bass-bonanza,6424,813,43523,5616,12.6557,12.9035,-1.1198,0.6241
 a spin that paid,big-bass-splash-1000,6769,897,43181,5867,13.2516,13.5870,-1.2054,0.5346
 a spin that paid,big-bass-splash,6731,911,43216,5823,13.5344,13.4742,-0.8182,0.9386
@@ -6,11 +7,14 @@ a spin that paid,big-bass-trophy-catch,6809,967,43141,5846,14.2018,13.5509,-0.23
 a spin that paid,bigger-bass-bonanza,12119,1477,87771,10644,12.1875,12.1270,-0.5607,0.6817
 a spin that paid,bigger-bass-splash,7851,1250,42095,6604,15.9215,15.6883,-0.6475,1.1140
 a spin that paid,buffalo-king-megaways,12609,3208,37341,9399,25.4421,25.1707,-0.6070,1.1499
+a spin that paid,curse-of-the-werewolf-megaways-slot,12640,3158,37310,9487,24.9842,25.4275,-1.3179,0.4312
+a spin that paid,fruit-party-slot,19669,7820,30280,11845,39.7580,39.1182,-0.2377,1.5172
 a spin that paid,gates-of-olympus-1000,13976,3920,35969,10062,28.0481,27.9741,-0.8035,0.9514
 a spin that paid,gates-of-olympus,14409,4185,35539,10225,29.0443,28.7712,-0.6049,1.1512
 a spin that paid,gates-of-olympus-super-scatter,14003,3933,35947,10071,28.0868,28.0162,-0.8067,0.9479
 a spin that paid,gravity-bonanza,18742,7012,31208,11729,37.4133,37.5833,-1.0468,0.7068
 a spin that paid,john-hunter-and-the-book-of-tut-slot,15786,4967,34164,10814,31.4646,31.6532,-1.0650,0.6878
+a spin that paid,madame-destiny-megaways,14952,4485,34998,10457,29.9960,29.8789,-0.7601,0.9943
 a spin that paid,starlight-princess-1000,14269,4068,35681,10191,28.5094,28.5614,-0.9286,0.8245
 a spin that paid,starlight-princess,14418,4070,35531,10351,28.2286,29.1323,-1.7772,-0.0302
 a spin that paid,sugar-rush-1000,17251,6029,32689,11218,34.9487,34.3174,-0.2468,1.5095
@@ -27,6 +31,7 @@ a spin that paid,wild-west-gold-slot,15179,4541,34771,10642,29.9163,30.6060,-1.5
 a spin that paid,wolf-gold-slot,41835,17543,58050,24301,41.9338,41.8622,-0.5486,0.6918
 a spin that paid,wolf-gold-4-pack,18988,7212,30955,11773,37.9819,38.0326,-0.9277,0.8262
 a spin that paid,zeus-vs-hades-gods-of-war,7751,1178,42195,6572,15.1980,15.5753,-1.2482,0.4936
+a spin that paid 20x or more,big-bass-bonanza-1000,565,84,49385,6836,14.8673,13.8423,-1.9243,3.9743
 a spin that paid 20x or more,big-bass-bonanza,604,81,49343,6348,13.4106,12.8650,-2.1881,3.2792
 a spin that paid 20x or more,big-bass-splash-1000,532,73,49418,6691,13.7218,13.5396,-2.7572,3.1216
 a spin that paid 20x or more,big-bass-splash,503,74,49444,6660,14.7117,13.4698,-1.8683,4.3522
@@ -34,11 +39,14 @@ a spin that paid 20x or more,big-bass-trophy-catch,506,74,49444,6739,14.6245,13.
 a spin that paid 20x or more,bigger-bass-bonanza,989,112,98901,12009,11.3246,12.1424,-2.8034,1.1676
 a spin that paid 20x or more,bigger-bass-splash,428,72,49518,7782,16.8224,15.7155,-2.4514,4.6653
 a spin that paid 20x or more,buffalo-king-megaways,316,77,49634,12530,24.3671,25.2448,-5.6265,3.8711
+a spin that paid 20x or more,curse-of-the-werewolf-megaways-slot,341,92,49609,12553,26.9795,25.3039,-3.0510,6.4022
+a spin that paid 20x or more,fruit-party-slot,295,124,49654,19541,42.0339,39.3543,-2.9697,8.3288
 a spin that paid 20x or more,gates-of-olympus-1000,342,119,49603,13863,34.7953,27.9479,1.7837,11.9111
 a spin that paid 20x or more,gates-of-olympus,317,93,49631,14317,29.3375,28.8469,-4.5374,5.5187
 a spin that paid 20x or more,gates-of-olympus-super-scatter,261,71,49689,13933,27.2031,28.0404,-6.2506,4.5759
 a spin that paid 20x or more,gravity-bonanza,263,90,49687,18651,34.2205,37.5370,-9.0664,2.4335
 a spin that paid 20x or more,john-hunter-and-the-book-of-tut-slot,289,92,49661,15689,31.8339,31.5922,-5.1446,5.6280
+a spin that paid 20x or more,madame-destiny-megaways,348,107,49602,14835,30.7471,29.9081,-4.0259,5.7041
 a spin that paid 20x or more,starlight-princess-1000,341,98,49609,14161,28.7390,28.5452,-4.6259,5.0135
 a spin that paid 20x or more,starlight-princess,312,86,49637,14335,27.5641,28.8797,-6.2898,3.6587
 a spin that paid 20x or more,sugar-rush-1000,255,84,49685,17163,32.9412,34.5436,-7.3864,4.1815
@@ -55,6 +63,7 @@ a spin that paid 20x or more,wild-west-gold-slot,231,74,49719,15109,32.0346,30.3
 a spin that paid 20x or more,wolf-gold-slot,1011,411,98874,41433,40.6528,41.9048,-4.2954,1.7913
 a spin that paid 20x or more,wolf-gold-4-pack,502,192,49441,18793,38.2470,38.0110,-4.0368,4.5089
 a spin that paid 20x or more,zeus-vs-hades-gods-of-war,296,41,49650,7709,13.8514,15.5267,-5.6235,2.2729
+10 dead spins or more,big-bass-bonanza-1000,11059,1543,38441,5313,13.9524,13.8212,-0.6009,0.8634
 10 dead spins or more,big-bass-bonanza,12416,1621,37054,4754,13.0557,12.8299,-0.4577,0.9093
 10 dead spins or more,big-bass-splash-1000,11481,1575,38019,5125,13.7183,13.4801,-0.4787,0.9551
 10 dead spins or more,big-bass-splash,11618,1577,37861,5100,13.5738,13.4703,-0.6080,0.8149
@@ -62,11 +71,14 @@ a spin that paid 20x or more,zeus-vs-hades-gods-of-war,296,41,49650,7709,13.8514
 10 dead spins or more,bigger-bass-bonanza,26922,3307,71978,8699,12.2836,12.0856,-0.2608,0.6568
 10 dead spins or more,bigger-bass-splash,9030,1385,40430,6394,15.3378,15.8150,-1.3012,0.3467
 10 dead spins or more,buffalo-king-megaways,2752,684,46748,11817,24.8547,25.2781,-2.0855,1.2386
+10 dead spins or more,curse-of-the-werewolf-megaways-slot,2677,677,46823,11853,25.2895,25.3145,-1.7180,1.6681
+10 dead spins or more,fruit-party-slot,350,133,49140,19361,38.0000,39.3997,-6.5032,3.7039
 10 dead spins or more,gates-of-olympus-1000,1842,533,47610,13309,28.9359,27.9542,-1.1280,3.0915
 10 dead spins or more,gates-of-olympus,1806,491,47674,13775,27.1872,28.8942,-3.7990,0.3850
 10 dead spins or more,gates-of-olympus-super-scatter,1788,506,47712,13383,28.2998,28.0495,-1.8763,2.3768
 10 dead spins or more,gravity-bonanza,526,169,48974,18423,32.1293,37.6179,-9.5024,-1.4749
 10 dead spins or more,john-hunter-and-the-book-of-tut-slot,1220,387,48280,15260,31.7213,31.6073,-2.5302,2.7583
+10 dead spins or more,madame-destiny-megaways,1249,396,48251,14408,31.7054,29.8605,-0.7679,4.4576
 10 dead spins or more,starlight-princess-1000,1712,492,47788,13639,28.7383,28.5406,-1.9839,2.3793
 10 dead spins or more,starlight-princess,1587,470,47903,13805,29.6156,28.8187,-1.4856,3.0796
 10 dead spins or more,sugar-rush-1000,721,263,48688,16807,36.4771,34.5198,-1.5817,5.4963

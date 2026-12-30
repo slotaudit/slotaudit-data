@@ -13,7 +13,8 @@ const root = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace
 const dist = path.join(root, 'dist');
 fs.rmSync(dist, { recursive: true, force: true });
 
-const slugs = fs.readdirSync(path.join(root, 'studies')).sort();
+// A slot that was counted twice has its second count in the folder repeat/ of its study; its rows stand under <study>/repeat, as in summary.csv.
+const slugs = fs.readdirSync(path.join(root, 'studies')).sort().flatMap(slug => fs.existsSync(path.join(root, 'studies', slug, 'repeat')) ? [slug, `${slug}/repeat`] : [slug]);
 const lines = ['study,mode,session,round,debit_credits,return_credits,free_spin_steps'];
 for (const slug of slugs) {
   const [header, ...rows] = fs.readFileSync(path.join(root, 'studies', slug, 'rounds.csv'), 'utf8').trim().split(/\r?\n/);
@@ -45,4 +46,4 @@ for (const mirror of ['kaggle', 'huggingface', 'dataverse', 'osf']) {
   if (mirror === 'kaggle') copyDir(path.join(root, 'mirrors', 'kaggle', 'notebook'), notebookAt);
   if (notebookAt) fs.copyFileSync(path.join(root, 'notebooks', 'median-session-vs-stated-rtp.ipynb'), path.join(notebookAt, 'median-session-vs-stated-rtp.ipynb'));
 }
-console.log(`dist/: ${lines.length - 1} rounds from ${slugs.length} studies in kaggle, huggingface (its Parquet files: tools/parquet-files.py), dataverse, osf`);
+console.log(`dist/: ${lines.length - 1} rounds from ${slugs.length} counts in kaggle, huggingface (its Parquet files: tools/parquet-files.py), dataverse, osf`);

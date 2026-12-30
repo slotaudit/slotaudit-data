@@ -19,6 +19,16 @@ The return of a mode, in percent, is 100 × the sum of `return_credits` divided 
 
 **Eight rounds show one free spin too many.** When a bonus reaches the top prize the game breaks it off. On two slots the game's own counter then stands one ahead, and the files took it over. It touches `free_spin_steps` of these super bonus buys, named by session and round: Sweet Rush Bonanza (3/11: 7, should be 6; 5/9: 9, should be 8; 9/5: 9, should be 8; 10/8: 17, should be 16; 40/9: 20, should be 19; 48/19: 9, should be 8; 51/18: 10, should be 9) and Big Bass Splash 1000 (43/15: 29, should be 28). What those rounds cost and paid is right. The files stay as they were published, because their digest belongs to the study. Source: https://slotaudit.com/corrections
 
+## `studies/<study>/repeat/` (the second count of a slot that was counted twice)
+
+So far Big Bass Bonanza 1000. Its first 50,000 standard spins had come out so high that a second count was registered, before its first round, with 50,000 standard spins at the same bet and nothing else. The folder holds that count: `rounds.csv` with the same columns, `analysis.json`, `manifest.json` and `reproduce.cjs`. The first count returned 122.14%, or 98.40% without its ten largest bonuses, and the second 91.70%.
+
+They are two counts of one slot, and this is how the files keep them apart:
+
+- In `summary.csv` and in the tables with all rounds the second count stands under `<study>/repeat`, in rows of its own. The numbers of its sessions start again at 1.
+- The two are never added up or averaged, and neither replaces the other.
+- A table with one row per slot rests on the first count. The totals of all counted rounds hold both.
+
 ## `studies/<study>/other-bonuses.csv` (one row per round that started a bonus other than free spins)
 
 Only in the folders of games that have such a bonus. So far: the Money Respin of Wolf Gold (471 rows) and the bonus wheel, bonus and super bonus of Wolf Gold 4 Pack (1,537 rows).
@@ -101,20 +111,96 @@ What a bonus paid beside its free spins, for the scatters that started it, is in
 
 ## `studies/<study>/ways-and-wins.csv` (one row per spin and per free spin)
 
-Only in the folder of Buffalo King Megaways (65,562 rows: 50,000 standard spins with 1,302 free spins, and the opening spins of 1,000 bought bonuses with 13,260 free spins). In that game every reel can show another number of symbols on every spin, and those numbers multiplied with each other are the ways to win. In the free spins every wild is worth 2x, 3x or 5x.
+Only in the folders of Buffalo King Megaways (65,562 rows: 50,000 standard spins with 1,302 free spins, and the opening spins of 1,000 bought bonuses with 13,260 free spins) and Madame Destiny Megaways (61,234 rows: 50,000 standard spins with 1,116 free spins, and the opening spins of 1,000 bought bonuses with 9,118 free spins). In these games every reel can show another number of symbols on every spin, and those numbers multiplied with each other are the ways to win. In the free spins of Buffalo King Megaways every wild is worth 2x, 3x or 5x. On Madame Destiny Megaways a wheel gives one multiplier for the whole bonus (`wheel.csv`).
 
 | Column | Type | Unit | Meaning |
 |---|---|---|---|
 | `mode`, `session`, `round` | text, integer, integer | | the round, with the same values as in `rounds.csv` of the study |
 | `free_spin` | integer | | which free spin of the bonus, from 1; 0 for the spin that was paid for |
 | `reels` | text | symbols | how many symbols stood on each of the six reels, from left to right, joined with a hyphen. The extra row above reels 2 to 5 counts with the reel under it |
-| `ways` | integer | | those six numbers multiplied with each other; 200,704 is the most there can be |
-| `wilds` | integer | | on a free spin that won something: the wilds that counted. On one that won nothing: the wilds on the screen, which then did nothing. Empty for a paid spin |
-| `multiplier` | integer | × | the values of the wilds that counted, multiplied with each other; 1 when none did |
+| `ways` | integer | | those six numbers multiplied with each other; 200,704 is the most there can be on both slots |
+| `wilds` | integer | | on a free spin that won something: the wilds that counted. On one that won nothing: the wilds on the screen, which then did nothing. Empty for a paid spin, and in every row of Madame Destiny Megaways |
+| `multiplier` | integer | × | the values of the wilds that counted, multiplied with each other; 1 when none did. On Madame Destiny Megaways what the wheel had given |
 | `won_x_bet` | decimal | × the bet | what the spin had won before the multiplier, all its falls together, and what four or more bonus symbols paid |
 | `paid_x_bet` | decimal | × the bet | what it paid: `won_x_bet` times `multiplier`. The lines of one round add up to its `return_credits` in `rounds.csv` |
 
-The file was made after the count, from the messages the game sent in every counted round. Four questions, their tests and their limits were fixed before the first round. A fifth, whether a spin with more ways wins more often and pays more, was written down after the last round and before any figure was read. All five are in https://slotaudit.com/data/ways-and-wins/METHOD.md. `reproduce.cjs` does not use this file, and its digest is in `datapackage.json`, not in `manifest.json`; `tools/build-metadata.mjs` stops unless every round has its spin and all its free spins here, every line adds up and every round paid what `rounds.csv` says.
+The file was made after the count, from the messages the game sent in every counted round. For Buffalo King Megaways four questions, their tests and their limits were fixed before the first round. A fifth, whether a spin with more ways wins more often and pays more, was written down after the last round and before any figure was read. All five are in https://slotaudit.com/data/ways-and-wins/METHOD.md. For Madame Destiny Megaways the questions were fixed after the last round and before a figure about the ways was read: https://slotaudit.com/data/wheel/METHOD.md. `reproduce.cjs` does not use this file, and its digest is in `datapackage.json`, not in `manifest.json`; `tools/build-metadata.mjs` stops unless every round has its spin and all its free spins here, every line adds up and every round paid what `rounds.csv` says.
+
+## `studies/<study>/wheel.csv` (one row per free-spin bonus)
+
+Only in the folder of Madame Destiny Megaways (1,121 rows: 1,000 bought bonuses and 121 that spins brought). In that game a wheel decides how many free spins a bonus has and what every win in them is multiplied with. The game sends a list of 28 combinations.
+
+| Column | Type | Unit | Meaning |
+|---|---|---|---|
+| `mode`, `session`, `round` | text, integer, integer | | the round, with the same values as in `rounds.csv` of the study |
+| `place` | integer | | which combination came, by its place in that list, from 1 |
+| `free_spins` | integer | free spins | how many that combination gave: 5, 8, 10 or 12 |
+| `multiplier` | integer | × | what it multiplied every win with: 2, 3, 5, 8, 10, 15, 20 or 25 |
+| `worth` | integer | | the two multiplied with each other. A sum of mine, the game does not show it |
+| `later_wheels` | text | | what the wheel gave when it turned again during the free spins, as in `8+8x`: 8 more free spins and 8 added to the multiplier. Empty when it did not turn again; it did in 4 bonuses |
+| `free_spins_played` | integer | free spins | how many the bonus had in the end, the same number as `free_spin_steps` in `rounds.csv` |
+| `last_multiplier` | integer | × | the multiplier on the last free spin |
+| `opening_paid_x_bet` | decimal | × the bet | what the spin that opened the bonus had paid |
+| `free_spins_paid_x_bet` | decimal | × the bet | what the free spins paid. With `opening_paid_x_bet` it adds up to the `return_credits` of the round |
+| `free_spins_paid_at_1x_x_bet` | decimal | × the bet | what they would have paid without the multiplier |
+
+The questions, their tests and their limits were fixed after the last round and before a figure about the wheel was read: https://slotaudit.com/data/wheel/METHOD.md. `reproduce.cjs` does not use this file, and its digest is in `datapackage.json`, not in `manifest.json`; `tools/build-metadata.mjs` stops unless every bonus has its row here, its wheels add up to the free spins it played and its two amounts to what the round paid.
+
+## `studies/<study>/multiplied-wins.csv` (one row per win)
+
+Only in the folder of Fruit Party (51,982 rows: 35,949 wins on standard spins, 1,960 in the free spins those brought, 14,069 in the free spins of 1,000 bought bonuses, and 4 on the spins that opened a bought bonus). In that game five or more of the same symbol that touch are a win, and a symbol in it can carry a multiplier.
+
+| Column | Type | Unit | Meaning |
+|---|---|---|---|
+| `mode`, `session`, `round` | text, integer, integer | | the round, with the same values as in `rounds.csv` of the study |
+| `free_spin` | integer | | which free spin of the bonus, from 1; 0 for the spin that was paid for |
+| `fall` | integer | | 1 for the first drop of symbols in that spin, 2 for the one after the first wins disappeared, and so on |
+| `symbol` | text | | the winning symbol: `plum`, `star`, `heart`, `strawberry`, `orange`, `apple` or `grapes` |
+| `symbols` | integer | symbols | how many of them touched |
+| `with_2x`, `with_4x` | integer | symbols | how many of those carried 2x, and how many 4x |
+| `multiplier` | integer | × | their values multiplied with each other, at most 256; 1 when there was none |
+| `won_x_bet` | decimal | × the bet | what the win was worth without a multiplier |
+| `paid_x_bet` | decimal | × the bet | what it paid: `won_x_bet` times `multiplier`. The wins of one round add up to its `return_credits` in `rounds.csv` |
+
+A round that paid nothing has no row. Two wins of one fall can be equal in every column. The questions, their tests and their limits were fixed while the last spins were being played and before a figure of the count was read: https://slotaudit.com/data/multiplied-wins/METHOD.md. `reproduce.cjs` does not use this file, and its digest is in `datapackage.json`, not in `manifest.json`; `tools/build-metadata.mjs` stops unless every round that paid something has its wins here and every round paid what `rounds.csv` says.
+
+## `studies/<study>/free-spins-and-fish.csv` (one row per free spin, and per spin that opened a bonus or had the big fish)
+
+Only in the folder of Big Bass Bonanza 1000, and about both of its counts (51,027 rows: 47,683 free spins, the 2,922 spins that opened their bonuses, and 422 ordinary spins with the 1,000x fish on the screen). In that game a fisherman pays every fish on the screen, and he lands in the free spins only.
+
+| Column | Type | Unit | Meaning |
+|---|---|---|---|
+| `count` | text | | which count the round belongs to: `first` (`rounds.csv` of the study) or `repeat` (`repeat/rounds.csv`) |
+| `mode`, `session`, `round` | text, integer, integer | | the round, with the same values as in the `rounds.csv` of that count |
+| `free_spin` | integer | | which free spin of the bonus, from 1; 0 for the spin that was paid for |
+| `money_times` | integer | × | what the level multiplied the fish with on that free spin: 1, 2, 3 or 10. Empty for the spin that was paid for |
+| `fishermen`, `fish` | integer | | how many of each stood on the screen, read as the game paid it |
+| `big_fish` | integer | | how many of those fish were worth 1,000 times the bet |
+| `fish_worth_x_bet` | decimal | × the bet | what all fish on the screen were worth together |
+| `money_paid_x_bet` | decimal | × the bet | what the fishermen collected: that worth, once for every fisherman, times `money_times` |
+| `paid_x_bet` | decimal | × the bet | what the spin paid. The rows of one bonus add up to its `return_credits` in `rounds.csv` |
+| `help` | text | | `hook`, `dynamite` or `bazooka` when one of them changed the screen; empty when none did |
+
+One round paid less than its rows add up to: super bonus buy 24/11 of the first count (session 24, round 11) showed 21,408.2× the bet and was paid the top prize of 20,000×. An ordinary spin without the 1,000x fish has no row. The questions, their tests and their limits were fixed after the last round of both counts and before a figure about the fish was read: https://slotaudit.com/data/big-fish/METHOD.md. `reproduce.cjs` does not use this file, and its digest is in `datapackage.json`, not in `manifest.json`; `tools/build-metadata.mjs` stops unless every bonus of both counts has all its free spins here and adds up to what it paid.
+
+## `studies/<study>/spins-and-people.csv` (one row per spin and per free spin)
+
+Only in the folder of Curse of the Werewolf Megaways (64,357 rows: 50,000 standard spins with 2,029 free spins, and the opening spins of 1,000 bought bonuses with 11,328 free spins). In that game four people stand beside the reels in the free spins. A werewolf takes lives from them, and whoever has lost five turns into one.
+
+| Column | Type | Unit | Meaning |
+|---|---|---|---|
+| `mode`, `session`, `round` | text, integer, integer | | the round, with the same values as in `rounds.csv` of the study |
+| `free_spin` | integer | | which free spin of the bonus, from 1; 0 for the spin that was paid for |
+| `kind` | text | | the kind of spin the game named: `plain`, `super` or `guaranteed`. Empty on free spins |
+| `reels` | text | symbols | how many symbols stood on each of the six reels, from left to right, joined with a hyphen |
+| `ways` | integer | | those six numbers multiplied with each other; 46,656 is the most there can be |
+| `bonus_symbols`, `werewolves` | integer | | how many of each stood on the screen |
+| `lives_taken` | integer | lives | how many the attacking werewolves took from the four people. Empty for the spin that was paid for |
+| `turned_before`, `turned_now` | integer | people | how many of the four had turned before this free spin, and how many turned on it. Empty for the spin that was paid for |
+| `free_spins_added` | integer | free spins | how many this spin gave |
+| `paid_x_bet` | decimal | × the bet | what the spin paid itself. The rows of one round add up to its `return_credits` in `rounds.csv` |
+
+The questions, their tests and their limits were fixed after the last round and before a figure about the werewolves, the people or the ways was read: https://slotaudit.com/data/turned/METHOD.md. `reproduce.cjs` does not use this file, and its digest is in `datapackage.json`, not in `manifest.json`; `tools/build-metadata.mjs` stops unless every round has its spin and all its free spins here, the people who turned add up and every round paid what `rounds.csv` says.
 
 ## `studies/<study>/analysis.json` (the figures `reproduce.cjs` rebuilds)
 
@@ -138,20 +224,20 @@ How far to trust such a range: a 95% range should miss the true value one time i
 
 Comparisons between two modes of one study sit beside `modes`, named for the first mode minus the second: `anteMinusStandard`, `superMinusRegularBuy` (super bonus buy minus bonus buy) and `stickyMinusRainingWildsBuy` (Sticky Wilds bonus buy minus Raining Wilds bonus buy). Each holds the difference in return in percentage points (`returnPercentagePoints`, with `returnInterval95`) and in features started per 100 credits (`featureStartsPer100Credits`, with `featureStartsInterval95`). The comparisons of two buys add the difference of the median round as a multiple of its price (`medianReturnInDebitMultiples`) and of the share of rounds that paid their price back, in percentage points (`breakEvenPercentagePoints`). A 95% range that holds 0 does not rank the two modes.
 
-`roundsOutsideTheCount` (where present) lists paid rounds that are on file but not in the figures, such as rounds that never finished, with their bounds: per mode, the return with every open round at what it had paid when it stopped (`returnPercentOpenAtLow`) and at the maximum win the game states (`returnPercentOpenAtHigh`). Where the demo names no maximum win (`maximumWinMultiplier` is null; so far John Hunter and the Book of Tut, Sweet Bonanza, Sweet Bonanza Xmas, The Dog House Megaways and Wolf Gold), an open round has a low bound only: `openHighReturnCredits` and `returnPercentOpenAtHigh` are null and no upper figure is given. The other fields per mode: `acceptedRounds` and `acceptedReturnPercent` (the counted rounds), `openRounds`, `openDebitCredits` and `openLowReturnCredits` (the open rounds, their cost and what they had paid when they stopped), `settledNotAcceptedRounds` and `settledNotAcceptedReturnCredits` (finished rounds left out by their position, such as a spin after the last of a session's allocation) and `paidRoundsOnFile` (all of them together). The study pages also show figures cut from the same rounds when the site is built (waits for free spins or another bonus, budgets, session paths, the middle 100-spin stretch); those are not in this file and `reproduce.cjs` does not rebuild them. `summary.csv` and the Python loader reproduce the middle 100-spin stretch with the pages' rule.
+`roundsOutsideTheCount` (where present) lists paid rounds that are on file but not in the figures, such as rounds that never finished, with their bounds: per mode, the return with every open round at what it had paid when it stopped (`returnPercentOpenAtLow`) and at the maximum win the game states (`returnPercentOpenAtHigh`). Where the demo names no maximum win (`maximumWinMultiplier` is null; so far Curse of the Werewolf Megaways, John Hunter and the Book of Tut, Sweet Bonanza, Sweet Bonanza Xmas, The Dog House Megaways and Wolf Gold), an open round has a low bound only: `openHighReturnCredits` and `returnPercentOpenAtHigh` are null and no upper figure is given. The other fields per mode: `acceptedRounds` and `acceptedReturnPercent` (the counted rounds), `openRounds`, `openDebitCredits` and `openLowReturnCredits` (the open rounds, their cost and what they had paid when they stopped), `settledNotAcceptedRounds` and `settledNotAcceptedReturnCredits` (finished rounds left out by their position, such as a spin after the last of a session's allocation) and `paidRoundsOnFile` (all of them together). The study pages also show figures cut from the same rounds when the site is built (waits for free spins or another bonus, budgets, session paths, the middle 100-spin stretch); those are not in this file and `reproduce.cjs` does not rebuild them. `summary.csv` and the Python loader reproduce the middle 100-spin stretch with the pages' rule.
 
 ## `studies/<study>/manifest.json`
 
 What was registered before counting and how to check the files: the game and its version (`measurement.providerGameId`, `nativeVersion`), the RTP the demo states per mode (`measurement.rtp.percentByMode`; where the demo states none per mode, `measurement.rtp.basis` is `unavailable` and there is no `percentByMode`), stakes and targets per mode (`cohorts`), the column list (`fields`), rounds outside the count (`roundsOutsideTheCount`: each open round with its mode, session, the round it followed, its cost and its bounds in credits; `session` is null when the open round was the first of its session, so that session has no counted round; `highReturnCredits` is null where the demo names no maximum win), and the SHA-256 digest and size of each file (`files`).
 
-## `summary.csv` (one row per study and mode)
+## `summary.csv` (one row per study and mode, a second count in rows of its own)
 
 | Column | Type | Meaning |
 |---|---|---|
-| `study`, `game`, `studio`, `published`, `study_page` | text, date | the study and its page on slotaudit.com |
+| `study`, `game`, `studio`, `published`, `study_page` | text, date | the study and its page on slotaudit.com. `<study>/repeat` is the second count of a slot that was counted twice, on the same page |
 | `mode`, `paid_rounds`, `sessions`, `cost_per_round_credits` | text, integer, decimal | the mode and its size |
 | `stated_rtp_percent` | decimal | the RTP stated for the mode, in percent; empty where no figure is stated for that mode |
-| `stated_rtp_source` | text | who states it: `game`, the demo itself for this mode (`manifest.json`), or `studio`, the studio's own game page where the demo states none for that mode (so far The Dog House: 96.51 from https://www.pragmaticplay.com/en/games/the-dog-house-slot/, read 2026-12-16; The Dog House Megaways: 96.55 for the whole game, from https://www.pragmaticplay.com/en/games/the-dog-house-megaways-slot/, read 2026-12-16, in its standard row; Bigger Bass Bonanza: 96.71 from https://www.pragmaticplay.com/en/games/bigger-bass-bonanza/, read 2026-12-23; Sweet Bonanza: 96.48 for the whole game, from https://www.pragmaticplay.com/en/games/sweet-bonanza-slot/, read 2026-12-24, in its standard row, while its demo names 96.49 and 96.60 without saying for which bet; Sweet Bonanza Xmas: 96.48 for the whole game, from https://www.pragmaticplay.com/en/games/sweet-bonanza-xmas-slot/, read 2026-12-29, in its standard row, while its demo names 96.49 without saying for which bet; John Hunter and the Book of Tut: 96.50 for the whole game, from https://www.pragmaticplay.com/en/games/john-hunter-and-the-book-of-tut-slot/, read 2026-12-25, in its standard row, while its demo names the same figure without saying for which bet; Wild West Gold: 96.51 for the whole game, from https://www.pragmaticplay.com/en/games/wild-west-gold-slot/, read 2026-12-23, in its standard row; Wolf Gold: 96.01 from https://www.pragmaticplay.com/en/games/wolf-gold-slot/, read 2026-12-23, while its demo names 96.00 without saying for which bet, the figure its study page uses). Empty with the figure: the two bonus buys of The Dog House Megaways, the ante bet and bonus buy of Sweet Bonanza, the bonus buy of Sweet Bonanza Xmas, the bonus buy of John Hunter and the Book of Tut and the bonus buy of Wild West Gold have no stated figure of their own |
+| `stated_rtp_source` | text | who states it: `game`, the demo itself for this mode (`manifest.json`), or `studio`, the studio's own game page where the demo states none for that mode (so far The Dog House: 96.51 from https://www.pragmaticplay.com/en/games/the-dog-house-slot/, read 2026-12-16; The Dog House Megaways: 96.55 for the whole game, from https://www.pragmaticplay.com/en/games/the-dog-house-megaways-slot/, read 2026-12-16, in its standard row; Bigger Bass Bonanza: 96.71 from https://www.pragmaticplay.com/en/games/bigger-bass-bonanza/, read 2026-12-23; Sweet Bonanza: 96.48 for the whole game, from https://www.pragmaticplay.com/en/games/sweet-bonanza-slot/, read 2026-12-24, in its standard row, while its demo names 96.49 and 96.60 without saying for which bet; Sweet Bonanza Xmas: 96.48 for the whole game, from https://www.pragmaticplay.com/en/games/sweet-bonanza-xmas-slot/, read 2026-12-29, in its standard row, while its demo names 96.49 without saying for which bet; Fruit Party: 96.50 for the whole game, from https://www.pragmaticplay.com/en/games/fruit-party-slot/, read 2026-12-30, in its standard row, while its demo names 96.47 without saying for which bet, the figure its study page uses; Curse of the Werewolf Megaways: 96.50 for the whole game, from https://www.pragmaticplay.com/en/games/curse-of-the-werewolf-megaways-slot/, read 2026-12-30, in its standard row, while its demo names the same figure without saying for which bet; John Hunter and the Book of Tut: 96.50 for the whole game, from https://www.pragmaticplay.com/en/games/john-hunter-and-the-book-of-tut-slot/, read 2026-12-25, in its standard row, while its demo names the same figure without saying for which bet; Wild West Gold: 96.51 for the whole game, from https://www.pragmaticplay.com/en/games/wild-west-gold-slot/, read 2026-12-23, in its standard row; Wolf Gold: 96.01 from https://www.pragmaticplay.com/en/games/wolf-gold-slot/, read 2026-12-23, while its demo names 96.00 without saying for which bet, the figure its study page uses). Empty with the figure: the two bonus buys of The Dog House Megaways, the ante bet and bonus buy of Sweet Bonanza, the bonus buy of Sweet Bonanza Xmas, the bonus buy of Fruit Party, the bonus buy of Curse of the Werewolf Megaways, the bonus buy of John Hunter and the Book of Tut and the bonus buy of Wild West Gold have no stated figure of their own |
 | `observed_return_percent`, `observed_return_ci95_low`, `observed_return_ci95_high` | decimal | what the sample paid back, with its 95% range (from `analysis.json`) |
 | `middle_100_spin_return_percent` | decimal | median return of consecutive runs of 100 paid rounds of the mode, in the order played, sessions end to end (the rule of the study pages, which print it rounded); empty for bonus buys |
 
@@ -199,7 +285,7 @@ One group shows two maximums, because the pages of its slots quote different pla
 
 ## `volatility-label/results.csv` (one row per counted slot whose rules screen names its volatility)
 
-The word on a slot's own rules screen beside what its standard spins did: **27 counted slots, 1,450,000 standard spins**, all of Pragmatic Play and all in `studies/`. Source: https://slotaudit.com/guides/can-you-trust-slot-volatility
+The word on a slot's own rules screen beside what its standard spins did: **31 counted slots, 1,650,000 standard spins**, all of Pragmatic Play and all in `studies/`. Source: https://slotaudit.com/guides/can-you-trust-slot-volatility
 
 | Column | Type | Unit | Meaning |
 |---|---|---|---|
@@ -219,7 +305,7 @@ The method was written down before the figures were looked at, with `range` as t
 
 ## `signs-before-a-bonus/results.csv` (one row per slot and comparison)
 
-What the standard spins of a slot did just before a bonus and after a big win, beside any of its spins: **297 comparisons on 27 counted slots**, all of Pragmatic Play and all in `studies/`. Source: https://slotaudit.com/guides/can-you-tell-when-a-slot-will-pay
+What the standard spins of a slot did just before a bonus and after a big win, beside any of its spins: **341 comparisons on 31 counted slots**, all of Pragmatic Play and all in `studies/`. Source: https://slotaudit.com/guides/can-you-tell-when-a-slot-will-pay
 
 | Column | Type | Unit | Meaning |
 |---|---|---|---|
@@ -235,11 +321,11 @@ The eleven comparisons: the 10, 25 and 50 spins before a bonus, how many paid so
 
 How it was counted: a bonus is a round with free spins (`free_spin_steps` above 0); a feature without free spins, such as the money respin of Wolf Gold, does not make a round a bonus here. A session is never joined to the next one. Before a bonus, the bonus rounds themselves stay out on both sides, and a spin takes part only when that many spins follow it in its session. After a big win every standard spin takes part. The method was written down before the figures were looked at. It is an extra look at the rounds and was not part of the registration of any count.
 
-How to read it: luck alone puts about 15 of the 297 rows outside their range; 17 are, 10 above and 7 below. The rows of one slot overlap, since the 10 spins before a bonus are also among the 25 and the 50. The slots are not thrown on one heap: the guide adds up the differences per slot. Wolf Gold 4 Pack is not in the file, because it has no free spins. Two scatters on the screen are not in the published rounds, so they are not tested.
+How to read it: luck alone puts about 17 of the 341 rows outside their range; 17 are, 10 above and 7 below. The rows of one slot overlap, since the 10 spins before a bonus are also among the 25 and the 50. The slots are not thrown on one heap: the guide adds up the differences per slot. Wolf Gold 4 Pack is not in the file, because it has no free spins. Two scatters on the screen are not in the published rounds, so they are not tested.
 
 ## `after-a-bonus/results.csv` (one row per way of spinning, comparison and slot)
 
-What the spins after a bonus did, beside all spins on the same slot: **27 slots with the standard bet and 12 with the ante bet**, all of Pragmatic Play and all in `studies/`. Source: https://slotaudit.com/guides/should-you-stop-after-a-bonus
+What the spins after a bonus did, beside all spins on the same slot: **31 slots with the standard bet and 12 with the ante bet**, all of Pragmatic Play and all in `studies/`. Source: https://slotaudit.com/guides/should-you-stop-after-a-bonus
 
 | Column | Type | Unit | Meaning |
 |---|---|---|---|
@@ -273,7 +359,7 @@ Where it comes from: the script that every Pragmatic Play demo loads before its 
 
 ## `win-odds/counted.csv` (one row per study and way of playing)
 
-Those odds beside the rounds in `studies/`: **74 ways of playing on 28 slots**, each against the highest RTP version the studio names. Source: https://slotaudit.com/guides/what-are-the-odds-of-winning-on-a-slot
+Those odds beside the rounds in `studies/`: **81 ways of playing on 32 slots**, each against the highest RTP version the studio names. Source: https://slotaudit.com/guides/what-are-the-odds-of-winning-on-a-slot
 
 | Column | Type | Unit | Meaning |
 |---|---|---|---|
@@ -285,11 +371,11 @@ Those odds beside the rounds in `studies/`: **74 ways of playing on 28 slots**, 
 | `stated_one_in` | decimal | rounds | the studio's figure, from `stated.csv` |
 | `chance_of_a_gap_this_large` | decimal | 0 to 1 | the chance of a gap at least this large when the stated odds are right (two-sided binomial test; the normal curve where 200 or more such rounds are expected) |
 
-The script does not say what it calls winning, so two readings were held against the rounds. Read as "more than the price", no row differs by more than chance explains (limit: 0.05 divided by the number of rows). Read as "at least the price", 32 of the 74 rows do. The Dog House Megaways has one stated line for its two bonus buys, so both of its rows stand beside that line. The rounds of Zeus vs Hades – Gods of War are all on the Hades side, so its rows stand beside the lines that end in `in Hades mode`.
+The script does not say what it calls winning, so two readings were held against the rounds. Read as "more than the price", no row differs by more than chance explains (limit: 0.05 divided by the number of rows). Read as "at least the price", 36 of the 81 rows do. The Dog House Megaways has one stated line for its two bonus buys, so both of its rows stand beside that line. The rounds of Zeus vs Hades – Gods of War are all on the Hades side, so its rows stand beside the lines that end in `in Hades mode`.
 
 ## `when-to-stop/results.csv` (one row per counted slot)
 
-The standard spins of `studies/`, cut into evenings of 500: **3,026 evenings on 28 slots**, 1,513,000 spins. Source: https://slotaudit.com/guides/when-to-stop-playing-a-slot
+The standard spins of `studies/`, cut into evenings of 500: **3,425 evenings on 32 slots**, 1,712,500 spins. Source: https://slotaudit.com/guides/when-to-stop-playing-a-slot
 
 | Column | Type | Unit | Meaning |
 |---|---|---|---|
@@ -305,11 +391,11 @@ The standard spins of `studies/`, cut into evenings of 500: **3,026 evenings on 
 
 What an evening is: 500 standard spins in a row inside one recorded session, cut from its first spin on, without overlap. The rest of a session, shorter than that, is not used, and no evening is left out for what happened in it. The balance starts at 0 and is kept in bets, at one flat bet; what a spin pays holds its whole bonus. The questions were written down before the figures were looked at.
 
-How to read it: two slots with a hundred evenings each easily end up 10 points apart in a share by luck alone. In this version of the file, with 28 slots, eight of the twelve shares do differ between slots by more than luck gives: how often an evening stood 10, 25 or 100 bets ahead, how often one that stood 50 bets ahead ended ahead by less than 50, how often it fell 50 or 100 behind, and how often it came back to even from 50 or from 100 behind (each share against evenings dealt over the slots at random; limit: 0.05 divided by twelve). None of it says what the next spin does: the guide holds the spins that came after 50 bets ahead and after 100 behind against what the same slots normally pay, and finds no difference. It also sets five ways to stop side by side; those figures are not in this file. All the slots are of one studio, played in its official demo, and raising the bet was not tested.
+How to read it: two slots with a hundred evenings each easily end up 10 points apart in a share by luck alone. In this version of the file, with 32 slots, seven of the twelve shares do differ between slots by more than luck gives: how often an evening stood 10, 25 or 100 bets ahead, how often it fell 50 or 100 behind, and how often it came back to even from 50 or from 100 behind (each share against evenings dealt over the slots at random; limit: 0.05 divided by twelve). None of it says what the next spin does: the guide holds the spins that came after 50 bets ahead and after 100 behind against what the same slots normally pay, and finds no difference. It also sets five ways to stop side by side; those figures are not in this file. All the slots are of one studio, played in its official demo, and raising the bet was not tested.
 
 ## `trial-rounds/trials.csv` (one row per study and way of playing that had a trial)
 
-Rounds played to test the software on a game before its count was registered: **21 of the 28 counts, 157,959 rounds**. None of them is in `studies/` or in any other table here. Source: https://slotaudit.com/methodology
+Rounds played to test the software on a game before its count was registered: **25 of the 32 counts, 174,730 rounds**. None of them is in `studies/` or in any other table here. Source: https://slotaudit.com/methodology
 
 | Column | Type | Unit | Meaning |
 |---|---|---|---|
@@ -325,7 +411,7 @@ Why they are here: what a trial paid was known before the count that followed be
 
 ## `two-scatters/slots.csv` (one row per slot)
 
-Standard spins that ended one scatter short of the bonus, beside the bonuses: **25 slots, 1,400,000 standard spins**, 68,369 of them one short and 6,630 with a bonus. All of Pragmatic Play and all in `studies/`. Source: https://slotaudit.com/guides/why-do-you-keep-getting-two-scatters
+Standard spins that ended one scatter short of the bonus, beside the bonuses: **29 slots, 1,600,000 standard spins**, 75,602 of them one short and 7,578 with a bonus. All of Pragmatic Play and all in `studies/`. Source: https://slotaudit.com/guides/why-do-you-keep-getting-two-scatters
 
 | Column | Type | Unit | Meaning |
 |---|---|---|---|
@@ -342,11 +428,11 @@ First and last screen: on some of these slots symbols fall away after a win and 
 
 How it was counted: from the messages the games sent during the counts, which hold the screen of every spin. Each line was held against `rounds.csv` of the study: the same sessions and the same bonuses in the same order. The questions were written down before the outcomes were looked at, except one: that some sets of reels hold scatters in two places only (`two-scatters/reels.csv`) was found while counting, and then counted a second time with another script. Studies without a file: Gates of Olympus 1000 and Sugar Rush 1000 (the recordings are no longer complete); Wolf Gold 4 Pack (it has no free spins).
 
-How to read it: in this count a spin that ended one short said nothing about the ones after it. In the next spin, the next ten and the next fifty of the same session came 391, 2,925 and 5,884 bonuses, where 398, 2,914 and 5,857 were to be expected from how often each slot brought one over its whole count. A spin counts once, also when it follows two that ended short.
+How to read it: in this count a spin that ended one short said nothing about the ones after it. In the next spin, the next ten and the next fifty of the same session came 428, 3,257 and 6,703 bonuses, where 439, 3,244 and 6,660 were to be expected from how often each slot brought one over its whole count. A spin counts once, also when it follows two that ended short.
 
 ## `two-scatters/reels.csv` (one row per slot and set of reels)
 
-The same spins by the set of reels they used: **85 rows** for the same slots. Many games hold several sets and name the one they used in the message that brings the spin; a player does not see that. Source: https://slotaudit.com/guides/why-do-you-keep-getting-two-scatters
+The same spins by the set of reels they used: **102 rows** for the same slots. Many games hold several sets and name the one they used in the message that brings the spin; a player does not see that. Source: https://slotaudit.com/guides/why-do-you-keep-getting-two-scatters
 
 | Column | Type | Unit | Meaning |
 |---|---|---|---|
@@ -399,6 +485,10 @@ One file per slot, packed with gzip. The lines stand in the order of the standar
 | `gravity-bonanza` | 50,000 | [Gravity Bonanza](https://slotaudit.com/studies/gravity-bonanza-50000-spins-1000-bonus-buys) · [data](studies/gravity-bonanza-50000-spins-1000-bonus-buys/) |
 | `sweet-bonanza-xmas-slot` | 50,000 | [Sweet Bonanza Xmas](https://slotaudit.com/studies/sweet-bonanza-xmas-50000-spins-1000-bonus-buys) · [data](studies/sweet-bonanza-xmas-50000-spins-1000-bonus-buys/) |
 | `buffalo-king-megaways` | 50,000 | [Buffalo King Megaways](https://slotaudit.com/studies/buffalo-king-megaways-50000-spins-1000-bonus-buys) · [data](studies/buffalo-king-megaways-50000-spins-1000-bonus-buys/) |
+| `madame-destiny-megaways` | 50,000 | [Madame Destiny Megaways](https://slotaudit.com/studies/madame-destiny-megaways-50000-spins-1000-bonus-buys) · [data](studies/madame-destiny-megaways-50000-spins-1000-bonus-buys/) |
+| `fruit-party-slot` | 50,000 | [Fruit Party](https://slotaudit.com/studies/fruit-party-50000-spins-1000-bonus-buys) · [data](studies/fruit-party-50000-spins-1000-bonus-buys/) |
+| `big-bass-bonanza-1000` | 50,000 | [Big Bass Bonanza 1000](https://slotaudit.com/studies/big-bass-bonanza-1000-50000-spins-counted-twice) · [data](studies/big-bass-bonanza-1000-50000-spins-counted-twice/) |
+| `curse-of-the-werewolf-megaways-slot` | 50,000 | [Curse of the Werewolf Megaways](https://slotaudit.com/studies/curse-of-the-werewolf-megaways-50000-spins-1000-bonus-buys) · [data](studies/curse-of-the-werewolf-megaways-50000-spins-1000-bonus-buys/) |
 
 ## `reel-sets/sets.csv` (one row per slot and set of reels)
 
@@ -435,7 +525,7 @@ How to read it: no test passes the line. With 52 tests luck alone puts about 2.6
 
 ## `max-win-reached/rounds.csv` (one row per round that was paid the top prize)
 
-**13 rounds on 4 slots**, all of them bought bonuses in the free demo: every counted round in `studies/` that was paid the top prize of its game. Read from the messages the games sent, after the counts. Source: https://slotaudit.com/guides/what-happens-when-you-hit-the-max-win
+**14 rounds on 5 slots**, all of them bought bonuses in the free demo: every counted round in `studies/` that was paid the top prize of its game. Read from the messages the games sent, after the counts. Source: https://slotaudit.com/guides/what-happens-when-you-hit-the-max-win
 
 | Column | Type | Unit | Meaning |
 |---|---|---|---|
@@ -451,7 +541,7 @@ How to read it: the rules of these games say that a round ends when it reaches t
 
 ## `bad-start/bonuses.csv.gz` (one row per bought bonus)
 
-What a bonus stood at after every free spin: **30,000 bought bonuses on 21 slots, 30 ways of buying**, packed with gzip. Source: https://slotaudit.com/guides/can-a-bad-bonus-still-pay
+What a bonus stood at after every free spin: **35,000 bought bonuses on 25 slots, 35 ways of buying**, packed with gzip. Source: https://slotaudit.com/guides/can-a-bad-bonus-still-pay
 
 | Column | Type | Unit | Meaning |
 |---|---|---|---|
@@ -463,11 +553,11 @@ What a bonus stood at after every free spin: **30,000 bought bonuses on 21 slots
 
 How it was counted: from the messages the games sent during the counts. Each bonus was held against `rounds.csv` of its study: the same price, the same number of free spins and the same payout at the end. In the eight rounds where `free_spin_steps` is one too high, the number here is the right one. Bonuses that came out of ordinary spins are not in the file, because they have no price. Purchases without a line: Gates of Olympus 1000 and Sugar Rush 1000 (the recordings are no longer complete); Wolf Gold 4 Pack (its bought bonus is a wheel).
 
-How to read it: the page takes a bonus halfway after half of `free_spins_at_start`, rounded down: the number at that place when the first is counted as 0. Free spins won on the way come after it, so the second half can be the longer one. Counted like that, 14,358 of the 30,000 stood below a tenth of their price halfway and 2,158 of those still earned it back; of all of them 8,305 did.
+How to read it: the page takes a bonus halfway after half of `free_spins_at_start`, rounded down: the number at that place when the first is counted as 0. Free spins won on the way come after it, so the second half can be the longer one. Counted like that, 16,856 of the 35,000 stood below a tenth of their price halfway and 2,629 of those still earned it back; of all of them 9,693 did.
 
 ## `free-spins-by-place/bonuses.csv.gz` (one row per bonus)
 
-What a bonus stood at after every free spin, for every bonus on eight slots, the ones from ordinary and ante spins and the bought ones: **15,325 bonuses on 8 slots, 22 ways of playing**, packed with gzip. Six are fishing slots, where a fisherman pays out the fish on the reels; Sweet Bonanza and Gates of Olympus are there to compare. Source: https://slotaudit.com/guides/are-all-free-spins-in-a-bonus-the-same
+What a bonus stood at after every free spin, for every bonus on nine slots, the ones from ordinary and ante spins and the bought ones: **17,824 bonuses on 9 slots, 25 ways of playing**, packed with gzip. Seven are fishing slots, where a fisherman pays out the fish on the reels; Sweet Bonanza and Gates of Olympus are there to compare. Source: https://slotaudit.com/guides/are-all-free-spins-in-a-bonus-the-same
 
 | Column | Type | Unit | Meaning |
 |---|---|---|---|
@@ -479,9 +569,9 @@ What a bonus stood at after every free spin, for every bonus on eight slots, the
 
 How it was counted: from the messages the games sent during the counts. I read every bonus free spin by free spin and laid every one beside the round I published in `rounds.csv`, in the order they were played. Every bonus of these slots in `rounds.csv` has one line and ends on the payout that stands there. The bought ones stand in `bad-start/bonuses.csv.gz` too.
 
-What was asked beforehand: do the third to eighth free spin pay something more often than the first two and the last two of the first ten? It was first seen in bought bonuses, then written down as a question and tested on the bonuses from ordinary and ante spins. On the six fishing slots together they did: 34 against 28 in 100, over 5,635 bonuses. On the two slots without a fisherman there was no such difference.
+What was asked beforehand: do the third to eighth free spin pay something more often than the first two and the last two of the first ten? It was first seen in bought bonuses, then written down as a question and tested on the bonuses from ordinary and ante spins. On the seven fishing slots together they did: 34 against 28 in 100, over 6,134 bonuses. The test was made with six of them. Big Bass Bonanza 1000 was counted later, and alone it had 37 against 29. On the two slots without a fisherman there was no such difference.
 
-What was found during that test, so not set beforehand: on Big Bass Bonanza the seventh free spin paid something in 64 of 100 bonuses and the first six in 21 to 24, in one count of 427 bonuses. And on the six fishing slots together a free spin paid something in 37 of 100 cases when nothing had come yet, and in 30 at the same place in bonuses that had already won. The help screens of these games do not say that it depends on which free spin you are in, and the count does not show why it happens.
+What was found during that test, so not set beforehand: on Big Bass Bonanza the seventh free spin paid something in 64 of 100 bonuses and the first six in 21 to 24, in one count of 427 bonuses. And on the seven fishing slots together a free spin paid something in 37 of 100 cases when nothing had come yet, and in 30 at the same place in bonuses that had already won. The help screens of these games do not say that it depends on which free spin you are in, and the count does not show why it happens.
 
 ## `more-scatters/bonuses.csv.gz` (one row per bonus)
 
@@ -513,7 +603,7 @@ Of every 100 credits bet on the standard spins of each slot, what ordinary spins
 
 ## `false-wins/results.csv` (one row per study and way of playing)
 
-What every paid round gave back, held against what that round cost: **74 ways to play 28 slots**, of which 28 on the normal bet, 12 with an ante bet and 34 bought. Source: https://slotaudit.com/data/losses-disguised-as-wins
+What every paid round gave back, held against what that round cost: **83 ways to play 32 slots**, of which 32 on the normal bet, 12 with an ante bet and 39 bought. Source: https://slotaudit.com/data/losses-disguised-as-wins
 
 | Column | Type | Unit | Meaning |
 |---|---|---|---|
@@ -532,7 +622,7 @@ A spin that starts a bonus counts with everything that bonus paid. A bought bonu
 
 ## `winners-list/big-wins-lists-and-spins.csv` (one row per slot and size of win)
 
-How often a win of 2, 10, 100 or 1,000 times the bet or more came: **116 rows of our own count**, four for every counted slot and four for all of them together, and four rows on public bet lists that are not ours. Source: https://slotaudit.com/guides/are-the-wins-on-a-casino-site-real
+How often a win of 2, 10, 100 or 1,000 times the bet or more came: **132 rows of our own count**, four for every counted slot and four for all of them together, and four rows on public bet lists that are not ours. Source: https://slotaudit.com/guides/are-the-wins-on-a-casino-site-real
 
 | Column | Type | Unit | Meaning |
 |---|---|---|---|
@@ -550,7 +640,7 @@ The four rows on the lists come from The Betaro Slot Study 2026, https://betaro.
 
 ## `bonus-replay/results.csv` (one row per casino bonus)
 
-A casino bonus played again on the counted standard spins, in the order they fell: **411 bonuses on 28 slots**. Source: https://slotaudit.com/guides/chance-of-clearing-a-casino-bonus
+A casino bonus played again on the counted standard spins, in the order they fell: **412 bonuses on 32 slots**. Source: https://slotaudit.com/guides/chance-of-clearing-a-casino-bonus
 
 | Column | Type | Unit | Meaning |
 |---|---|---|---|

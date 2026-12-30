@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 4,
+  "state": "VERIFIED_LOCAL_PUBLICATION_STAGE",
+  "study": "big-bass-bonanza-1000-20261229-repeat-v1",
+  "gameSlug": "big-bass-bonanza-1000",
+  "source": "official_provider_demo",
+  "currency": "USD",
+  "protocolSha256": "da2439fc41ca9bb678fd9e8379ef9011196c9b4ce81e5683eba42cf813fa0d47",
+  "sourceEvidenceSha256": "9d2073e22ffcb9f88baa4a0f5f00e6131f253436c2bef07cfd1687d4ff3340c1",
+  "measurement": {
+    "providerGameId": "vs10bbbnz1000",
+    "rtp": {
+      "basis": "native_by_mode",
+      "percentByMode": {
+        "standard": "96.51"
+      },
+      "evidence": {
+        "kind": "native_rtp_disclosure",
+        "sha256": "93564841656785bf4b30178635152b0f4caad07329f0df6a3a8bcd3eca9f6247"
+      }
+    }
+  },
+  "cohorts": {
+    "baseStake": "0.100000",
+    "targets": {
+      "standard": 50000
+    },
+    "actualWagers": {
+      "standard": "0.10"
+    },
+    "sessionsPerMode": {
+      "standard": 50
+    },
+    "fixedOutlayCredits": "10.000000",
+    "baseFixedOutlayCredits": "10.000000"
+  },
+  "fields": [
+    "mode",
+    "session",
+    "round",
+    "debit_credits",
+    "return_credits",
+    "free_spin_steps"
+  ],
+  "roundsOutsideTheCount": {
+    "maximumWinMultiplier": 20000,
+    "openRounds": [],
+    "settledNotAccepted": [],
+    "sessionsExcludedInFull": []
+  },
+  "files": {
+    "rounds.csv": {
+      "sha256": "7a05be64c22d510da07813cb542494413de400ae8530133239e75c6027edff3a",
+      "bytes": 1786199
+    },
+    "analysis.json": {
+      "sha256": "a91039ad002392c263cdb5317ee14ce84bbcdcac135aadbfb84578a0c9a6b627",
+      "bytes": 2840
+    },
+    "reproduce.cjs": {
+      "sha256": "c05d43e15e159622ebf7356ffe24a3ccf669890d7db217ccd5b4ee7bb2f35c46",
+      "bytes": 29550
+    }
+  }
+}

@@ -94,7 +94,7 @@ Source and charts: https://slotaudit.com/studies/sweet-bonanza-1000-standard-v-a
 
 ### Is the Sweet Bonanza 1000 RTP real, and how much of a session is luck?
 
-Over 50,000 standard spins the game returned 113.86%, or 105.88% without its single largest round, against the 96.53% the game itself states, and that figure sits inside the 95% range of 95.13% to 139.01%. Over 100 spins, 8 in 10 stretches landed anywhere between 57% and 145%. Over all 50,000, the same 8 in 10 narrows to 100% to 129%.
+Five rounds out of 50,000 decide this one. Without them the standard spins returned 91.12%, and with them 113.86%. The 95% range runs from 95.13% to 139.01% and holds the 96.53% the game itself states, so this does not show a slot that pays more than it takes. Over 100 spins, 8 in 10 stretches landed anywhere between 57% and 145%.
 
 Source and charts: https://slotaudit.com/studies/sweet-bonanza-1000-standard-v-ante-v-two-bonus-buys
 

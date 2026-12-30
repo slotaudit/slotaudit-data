@@ -10,6 +10,15 @@ import { fileURLToPath } from 'node:url';
 const micro = text => Math.round(Number(text) * 1e6), fmt = n => n.toLocaleString('en-US'), sum = (list, value) => list.reduce((all, own) => all + value(own), 0);
 export const splitFields = ['slot', 'standard_spins', 'bonus_rounds', 'ordinary_spins_gave_back', 'bonus_rounds_gave_back', 'game_kept', 'returned', 'returned_low_95', 'returned_high_95', 'best_hundredth_brought_percent', 'paid_nothing_percent', 'paid_less_than_cost_percent', 'paid_more_than_cost_percent'];
 
+// Two slots of which a handful of rounds lifted the count far over 100%: five spins on Fruit Party and ten bonuses in the first count of Big Bass
+// Bonanza 1000. `lift` is what those rounds, stake and all, add to what the slot gave back per 100 bet.
+const lifters = { 'fruit-party-slot': [5, () => true], 'big-bass-bonanza-1000': [10, row => Number(row.free) > 0] };
+const liftOf = (slot, rows) => {
+  if (!lifters[slot]) return 0;
+  const [many, only] = lifters[slot], top = new Set(rows.filter(only).toSorted((a, b) => micro(b.paid) - micro(a.paid)).slice(0, many)), back = list => 100 * sum(list, row => micro(row.paid)) / sum(list, row => micro(row.cost));
+  return back(rows) - back(rows.filter(row => !top.has(row)));
+};
+
 // A bonus round is a paid spin with free spins in it, with everything it paid. On a slot whose rounds never hold a free spin it is a round of
 // other-bonuses.csv. A coin round on a slot that has free spins too stays with the ordinary spins; `coin` says how much that is.
 const slotOf = ({ slot, game, rows, other, low, high, stated }) => {
@@ -20,13 +29,14 @@ const slotOf = ({ slot, game, rows, other, low, high, stated }) => {
   return {
     slot, game, spins: rows.length, bonuses: bonuses.length, ordinary: of(rows.filter(row => !isBonus(row))), bonus: of(bonuses), returned: 100 * back / bet, kept: 100 * (bet - back) / bet, low, high, stated,
     best: 100 * sum(best, paid => paid) / back, nothing: per(rows.filter(row => micro(row.paid) === 0)), less: per(rows.filter(row => micro(row.paid) > 0 && micro(row.paid) < micro(row.cost))), more: per(rows.filter(row => micro(row.paid) > micro(row.cost))),
-    coin: coins.length ? of(coins) : 0, without: !free,
+    coin: coins.length ? of(coins) : 0, without: !free, lift: liftOf(slot, rows),
   };
 };
 export const moneySplit = studies => {
   const slots = studies.map(slotOf), mean = name => sum(slots, own => own[name]) / slots.length, ranked = slots.toSorted((a, b) => b.ordinary - a.ordinary);
   const average = Object.fromEntries(['ordinary', 'bonus', 'kept', 'returned', 'best', 'nothing', 'stated'].map(name => [name, mean(name)]));
-  return { slots, average, most: ranked[0], least: ranked.at(-1), above: slots.filter(own => own.kept < 0).length, spins: sum(slots, own => own.spins) };
+  // The most among the slots that kept something: one that luck lifted over 100% makes no split of $100.
+  return { slots, average, lift: mean('lift'), most: ranked.find(own => own.kept > 0), least: ranked.at(-1), above: slots.filter(own => own.kept < 0).length, spins: sum(slots, own => own.spins) };
 };
 
 // The figures of the README, and a stop when one of its sentences no longer holds.
@@ -43,6 +53,9 @@ export const writeSplit = (root, studies) => {
   put(/ordinary spins gave back \$\d+\.\d\d and bonus rounds \$\d+\.\d\d, and the game kept \$\d+\.\d\d/, `ordinary spins gave back ${usd(average.ordinary)} and bonus rounds ${usd(average.bonus)}, and the game kept ${usd(average.kept)}`);
   put(/(?<=\| Of every \$100 bet [^\n]*\n\|[-|]+\|\n)(?:\|[^\n]*\n)+/, [['The average slot', average], [`${most.game}, most from ordinary spins`, most], [`${least.game}, least from ordinary spins`, least]].map(([name, row]) => `| ${name} | ${usd(row.ordinary)} | ${usd(row.bonus)} | ${usd(row.kept)} |\n`).join(''));
   put(/By the RTP these games state the game would keep about \$\d+\.\d\d, and on \d+ of the \d+ slots it even gave back more than was bet/, `By the RTP these games state the game would keep about ${usd(100 - average.stated)}, and on ${own.above} of the ${own.slots.length} slots it even gave back more than was bet`);
+  // As on the page: the printed amount and what those rounds took off it.
+  if (own.lift < 0.7 * (100 - average.stated - average.kept) || own.slots.filter(slot => slot.lift).length !== 2) throw new Error('money-split/README.md: the rounds of two slots no longer make most of the difference with the stated RTP; write that sentence anew');
+  put(/without those rounds the game would have kept about \$\d+\.\d\d/, `without those rounds the game would have kept about ${usd(Number(average.kept.toFixed(2)) + own.lift)}`);
   put(/On [^\n.]*?, which has no free spins, a bonus round is/, `On ${without[0].game}, which has no free spins, a bonus round is`);
   put(/\*\*[^\n*]*? has a coin round beside its free spins\.\*\* It counts as an ordinary spin here, and \$\d+\.\d\d of the \$\d+\.\d\d/, `**${coins[0].game} has a coin round beside its free spins.** It counts as an ordinary spin here, and ${usd(coins[0].coin)} of the ${usd(coins[0].ordinary)}`);
   fs.writeFileSync(at, text);

@@ -2,7 +2,7 @@
 
 **Source: https://slotaudit.com/guides/how-do-online-slots-work**
 
-Most of it comes back in ordinary spins, a large part comes back in bonus rounds, and a small part stays with the game. Of every $100 bet, ordinary spins gave back $59.47 and bonus rounds $37.02, and the game kept $3.51. That is the average of **1,550,000 counted spins on 28 slots**, all in the free demos of one studio, Pragmatic Play, with every slot weighing the same.
+Most of it comes back in ordinary spins, a large part comes back in bonus rounds, and a small part stays with the game. Of every $100 bet, ordinary spins gave back $60.21 and bonus rounds $37.80, and the game kept $1.99. That is the average of **1,750,000 counted spins on 32 slots**, all in the free demos of one studio, Pragmatic Play, with every slot weighing the same.
 
 The table in this folder holds the same division for every slot. The guide above follows one spin from the button to the money.
 
@@ -10,11 +10,13 @@ The table in this folder holds the same division for every slot. The guide above
 
 | Of every $100 bet | Ordinary spins gave back | Bonus rounds gave back | The game kept |
 |---|---|---|---|
-| The average slot | $59.47 | $37.02 | $3.51 |
+| The average slot | $60.21 | $37.80 | $1.99 |
 | Wolf Gold, most from ordinary spins | $81.37 | $16.55 | $2.08 |
 | Bigger Bass Bonanza, least from ordinary spins | $31.51 | $61.89 | $6.60 |
 
-Luck is still in these figures. By the RTP these games state the game would keep about $3.52, and on 6 of the 28 slots it even gave back more than was bet. There `game_kept` is below zero. That is what the count held, and no reason to expect it from those slots: the 95% range of each return stands beside it.
+Luck is still in these figures. By the RTP these games state the game would keep about $3.51, and on 9 of the 32 slots it even gave back more than was bet. There `game_kept` is below zero. That is what the count held, and no reason to expect it from those slots: the 95% range of each return stands beside it. Five spins on Fruit Party and ten bonuses on Big Bass Bonanza 1000 make most of the difference with the stated RTP: without those rounds the game would have kept about $3.29.
+
+Big Bass Bonanza 1000 was counted twice. This table holds the first count of 50,000 spins; in the second, $91.70 of every $100 came back. The two are never added up.
 
 ## `slots.csv` (one row per slot)
 

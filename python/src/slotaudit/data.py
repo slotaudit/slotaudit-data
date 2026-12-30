@@ -62,12 +62,16 @@ def _read(relative: str) -> bytes:
 
 
 def studies() -> List[Dict[str, object]]:
-    """Every study in the data: slug, title, paid rounds, study page and file."""
+    """Every study in the data: slug, title, study page, file and its size.
+
+    A slot that was counted twice has a second entry, `<study>/repeat`: a count of its own,
+    with its own rounds. The two are never added up or averaged.
+    """
     package = json.loads(_read("datapackage.json"))
     out = []
     for resource in package["resources"]:
         folder, _, slug_and_file = resource["path"].partition("/")
-        slug, _, file = slug_and_file.partition("/")
+        slug, _, file = slug_and_file.rpartition("/")
         if (folder, file) != ("studies", "rounds.csv"):
             continue
         out.append({"slug": slug, "title": resource["title"], "page": study_page(slug), "path": resource["path"], "bytes": resource.get("bytes")})
@@ -76,7 +80,7 @@ def studies() -> List[Dict[str, object]]:
 
 def study_page(slug: str) -> str:
     """The study page on SlotAudit, the source to credit and link."""
-    return f"{SITE}/studies/{slug}"
+    return f"{SITE}/studies/{slug.split('/')[0]}"
 
 
 def load_rounds(slug: str, mode: Optional[str] = None) -> List[Round]:

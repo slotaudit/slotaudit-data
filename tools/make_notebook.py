@@ -22,7 +22,7 @@ cells = [
 
 Every slot states a return to player (RTP), around 96.5% for the games here. That figure is an average over a very long run. This notebook asks what a player usually gets back from **100 spins**, using every paid round SlotAudit counted in the studios' official demos.
 
-**Source:** [SlotAudit](https://slotaudit.com/studies), counts by Matze Karajanov, published December 2026. Every study page has the charts, plain answers and the limits of its sample; the method is at [slotaudit.com/methodology](https://slotaudit.com/methodology). Data: CC BY 4.0, credit SlotAudit and link the study page you use. Demo credits, not money; one count per game, not a statement about any casino."""),
+**Source:** [SlotAudit](https://slotaudit.com/studies), counts by Matze Karajanov, published December 2026. Every study page has the charts, plain answers and the limits of its sample; the method is at [slotaudit.com/methodology](https://slotaudit.com/methodology). Data: CC BY 4.0, credit SlotAudit and link the study page you use. Demo credits, not money; one count per game, two of Big Bass Bonanza 1000, and not a statement about any casino."""),
     code("""from pathlib import Path
 import pandas as pd
 import numpy as np
@@ -42,13 +42,13 @@ if flat is not None:
     rounds = pd.read_csv(flat)
 else:
     parts = []
-    for path in sorted((data_dir / 'studies').glob('*/rounds.csv')):
+    for path in sorted((data_dir / 'studies').glob('**/rounds.csv')):
         part = pd.read_csv(path)
-        part.insert(0, 'study', path.parent.name)
+        part.insert(0, 'study', path.parent.relative_to(data_dir / 'studies').as_posix())  # a second count of a slot is <study>/repeat
         parts.append(part)
     rounds = pd.concat(parts, ignore_index=True)
 
-print(f"{len(rounds):,} paid rounds in {rounds['study'].nunique()} studies, read from {data_dir}")
+print(f"{len(rounds):,} paid rounds in {rounds['study'].str.removesuffix('/repeat').nunique()} studies, read from {data_dir}")
 rounds.head()"""),
     md("""## Three figures per game
 
@@ -68,7 +68,7 @@ for (study, mode), group in rounds.groupby(['study', 'mode'], sort=False):
         continue  # a bought feature is one round of many bets; it has no 100-spin session
     s = stretches(group)
     rows.append({
-        'study': study, 'game': base['game'], 'mode': mode, 'spins': len(group),
+        'study': study, 'game': base['game'] + (', second count' if study.endswith('/repeat') else ''), 'mode': mode, 'spins': len(group),
         'stated_rtp': base['stated_rtp_percent'],
         'whole_sample': 100 * group['return_credits'].sum() / group['debit_credits'].sum(),
         'middle_100': np.median(s),
@@ -85,7 +85,7 @@ ax.plot(table['whole_sample'], y, 'o', mfc='white', mec='#5B6070', mew=1.5, ms=7
 ax.plot(table['middle_100'], y, 'o', color='#2747F5', ms=9, label='middle 100-spin stretch')
 ax.set_yticks(y, [f"{g} · {m.replace('_', ' ')}" for g, m in zip(table['game'], table['mode'])])
 ax.axvline(100, color='#10131F', lw=1)
-ax.set_xlim(30, 120)
+ax.set_xlim(30, 125)
 ax.set_xlabel('share of the stake paid back (%)')
 ax.grid(axis='x', color='#D5D7DD')
 ax.spines[['top', 'right', 'left']].set_visible(False)
@@ -97,7 +97,13 @@ plt.show()"""),
     code("""print(f"Middle 100-spin stretch: {table['middle_100'].min():.1f}% to {table['middle_100'].max():.1f}% of the stake")
 print(f"Stated RTP:              {table['stated_rtp'].min():.2f}% to {table['stated_rtp'].max():.2f}%")
 print(f"Whole samples:           {table['whole_sample'].min():.2f}% to {table['whole_sample'].max():.2f}%")
-print(f"Share of 100-spin stretches that ended ahead: {table['stretches_ahead'].min():.0%} to {table['stretches_ahead'].max():.0%}")"""),
+print(f"Share of 100-spin stretches that ended ahead: {table['stretches_ahead'].min():.0%} to {table['stretches_ahead'].max():.0%}")
+for study in table.loc[table['study'].str.endswith('/repeat'), 'study'].str.removesuffix('/repeat'):
+    first, again = (rounds.query('study == @name and mode == "standard"') for name in (study, study + '/repeat'))
+    back = lambda group: 100 * group['return_credits'].sum() / group['debit_credits'].sum()
+    rest = first.drop(first[first['free_spin_steps'] > 0].nlargest(10, 'return_credits').index)
+    game = summary.query('study == @study')['game'].iloc[0]
+    print(f"{game} was counted twice: {back(first):.2f}% in the first count, {back(rest):.2f}% without its ten largest bonuses, and {back(again):.2f}% in the second. They are two counts and are never added up.")"""),
     md("""## Why the middle sits so far below the average
 
 A slot pays most of its return in a few large rounds. Most stretches of 100 spins contain none of them, so the usual session is well below the RTP, while a few sessions far above it pull the average back up. The share of all money paid back that came from the top 1% of rounds shows it:"""),
@@ -133,7 +139,7 @@ plt.tight_layout()
 plt.show()"""),
     md("""## Limits and credit
 
-- One count per game, in the studio's demo, in demo credits. A count is a sample, not proof of a game's true return.
+- One count per game, and two of Big Bass Bonanza 1000, in the studio's demo, in demo credits. A count is a sample, not proof of a game's true return.
 - A casino can run the same slot at a lower RTP version than the demo. What licensed casinos state on their own pages is on [slotaudit.com/casinos](https://slotaudit.com/casinos).
 - Nothing here says a slot is due, hot or cold: see [Is a slot ever due?](https://slotaudit.com/guides/is-a-slot-ever-due)
 

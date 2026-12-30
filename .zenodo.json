@@ -1,7 +1,7 @@
 {
   "upload_type": "dataset",
-  "title": "SlotAudit data: 28 studies, 2,184,000 counted slot rounds from official studio demos",
-  "version": "1.12.1",
+  "title": "SlotAudit data: 32 studies, 2,439,000 counted slot rounds from official studio demos",
+  "version": "1.13.0",
   "language": "eng",
   "access_right": "open",
   "license": "cc-by-4.0",
@@ -13,7 +13,7 @@
       "orcid": "0009-0004-4790-4717"
     }
   ],
-  "description": "<p><a href=\"https://slotaudit.com\">SlotAudit</a> counts slot rounds in the studios' free demos and publishes every counted round as open data: 28 studies, 2,184,000 paid rounds. Run by Matze Karajanov. No casino or studio pays for a number.</p><p>The slots: Big Bass Bonanza, Big Bass Splash, Big Bass Splash 1000, Big Bass Trophy Catch, Bigger Bass Bonanza, Bigger Bass Splash, Buffalo King Megaways, Gates of Olympus, Gates of Olympus 1000, Gates of Olympus Super Scatter, Gravity Bonanza, John Hunter and the Book of Tut, Starlight Princess, Starlight Princess 1000, Sugar Rush, Sugar Rush 1000, Sugar Rush Super Scatter, Sweet Bonanza, Sweet Bonanza 1000, Sweet Bonanza Xmas, Sweet Rush Bonanza, The Dog House, The Dog House – Dog or Alive, The Dog House Megaways, Wild West Gold, Wolf Gold, Wolf Gold 4 Pack and Zeus vs Hades – Gods of War.</p><p>Each study holds every counted round (mode, session, round, cost, return, free-spin steps), analysis.json (the returns with their 95% ranges and the other figures of that file), manifest.json (what was registered before counting, with file digests) and reproduce.cjs, which rebuilds analysis.json from the rounds. summary.csv has one line per study and mode.</p><p>The casino table (casinos/stated-rtp.csv, 379 rows) holds figures stated by the casinos on their own public game pages, not measured; source <a href=\"https://slotaudit.com/casinos\">https://slotaudit.com/casinos</a>.</p><p>The other tables each belong to a page on the site. They show, among other things, where the scatters stood on 1,400,000 spins, what 30,000 bought bonuses stood at after every free spin and the odds of winning that Pragmatic Play itself states for 532 slots (stated, not measured). DATA-DICTIONARY.md explains their columns.</p><p>Demo credits, not money; a count of one sample, not proof of a game's true return and not a statement about any casino. The method is at <a href=\"https://slotaudit.com/methodology\">https://slotaudit.com/methodology</a>.</p><p>Known issue: in eight super bonus buys that reached the top prize, free_spin_steps is one too high: one on Big Bass Splash 1000 (session/round 43/15) and seven on Sweet Rush Bonanza (session/round 3/11, 5/9, 9/5, 10/8, 40/9, 48/19 and 51/18). What those rounds cost and paid is right. Source: https://slotaudit.com/corrections</p><p>Data under CC BY 4.0, scripts under MIT. Credit SlotAudit and link the page your figures come from; LICENSE-DATA.md names it for every table.</p><p>An AI model, Claude (Anthropic), did most of the work on the code, the texts and the checks in this data set, working on my instructions. Every round was played in the studio's own demo; none of them was made by a model. SlotAudit is my project, and I am responsible for what it publishes.</p>",
+  "description": "<p><a href=\"https://slotaudit.com\">SlotAudit</a> counts slot rounds in the studios' free demos and publishes every counted round as open data: 32 studies, 2,439,000 paid rounds. Run by Matze Karajanov. No casino or studio pays for a number.</p><p>The slots: Big Bass Bonanza, Big Bass Bonanza 1000, Big Bass Splash, Big Bass Splash 1000, Big Bass Trophy Catch, Bigger Bass Bonanza, Bigger Bass Splash, Buffalo King Megaways, Curse of the Werewolf Megaways, Fruit Party, Gates of Olympus, Gates of Olympus 1000, Gates of Olympus Super Scatter, Gravity Bonanza, John Hunter and the Book of Tut, Madame Destiny Megaways, Starlight Princess, Starlight Princess 1000, Sugar Rush, Sugar Rush 1000, Sugar Rush Super Scatter, Sweet Bonanza, Sweet Bonanza 1000, Sweet Bonanza Xmas, Sweet Rush Bonanza, The Dog House, The Dog House – Dog or Alive, The Dog House Megaways, Wild West Gold, Wolf Gold, Wolf Gold 4 Pack and Zeus vs Hades – Gods of War.</p><p>Each study holds every counted round (mode, session, round, cost, return, free-spin steps), analysis.json (the returns with their 95% ranges and the other figures of that file), manifest.json (what was registered before counting, with file digests) and reproduce.cjs, which rebuilds analysis.json from the rounds. summary.csv has one line per study and mode.</p><p>Big Bass Bonanza 1000 was counted twice. The second count has rows of its own, under &lt;study&gt;/repeat. The total holds both; their results are never averaged.</p><p>The casino table (casinos/stated-rtp.csv, 379 rows) holds figures stated by the casinos on their own public game pages, not measured; source <a href=\"https://slotaudit.com/casinos\">https://slotaudit.com/casinos</a>.</p><p>The other tables each belong to a page on the site. They show, among other things, where the scatters stood on 1,600,000 spins, what 35,000 bought bonuses stood at after every free spin and the odds of winning that Pragmatic Play itself states for 532 slots (stated, not measured). DATA-DICTIONARY.md explains their columns.</p><p>Demo credits, not money; a count of one sample, not proof of a game's true return and not a statement about any casino. The method is at <a href=\"https://slotaudit.com/methodology\">https://slotaudit.com/methodology</a>.</p><p>Known issue: in eight super bonus buys that reached the top prize, free_spin_steps is one too high: one on Big Bass Splash 1000 (session/round 43/15) and seven on Sweet Rush Bonanza (session/round 3/11, 5/9, 9/5, 10/8, 40/9, 48/19 and 51/18). What those rounds cost and paid is right. Source: https://slotaudit.com/corrections</p><p>Data under CC BY 4.0, scripts under MIT. Credit SlotAudit and link the page your figures come from; LICENSE-DATA.md names it for every table.</p><p>An AI model, Claude (Anthropic), did most of the work on the code, the texts and the checks in this data set, working on my instructions. Every round was played in the studio's own demo; none of them was made by a model. SlotAudit is my project, and I am responsible for what it publishes.</p>",
   "keywords": [
     "slot machines",
     "online slots",
@@ -189,6 +189,12 @@
       "resource_type": "publication-article"
     },
     {
+      "identifier": "https://slotaudit.com/studies/big-bass-bonanza-1000-50000-spins-counted-twice",
+      "relation": "isSupplementTo",
+      "scheme": "url",
+      "resource_type": "publication-report"
+    },
+    {
       "identifier": "https://slotaudit.com/studies/big-bass-bonanza-50000-standard-spins",
       "relation": "isSupplementTo",
       "scheme": "url",
@@ -231,6 +237,18 @@
       "resource_type": "publication-report"
     },
     {
+      "identifier": "https://slotaudit.com/studies/curse-of-the-werewolf-megaways-50000-spins-1000-bonus-buys",
+      "relation": "isSupplementTo",
+      "scheme": "url",
+      "resource_type": "publication-report"
+    },
+    {
+      "identifier": "https://slotaudit.com/studies/fruit-party-50000-spins-1000-bonus-buys",
+      "relation": "isSupplementTo",
+      "scheme": "url",
+      "resource_type": "publication-report"
+    },
+    {
       "identifier": "https://slotaudit.com/studies/gates-of-olympus-1000-standard-v-ante",
       "relation": "isSupplementTo",
       "scheme": "url",
@@ -256,6 +274,12 @@
     },
     {
       "identifier": "https://slotaudit.com/studies/john-hunter-and-the-book-of-tut-50000-spins-1000-bonus-buys",
+      "relation": "isSupplementTo",
+      "scheme": "url",
+      "resource_type": "publication-report"
+    },
+    {
+      "identifier": "https://slotaudit.com/studies/madame-destiny-megaways-50000-spins-1000-bonus-buys",
       "relation": "isSupplementTo",
       "scheme": "url",
       "resource_type": "publication-report"

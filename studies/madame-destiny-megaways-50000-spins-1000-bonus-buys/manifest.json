@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 4,
+  "state": "VERIFIED_LOCAL_PUBLICATION_STAGE",
+  "study": "madame-destiny-megaways-20261229-matze-v1",
+  "gameSlug": "madame-destiny-megaways",
+  "source": "official_provider_demo",
+  "currency": "USD",
+  "protocolSha256": "af07262a2f6d626a846464052e88a671d87356d28e8adc73f2476d17727cc412",
+  "sourceEvidenceSha256": "0f6f908945f34afe5e51695e05c85d5352e8c416cee38233d4e66be40690ff13",
+  "measurement": {
+    "providerGameId": "vswaysmadame",
+    "rtp": {
+      "basis": "native_by_mode",
+      "percentByMode": {
+        "standard": "96.56",
+        "bonus_buy": "96.67"
+      },
+      "evidence": {
+        "kind": "native_rtp_disclosure",
+        "sha256": "8834c6efd1a5f7d8d5f9db055d5d1c23efc3429a6d91a26f9bb0d9fe9d40544e"
+      }
+    }
+  },
+  "cohorts": {
+    "baseStake": "0.200000",
+    "targets": {
+      "standard": 50000,
+      "bonus_buy": 1000
+    },
+    "actualWagers": {
+      "standard": "0.20",
+      "bonus_buy": "20.00"
+    },
+    "sessionsPerMode": {
+      "standard": 50,
+      "bonus_buy": 50
+    },
+    "fixedOutlayCredits": "20.000000",
+    "baseFixedOutlayCredits": "20.000000"
+  },
+  "fields": [
+    "mode",
+    "session",
+    "round",
+    "debit_credits",
+    "return_credits",
+    "free_spin_steps"
+  ],
+  "roundsOutsideTheCount": {
+    "maximumWinMultiplier": 5000,
+    "openRounds": [],
+    "settledNotAccepted": [],
+    "sessionsExcludedInFull": []
+  },
+  "files": {
+    "rounds.csv": {
+      "sha256": "93eb56f1e36f7c88f85425b56c9fa50eb97dcea4fd5c49a843f6466954f13d7f",
+      "bytes": 1823339
+    },
+    "analysis.json": {
+      "sha256": "00fae07d499f1bb4d3599b7cc2dc859565f96db8726c0d3b15f8bab8f05a0648",
+      "bytes": 4396
+    },
+    "reproduce.cjs": {
+      "sha256": "c05d43e15e159622ebf7356ffe24a3ccf669890d7db217ccd5b4ee7bb2f35c46",
+      "bytes": 29550
+    }
+  }
+}
