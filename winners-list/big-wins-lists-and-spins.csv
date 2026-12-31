@@ -3,10 +3,10 @@ source,share_of,slot,rounds,win_of_at_least_times_the_bet,wins,share,one_in,shar
 "The Betaro Slot Study 2026, https://betaro.net/reports/slot-data-study-2026 (CC BY 4.0)",bets on public bet lists,638 Pragmatic Play slots,104370110,10,,0.077673,12.9,,
 "The Betaro Slot Study 2026, https://betaro.net/reports/slot-data-study-2026 (CC BY 4.0)",bets on public bet lists,638 Pragmatic Play slots,104370110,100,,0.006976,143.3,,
 "The Betaro Slot Study 2026, https://betaro.net/reports/slot-data-study-2026 (CC BY 4.0)",bets on public bet lists,638 Pragmatic Play slots,104370110,1000,,0.000246,4065.0,,
-"SlotAudit, https://slotaudit.com/studies (CC BY 4.0)",counted demo spins at the normal bet,all 34 counted slots,1850000,2,133962,0.0724119,13.8,0.0720231,0.0727955
-"SlotAudit, https://slotaudit.com/studies (CC BY 4.0)",counted demo spins at the normal bet,all 34 counted slots,1850000,10,27233,0.0147205,67.9,0.0145487,0.0148839
-"SlotAudit, https://slotaudit.com/studies (CC BY 4.0)",counted demo spins at the normal bet,all 34 counted slots,1850000,100,2365,0.00127838,782.2,0.00122703,0.00133027
-"SlotAudit, https://slotaudit.com/studies (CC BY 4.0)",counted demo spins at the normal bet,all 34 counted slots,1850000,1000,44,0.0000237838,42045.5,0.0000172035,0.000030731
+"SlotAudit, https://slotaudit.com/studies (CC BY 4.0)",counted demo spins at the normal bet,all 36 counted slots,1950000,2,141815,0.0727256,13.8,0.0723599,0.0731097
+"SlotAudit, https://slotaudit.com/studies (CC BY 4.0)",counted demo spins at the normal bet,all 36 counted slots,1950000,10,29021,0.0148826,67.2,0.0147169,0.015049
+"SlotAudit, https://slotaudit.com/studies (CC BY 4.0)",counted demo spins at the normal bet,all 36 counted slots,1950000,100,2481,0.00127231,786.0,0.00122117,0.00132437
+"SlotAudit, https://slotaudit.com/studies (CC BY 4.0)",counted demo spins at the normal bet,all 36 counted slots,1950000,1000,47,0.0000241026,41489.4,0.0000174523,0.0000313019
 "SlotAudit, https://slotaudit.com/studies (CC BY 4.0)",counted demo spins at the normal bet,gates-of-olympus-1000,50000,2,3448,0.06896,14.5,,
 "SlotAudit, https://slotaudit.com/studies (CC BY 4.0)",counted demo spins at the normal bet,gates-of-olympus-1000,50000,10,696,0.01392,71.8,,
 "SlotAudit, https://slotaudit.com/studies (CC BY 4.0)",counted demo spins at the normal bet,gates-of-olympus-1000,50000,100,66,0.00132,757.6,,
@@ -143,3 +143,11 @@ source,share_of,slot,rounds,win_of_at_least_times_the_bet,wins,share,one_in,shar
 "SlotAudit, https://slotaudit.com/studies (CC BY 4.0)",counted demo spins at the normal bet,jokers-jewels-slot,50000,10,1700,0.034,29.4,,
 "SlotAudit, https://slotaudit.com/studies (CC BY 4.0)",counted demo spins at the normal bet,jokers-jewels-slot,50000,100,14,0.00028,3571.4,,
 "SlotAudit, https://slotaudit.com/studies (CC BY 4.0)",counted demo spins at the normal bet,jokers-jewels-slot,50000,1000,1,0.00002,50000.0,,
+"SlotAudit, https://slotaudit.com/studies (CC BY 4.0)",counted demo spins at the normal bet,buffalo-king-slot,50000,2,4184,0.08368,12.0,,
+"SlotAudit, https://slotaudit.com/studies (CC BY 4.0)",counted demo spins at the normal bet,buffalo-king-slot,50000,10,770,0.0154,64.9,,
+"SlotAudit, https://slotaudit.com/studies (CC BY 4.0)",counted demo spins at the normal bet,buffalo-king-slot,50000,100,45,0.0009,1111.1,,
+"SlotAudit, https://slotaudit.com/studies (CC BY 4.0)",counted demo spins at the normal bet,buffalo-king-slot,50000,1000,3,0.00006,16666.7,,
+"SlotAudit, https://slotaudit.com/studies (CC BY 4.0)",counted demo spins at the normal bet,christmas-big-bass-bonanza,50000,2,3669,0.07338,13.6,,
+"SlotAudit, https://slotaudit.com/studies (CC BY 4.0)",counted demo spins at the normal bet,christmas-big-bass-bonanza,50000,10,1018,0.02036,49.1,,
+"SlotAudit, https://slotaudit.com/studies (CC BY 4.0)",counted demo spins at the normal bet,christmas-big-bass-bonanza,50000,100,71,0.00142,704.2,,
+"SlotAudit, https://slotaudit.com/studies (CC BY 4.0)",counted demo spins at the normal bet,christmas-big-bass-bonanza,50000,1000,0,0,,,

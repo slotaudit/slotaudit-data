@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 4,
+  "state": "VERIFIED_LOCAL_PUBLICATION_STAGE",
+  "study": "buffalo-king-20261230-matze-v1",
+  "gameSlug": "buffalo-king-slot",
+  "source": "official_provider_demo",
+  "currency": "USD",
+  "protocolSha256": "26c4060accc89e47c3c0e8314e2704e6cf02c490ebc77b0c007dbeee241175fd",
+  "sourceEvidenceSha256": "c1926e31c16b9b3d659d0175644dd4fd995278e4e89c37a46f5276ed1f756b27",
+  "measurement": {
+    "providerGameId": "vs4096bufking",
+    "rtp": {
+      "basis": "unavailable"
+    }
+  },
+  "cohorts": {
+    "baseStake": "0.400000",
+    "targets": {
+      "standard": 50000,
+      "bonus_buy": 1000
+    },
+    "actualWagers": {
+      "standard": "0.40",
+      "bonus_buy": "30.00"
+    },
+    "sessionsPerMode": {
+      "standard": 51,
+      "bonus_buy": 50
+    },
+    "fixedOutlayCredits": "120.000000",
+    "baseFixedOutlayCredits": "40.000000"
+  },
+  "fields": [
+    "mode",
+    "session",
+    "round",
+    "debit_credits",
+    "return_credits",
+    "free_spin_steps"
+  ],
+  "roundsOutsideTheCount": {
+    "maximumWinMultiplier": null,
+    "openRounds": [],
+    "settledNotAccepted": [],
+    "sessionsExcludedInFull": []
+  },
+  "files": {
+    "rounds.csv": {
+      "sha256": "1e6b388e8ba7bb3bea0fd9def2b0260c4e41522d28ed81ac58a3667951d27347",
+      "bytes": 1824385
+    },
+    "analysis.json": {
+      "sha256": "c83435b632e0383967c138c9c217811f893b4c42eb5bf31384499d7665e12d7a",
+      "bytes": 4567
+    },
+    "reproduce.cjs": {
+      "sha256": "c05d43e15e159622ebf7356ffe24a3ccf669890d7db217ccd5b4ee7bb2f35c46",
+      "bytes": 29550
+    }
+  }
+}

@@ -45,6 +45,7 @@ const studioRtp = {
   vswayswerewolf: { rtp: 96.50, source: 'https://www.pragmaticplay.com/en/games/curse-of-the-werewolf-megaways-slot/', readOn: '2026-12-30', demo: 'names the same figure without saying for which bet' },
   vs10bookoftut: { rtp: 96.50, source: 'https://www.pragmaticplay.com/en/games/john-hunter-and-the-book-of-tut-slot/', readOn: '2026-12-25', demo: 'names the same figure without saying for which bet' },
   vs5joker: { rtp: 96.50, source: 'https://www.pragmaticplay.com/en/games/jokers-jewels-slot/', readOn: '2026-12-30' },
+  vs4096bufking: { rtp: 96.06, source: 'https://www.pragmaticplay.com/en/games/buffalo-king-slot/', readOn: '2026-12-31', demo: 'names the same figure without saying for which bet' },
   vs40wildwest: { rtp: 96.51, source: 'https://www.pragmaticplay.com/en/games/wild-west-gold-slot/', readOn: '2026-12-23' },
   vs25wolfgold: { rtp: 96.01, source: 'https://www.pragmaticplay.com/en/games/wolf-gold-slot/', readOn: '2026-12-23', demo: 'names 96.00 without saying for which bet, the figure its study page uses' },
 };
@@ -243,6 +244,24 @@ const beside = [
       return Number(row[3]) === at && before === (at ? Number(rows[at - 1][5]) : 0) && after === Math.min(4, 1 + Math.floor(addUp(rows.slice(0, at + 1), 6) / 3)) && (row[8] !== '') === (at === 0)
         && [1, 2, 3, 4].every(n => (row[8 + n] !== '') === (at > 0 && n <= after) && (!opened(n) || Number(row[8 + n]) === 0)) && [2, 3, 4].every(n => (row[11 + n] !== '') === opened(n));
     }) && near([8, 9, 10, 11, 12].reduce((sum, cell) => sum + addUp(rows, cell), 0), back),
+  },
+  {
+    file: 'wins-and-wilds', method: 'wild-products', rounds: round => round.back > 0, what: 'every kind of win, on spins and free spins, with the wilds in it and their multipliers',
+    fields: [
+      ...otherFields.slice(0, 3),
+      { name: 'free_spin', type: 'integer', description: 'which free spin of the bonus, from 1; 0 for the spin that was paid for', constraints: { required: true, minimum: 0 } },
+      { name: 'symbol', type: 'string', description: 'the winning symbol', constraints: { required: true } },
+      { name: 'symbols', type: 'integer', description: 'on how many reels in a row it stood, from the first one on', constraints: { required: true, minimum: 2, maximum: 6 } },
+      { name: 'wilds', type: 'integer', description: 'how many wilds stood in the win, each on a reel of its own', constraints: { required: true, minimum: 0, maximum: 5 } },
+      { name: 'multipliers', type: 'string', description: 'what those wilds carried on a free spin, from low to high, with a space between them; empty without a wild and on a spin that was paid for, where a wild multiplies nothing' },
+      { name: 'product', type: 'integer', description: 'those multipliers multiplied with each other; 1 when there was none', constraints: { required: true, minimum: 1 } },
+      { name: 'ways', type: 'integer', description: 'how many wins of exactly this kind the spin held', constraints: { required: true, minimum: 1 } },
+      { name: 'won_x_bet', type: 'number', description: 'what one of them is worth in the pay table, as a multiple of the bet', constraints: { required: true, minimum: 0 } },
+      { name: 'paid_x_bet', type: 'number', description: 'what all of them paid together, as a multiple of the bet', constraints: { required: true, minimum: 0 } },
+    ],
+    primaryKey: ['mode', 'session', 'round', 'free_spin', 'symbol', 'symbols', 'wilds', 'multipliers'],
+    // Every win of the round is here, so the lines add up to what the round paid.
+    fits: (rows, free, back) => rows.every(row => { const own = row[7] ? row[7].split(' ').map(Number) : []; return Number(row[3]) <= free && own.length === (row[3] === '0' ? 0 : Number(row[6])) && own.reduce((product, one) => product * one, 1) === Number(row[8]) && near(Number(row[10]) * Number(row[8]) * Number(row[9]), Number(row[11])); }) && near(addUp(rows, 11), back),
   },
 ];
 
@@ -976,7 +995,7 @@ const bonusPlaces = own => {
 };
 const fishingPlaces = placeCourse && bonusPlaces(fishingSlots), otherPlaces = placeCourse && bonusPlaces(new Set(placeCourse.rows.map(row => row.slot).filter(slot => !fishingSlots.has(slot)))), bassPlaces = placeCourse && bonusPlaces(new Set(['big-bass-bonanza']));
 const firstSix = bassPlaces && [Math.min, Math.max].map(pick => Math.round(pick(...bassPlaces.places.slice(0, 6))));
-if (placeCourse && (fishingSlots.size !== 7 || fishingPlaces.middle - fishingPlaces.edges < 4 || Math.abs(otherPlaces.middle - otherPlaces.edges) > 1.5 || Math.max(...bassPlaces.places) !== bassPlaces.places[6])) throw new Error(`${placeCourse.path}: the figures are no longer those of the text; read what DATA-DICTIONARY.md says about it again`);
+if (placeCourse && (fishingSlots.size !== 8 || fishingPlaces.middle - fishingPlaces.edges < 4 || Math.abs(otherPlaces.middle - otherPlaces.edges) > 1.5 || Math.max(...bassPlaces.places) !== bassPlaces.places[6])) throw new Error(`${placeCourse.path}: the figures are no longer those of the text; read what DATA-DICTIONARY.md says about it again`);
 
 // more-scatters/bonuses.csv.gz: with how many scatters each bonus began. Every line is a published round with the same payout and the same free spins.
 const startCourse = guideTable({
@@ -1022,7 +1041,7 @@ const middleOf = values => { const own = [...values].sort((a, b) => a - b), half
 const besideFewest = (ways, value, only = () => true) => { const all = ways.flatMap(way => { const beside = middleOf(way.few.map(value)); return way.more.filter(row => only(row.scatters - way.least)).map(row => ({ slot: row.slot, times: value(row) / beside, start: row.start / (way.few.reduce((sum, own) => sum + own.start, 0) / way.few.length) })); }); return { bonuses: all.length, times: middleOf(all.map(row => row.times)), start: all.reduce((sum, row) => sum + row.start, 0) / all.length, of: slot => all.filter(row => row.slot === slot).length }; };
 const [oneMore, oneMoreBought] = [false, true].map(bought => startCourse && besideFewest(startWays.filter(way => longerSlots.has(way.slot) && way.bought === bought), row => row.total, more => more === 1));
 const payOnly = startCourse && besideFewest(startWays.filter(way => !longerSlots.has(way.slot) && !way.bought), row => row.rest);
-if (startCourse && (longerSlots.size !== 13 || oneMore.times < 1.35 || oneMore.times > 1.98 || oneMoreBought.times < 1.6 || payOnly.times < 0.93 || payOnly.times > 1.31)) throw new Error(`${startCourse.path}: the figures are no longer those of the text; read more-scatters/README.md again`);
+if (startCourse && (longerSlots.size !== 15 || oneMore.times < 1.35 || oneMore.times > 1.98 || oneMoreBought.times < 1.6 || payOnly.times < 0.93 || payOnly.times > 1.31)) throw new Error(`${startCourse.path}: the figures are no longer those of the text; read more-scatters/README.md again`);
 
 // multipliers/bonuses.csv.gz and splash-extras/bonuses.csv.gz: what the free spins of a bonus won without and with multipliers, and which
 // modifiers a bonus on the Splash slots got. Every line is a published round with the same payout, and every bonus of those slots is in it.
@@ -1436,6 +1455,130 @@ if (bonusCasinos && bonusGames) for (const row of bonusCasinos.rows) {
   const names = new Set(bonusGames.rows.filter(own => own.casino_id === row.casino_id).map(own => `${own.game_as_printed} ${own.counts_for}`)).size;
   if (names !== Number(row.games_named)) throw new Error(`bonus-lists/casinos.csv: ${row.casino} names ${row.games_named} games, games.csv has ${names}`);
 }
+// real-reels/: the reels of a slot, rebuilt from the windows its spins showed. reels.csv holds them, sets.csv the odds of the bonus that follow from
+// them, prizes.csv how often each prize comes. Every set of reels is laid beside its row, and the odds of the bonus are worked out again from the reels.
+const stripGuide = 'how-many-symbols-are-on-a-slot-reel', stripSetField = { name: 'set_of_reels', type: 'string', description: 'the number the game gives this set of reels; - where it names none', constraints: { required: true } }, stripBetField = { name: 'extra_bet', type: 'string', description: 'yes for spins with the ante bet, no for standard spins', constraints: { required: true, enum: ['yes', 'no'] } };
+const rebuiltReels = guideTable({
+  name: 'rebuilt-reels', path: 'real-reels/reels.csv', guide: stripGuide,
+  title: 'The reels of counted slots as they can be rebuilt from their spins, symbol by symbol',
+  about: rows => `One row per reel: ${rows.length} reels of ${new Set(rows.map(row => row.slot)).size} slots, in the official demo on the days of the count. A casino can run another version with other reels. How it was made: real-reels/METHOD.md.`,
+  fields: [
+    slotField, stripSetField, stripBetField, whole('spins_on_this_set', 'counted spins that ran on this set', 1), whole('reel', 'which reel, from the left', 1), whole('places', 'the places on the reel', 1),
+    { name: 'symbols_in_order', type: 'string', description: 'the symbol on every place, in order, as the number the game uses for it, with a space between them; after the last one comes the first again', constraints: { required: true } },
+    { name: 'orders_that_fit', type: 'string', description: 'in how many orders the pieces of this reel fit together; 1 when only this one does. The odds are the same in each', constraints: { required: true } },
+  ],
+  primaryKey: ['slot', 'set_of_reels', 'extra_bet', 'reel'],
+});
+const reelSets = guideTable({
+  name: 'rebuilt-reel-sets', path: 'real-reels/sets.csv', guide: stripGuide,
+  title: 'Every set of reels of those slots: its places, its bonus symbols, how often the bonus stands on the first screen on paper and how often it was counted',
+  about: rows => `One row per set of reels: ${rows.length}, of which ${rows.filter(row => row.rebuilt === 'yes').length} could be rebuilt whole. On paper means: worked out with every place as likely as the next.`,
+  fields: [
+    slotField, stripBetField, stripSetField, whole('spins', 'counted spins that ran on this set', 1), { name: 'rebuilt', type: 'string', description: 'yes when every reel of the set could be rebuilt; no when one did not close', constraints: { required: true, enum: ['yes', 'no'] } },
+    { name: 'places_per_reel', type: 'string', description: 'the places on each reel, with a space between them; empty when not rebuilt' }, { name: 'bonus_symbols_per_reel', type: 'string', description: 'how many of them hold the bonus symbol; empty when not rebuilt or when no bonus symbol was looked for' },
+    { name: 'bonus_symbols_needed', type: 'integer', description: 'how many the screen has to show for the bonus; empty when none was looked for', constraints: { minimum: 1 } },
+    { name: 'one_in_on_paper', type: 'string', description: 'the bonus stands on the first screen once in this many spins, by these reels; never when it cannot; empty when not worked out' },
+    { name: 'counted_on_first_screen', type: 'integer', description: 'how many of the counted spins on this set showed enough bonus symbols on the first screen', constraints: { minimum: 0 } },
+  ],
+  primaryKey: ['slot', 'extra_bet', 'set_of_reels'],
+});
+const paperPrizes = guideTable({
+  name: 'prizes-on-paper', path: 'real-reels/prizes.csv', guide: stripGuide,
+  title: 'How often each prize of the pay table comes on the ordinary spins, worked out on the rebuilt reels',
+  about: rows => `One row per slot, symbol and number of them: ${rows.length} rows for ${word(new Set(rows.map(row => row.slot)).size)} slots. Worked out, not counted.`,
+  fields: [
+    slotField, { name: 'symbol', type: 'string', description: 'the symbol, in words', constraints: { required: true } }, whole('how_many', 'how many of them in one win', 2), figure('pays_times_the_bet', 'what that pays, as a multiple of the bet'),
+    figure('one_in_spins_on_paper', 'once in this many spins at least one line, or on Buffalo King one way from the left, holds exactly that many, wilds counted in', { minimum: 1 }),
+  ],
+  primaryKey: ['slot', 'symbol', 'how_many'],
+});
+// Counted, on the page of the guide, and without a study of their own yet: DATA-DICTIONARY.md names them.
+const reelsWithoutStudy = ['fire-hot-100', 'fire-hot-20', 'fire-hot-40', 'fire-hot-5'];
+const stripTables = [rebuiltReels, reelSets, paperPrizes], wholeSets = (reelSets?.rows ?? []).filter(row => row.rebuilt === 'yes');
+if (stripTables.every(Boolean)) {
+  const keyOf = row => [row.slot, row.set_of_reels, row.extra_bet].join(), laid = Map.groupBy(rebuiltReels.rows, keyOf), stop = (row, what) => { throw new Error(`real-reels/: ${keyOf(row)}: ${what}`); };
+  if (laid.size !== wholeSets.length) throw new Error(`real-reels/: ${laid.size} sets in reels.csv, ${wholeSets.length} rebuilt in sets.csv`);
+  // How often `need` or more of one symbol stand on a screen of that many rows, every place as likely as the next.
+  const oneIn = (reels, symbol, need, rows) => {
+    let odds = [1];
+    for (const reel of reels) {
+      const shown = reel.map((_, at) => Array.from({ length: rows }, (_, k) => reel[(at + k) % reel.length]).filter(own => own === symbol).length), next = [];
+      odds.forEach((chance, had) => shown.forEach(more => { next[had + more] = (next[had + more] ?? 0) + chance / reel.length; }));
+      odds = Array.from(next, own => own ?? 0);
+    }
+    return 1 / odds.slice(need).reduce((sum, own) => sum + own, 0);
+  };
+  for (const row of wholeSets) {
+    const reels = (laid.get(keyOf(row)) ?? stop(row, 'no reels')).map(own => own.symbols_in_order.split(' ')), told = row.bonus_symbols_per_reel;
+    if (laid.get(keyOf(row)).some((own, at) => Number(own.reel) !== at + 1 || Number(own.places) !== reels[at].length || own.spins_on_this_set !== row.spins) || reels.map(reel => reel.length).join(' ') !== row.places_per_reel) stop(row, 'the reels are not the ones of its row in sets.csv');
+    if (!told) continue;
+    const symbols = [...new Set(reels.flat()), 'none'].filter(own => reels.map(reel => reel.filter(symbol => symbol === own).length).join(' ') === told);
+    const fits = symbols.some(own => [3, 4, 5, 7].some(rows => { const once = oneIn(reels, own, Number(row.bonus_symbols_needed), rows); return row.one_in_on_paper === 'never' ? once === Infinity : Math.abs(once - Number(row.one_in_on_paper)) < 0.051; }));
+    if (!fits) stop(row, `${row.one_in_on_paper} does not come out of its reels`);
+  }
+  for (const [key, rows] of Map.groupBy(reelSets.rows, row => [row.slot, row.extra_bet].join())) {
+    if (reelsWithoutStudy.includes(rows[0].slot) && !studies.some(s => s.slot === rows[0].slot)) continue;
+    const mode = studies.filter(s => s.slot === rows[0].slot).flatMap(s => s.modes).find(m => m.mode === (rows[0].extra_bet === 'yes' ? 'ante' : 'standard')), spins = rows.reduce((sum, row) => sum + Number(row.spins), 0);
+    if (!mode || spins < mode.rounds || spins > 1.05 * mode.rounds) throw new Error(`real-reels/sets.csv: ${key} has ${spins} spins, its study ${mode?.rounds}`);
+  }
+  if (reelsWithoutStudy.some(slot => studies.some(s => s.slot === slot))) throw new Error('real-reels/: a slot that had no study has one now; take it out of reelsWithoutStudy and out of the sentences about them');
+  if (paperPrizes.rows.some(row => !laid.has([row.slot, wholeSets.find(own => own.slot === row.slot)?.set_of_reels, 'no'].join()))) throw new Error('real-reels/prizes.csv: a slot without rebuilt reels');
+}
+
+// toto-casino/slots.csv: what one casino prints for every slot it has. The casino's own figure beside the studio's; nobody measured either of them.
+const totoWords = { same: ['the same', 'the same as far as the studio gives decimals'], lower: ['lower than the studio says', 'a lower version the studio names', 'a lower version the owner of the studio names', 'lower, and not one of the versions the studio names'], higher: ['higher than the studio says'], other: ['inside the range of the studio', 'too round to say', 'a second figure of the studio or its owner', 'the alternative version of the studio', 'the figure with an extra bet', 'the two do not measure the same thing', 'not a slot', 'a slip on the page of TOTO'] };
+const toto = guideTable({
+  name: 'toto-casino-stated-rtp', path: 'toto-casino/slots.csv', guide: '/casinos/toto-casino/slots-by-rtp',
+  title: 'The RTP that TOTO Casino prints on the page of every slot it has, beside the figure of the studio',
+  about: rows => `One row per page: ${fmt(rows.length)}. Stated by the casino and by the studios, not measured by anybody here.`,
+  fields: [
+    text('slot', 'the slot, as TOTO names it'), text('studio_as_toto_names_it', 'the studio, as TOTO names it'), figure('rtp_printed_by_toto', 'the RTP on the page of TOTO Casino, in percent', share),
+    text('toto_says_changed_since', 'the day on which that page says the RTP was changed; no date given where it says so without a day; empty where it says nothing', false),
+    day('read_first', 'the day the page was read'), { name: 'read_again', type: 'date', description: 'the day it was read a second time, with the same figure; empty for one page that was gone by then' }, text('toto_page', 'the page that was read'),
+    { name: 'rtp_of_the_studio', type: 'number', description: 'the RTP the studio gives, in percent; empty where none was found', constraints: share }, optional('difference_in_points', 'number', 'the first minus the second, in percentage points; empty where the two cannot be compared'),
+    text('beside_the_studio', 'what the two say beside each other; empty where there is nothing to compare', false, { enum: Object.values(totoWords).flat() }), text('slotaudit_page', 'the page of the slot on slotaudit.com, where there is one', false),
+  ],
+  primaryKey: ['toto_page'],
+});
+if (toto) for (const row of toto.rows) {
+  const gap = Number(row.rtp_printed_by_toto) - Number(row.rtp_of_the_studio), words = row.beside_the_studio, wrong = row.difference_in_points && (!row.rtp_of_the_studio || Math.abs(gap - Number(row.difference_in_points)) > 0.0051);
+  if (wrong || (totoWords.lower.includes(words) && gap > 0) || (totoWords.higher.includes(words) && gap <= 0) || (words === 'the same' && Math.abs(gap) > 0.0551) || !row.toto_page.startsWith('https://casino.toto.nl/casino/games/')) throw new Error(`${toto.path}: the row of ${row.slot} does not add up`);
+}
+// Mega Joker is left out, as on the page: it has two figures that are both right.
+const totoCompared = toto?.rows.filter(row => row.difference_in_points && row.slot !== 'Mega Joker') ?? [];
+
+// beside-the-original/results.csv: four figures of one slot beside the same four of another, each from its own standard spins. The values, their
+// differences, the distances and the chances of the first two questions are worked out again; the ranges come from drawing again, and are not.
+// The two distances of the second pair in the file are 0.112 and 0.104 where whole numbers give 0.110 and 0.101: the amounts behind them were not
+// rounded, so some equal ones were taken for different. DATA-DICTIONARY.md says so.
+const pairQuestions = { wins: 'the share of the spins that paid something', bonuses: 'the share of the spins that brought free spins', stretch: 'what the middle stretch of 100 spins gave back, per 100 credits bet', bonus: 'what the middle bonus paid, as a multiple of the bet' };
+const pairs = guideTable({
+  name: 'two-slots-beside-each-other', path: 'beside-the-original/results.csv', guide: '/studies/christmas-big-bass-bonanza-50000-spins-1000-bonus-buys',
+  title: 'Christmas Big Bass Bonanza beside Big Bass Bonanza: four figures of each count, their difference and its range',
+  about: rows => `${word(rows.length).replace(/^./, letter => letter.toUpperCase())} rows: four questions for that pair, and the same four for Big Bass Bonanza beside Bigger Bass Bonanza, to see whether the tests can tell two slots apart.`,
+  fields: [
+    { ...slotField, name: 'first' }, { ...slotField, name: 'second' }, { name: 'question', type: 'string', description: Object.entries(pairQuestions).map(([name, what]) => `${name}: ${what}`).join('; '), constraints: { required: true, enum: Object.keys(pairQuestions) } },
+    figure('first_value', 'the figure on the first slot'), figure('second_value', 'the same on the second'), figure('difference', 'the first minus the second', {}), figure('range_low', 'lower end of the 95% range of the difference, from drawing again 10,000 times', {}), figure('range_high', 'upper end of that range', {}),
+    { name: 'distance', type: 'number', description: 'the largest gap between the two spreads (Kolmogorov-Smirnov), for stretch and bonus only', constraints: { minimum: 0, maximum: 1 } }, figure('p_value', 'how often luck alone makes a gap this large or larger; the limit set beforehand was 0.01', { minimum: 0, maximum: 1 }),
+  ],
+  primaryKey: ['first', 'second', 'question'],
+});
+if (pairs) {
+  const spread = (slot, question) => { const rows = studies.find(s => s.slot === slot).standard; return (question === 'bonus' ? rows.filter(bonus).map(row => row.paid / row.cost) : Array.from({ length: Math.floor(rows.length / 100) }, (_, i) => { const own = rows.slice(100 * i, 100 * i + 100); return 100 * addMicro(own, 'paid') / addMicro(own, 'cost'); })).sort((a, b) => a - b); };
+  const addMicro = (rows, field) => rows.reduce((sum, row) => sum + micro(row[field]), 0), upTo = (list, value) => list.filter(own => own <= value + 1e-9).length / list.length;
+  for (const row of pairs.rows) {
+    const [first, second] = [row.first, row.second].map(slot => studies.find(s => s.slot === slot).standard), told = ['first_value', 'second_value', 'difference'].map(name => Number(row[name])), asked = row.question;
+    let own, distance = null, chance = null;
+    if (asked === 'wins' || asked === 'bonuses') {
+      const did = asked === 'wins' ? paid : bonus, [a, b] = [first, second].map(rows => rows.filter(did).length), pool = (a + b) / (first.length + second.length);
+      own = [a / first.length, b / second.length]; chance = erfc(Math.abs(own[0] - own[1]) / Math.sqrt(2 * pool * (1 - pool) * (1 / first.length + 1 / second.length)));
+    } else { const [a, b] = [spread(row.first, asked), spread(row.second, asked)]; own = [quantile(a, 0.5), quantile(b, 0.5)]; distance = Math.max(...[...a, ...b].map(value => Math.abs(upTo(a, value) - upTo(b, value)))); }
+    if (Math.abs(own[0] - told[0]) > 1e-6 || Math.abs(own[1] - told[1]) > 1e-6 || Math.abs(told[0] - told[1] - told[2]) > 1e-6 || Number(row.range_low) > told[2] || Number(row.range_high) < told[2] || (distance == null) !== (row.distance === '') || (distance != null && Math.abs(distance - Number(row.distance)) > (row.second === 'bigger-bass-bonanza' ? 0.0025 : 1e-6)) || (chance != null && Math.abs(chance - Number(row.p_value)) > 0.0005)) throw new Error(`${pairs.path}: ${row.first} beside ${row.second}, ${asked} does not follow from the rounds: ${[...own, distance, chance].join(', ')}`);
+  }
+}
+const pairRows = second => (pairs?.rows ?? []).filter(row => row.second === second), underLimit = rows => rows.filter(row => Number(row.p_value) < 0.01).length;
+if (pairs && (pairs.rows.length !== 8 || underLimit(pairRows('big-bass-bonanza')) !== 0 || underLimit(pairRows('bigger-bass-bonanza')) !== 3)) throw new Error(`${pairs.path}: not the outcome its sentences tell; write them anew`);
+
 const guides = [
   { tables: [sameSlot], credit: 'for the slots under another name', says: () => `${sameSlot.rows.length} slots in ${sameGroups.length} groups that open with the same settings and carry the same stated figures under different names, found among 1,194 demos of ten studios` },
   { tables: [volatilityWord], credit: 'for the volatility word', says: () => `the volatility word on the rules screen of ${volatilityWord.rows.length} counted slots beside what 100 of their standard spins gave back` },
@@ -1462,6 +1605,9 @@ const guides = [
   { tables: [holders, markets], how: 'casinos/README.md', credit: 'for what a visitor sees at each licence holder', says: () => `the ${holders.rows.length} licence holders on the online casino licence lists of ${markets.rows.length} countries and regions (a company on two lists counts twice), and whether a visitor without an account sees an RTP there: ${holders.rows.length - seenAt('not checked')} have pages that could be read from the Netherlands, and ${seenAt('figures read')} of those print a figure that could be used` },
   { tables: [payouts, payoutTimes], how: 'withdrawals/README.md', credit: "for the withdrawals, with a word that they are the casinos' own promises", says: () => `what ${payouts.rows.length} licensed casinos in ${new Set(payouts.rows.map(row => row.country)).size} countries and regions say about how long a withdrawal takes and what it can cost, from ${new Set(payoutTimes.rows.map(row => row.page)).size} pages read twice: ${payouts.rows.filter(row => row.handled_within_24_hours === 'true').length} say they handle a request within 24 hours, ${payouts.rows.filter(row => row.cost_named).length} name a cost (their own promises; no payout was tested)` },
   { tables: [bonusCasinos, bonusGames], how: 'bonus-lists/README.md', credit: "for the bonus lists, with a word that they are the casinos' own", says: () => `the games that ${bonusCasinos.rows.length} casinos print as left out of a bonus or counting for less, ${fmt(new Set(bonusGames.rows.map(row => row.game_as_printed)).size)} names as printed, with what a bet on them counts for` },
+  { tables: stripTables, also: ['real-reels/METHOD.md'], credit: 'for the rebuilt reels', says: () => `the reels of ${new Set(rebuiltReels.rows.map(row => row.slot)).size} counted slots as they can be rebuilt from their spins, in the official demo on the days of the count (${word(reelsWithoutStudy.length)} of them, the Fire Hot slots, have no study here yet): ${rebuiltReels.rows.length} reels, symbol by symbol, with how often the bonus stands on the first screen by those reels beside how often it was counted, and for ${word(new Set(paperPrizes.rows.map(row => row.slot)).size)} slots how often each prize comes. A casino can run another version with other reels` },
+  { tables: [pairs], credit: 'for the two Big Bass slots beside each other', says: () => `Christmas Big Bass Bonanza beside Big Bass Bonanza, from 50,000 standard spins of each: how often a spin wins, how often the bonus comes, what 100 spins give back and what a bonus pays, with the 95% range of every gap. None of the four tests showed a difference; the same four do tell Big Bass Bonanza from Bigger Bass Bonanza, on ${word(underLimit(pairRows('bigger-bass-bonanza')))} of them` },
+  { tables: [toto], credit: 'for the RTP at TOTO Casino, with a word that the casino and the studios state it', says: () => `the RTP that TOTO Casino prints on the page of each of its ${fmt(toto.rows.length)} slots, beside the figure of the studio where one was found: ${fmt(totoCompared.length)} could be compared and ${fmt(totoCompared.filter(row => Number(row.difference_in_points) <= -1).length)} of those stand a full point or more lower (stated by the casino and the studios, not measured)` },
 ].filter(guide => guide.tables.every(Boolean)).map(guide => ({ ...guide, url: guide.tables[0].guide, files: [...guide.tables.map(table => table.path), ...(guide.also ?? [])] }));
 // Every table with a readme of its own is named in that readme. (1.12.0 went out without the part on licence-holders.csv in casinos/README.md.)
 for (const guide of guides.filter(guide => guide.how)) {

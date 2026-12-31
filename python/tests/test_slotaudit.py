@@ -60,11 +60,14 @@ PAGE_MIDDLE_100 = {
     ("curse-of-the-werewolf-megaways-50000-spins-1000-bonus-buys", "standard"): 70,
     ("the-dog-house-multihold-50000-spins-1000-bonus-buys", "standard"): 51,
     ("jokers-jewels-50000-spins", "standard"): 84,
+    ("buffalo-king-50000-spins-1000-bonus-buys", "standard"): 64,
+    ("christmas-big-bass-bonanza-50000-spins-1000-bonus-buys", "standard"): 78,
 }
 MEGAWAYS = "the-dog-house-megaways-50000-spins-2000-bonus-buys"
 # The RTP the studio's own game page prints for the whole game, for the studies whose demo states none per mode.
 STUDIO_FIGURE = {
     "bigger-bass-bonanza-100000-standard-spins": "96.71",
+    "buffalo-king-50000-spins-1000-bonus-buys": "96.06",
     "curse-of-the-werewolf-megaways-50000-spins-1000-bonus-buys": "96.50",
     "fruit-party-50000-spins-1000-bonus-buys": "96.50",
     "john-hunter-and-the-book-of-tut-50000-spins-1000-bonus-buys": "96.50",

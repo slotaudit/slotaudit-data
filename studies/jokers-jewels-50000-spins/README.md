@@ -16,19 +16,19 @@ Source and charts: https://slotaudit.com/studies/jokers-jewels-50000-spins
 
 ### What is Joker's Jewels like to play without free spins?
 
-Calm, with a small high point nearly every time and hardly ever a big one. In 489 of my 500 stretches of 100 spins the best spin paid 10× the bet or more. That is 98 in 100, and none of the 33 other slots I counted gets there as often: Big Bass Bonanza comes next with 88. A spin of 100× or more came in 13 stretches, 2.6 in 100, and that is the lowest of all. Wolf Gold comes next with 4.5.
+Calm, with a small high point nearly every time and hardly ever a big one. In 489 of my 500 stretches of 100 spins the best spin paid 10× the bet or more. That is 98 in 100, and none of the 35 other slots I counted gets there as often: Big Bass Bonanza comes next with 88. A spin of 100× or more came in 13 stretches, 2.6 in 100, and that is the lowest of all. Wolf Gold comes next with 4.5.
 
 Source and charts: https://slotaudit.com/studies/jokers-jewels-50000-spins
 
 ### How many spins can Joker's Jewels go without a win?
 
-63 was the longest run in my 50,000 spins. The usual run without a win lasts 6 spins, and 1 in 10 goes on for 17 or more. Count on one of about 21 in every 100 spins. That is long: of the 33 other slots I counted only Bigger Bass Bonanza usually stays silent longer, for 22. A silence says nothing about the spin after it.
+63 was the longest run in my 50,000 spins. The usual run without a win lasts 6 spins, and 1 in 10 goes on for 17 or more. Count on one of about 21 in every 100 spins. That is long: of the 35 other slots I counted only Bigger Bass Bonanza usually stays silent longer, for 22. A silence says nothing about the spin after it.
 
 Source and charts: https://slotaudit.com/studies/jokers-jewels-50000-spins
 
 ### Does Joker's Jewels pay wins smaller than your bet?
 
-No, never. Its smallest prize is your bet back, and not one of the 6,262 wins I counted was lower. 939 gave exactly the bet and 5,323 gave more. On the other 33 slots 28 to 69 of every 100 wins were smaller than the bet. So a win never hides a loss here. You get one on 12.5 of every 100 spins, and the rest pay nothing.
+No, never. Its smallest prize is your bet back, and not one of the 6,262 wins I counted was lower. 939 gave exactly the bet and 5,323 gave more. On the other 35 slots 28 to 69 of every 100 wins were smaller than the bet. So a win never hides a loss here. You get one on 12.5 of every 100 spins, and the rest pay nothing.
 
 Source and charts: https://slotaudit.com/studies/jokers-jewels-50000-spins
 

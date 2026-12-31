@@ -45,6 +45,10 @@ const slotOf = ({ slot, game, rows, other, low, high, stated }) => {
 export const moneySplit = studies => {
   const slots = studies.map(slotOf), mean = name => sum(slots, own => own[name]) / slots.length, ranked = slots.toSorted((a, b) => b.ordinary - a.ordinary);
   const average = Object.fromEntries(['ordinary', 'bonus', 'kept', 'returned', 'best', 'nothing', 'stated'].map(name => [name, mean(name)]));
+  // As on the page: what the game kept is what the two printed amounts leave of $100, so a reader who adds the three up gets $100.
+  const cents = n => Math.round(100 * n), left = (10000 - cents(average.ordinary) - cents(average.bonus)) / 100;
+  if (Math.abs(left - average.kept) > 0.011) throw new Error(`money-split/: the three parts of $100 do not add up (${left} against ${average.kept})`);
+  average.kept = left;
   // The most among the slots with a bonus that kept something: one that luck lifted over 100% makes no split of $100, and one without a bonus has nothing to split.
   return { slots, average, lift: mean('lift'), most: ranked.find(own => own.kept > 0 && !own.none), least: ranked.at(-1), above: slots.filter(own => own.kept < 0).length, spins: sum(slots, own => own.spins) };
 };

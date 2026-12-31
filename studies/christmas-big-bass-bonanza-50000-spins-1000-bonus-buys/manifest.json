@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 4,
+  "state": "VERIFIED_LOCAL_PUBLICATION_STAGE",
+  "study": "christmas-big-bass-bonanza-20261230-matze-v1",
+  "gameSlug": "christmas-big-bass-bonanza",
+  "source": "official_provider_demo",
+  "currency": "USD",
+  "protocolSha256": "27ec770420d28a92290656c572312028411a755fb1415b34e718d023bd783c06",
+  "sourceEvidenceSha256": "ea0814976a378eb8dd3ec8fc8a6d6cdd6a605591681d6af684181b2dd31ca0a3",
+  "measurement": {
+    "providerGameId": "vs10bxmasbnza",
+    "rtp": {
+      "basis": "native_by_mode",
+      "percentByMode": {
+        "standard": "96.71",
+        "bonus_buy": "96.71"
+      },
+      "evidence": {
+        "kind": "native_rtp_disclosure",
+        "sha256": "e6e8c43e332069c206d9fd5a332c411aee39f4955f938cd97c03d3fbd9e927ec"
+      }
+    }
+  },
+  "cohorts": {
+    "baseStake": "0.100000",
+    "targets": {
+      "standard": 50000,
+      "bonus_buy": 1000
+    },
+    "actualWagers": {
+      "standard": "0.10",
+      "bonus_buy": "10.00"
+    },
+    "sessionsPerMode": {
+      "standard": 53,
+      "bonus_buy": 50
+    },
+    "fixedOutlayCredits": "10.000000",
+    "baseFixedOutlayCredits": "10.000000"
+  },
+  "fields": [
+    "mode",
+    "session",
+    "round",
+    "debit_credits",
+    "return_credits",
+    "free_spin_steps"
+  ],
+  "roundsOutsideTheCount": {
+    "maximumWinMultiplier": 2100,
+    "openRounds": [],
+    "settledNotAccepted": [],
+    "sessionsExcludedInFull": []
+  },
+  "files": {
+    "rounds.csv": {
+      "sha256": "86e3b1937a9a9ee66bf1048b451e6231acbaf4d119b99c5a6d9b8ef316f2412d",
+      "bytes": 1823488
+    },
+    "analysis.json": {
+      "sha256": "1e4c8d892bd0235c73103eefa6bb6ea06cb4a2de1eef7e07660724975e17953f",
+      "bytes": 4449
+    },
+    "reproduce.cjs": {
+      "sha256": "c05d43e15e159622ebf7356ffe24a3ccf669890d7db217ccd5b4ee7bb2f35c46",
+      "bytes": 29550
+    }
+  }
+}

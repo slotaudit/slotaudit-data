@@ -2,7 +2,7 @@
 
 **Source: https://slotaudit.com/guides/do-more-scatters-give-a-better-bonus**
 
-`bonuses.csv.gz` has one line for each of **41,042 bonuses on 22 slots, 63 ways of playing**: with how many scatters it began, how many free spins that gave and what it paid. It is packed with gzip. The guide above uses it to answer whether a bonus with four or five scatters is better than one with three.
+`bonuses.csv.gz` has one line for each of **43,760 bonuses on 24 slots, 67 ways of playing**: with how many scatters it began, how many free spins that gave and what it paid. It is packed with gzip. The guide above uses it to answer whether a bonus with four or five scatters is better than one with three.
 
 ## Columns
 
@@ -31,7 +31,7 @@ The question and the tests were written down on 24 December 2026, before any pay
 
 Each bonus is set against the ones with the fewest scatters on its own slot and way of playing. "Usual" is the middle one of those comparisons.
 
-- **Where more scatters start more free spins** (13 slots), four scatters from ordinary and ante spins began with 1.37 times as many free spins and usually paid 1.70 times as much, over 516 bonuses; 231 of those come from Big Bass Splash 1000. Bought: 1.79 times, over 2,622.
+- **Where more scatters start more free spins** (15 slots), four scatters from ordinary and ante spins began with 1.39 times as many free spins and usually paid 1.69 times as much, over 560 bonuses; 231 of those come from Big Bass Splash 1000. Bought: 1.85 times, over 2,872.
 - **Where they only pay more themselves** (9 slots), a bonus with more scatters usually paid 1.10 times as much without that payment, over 243 bonuses. Chance explains a difference of that size.
 
 ## What it is not
